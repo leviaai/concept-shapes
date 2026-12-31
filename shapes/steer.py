@@ -1,0 +1,120 @@
+"""Move a value to the next one inside a running model, and see what else breaks.
+    python -m shapes.steer MODEL [--concepts month,weekday,...]   -> results/steer_<model>.json
+
+"Anna from Paris got married in March." The state of `March` is edited behind one layer, then the model is asked for the month (should be April), the name and the city (should not change).
+For a scale the step is three values up (gloomy -> happy) and the question is a rating from 0 to 9, compared with the rating of the sentence that really says it.
+  reach   cyclic: share of answers that are the next value. scale: share of the way to the right rating (1 = there, negative = the wrong way)
+  kept    name and city both answered as before      KL   how far those answers moved      clean   reach, counting only sentences in which both were kept: the number to look at
+Edits (fields.py): mean (a steering vector, its strength tuned), affine, ridge, shuffled. lookup: a vector of its own for every value, told which value stands there.
+        swap-J, swap-J++: trade the coordinates of the two words in lens directions (lens.py): told the value, but no example of any step. affine-in-J, -J++: the affine map inside the lens directions of the values
+        swap-logit: the same swap with the plain output directions, the control for the lens
+  seen    the edit was fitted with this step among its examples, in other sentences
+  unseen  this step (March -> April) was left out of the fit, for every step in turn: does the edit know the shape, or only a table? lookup has no entry then
+  wide    the edit of `seen` on every token of the sentence, as if nobody had said where the concept stands
+Layer and rank or strength are chosen by `clean` on validation sentences, for seen and unseen apart; the table is from other sentences, with verbs not used before (for unseen: the same steps, so a little optimistic)."""
+import argparse, json, os, random
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from .concepts import BY_NAME
+from .fields import fit
+from .lens import swap, vectors
+from .record import HERE
+
+NAMES = "Anna Peter Maria David Laura Simon Emma Oscar Julia Martin Alice Victor".split(); CITIES = "Paris London Berlin Madrid Rome Vienna Tokyo Boston Dublin Oslo Athens Chicago".split()
+FELT = ["felt", "was", "looked", "seemed", "sounded", "has been", "appeared", "became"]
+RATE = "On a scale from 0 to 9, how {} Answer with one digit."
+TASK = {  # openings (5 for fitting, 1 for validation, 2 for the test), what stands behind the value, question, step
+    "month": (["was born in", "started a new job in", "will move house in", "bought a car in", "goes on holiday in", "opened a shop in", "got married in", "visited us in"], "", "Which month is mentioned? Answer with one word.", 1),
+    "weekday": (["goes swimming on", "has an exam on", "will leave on", "called us on", "works late on", "was ill on", "plays chess on", "arrived on"], "", "Which day of the week is mentioned? Answer with one word.", 1),
+    "happiness": (["felt", "was", "looked", "seemed", "sounded", "has been", "appeared", "became"], "", RATE.format("happy is this person?"), 3),
+    "temperature": ([x + " where it was" for x in ("sat in a room", "walked through a park", "slept in a house", "waited at a station", "worked in a hall", "stayed in a village", "played on a beach", "stood on a bridge")], "", RATE.format("warm is it there?"), 3),
+    "quality": ([x + " that was" for x in ("ate a meal", "read a book", "saw a film", "stayed at a hotel", "heard a concert", "wrote a poem", "watched a play", "bought a coat")], "", RATE.format("good was it?"), 3),
+}
+
+
+class Lab:
+    def __init__(self, model):
+        self.tok = AutoTokenizer.from_pretrained(model); self.m = AutoModelForCausalLM.from_pretrained(model, dtype=torch.bfloat16, device_map=0).eval(); self.tok.padding_side = "left"; self.L = self.m.model.layers
+
+    def prompts(self, name, part, n, seed=0):
+        """[(ids, place of the value, places of the sentence, value, question)], question 0: the concept, 1: name, 2: city"""
+        c = BY_NAME[name]; ops, tail, q, _ = TASK[name]; ops = {"fit": ops[:5], "val": ops[5:6], "test": ops[6:]}[part]; r = random.Random(f"{seed}{part}"); out = []
+        for j in range(n):
+            who, city, op = r.choice(NAMES), r.choice(CITIES), ops[j % len(ops)]
+            for v, val in enumerate(c.values):
+                for k, ask in enumerate([q, "What is the person's name? Answer with one word.", "Which city is mentioned? Answer with one word."][:1 if part == "fit" else 3]):
+                    head = f"<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n"; a = f"{who} from {city} {op}"; E = lambda s: self.tok.encode(s, add_special_tokens=False)
+                    h, s, w = E(head), E(a), E(" " + val); t = h + s + w; out.append((t + E(f"{tail}. {ask}<|im_end|>\n<|im_start|>assistant\n"), len(t) - 1, range(len(h), len(t)), v, k))
+        return out
+
+    @torch.inference_mode()
+    def run(self, P, layer=None, edit=None, wide=False, states=False):
+        """logits of the first token of the answer; edit(h, value) on the state behind `layer`"""
+        out, st = [], []
+        for at in range(0, len(P), 96):
+            B = P[at:at + 96]; w = max(len(p[0]) for p in B); x = torch.full((len(B), w), self.tok.pad_token_id); mask = torch.zeros_like(x); row, col, val = [], [], []
+            for i, (t, pos, span, v, _) in enumerate(B):
+                o = w - len(t); x[i, o:] = torch.tensor(t); mask[i, o:] = 1; z = [o + q for q in span] if wide else [o + pos]; row += [i] * len(z); col += z; val += [v] * len(z)
+            row, col, val = (torch.tensor(q, device=0) for q in (row, col, val)); hooks = []
+            if edit:
+                def hook(_, __, o):
+                    h = o[0] if isinstance(o, tuple) else o; h[row, col] = edit(h[row, col].float(), val).to(h.dtype); return o
+                hooks = [self.L[layer].register_forward_hook(hook)]
+            if states: got = {}; hooks = [l.register_forward_hook(lambda _, __, o, i=i: got.__setitem__(i, (o[0] if isinstance(o, tuple) else o)[row, col].float())) for i, l in enumerate(self.L)]
+            try: out.append(self.m(x.to(0), attention_mask=mask.to(0), use_cache=False, logits_to_keep=1).logits[:, -1].float())
+            finally: [h.remove() for h in hooks]
+            if states: st.append(torch.stack([got[i] for i in range(len(self.L))], 1))
+        return torch.cat(st) if states else torch.cat(out)
+
+
+KINDS = "mean affine ridge shuffled lookup swap-logit swap-J swap-J++ affine-in-J affine-in-J++".split()
+
+
+def go(lab, name, kinds=KINDS, n_fit=30, n_val=3, n_test=16):
+    c = BY_NAME[name]; V = len(c.values); step = TASK[name][3]; ring = c.cyclic; src = list(range(V)) if ring else list(range(V - step)); nxt = lambda v: (v + step) % V
+    enc = lambda t: lab.tok.encode(t, add_special_tokens=False)
+    H = lab.run(lab.prompts(name, "fit", n_fit), states=True); H = H.reshape(n_fit, V, *H.shape[1:]); D = {}
+    for part, n in (("val", n_val), ("test", n_test)): P = lab.prompts(name, part, n); D[part] = (P, lab.run(P).reshape(n, V, 3, -1))
+    if ring: form = torch.tensor([[enc(f(v))[0] for f in (str, str.capitalize)] for v in c.values], device=0); assert len({i for r in form.tolist() for i in set(r)}) == sum(len(set(r)) for r in form.tolist()), "two values begin alike"; say = lambda lo: torch.stack([lo[..., form[:, i]] for i in (0, 1)]).logsumexp(0).argmax(-1)
+    else: dig = torch.tensor([enc(str(i))[0] for i in range(10)], device=0); say = lambda lo: (lo[..., dig].softmax(-1) * torch.arange(10., device=0)).sum(-1)      # the mean rating
+    S = torch.tensor(src, device=0); N = torch.tensor([nxt(v) for v in src], device=0)
+
+    def judge(part, layer, edit, wide=False):
+        P, base = D[part]; keep = [p for p in P if p[3] in src]; lo = lab.run(keep, layer, edit, wide).reshape(len(base), len(src), 3, -1); b = base[:, S]; ok = (lo[:, :, 1:].argmax(3) == b[:, :, 1:].argmax(3)).all(2); p = b[:, :, 1:].log_softmax(3); kl = (p.exp() * (p - lo[:, :, 1:].log_softmax(3))).sum(3).mean(2)
+        now, was, want = say(lo[:, :, 0]), say(b[:, :, 0]), say(base[:, N, 0]); r = dict(kept=round(ok.float().mean().item(), 4), kl=round(kl.mean().item(), 4), n=int(ok.numel()))
+        if ring: known = was == S; hit = (now == N) & known; r.update(reach=round((hit.sum() / known.sum()).item(), 4), known=round(known.float().mean().item(), 3)); r["clean"] = round(((hit & ok).sum() / known.sum()).item(), 4)
+        else:                                               # how much of the way to the answer about the real sentence; an answer that lost name or city has gone nowhere
+            far = (was - want).abs(); gain = far - (now - want).abs(); r.update(reach=round((gain.sum() / far.sum()).item(), 4), moved=round((now - was).mean().item(), 3), wanted=round((want - was).mean().item(), 3)); r["clean"] = round(((torch.where(ok, gain, torch.minimum(gain, torch.zeros_like(gain)))).sum() / far.sum()).item(), 4)
+        return r
+
+    def edits(kind, layer, k, out=None):
+        """out: the step that the fit does not see. k: rank, or for a vector its strength"""
+        s = [v for v in src if v != out]; a, b = H[:, s, layer], H[:, [nxt(v) for v in s], layer]
+        if kind.startswith("swap"): e = swap(LENS[kind[5:]][layer], k); return lambda h, v: e(h, v, nxt)
+        if kind.startswith("affine-in"): f = fit(a.flatten(0, 1), b.flatten(0, 1), "affine", span=LENS[kind[10:]][layer]); return lambda h, v: f(h)
+        if kind == "lookup": T = (H[:, [nxt(v) for v in range(V)], layer] - H[:, :, layer]).mean(0); return lambda h, v: h + T[v]
+        f = fit(a.flatten(0, 1), b.flatten(0, 1), kind, k or 1); return (lambda h, v: h + k * (f(h) - h)) if kind == "mean" else (lambda h, v: f(h))
+
+    def unseen(kind, layer, k):
+        E = {o: edits(kind, layer, k, o) for o in src}
+
+        def edit(h, v):
+            out = h.clone()
+            for o in v.unique().tolist(): out[v == o] = E[o](h[v == o], v[v == o])
+            return out
+        return edit
+
+    layers = sorted({round(len(lab.L) * d) for d in (.1, .25, .4, .6)}); R = {}; LENS = vectors(lab, [enc(v)[0] if ring else enc(" " + v)[0] for v in c.values], H, layers, {k.split("-")[-1] for k in kinds}) if any("-" in k for k in kinds) else {}; better = lambda x: (x[0]["clean"], x[0]["reach"], -x[0]["kl"])
+    for kind, knobs in dict(mean=(.5, 1, 2, 4), affine=(4, 11, 16), ridge=(4, 11, 16), shuffled=(8,), lookup=(0,), **{"swap-logit": (2, 4, 8, 16), "swap-J": (2, 4, 8, 16), "swap-J++": (2, 4, 8, 16), "affine-in-J": (0,), "affine-in-J++": (0,)}).items():
+        if kind not in kinds: continue
+        v, l, k = max([(judge("val", l, edits(kind, l, k)), l, k) for l in layers for k in knobs], key=better); r = dict(seen=dict(judge("test", l, edits(kind, l, k)), layer=l, knob=k), wide=dict(judge("test", l, edits(kind, l, k), True), layer=l, knob=k))
+        if kind != "lookup" and "swap" not in kind: v, l, k = max([(judge("val", l, unseen(kind, l, k)), l, k) for l in layers for k in knobs], key=better); r["unseen"] = dict(judge("test", l, unseen(kind, l, k)), layer=l, knob=k)
+        R[kind] = r; f = lambda w: f"{w} L{r[w]['layer']:<2d} {r[w]['knob']:<3g} reach {r[w]['reach']:5.2f} kept {r[w]['kept']:.2f} clean {r[w]['clean']:5.2f} KL {r[w]['kl']:.2f}" if w in r else " " * 58
+        print(f"{name:12s} {kind:13s} {f('seen')} | {f('unseen')} | {f('wide')}", flush=True)
+    return R
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(); p.add_argument("model"); p.add_argument("--kinds", default=",".join(KINDS)); p.add_argument("--concepts", default=",".join(TASK)); a = p.parse_args(); lab = Lab(a.model); f = f"{HERE}/results/steer_{a.model.split('/')[-1]}.json"; O = json.load(open(f)) if os.path.exists(f) else {}
+    print(a.model)
+    for n in a.concepts.split(","): O.setdefault(n, {}).update(go(lab, n, a.kinds.split(","))); json.dump(O, open(f, "w"), indent=1)

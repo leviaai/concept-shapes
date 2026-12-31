@@ -1,0 +1,70 @@
+"""The state behind every layer at two places: the last token of the value ("word"), and the end of TAIL, the same words behind every value ("after"): there the state no longer has to say which word it was.
+    python -m shapes.record Qwen/Qwen2.5-7B-Instruct       any Hugging Face causal model with .model.layers
+    python -m shapes.record nano                           Mistral 5 Nano, read by the engine of QENano-Turbo-3090 (NANO_ENGINE, default: the folder beside this one). The card has to be free
+-> data/<model>.npz: layers, and per concept [templates, values, 2 places, layers, width] in half precision"""
+import json, os, shutil, subprocess, sys
+import numpy as np
+from .concepts import ALL
+
+HERE = os.path.dirname(os.path.dirname(os.path.realpath(__file__))); DATA = os.path.join(HERE, "data"); TAIL = ", and because of that"
+
+
+def rows():
+    return [(i, c * len(k.openings) + o, v, t) for i, k in enumerate(ALL) for c, o, v, t in k.sentences()]
+
+
+def pack(R, S, layers, name):
+    """S [rows, 2, layers, width] -> per concept"""
+    os.makedirs(DATA, exist_ok=True); out = {}; at = 0
+    for i, k in enumerate(ALL):
+        n = sum(r[0] == i for r in R); out[k.name] = S[at:at + n].reshape(n // len(k.values), len(k.values), 2, len(layers), -1).astype(np.float16); at += n
+        assert np.isfinite(out[k.name]).all(), k.name
+    np.savez(os.path.join(DATA, name + ".npz"), layers=np.array(layers), **out); print(name, S.shape)
+
+
+def tokens(R, enc):
+    """tokens of every sentence with the tail, and the two places in it"""
+    tail = enc(TAIL); T = [enc(r[3]) + tail for r in R]; return T, [(len(t) - len(tail) - 1, len(t) - 1) for t in T]
+
+
+def hf(model):
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    tok = AutoTokenizer.from_pretrained(model); m = AutoModelForCausalLM.from_pretrained(model, dtype=torch.float16 if "14B" in model else torch.bfloat16, device_map="auto", max_memory={0: "20GiB", "cpu": "120GiB"}).eval()
+    R = rows(); L = m.model.layers; T, P = tokens(R, lambda t: tok.encode(t, add_special_tokens=False)); order = sorted(range(len(R)), key=lambda i: len(T[i])); S = None; got = {}
+    hooks = [l.register_forward_hook(lambda _, __, out, i=i: got.__setitem__(i, out[0] if isinstance(out, tuple) else out)) for i, l in enumerate(L)]
+    with torch.inference_mode():
+        for at in range(0, len(R), 128):
+            ix = order[at:at + 128]; w = max(len(T[i]) for i in ix); x = torch.full((len(ix), w), tok.pad_token_id); mask = torch.zeros_like(x)
+            for j, i in enumerate(ix): x[j, :len(T[i])] = torch.tensor(T[i]); mask[j, :len(T[i])] = 1
+            m.model(x.to(0), attention_mask=mask.to(0), use_cache=False); e = torch.tensor([P[i] for i in ix]); j = torch.arange(len(ix))[:, None]
+            H = torch.stack([got[i][j.to(got[i].device), e.to(got[i].device)].float().cpu() for i in range(len(L))], 2)
+            if S is None: S = np.zeros((len(R), *H.shape[1:]), np.float32)
+            S[ix] = H.numpy()
+    [h.remove() for h in hooks]; pack(R, S, [round((i + 1) / len(L), 4) for i in range(len(L))], model.split("/")[-1])
+
+
+def nano(blocks=(4, 8, 12, 16, 20, 22, 24, 26, 28, 30, 32, 35)):
+    E = os.environ.get("NANO_ENGINE") or os.path.join(os.path.dirname(HERE), "QENano-Turbo-3090"); M = os.environ.get("MODEL") or E + "/models/Mistral-5-Nano"
+    sys.path.insert(0, E + "/server")
+    from formats import tekken
+    from tokenizers import Tokenizer
+    T = Tokenizer.from_str(tekken.tokenizer_json(M + "/tekken.json")[0]); R = rows(); X = []; at = np.zeros((len(R), 2), int); Q, P = tokens(R, lambda t: T.encode(t, add_special_tokens=False).ids); W = 8192
+    for i in np.random.default_rng(0).permutation(len(R)):   # sentences stand one behind the other in a window; mixed, so that a neighbour is noise and never a hint
+        t = [1] + Q[i]
+        if len(X) % W + len(t) > W: X += [2] * (W - len(X) % W)
+        at[i] = [len(X) + 1 + p for p in P[i]]; X += t
+    X += [2] * (-len(X) % W); d = "/dev/shm/concept_shapes"; shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
+    try:
+        np.array(X, np.int32).tofile(d + "/ids.bin"); print(len(X), "tokens")
+        env = dict(os.environ, CUDA_VISIBLE_DEVICES="0", QE_DEVICES="0", M5_LANE_STEP="1", M5_LANE_WORKERS="16", M5_LANE_SHARE="11", M5_SWAP_VALUE="1", M5_HOME_ANY="1")
+        r = subprocess.run([E + "/build_mistral5/m5_run", "--model", M, "--ctx", str(W + 64), "--kv", "ram", "--chunk", "8192", "--capture", d + "/ids.bin", d, str(W), "--cap-blocks", ",".join(map(str, blocks))], env=env, text=True, capture_output=True)
+        if r.returncode: sys.exit((r.stdout + r.stderr)[-2000:])
+        S = np.stack([np.memmap(f"{d}/b{b}.f16", np.float16, "r").reshape(-1, 3072)[at] for b in blocks], 2).astype(np.float32)
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+    pack(R, S, [round((b + 1) / 40, 4) for b in blocks], "Mistral-5-Nano")
+
+
+if __name__ == "__main__":
+    nano() if sys.argv[1] == "nano" else hf(sys.argv[1])

@@ -1,0 +1,262 @@
+{
+ "month": {
+  "mean": {
+   "seen": {
+    "kept": 1.0,
+    "kl": 0.0,
+    "n": 192,
+    "reach": 0.0,
+    "known": 1.0,
+    "clean": 0.0,
+    "layer": 3,
+    "knob": 0.5
+   },
+   "wide": {
+    "kept": 1.0,
+    "kl": 0.0,
+    "n": 192,
+    "reach": 0.0,
+    "known": 1.0,
+    "clean": 0.0,
+    "layer": 3,
+    "knob": 0.5
+   },
+   "unseen": {
+    "kept": 1.0,
+    "kl": 0.001,
+    "n": 192,
+    "reach": 0.0,
+    "known": 1.0,
+    "clean": 0.0,
+    "layer": 3,
+    "knob": 0.5
+   }
+  },
+  "affine": {
+   "seen": {
+    "kept": 0.974,
+    "kl": 0.0095,
+    "n": 192,
+    "reach": 1.0,
+    "known": 1.0,
+    "clean": 0.974,
+    "layer": 3,
+    "knob": 16
+   },
+   "wide": {
+    "kept": 0.9167,
+    "kl": 0.1185,
+    "n": 192,
+    "reach": 1.0,
+    "known": 1.0,
+    "clean": 0.9167,
+    "layer": 3,
+    "knob": 16
+   },
+   "unseen": {
+    "kept": 0.9635,
+    "kl": 0.0236,
+    "n": 192,
+    "reach": 0.3333,
+    "known": 1.0,
+    "clean": 0.3229,
+    "layer": 7,
+    "knob": 16
+   }
+  },
+  "ridge": {
+   "seen": {
+    "kept": 0.974,
+    "kl": 0.0082,
+    "n": 192,
+    "reach": 1.0,
+    "known": 1.0,
+    "clean": 0.974,
+    "layer": 3,
+    "knob": 11
+   },
+   "wide": {
+    "kept": 0.9167,
+    "kl": 0.0906,
+    "n": 192,
+    "reach": 1.0,
+    "known": 1.0,
+    "clean": 0.9167,
+    "layer": 3,
+    "knob": 11
+   },
+   "unseen": {
+    "kept": 0.9792,
+    "kl": 0.0051,
+    "n": 192,
+    "reach": 0.0,
+    "known": 1.0,
+    "clean": 0.0,
+    "layer": 3,
+    "knob": 16
+   }
+  },
+  "shuffled": {
+   "seen": {
+    "kept": 0.9844,
+    "kl": 0.0053,
+    "n": 192,
+    "reach": 0.1927,
+    "known": 1.0,
+    "clean": 0.1875,
+    "layer": 3,
+    "knob": 8
+   },
+   "wide": {
+    "kept": 0.9896,
+    "kl": 0.0102,
+    "n": 192,
+    "reach": 0.1979,
+    "known": 1.0,
+    "clean": 0.1979,
+    "layer": 3,
+    "knob": 8
+   },
+   "unseen": {
+    "kept": 0.9844,
+    "kl": 0.0047,
+    "n": 192,
+    "reach": 0.0,
+    "known": 1.0,
+    "clean": 0.0,
+    "layer": 3,
+    "knob": 8
+   }
+  },
+  "lookup": {
+   "seen": {
+    "kept": 0.974,
+    "kl": 0.0075,
+    "n": 192,
+    "reach": 1.0,
+    "known": 1.0,
+    "clean": 0.974,
+    "layer": 3,
+    "knob": 0
+   },
+   "wide": {
+    "kept": 0.9427,
+    "kl": 0.3056,
+    "n": 192,
+    "reach": 1.0,
+    "known": 1.0,
+    "clean": 0.9427,
+    "layer": 3,
+    "knob": 0
+   }
+  },
+  "swap-J": {
+   "seen": {
+    "kept": 0.9635,
+    "kl": 0.087,
+    "n": 192,
+    "reach": 0.0781,
+    "known": 1.0,
+    "clean": 0.0729,
+    "layer": 3,
+    "knob": 16
+   },
+   "wide": {
+    "kept": 0.5521,
+    "kl": 2.9664,
+    "n": 192,
+    "reach": 0.0833,
+    "known": 1.0,
+    "clean": 0.0781,
+    "layer": 3,
+    "knob": 16
+   }
+  },
+  "swap-J++": {
+   "seen": {
+    "kept": 0.9688,
+    "kl": 0.0217,
+    "n": 192,
+    "reach": 1.0,
+    "known": 1.0,
+    "clean": 0.9688,
+    "layer": 3,
+    "knob": 4
+   },
+   "wide": {
+    "kept": 0.9271,
+    "kl": 0.1677,
+    "n": 192,
+    "reach": 1.0,
+    "known": 1.0,
+    "clean": 0.9271,
+    "layer": 3,
+    "knob": 4
+   }
+  },
+  "affine-in-J": {
+   "seen": {
+    "kept": 0.9948,
+    "kl": 0.0008,
+    "n": 192,
+    "reach": 0.0,
+    "known": 1.0,
+    "clean": 0.0,
+    "layer": 3,
+    "knob": 0
+   },
+   "wide": {
+    "kept": 0.9531,
+    "kl": 0.1057,
+    "n": 192,
+    "reach": 0.0,
+    "known": 1.0,
+    "clean": 0.0,
+    "layer": 3,
+    "knob": 0
+   },
+   "unseen": {
+    "kept": 0.9896,
+    "kl": 0.0013,
+    "n": 192,
+    "reach": 0.0,
+    "known": 1.0,
+    "clean": 0.0,
+    "layer": 3,
+    "knob": 0
+   }
+  },
+  "affine-in-J++": {
+   "seen": {
+    "kept": 0.9844,
+    "kl": 0.0017,
+    "n": 192,
+    "reach": 0.0,
+    "known": 1.0,
+    "clean": 0.0,
+    "layer": 3,
+    "knob": 0
+   },
+   "wide": {
+    "kept": 0.9531,
+    "kl": 0.0492,
+    "n": 192,
+    "reach": 0.0,
+    "known": 1.0,
+    "clean": 0.0,
+    "layer": 3,
+    "knob": 0
+   },
+   "unseen": {
+    "kept": 0.9844,
+    "kl": 0.0071,
+    "n": 192,
+    "reach": 0.0,
+    "known": 1.0,
+    "clean": 0.0,
+    "layer": 3,
+    "knob": 0
+   }
+  }
+ }
+}
