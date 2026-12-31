@@ -1,0 +1,54 @@
+{
+ "temperature": {
+  "3": {
+   "open_real": 1.0,
+   "open_same_meaning": 0.8,
+   "open_other": 0.571,
+   "kl_through": 1.0001
+  },
+  "7": {
+   "open_real": 1.0,
+   "open_same_meaning": 0.5,
+   "open_other": 0.071,
+   "kl_through": 0.4488
+  },
+  "11": {
+   "open_real": 1.0,
+   "open_same_meaning": 0.6,
+   "open_other": 0.0,
+   "kl_through": 0.1525
+  },
+  "17": {
+   "open_real": 1.0,
+   "open_same_meaning": 0.6,
+   "open_other": 0.0,
+   "kl_through": 0.2026
+  }
+ },
+ "quality": {
+  "3": {
+   "open_real": 1.0,
+   "open_same_meaning": 0.5,
+   "open_other": 0.214,
+   "kl_through": 0.7156
+  },
+  "7": {
+   "open_real": 1.0,
+   "open_same_meaning": 0.6,
+   "open_other": 0.071,
+   "kl_through": 0.5458
+  },
+  "11": {
+   "open_real": 1.0,
+   "open_same_meaning": 0.5,
+   "open_other": 0.0,
+   "kl_through": 0.2551
+  },
+  "17": {
+   "open_real": 1.0,
+   "open_same_meaning": 0.4,
+   "open_other": 0.0,
+   "kl_through": 0.3171
+  }
+ }
+}

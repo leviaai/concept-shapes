@@ -1,0 +1,2372 @@
+{
+ "month": {
+  "3": {
+   "own": {
+    "J++": 1.0,
+    "nearest": 1.0
+   },
+   "mean seen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.0,
+    "off_half": 1.0
+   },
+   "mean unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.03,
+    "off_half": 1.01
+   },
+   "affine seen": {
+    "J++": {
+     "right": 0.917,
+     "still": 0.0,
+     "lost": 0.083
+    },
+    "nearest": {
+     "right": 0.917,
+     "still": 0.006,
+     "lost": 0.077
+    },
+    "off": 1.22,
+    "off_half": 1.35
+   },
+   "affine unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 2.01,
+    "off_half": 1.34
+   },
+   "ridge seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 1.0,
+    "off_half": 1.38
+   },
+   "ridge unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.14,
+    "off_half": 1.03
+   },
+   "along seen": {
+    "J++": {
+     "right": 0.167,
+     "still": 0.206,
+     "lost": 0.627
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.44,
+    "off_half": 1.13
+   },
+   "along unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.833,
+     "lost": 0.167
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 0.939,
+     "lost": 0.061
+    },
+    "off": 2.18,
+    "off_half": 1.4
+   }
+  },
+  "7": {
+   "own": {
+    "J++": 1.0,
+    "nearest": 1.0
+   },
+   "mean seen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.0,
+    "off_half": 1.0
+   },
+   "mean unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.02,
+    "off_half": 1.01
+   },
+   "affine seen": {
+    "J++": {
+     "right": 0.983,
+     "still": 0.0,
+     "lost": 0.017
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 1.13,
+    "off_half": 1.26
+   },
+   "affine unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.983,
+     "lost": 0.017
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 2.22,
+    "off_half": 1.43
+   },
+   "ridge seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 1.0,
+    "off_half": 1.27
+   },
+   "ridge unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.18,
+    "off_half": 1.05
+   },
+   "along seen": {
+    "J++": {
+     "right": 0.117,
+     "still": 0.406,
+     "lost": 0.477
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 0.989,
+     "lost": 0.011
+    },
+    "off": 1.39,
+    "off_half": 1.11
+   },
+   "along unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.578,
+     "lost": 0.422
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 0.917,
+     "lost": 0.083
+    },
+    "off": 1.74,
+    "off_half": 1.24
+   }
+  },
+  "11": {
+   "own": {
+    "J++": 1.0,
+    "nearest": 1.0
+   },
+   "mean seen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.0,
+    "off_half": 1.0
+   },
+   "mean unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.01,
+    "off_half": 1.0
+   },
+   "affine seen": {
+    "J++": {
+     "right": 0.844,
+     "still": 0.072,
+     "lost": 0.084
+    },
+    "nearest": {
+     "right": 0.833,
+     "still": 0.083,
+     "lost": 0.084
+    },
+    "off": 1.05,
+    "off_half": 1.16
+   },
+   "affine unseen": {
+    "J++": {
+     "right": 0.033,
+     "still": 0.744,
+     "lost": 0.223
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 0.911,
+     "lost": 0.089
+    },
+    "off": 1.93,
+    "off_half": 1.31
+   },
+   "ridge seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 1.0,
+    "off_half": 1.16
+   },
+   "ridge unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.972,
+     "lost": 0.028
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.23,
+    "off_half": 1.06
+   },
+   "along seen": {
+    "J++": {
+     "right": 0.172,
+     "still": 0.194,
+     "lost": 0.634
+    },
+    "nearest": {
+     "right": 0.006,
+     "still": 0.961,
+     "lost": 0.033
+    },
+    "off": 1.26,
+    "off_half": 1.07
+   },
+   "along unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.55,
+     "lost": 0.45
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 0.978,
+     "lost": 0.022
+    },
+    "off": 1.51,
+    "off_half": 1.15
+   }
+  },
+  "17": {
+   "own": {
+    "J++": 1.0,
+    "nearest": 1.0
+   },
+   "mean seen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.0,
+    "off_half": 1.0
+   },
+   "mean unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.01,
+    "off_half": 1.0
+   },
+   "affine seen": {
+    "J++": {
+     "right": 0.867,
+     "still": 0.033,
+     "lost": 0.1
+    },
+    "nearest": {
+     "right": 0.889,
+     "still": 0.083,
+     "lost": 0.028
+    },
+    "off": 1.08,
+    "off_half": 1.1
+   },
+   "affine unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.85,
+     "lost": 0.15
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 0.961,
+     "lost": 0.039
+    },
+    "off": 1.38,
+    "off_half": 1.11
+   },
+   "ridge seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 1.03,
+    "off_half": 1.09
+   },
+   "ridge unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.9,
+     "lost": 0.1
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 0.978,
+     "lost": 0.022
+    },
+    "off": 1.22,
+    "off_half": 1.05
+   },
+   "along seen": {
+    "J++": {
+     "right": 0.222,
+     "still": 0.267,
+     "lost": 0.511
+    },
+    "nearest": {
+     "right": 0.006,
+     "still": 0.911,
+     "lost": 0.083
+    },
+    "off": 1.18,
+    "off_half": 1.05
+   },
+   "along unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.544,
+     "lost": 0.456
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 0.95,
+     "lost": 0.05
+    },
+    "off": 1.35,
+    "off_half": 1.1
+   }
+  }
+ },
+ "weekday": {
+  "3": {
+   "own": {
+    "J++": 1.0,
+    "nearest": 1.0
+   },
+   "mean seen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.0,
+    "off_half": 1.0
+   },
+   "mean unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.1,
+    "off_half": 1.03
+   },
+   "affine seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 1.0,
+    "off_half": 1.28
+   },
+   "affine unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 3.49,
+    "off_half": 1.95
+   },
+   "ridge seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 0.97,
+    "off_half": 1.27
+   },
+   "ridge unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.11,
+    "off_half": 1.02
+   },
+   "along seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 1.0,
+    "off_half": 1.28
+   },
+   "along unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.743,
+     "lost": 0.257
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 0.562,
+     "lost": 0.438
+    },
+    "off": 1.86,
+    "off_half": 1.29
+   }
+  },
+  "7": {
+   "own": {
+    "J++": 1.0,
+    "nearest": 1.0
+   },
+   "mean seen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.0,
+    "off_half": 1.0
+   },
+   "mean unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.09,
+    "off_half": 1.02
+   },
+   "affine seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 1.0,
+    "off_half": 1.2
+   },
+   "affine unseen": {
+    "J++": {
+     "right": 0.143,
+     "still": 0.857,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 3.25,
+    "off_half": 1.87
+   },
+   "ridge seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 0.98,
+    "off_half": 1.2
+   },
+   "ridge unseen": {
+    "J++": {
+     "right": 0.029,
+     "still": 0.971,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.36,
+    "off_half": 1.1
+   },
+   "along seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 1.0,
+    "off_half": 1.2
+   },
+   "along unseen": {
+    "J++": {
+     "right": 0.019,
+     "still": 0.81,
+     "lost": 0.171
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 0.895,
+     "lost": 0.105
+    },
+    "off": 1.45,
+    "off_half": 1.13
+   }
+  },
+  "11": {
+   "own": {
+    "J++": 1.0,
+    "nearest": 1.0
+   },
+   "mean seen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.0,
+    "off_half": 1.0
+   },
+   "mean unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.06,
+    "off_half": 1.02
+   },
+   "affine seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 1.0,
+    "off_half": 1.13
+   },
+   "affine unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 2.82,
+    "off_half": 1.66
+   },
+   "ridge seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 0.96,
+    "off_half": 1.12
+   },
+   "ridge unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.895,
+     "lost": 0.105
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.35,
+    "off_half": 1.09
+   },
+   "along seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 1.0,
+    "off_half": 1.13
+   },
+   "along unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.819,
+     "lost": 0.181
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.31,
+    "off_half": 1.09
+   }
+  },
+  "17": {
+   "own": {
+    "J++": 1.0,
+    "nearest": 1.0
+   },
+   "mean seen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.0,
+    "off_half": 1.0
+   },
+   "mean unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.04,
+    "off_half": 1.01
+   },
+   "affine seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 1.0,
+    "off_half": 1.07
+   },
+   "affine unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.724,
+     "lost": 0.276
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 2.16,
+    "off_half": 1.38
+   },
+   "ridge seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 0.95,
+    "off_half": 1.06
+   },
+   "ridge unseen": {
+    "J++": {
+     "right": 0.01,
+     "still": 0.952,
+     "lost": 0.038
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.34,
+    "off_half": 1.08
+   },
+   "along seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 1.0,
+    "off_half": 1.08
+   },
+   "along unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.714,
+     "lost": 0.286
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 0.943,
+     "lost": 0.057
+    },
+    "off": 1.2,
+    "off_half": 1.06
+   }
+  }
+ },
+ "happiness": {
+  "3": {
+   "own": {
+    "J++": 1.0,
+    "nearest": 1.0
+   },
+   "mean seen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.21,
+    "off_half": 1.03
+   },
+   "mean unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.33,
+    "off_half": 1.07
+   },
+   "affine seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 0.98,
+    "off_half": 1.78
+   },
+   "affine unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.676,
+     "lost": 0.324
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 3.3,
+    "off_half": 1.86
+   },
+   "ridge seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 0.91,
+    "off_half": 1.77
+   },
+   "ridge unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.38,
+    "off_half": 1.06
+   },
+   "along seen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.857,
+     "lost": 0.143
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 0.943,
+     "lost": 0.057
+    },
+    "off": 1.66,
+    "off_half": 1.18
+   },
+   "along unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.62,
+    "off_half": 1.17
+   }
+  },
+  "7": {
+   "own": {
+    "J++": 1.0,
+    "nearest": 1.0
+   },
+   "mean seen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.21,
+    "off_half": 1.02
+   },
+   "mean unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.29,
+    "off_half": 1.05
+   },
+   "affine seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 0.97,
+    "off_half": 1.67
+   },
+   "affine unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.562,
+     "lost": 0.438
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 2.98,
+    "off_half": 1.74
+   },
+   "ridge seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 0.91,
+    "off_half": 1.66
+   },
+   "ridge unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.962,
+     "lost": 0.038
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.72,
+    "off_half": 1.18
+   },
+   "along seen": {
+    "J++": {
+     "right": 0.038,
+     "still": 0.714,
+     "lost": 0.248
+    },
+    "nearest": {
+     "right": 0.076,
+     "still": 0.857,
+     "lost": 0.067
+    },
+    "off": 1.64,
+    "off_half": 1.17
+   },
+   "along unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.857,
+     "lost": 0.143
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 0.857,
+     "lost": 0.143
+    },
+    "off": 1.72,
+    "off_half": 1.21
+   }
+  },
+  "11": {
+   "own": {
+    "J++": 1.0,
+    "nearest": 1.0
+   },
+   "mean seen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.2,
+    "off_half": 1.03
+   },
+   "mean unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.27,
+    "off_half": 1.05
+   },
+   "affine seen": {
+    "J++": {
+     "right": 0.99,
+     "still": 0.01,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 0.99,
+    "off_half": 1.56
+   },
+   "affine unseen": {
+    "J++": {
+     "right": 0.038,
+     "still": 0.676,
+     "lost": 0.286
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 0.857,
+     "lost": 0.143
+    },
+    "off": 2.55,
+    "off_half": 1.55
+   },
+   "ridge seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 0.93,
+    "off_half": 1.55
+   },
+   "ridge unseen": {
+    "J++": {
+     "right": 0.01,
+     "still": 0.838,
+     "lost": 0.152
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.8,
+    "off_half": 1.22
+   },
+   "along seen": {
+    "J++": {
+     "right": 0.162,
+     "still": 0.667,
+     "lost": 0.171
+    },
+    "nearest": {
+     "right": 0.143,
+     "still": 0.714,
+     "lost": 0.143
+    },
+    "off": 1.59,
+    "off_half": 1.18
+   },
+   "along unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.857,
+     "lost": 0.143
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 0.857,
+     "lost": 0.143
+    },
+    "off": 1.59,
+    "off_half": 1.17
+   }
+  },
+  "17": {
+   "own": {
+    "J++": 1.0,
+    "nearest": 1.0
+   },
+   "mean seen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.23,
+    "off_half": 1.04
+   },
+   "mean unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.29,
+    "off_half": 1.06
+   },
+   "affine seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 1.0,
+    "off_half": 1.54
+   },
+   "affine unseen": {
+    "J++": {
+     "right": 0.048,
+     "still": 0.552,
+     "lost": 0.4
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 0.857,
+     "lost": 0.143
+    },
+    "off": 2.73,
+    "off_half": 1.64
+   },
+   "ridge seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 0.94,
+    "off_half": 1.54
+   },
+   "ridge unseen": {
+    "J++": {
+     "right": 0.01,
+     "still": 0.781,
+     "lost": 0.209
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.9,
+    "off_half": 1.26
+   },
+   "along seen": {
+    "J++": {
+     "right": 0.133,
+     "still": 0.61,
+     "lost": 0.257
+    },
+    "nearest": {
+     "right": 0.143,
+     "still": 0.714,
+     "lost": 0.143
+    },
+    "off": 1.59,
+    "off_half": 1.19
+   },
+   "along unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.848,
+     "lost": 0.152
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 0.857,
+     "lost": 0.143
+    },
+    "off": 1.62,
+    "off_half": 1.19
+   }
+  }
+ },
+ "temperature": {
+  "3": {
+   "own": {
+    "J++": 1.0,
+    "nearest": 1.0
+   },
+   "mean seen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.84,
+     "lost": 0.16
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 3.2,
+    "off_half": 1.82
+   },
+   "mean unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.893,
+     "lost": 0.107
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 4.23,
+    "off_half": 2.29
+   },
+   "affine seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 1.0,
+    "off_half": 4.65
+   },
+   "affine unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.88,
+     "lost": 0.12
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 7.15,
+    "off_half": 3.68
+   },
+   "ridge seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 0.93,
+    "off_half": 4.66
+   },
+   "ridge unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.8,
+     "lost": 0.2
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 3.96,
+    "off_half": 2.17
+   },
+   "along seen": {
+    "J++": {
+     "right": 0.387,
+     "still": 0.213,
+     "lost": 0.4
+    },
+    "nearest": {
+     "right": 0.387,
+     "still": 0.6,
+     "lost": 0.013
+    },
+    "off": 4.99,
+    "off_half": 2.96
+   },
+   "along unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.8,
+     "lost": 0.2
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 0.773,
+     "lost": 0.227
+    },
+    "off": 5.17,
+    "off_half": 2.94
+   }
+  },
+  "7": {
+   "own": {
+    "J++": 1.0,
+    "nearest": 1.0
+   },
+   "mean seen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.84,
+     "lost": 0.16
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 2.1,
+    "off_half": 1.37
+   },
+   "mean unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.8,
+     "lost": 0.2
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 2.54,
+    "off_half": 1.54
+   },
+   "affine seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 1.01,
+    "off_half": 2.73
+   },
+   "affine unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.613,
+     "lost": 0.387
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 5.21,
+    "off_half": 2.76
+   },
+   "ridge seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 0.95,
+    "off_half": 2.73
+   },
+   "ridge unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.613,
+     "lost": 0.387
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 2.68,
+    "off_half": 1.6
+   },
+   "along seen": {
+    "J++": {
+     "right": 0.373,
+     "still": 0.4,
+     "lost": 0.227
+    },
+    "nearest": {
+     "right": 0.2,
+     "still": 0.6,
+     "lost": 0.2
+    },
+    "off": 2.91,
+    "off_half": 1.95
+   },
+   "along unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.787,
+     "lost": 0.213
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 2.97,
+    "off_half": 1.74
+   }
+  },
+  "11": {
+   "own": {
+    "J++": 1.0,
+    "nearest": 1.0
+   },
+   "mean seen": {
+    "J++": {
+     "right": 0.013,
+     "still": 0.587,
+     "lost": 0.4
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.42,
+    "off_half": 1.12
+   },
+   "mean unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.52,
+     "lost": 0.48
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.6,
+    "off_half": 1.18
+   },
+   "affine seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 0.98,
+    "off_half": 1.62
+   },
+   "affine unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.293,
+     "lost": 0.707
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 0.853,
+     "lost": 0.147
+    },
+    "off": 2.97,
+    "off_half": 1.72
+   },
+   "ridge seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 0.94,
+    "off_half": 1.61
+   },
+   "ridge unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.347,
+     "lost": 0.653
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.71,
+    "off_half": 1.2
+   },
+   "along seen": {
+    "J++": {
+     "right": 0.147,
+     "still": 0.307,
+     "lost": 0.546
+    },
+    "nearest": {
+     "right": 0.2,
+     "still": 0.587,
+     "lost": 0.213
+    },
+    "off": 1.73,
+    "off_half": 1.35
+   },
+   "along unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.52,
+     "lost": 0.48
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 0.933,
+     "lost": 0.067
+    },
+    "off": 1.91,
+    "off_half": 1.3
+   }
+  },
+  "17": {
+   "own": {
+    "J++": 0.975,
+    "nearest": 1.0
+   },
+   "mean seen": {
+    "J++": {
+     "right": 0.013,
+     "still": 0.667,
+     "lost": 0.32
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.38,
+    "off_half": 1.09
+   },
+   "mean unseen": {
+    "J++": {
+     "right": 0.013,
+     "still": 0.613,
+     "lost": 0.374
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.54,
+    "off_half": 1.15
+   },
+   "affine seen": {
+    "J++": {
+     "right": 0.96,
+     "still": 0.0,
+     "lost": 0.04
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 0.99,
+    "off_half": 1.5
+   },
+   "affine unseen": {
+    "J++": {
+     "right": 0.04,
+     "still": 0.267,
+     "lost": 0.693
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 0.4,
+     "lost": 0.6
+    },
+    "off": 3.58,
+    "off_half": 2.08
+   },
+   "ridge seen": {
+    "J++": {
+     "right": 0.973,
+     "still": 0.0,
+     "lost": 0.027
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 0.94,
+    "off_half": 1.51
+   },
+   "ridge unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.747,
+     "lost": 0.253
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 0.853,
+     "lost": 0.147
+    },
+    "off": 1.9,
+    "off_half": 1.26
+   },
+   "along seen": {
+    "J++": {
+     "right": 0.2,
+     "still": 0.307,
+     "lost": 0.493
+    },
+    "nearest": {
+     "right": 0.28,
+     "still": 0.547,
+     "lost": 0.173
+    },
+    "off": 1.62,
+    "off_half": 1.3
+   },
+   "along unseen": {
+    "J++": {
+     "right": 0.053,
+     "still": 0.64,
+     "lost": 0.307
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 0.853,
+     "lost": 0.147
+    },
+    "off": 1.72,
+    "off_half": 1.23
+   }
+  }
+ },
+ "quality": {
+  "3": {
+   "own": {
+    "J++": 1.0,
+    "nearest": 1.0
+   },
+   "mean seen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 2.54,
+    "off_half": 1.54
+   },
+   "mean unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 3.04,
+    "off_half": 1.76
+   },
+   "affine seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 0.95,
+    "off_half": 3.09
+   },
+   "affine unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 6.03,
+    "off_half": 3.13
+   },
+   "ridge seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 0.89,
+    "off_half": 3.09
+   },
+   "ridge unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 2.36,
+    "off_half": 1.44
+   },
+   "along seen": {
+    "J++": {
+     "right": 0.2,
+     "still": 0.6,
+     "lost": 0.2
+    },
+    "nearest": {
+     "right": 0.2,
+     "still": 0.6,
+     "lost": 0.2
+    },
+    "off": 3.21,
+    "off_half": 1.99
+   },
+   "along unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.947,
+     "lost": 0.053
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 0.8,
+     "lost": 0.2
+    },
+    "off": 3.79,
+    "off_half": 2.21
+   }
+  },
+  "7": {
+   "own": {
+    "J++": 1.0,
+    "nearest": 1.0
+   },
+   "mean seen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.81,
+    "off_half": 1.25
+   },
+   "mean unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 2.09,
+    "off_half": 1.35
+   },
+   "affine seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 0.99,
+    "off_half": 2.07
+   },
+   "affine unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.787,
+     "lost": 0.213
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 7.86,
+    "off_half": 4.02
+   },
+   "ridge seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 0.92,
+    "off_half": 2.06
+   },
+   "ridge unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.76,
+     "lost": 0.24
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.79,
+    "off_half": 1.21
+   },
+   "along seen": {
+    "J++": {
+     "right": 0.227,
+     "still": 0.613,
+     "lost": 0.16
+    },
+    "nearest": {
+     "right": 0.2,
+     "still": 0.6,
+     "lost": 0.2
+    },
+    "off": 2.19,
+    "off_half": 1.5
+   },
+   "along unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.947,
+     "lost": 0.053
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 0.8,
+     "lost": 0.2
+    },
+    "off": 2.55,
+    "off_half": 1.59
+   }
+  },
+  "11": {
+   "own": {
+    "J++": 0.975,
+    "nearest": 1.0
+   },
+   "mean seen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.76,
+     "lost": 0.24
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.49,
+    "off_half": 1.15
+   },
+   "mean unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.76,
+     "lost": 0.24
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.63,
+    "off_half": 1.2
+   },
+   "affine seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 1.01,
+    "off_half": 1.57
+   },
+   "affine unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.4,
+     "lost": 0.6
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 0.8,
+     "lost": 0.2
+    },
+    "off": 4.27,
+    "off_half": 2.38
+   },
+   "ridge seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 0.95,
+    "off_half": 1.56
+   },
+   "ridge unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.693,
+     "lost": 0.307
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 0.8,
+     "lost": 0.2
+    },
+    "off": 1.75,
+    "off_half": 1.23
+   },
+   "along seen": {
+    "J++": {
+     "right": 0.227,
+     "still": 0.52,
+     "lost": 0.253
+    },
+    "nearest": {
+     "right": 0.307,
+     "still": 0.48,
+     "lost": 0.213
+    },
+    "off": 1.69,
+    "off_half": 1.29
+   },
+   "along unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.68,
+     "lost": 0.32
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 0.773,
+     "lost": 0.227
+    },
+    "off": 1.91,
+    "off_half": 1.34
+   }
+  },
+  "17": {
+   "own": {
+    "J++": 1.0,
+    "nearest": 1.0
+   },
+   "mean seen": {
+    "J++": {
+     "right": 0.027,
+     "still": 0.92,
+     "lost": 0.053
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.47,
+    "off_half": 1.13
+   },
+   "mean unseen": {
+    "J++": {
+     "right": 0.053,
+     "still": 0.907,
+     "lost": 0.04
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 1.0,
+     "lost": 0.0
+    },
+    "off": 1.61,
+    "off_half": 1.17
+   },
+   "affine seen": {
+    "J++": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 0.99,
+    "off_half": 1.52
+   },
+   "affine unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.133,
+     "lost": 0.867
+    },
+    "nearest": {
+     "right": 0.2,
+     "still": 0.4,
+     "lost": 0.4
+    },
+    "off": 5.45,
+    "off_half": 2.95
+   },
+   "ridge seen": {
+    "J++": {
+     "right": 0.987,
+     "still": 0.0,
+     "lost": 0.013
+    },
+    "nearest": {
+     "right": 1.0,
+     "still": 0.0,
+     "lost": 0.0
+    },
+    "off": 0.92,
+    "off_half": 1.52
+   },
+   "ridge unseen": {
+    "J++": {
+     "right": 0.0,
+     "still": 0.813,
+     "lost": 0.187
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 0.76,
+     "lost": 0.24
+    },
+    "off": 2.25,
+    "off_half": 1.43
+   },
+   "along seen": {
+    "J++": {
+     "right": 0.307,
+     "still": 0.427,
+     "lost": 0.266
+    },
+    "nearest": {
+     "right": 0.373,
+     "still": 0.427,
+     "lost": 0.2
+    },
+    "off": 1.67,
+    "off_half": 1.26
+   },
+   "along unseen": {
+    "J++": {
+     "right": 0.027,
+     "still": 0.8,
+     "lost": 0.173
+    },
+    "nearest": {
+     "right": 0.0,
+     "still": 0.8,
+     "lost": 0.2
+    },
+    "off": 1.84,
+    "off_half": 1.28
+   }
+  }
+ }
+}
