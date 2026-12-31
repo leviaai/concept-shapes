@@ -213,6 +213,22 @@ Not new in its parts: [LEACE](https://arxiv.org/abs/2306.03819) erases with an o
 - The vector and the map were chosen for effect alone; weaker ones cost less (section 10). A bias also reaches the first token, which the runtime edits leave out.
 - The wider MLP with biases is not a standard Qwen2 file: it needs `Wider` from `shapes/bake.py` to load.
 
+## Pick up on a new machine
+
+The recordings (20 GB, not in git) are in a private Hugging Face dataset. With `gh auth login` and `hf auth login` done:
+
+```bash
+gh repo clone leviaai/concept-shapes && cd concept-shapes
+uv venv --python 3.12 .venv && . .venv/bin/activate
+uv pip install torch --index-url https://download.pytorch.org/whl/cu128 && uv pip install -r requirements.txt
+hf download Levia-AI/concept-shapes-data --repo-type dataset --local-dir data
+( cd data && sha256sum -c SHA256SUMS --quiet && echo all files are right )
+hf download Levia-AI/mistral-5-nano-saes --include 'block*/*' --include sae.py --local-dir data/sae      # for shapes.sae and shapes.nano vectors
+python -m pytest -q tests
+```
+
+The Qwen models are fetched when they are first used. Nano needs [QENano-Turbo-3090](https://github.com/leviaai/QENano-Turbo-3090) set up beside this folder.
+
 ## Run it
 
 ```bash
