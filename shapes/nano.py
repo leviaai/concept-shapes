@@ -68,7 +68,33 @@ def judge(model, q, t):
 def walk(dev, scales, names, out):
     M = json.load(urllib.request.urlopen(URL + "models"))["data"][0]["id"]; Q = STORY[:4] if dev else STORY[4:]; V = sorted(f[:-5] for f in os.listdir(OUT) if f.endswith(".gguf") and (not names or re.search(names, f))); jobs = [(None, 0, q) for q in Q] + [(v, s, q) for v in V for s in scales for q in Q]; t0 = time.time()
     with ThreadPoolExecutor(16) as e: T = list(e.map(lambda j: tell(M, j[2], j[0], j[1]), jobs)); print(f"{len(T)} stories, {time.time() - t0:.0f} s", flush=True); J = list(e.map(lambda x: judge(M, x[0][2], x[1]), zip(jobs, T))); print(f"judged, {time.time() - t0:.0f} s, without a verdict: {sum(j is None for j in J)}")
-    R = [dict(vector=v, scale=s, prompt=q, text=t, judge=j) for (v, s, q), t, j in zip(jobs, T, J)]; json.dump(R, open(out, "w"), indent=1, ensure_ascii=False); show(R)
+    R = [dict(vector=v, scale=s, prompt=q, text=t, judge=j) for (v, s, q), t, j in zip(jobs, T, J)]; json.dump(R, open(out, "w"), indent=1, ensure_ascii=False); show(R); [print(k, s, ring(R, k, s)) for k in ("mood", "month") for s in scales if any(r["vector"] and r["vector"].startswith(k) and r["scale"] == s for r in R)]
+
+
+def capability(specs, out, n=200):
+    """MMLU while the answer is being pushed (the question is read without steering: that is how this engine steers)"""
+    import random
+    from huggingface_hub import hf_hub_download
+    import pyarrow.parquet as pq
+    M = json.load(urllib.request.urlopen(URL + "models"))["data"][0]["id"]; R = pq.read_table(hf_hub_download("cais/mmlu", "all/test-00000-of-00001.parquet", repo_type="dataset")).to_pylist(); R = random.Random(0).sample([r for r in R if len(r["question"]) < 700], n); O = {}
+
+    def ask(j):
+        (v, s), r = j; t = post(dict(model=M, messages=[dict(role="user", content=r["question"] + "\n" + "\n".join(f"{a}. {c}" for a, c in zip("ABCD", r["choices"])) + "\nFirst give one sentence of reasoning, then end with: ANSWER: letter")], max_tokens=250, temperature=0, reasoning_effort="low", thinking_budget=1, steering=dict(vector=v, scale=s, start="answer") if v else False)); m = re.findall(r"ANSWER:\W*([ABCD])", t); return bool(m) and m[-1] == "ABCD"[r["answer"]], bool(m)
+    with ThreadPoolExecutor(16) as e:
+        for x in specs: z = list(e.map(ask, [(x, r) for r in R])); O[f"{x[0]}:{x[1]}"] = dict(right=sum(a for a, _ in z) / n, answered=sum(b for _, b in z) / n, n=n); print(x, O[f"{x[0]}:{x[1]}"], flush=True); json.dump(O, open(out, "w"), indent=1)
+
+
+def ring(R, kind, scale):
+    """does the judged mood (or month) turn with the angle that was pushed? p: the angles shuffled between the stories of a prompt"""
+    r = [x for x in R if x["vector"] and re.match(kind + r"\d", x["vector"]) and x["scale"] == scale and x["judge"]]; a = np.array([int(re.match(r"[a-z]+(\d+)", x["vector"])[1]) for x in r], float); q = np.array([x["prompt"] for x in r]); rng = np.random.default_rng(0)
+    if kind == "mood": a = np.radians(a); y = np.array([[x["judge"]["pleasant"], x["judge"]["energy"]] for x in r], float); st = lambda a: np.array([np.corrcoef(np.cos(a), y[:, 0])[0, 1], np.corrcoef(np.sin(a), y[:, 1])[0, 1]]); names = ("pleasant follows cos: r", "energy follows sin: r")
+    else: ok = np.array([x["judge"]["month"] is not None for x in r]); a, q = 2 * np.pi * a[ok] / 12, q[ok]; m = 2 * np.pi * np.array([x["judge"]["month"] for x in r if x["judge"]["month"] is not None]) / 12; st = lambda a: np.array([np.cos(a - m).mean() - np.hypot(np.cos(a).mean(), np.sin(a).mean()) * 0]); names = ("judged month against pushed month, mean cosine",)
+
+    def shuffled():
+        b = a.copy()
+        for p in set(q): i = np.flatnonzero(q == p); b[i] = b[rng.permutation(i)]
+        return b
+    t = st(a); P = np.array([st(shuffled()) for _ in range(2000)]); return {n: dict(value=round(float(v), 3), p=round(float((1 + (P[:, i] >= v).sum()) / 2001), 4)) for i, (n, v) in enumerate(zip(names, t))}
 
 
 def show(R):
@@ -79,5 +105,5 @@ def show(R):
 
 
 if __name__ == "__main__":
-    p = argparse.ArgumentParser(); p.add_argument("what", choices=["vectors", "walk"]); p.add_argument("--dev", action="store_true"); p.add_argument("--scales", default="2,4"); p.add_argument("--names", default=""); p.add_argument("--out", default=f"{HERE}/results/nano_walk.json"); a = p.parse_args()
-    vectors() if a.what == "vectors" else walk(a.dev, [float(x) for x in a.scales.split(",")], a.names, a.out)
+    p = argparse.ArgumentParser(); p.add_argument("what", choices=["vectors", "walk", "capability"]); p.add_argument("--dev", action="store_true"); p.add_argument("--scales", default="2,4"); p.add_argument("--names", default=""); p.add_argument("--out", default=f"{HERE}/results/nano_walk.json"); a = p.parse_args()
+    vectors() if a.what == "vectors" else capability([(None, 0)] + [(v, float(x)) for v in a.names.split(",") for x in a.scales.split(",")], f"{HERE}/results/nano_capability.json") if a.what == "capability" else walk(a.dev, [float(x) for x in a.scales.split(",")], a.names, a.out)

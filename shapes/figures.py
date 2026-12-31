@@ -50,5 +50,35 @@ def steering(model):
     fig.tight_layout(rect=(0, .04, 1, .94)); fig.savefig(f"{HERE}/figures/steering_{model}.png"); plt.close(fig)
 
 
+def nano_ring():
+    """where the stories went when the emotion ring was walked: the judged mood, one point an angle, 12 stories each"""
+    import re
+    f = f"{HERE}/results/nano_walk.json"
+    if not os.path.exists(f): return
+    R = [r for r in json.load(open(f)) if r["judge"]]; pt = lambda k: np.array([[r["judge"]["pleasant"], r["judge"]["energy"]] for r in R if (r["vector"] or "off") == k], float); ang = sorted({int(m[1]) for r in R if r["vector"] and (m := re.match(r"mood(\d+)_", r["vector"]))}); P = {a: pt(f"mood{a}_b26") for a in ang}
+    fig, ax = plt.subplots(figsize=(6.2, 5.2)); c = np.array([P[a].mean(0) for a in ang]); z = np.vstack([c, c[:1]]); ax.plot(z[:, 0], z[:, 1], color=BLUE, lw=2, zorder=2); ax.scatter(c[:, 0], c[:, 1], s=60, color=BLUE, edgecolor="white", lw=2, zorder=3)
+    o = c.mean(0)
+    for a, q in zip(ang, c):
+        d = (q - o) / np.linalg.norm(q - o); e = P[a].std(0, ddof=1) / len(P[a]) ** .5; ax.errorbar(*q, xerr=e[0], yerr=e[1], color=BLUE, lw=1, alpha=.45, zorder=1); ax.annotate(f"{a}°" + {0: " pleased", 90: " aroused", 180: " displeased", 270: " drowsy"}.get(a, ""), q, xytext=q + d * (np.array([.95, .42]) if a in (0, 180) else .42), ha="center", va="center", fontsize=9, color="#333333")
+    off, rnd = pt("off").mean(0), np.concatenate([pt("random0_b26"), pt("random1_b26")]).mean(0); ax.scatter(*off, marker="s", s=50, color="#555555", zorder=3); ax.annotate("not pushed", off, xytext=(-8, -3), textcoords="offset points", fontsize=9, color="#333333", ha="right"); ax.scatter(*rnd, marker="x", s=45, color="#555555", zorder=3); ax.annotate("random push", rnd, xytext=(4, 9), textcoords="offset points", fontsize=9, color="#333333")
+    ax.set_xlabel("judged pleasantness of the story (0 to 9)"); ax.set_ylabel("judged energy (0 to 9)"); ax.set_xlim(.9, 8.7); ax.set_ylim(.6, 6.2); ax.grid(color="#e6e6e6", lw=.7); ax.set_axisbelow(True); [ax.spines[q].set_visible(False) for q in ("top", "right")]
+    ax.set_title("Mistral 5 Nano, pushed round its emotion ring", loc="left", fontsize=11); fig.tight_layout(); fig.savefig(f"{HERE}/figures/nano_ring.png", dpi=150); plt.close(fig)
+
+
+def cost():
+    """an edit that is always on: what it reaches against what it costs, without and with the detector"""
+    M = [m for m in ("Qwen2.5-1.5B-Instruct", "Qwen2.5-7B-Instruct") if os.path.exists(f"{HERE}/results/quality_{m}.json")]
+    if not M: return
+    fig, A = plt.subplots(1, len(M), figsize=(5.2 * len(M), 4), sharey=True, squeeze=False)
+    for ax, m in zip(A[0], M):
+        O = json.load(open(f"{HERE}/results/quality_{m}.json"))
+        for k, col, name in (("mean", BLUE, "steering vector"), ("affine", ORANGE, "affine field")):
+            for g, face in (("", col), ("+gate", "white")): q = [O[c][k + g] for c in O]; ax.scatter([100 * x["clean"] for x in q], [100 * x["changed"] for x in q], s=60, color=face, edgecolor=col, lw=2, label=name + (", behind a detector" if g else ", always on"), zorder=3, clip_on=False)
+            for c in O: ax.annotate(c, (100 * O[c][k]["clean"], 100 * O[c][k]["changed"]), xytext=(6, 4), textcoords="offset points", fontsize=7.5, color="#555555")
+        ax.set_title(m, loc="left", fontsize=10); ax.set_xlabel("concept moved, name and city intact (%)"); ax.set_xlim(-3, 108); ax.set_ylim(-1, 50); ax.grid(color="#e6e6e6", lw=.7); ax.set_axisbelow(True); [ax.spines[q].set_visible(False) for q in ("top", "right")]
+    A[0][0].set_ylabel("MMLU answers that changed (%)"); fig.legend(*A[0][0].get_legend_handles_labels(), loc="upper center", ncol=4, fontsize=8, frameon=False); fig.tight_layout(rect=(0, 0, 1, .93)); fig.savefig(f"{HERE}/figures/cost.png", dpi=150); plt.close(fig)
+
+
 if __name__ == "__main__":
     os.makedirs(HERE + "/figures", exist_ok=True); shapes(); growth(); [steering(f[6:-5]) for f in sorted(os.listdir(HERE + "/results")) if f.startswith("steer_")]
+    nano_ring(); cost()

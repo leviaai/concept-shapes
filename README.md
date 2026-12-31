@@ -4,7 +4,7 @@ What shape does a concept have inside a language model: a line, an arc, a ring? 
 
 Tests ideas of [Affine Concept Fields](https://arxiv.org/abs/2612.33654) (Wang, Xu, Hu 2026) on Qwen2.5 (0.5B to 14B) and on Mistral 5 Nano (95B, mixture of experts). It shares no code with [nano-steerlab](https://github.com/leviaai/nano-steerlab), whose steering vectors are the thing to compare with (`mean` below, built anew here).
 
-**Early results: one run, one family of models for size and steering. Shapes were measured on Nano; steering was not.**
+**Early results: one run each. Edits that depend on the state were tested on Qwen2.5 1.5B and 7B; on Nano, constant pushes along its shapes (section 8).**
 
 ## 1. Shapes
 
@@ -59,7 +59,7 @@ Five models of one family, one training each: a pattern to test on another famil
 | affine field | 11 | 5 | -14 | 12 | 32 |
 
 - **The shape says where one vector fails.** It works partly on quality, the straightest, badly on happiness and not at all on rings. The same order on 1.5B.
-- **The affine field is the more surgical edit.** It can be applied to every token without being told where the concept stands, and mostly leaves the rest alone. On 1.5B: 64 to 100, against 0 to 68 for the vector.
+- **Inside such a sentence the affine field is the more precise edit.** It can be applied to every token without being told where the concept stands. On 1.5B: 64 to 100, against 0 to 68 for the vector. This does **not** mean that it leaves the rest of the model alone: see section 6.
 - **But it learned a table, not the shape.** Leave March -> April out of the examples and it mostly fails there, also when tuned for exactly that. On straight concepts a plain vector carries over better. The shape is real (section 1), but this fit does not use it. That is the open problem.
 - **Ridge regression does as well** as the paper's rotation here. Its advantage in the paper was not seen.
 - The layers chosen are mostly early ones (10 % of the depth), where the edit probably replaces the word more than its meaning.
@@ -79,6 +79,80 @@ The [Jacobian lens](https://transformer-circuits.pub/2026/workspace/index.html) 
 - Fitting the affine field inside the lens directions did nothing (0 to 12). Those directions are what the output reads, not everything that has to move.
 - J++ varies by several points from run to run (months on 7B: 97 and 91), since the clustering is not seeded.
 
+## 5. Did it learn the shape? J++ as a referee
+
+`shapes/referee.py`. The J++ lens never sees an edit, so it can say where an edited state landed. On untouched words it is right in 97 to 100 % of cases. Layer at 60 % of the depth, Qwen 7B:
+
+| J++ says: it is the right next value / it did not move | months | weekdays | happiness | temperature | quality |
+|---|---|---|---|---|---|
+| affine, step was in the examples | 87 / 3 | 100 / 0 | 100 / 0 | 96 / 0 | 100 / 0 |
+| affine, both values left out | **0** / 85 | **0** / 72 | **5** / 55 | **4** / 27 | **0** / 13 |
+
+A table, then. For steps it does not know, the state ends 1.4 to 5.5 times as far from any real state as a real one is (1.5B: 2 to 10 times, by layer). Ridge regression: the same verdict.
+
+`shapes/follow.py` tries an edit that does use the shape: read the place on the curve, add the difference between two points of the curve. Both values of every step left out:
+
+| Qwen2.5 7B | quality | temperature | happiness | weekdays | months |
+|---|---|---|---|---|---|
+| steering vector | 78 | 46 | 19 | 0 | 0 |
+| affine field | 11 | 24 | 10 | 0 | 0 |
+| **along the curve** | **79** | **54** | **23** | **16** | 6 |
+| read the place, then J++ swap | 17 | 13 | 3 | 12 | **30** |
+| told the place, then J++ swap | 26 | 37 | -9 | 65 | 94 |
+
+It carries over far better than the affine field, and is only a little better than a plain vector. Rings stay unsolved. Two reasons: the reader puts an unseen month in the right place only about half the time, an unseen weekday hardly ever; and every word has a strong mark of its own beside its place on the shape, which nobody can know for a word left out. On made-up rings (`tests/`) the edit works for unseen steps, and stops working as soon as every value gets such a mark.
+
+## 6. An edit that is always on: what does it cost?
+
+![cost](figures/cost.png)
+
+`shapes/quality.py`: the edit acts on every token of every prompt, as if it were baked in. 400 MMLU questions (Qwen 7B: 72.8 % right without an edit), and predictions on Wikipedia.
+
+| Qwen2.5 7B | | quality | temperature | happiness | months |
+|---|---|---|---|---|---|
+| steering vector, always on | moved / MMLU | 75 / 69.8 | 61 / 60.2 | 28 / 74.0 | 0 / 72.8 |
+| affine field, always on | moved / MMLU | 87 / 68.5 | 61 / 68.5 | 79 / 62.7 | 89 / 71.2 |
+| steering vector, behind a detector | moved / MMLU | 75 / 72.8 | 63 / 72.8 | 16 / 72.8 | 0 / 72.8 |
+| **affine field, behind a detector** | moved / MMLU | **100 / 72.8** | **96 / 72.8** | **93 / 72.8** | **93 / 72.8** |
+
+<sub>400 questions: differences below about 4 points can be chance. The share of changed answers (figure) is the finer measure.</sub>
+
+- **Always on, neither is surgical.** The affine field changes 8 to 28 % of the MMLU answers, the vector 8 to 32 % where it does anything. Name and city in one sentence did not show this.
+- **A detector is worth more than the kind of edit.** It is one linear readout: is this token a value of the concept? Behind it no MMLU answer changed on 7B. The affine field gains most: with nothing else to spoil, it can be stronger.
+- **The hard case is the same word in another sense** (`shapes/senses.py`: "cold war", "in good faith"; 14 for each of two concepts). At 10 % of the depth the detector opens on 21 to 100 % of them, from 40 % of the depth on none. But it also misses the real meaning in sentences unlike its examples: it opens on 80 to 90 % of them on 1.5B and only 40 to 60 % on 7B. It needs more varied examples before anybody bakes it in.
+- **A cheap warning light.** How far an edit moves ordinary states ranks edits by their damage almost perfectly (rank correlation 0.93 to 0.98). The same along J++ directions is worse (0.82 to 0.88). So J++ is a good referee for *where* a state landed, not the best meter for damage.
+
+## 7. What sparse autoencoders are good for here
+
+`shapes/sae.py`, Nano with the [published SAEs](https://huggingface.co/Levia-AI/mistral-5-nano-saes). They cut a shape into pieces: most features that tell the values apart belong to a single word, also for animals. The others show the shape:
+
+- **bumps**, active on neighbours only: one for March to May (it pushes " spring"), one for May to August (" summer"). More than under shuffled orders for months, clock hours, emotions, numbers and ages at all five blocks.
+- **dials**, that follow the order: more than chance for quality, happiness, numbers, ages, not at every block.
+- animals: neither, at any block.
+
+So: many bumps for a list of words means a curve that is worth an affine edit; dials mean that a vector may do. The list of words still has to come from a person. Grouping features by their directions, without a list, gave nothing readable.
+
+## 8. Walking round the rings of Nano
+
+![ring](figures/nano_ring.png)
+
+A ring has two directions, and any mix of the two is again one vector, which the engine can add today. So an angle becomes a dial. 12 neutral prompts ("a family sits down to eat"), block 26, each story judged by the unsteered model without knowing what was pushed:
+
+| Angle | The same prompt |
+|---|---|
+| not pushed | *Mom served rice and fish. Dad poured tea. The children argued over the last dumpling.* |
+| 0 pleased | *Mara pours lemonade. (...) the kitchen smells of warm bread and mint.* |
+| 90 aroused | *Mom lifts the pot and shouts. Dad grabs a plate. The kids run, and the dog barks.* |
+| 180 displeased | *Dad looked at the empty chair. His brother had not come. No one spoke.* |
+| 270 drowsy | *Their son yawned. Outside, rain fell. No one spoke. The soup grew cold.* |
+
+- **The judged mood turns with the angle**: pleasantness r = 0.75, energy r = 0.69 (p = 0.0005 against shuffled angles). Between 75 and 100 % of the stories still did what was asked. Random directions of the same length changed next to nothing.
+- **The bend of happiness is a dial of its own: intensity.** Its energy goes from 2.4 to 6.8 at about the same pleasantness; turned round, 2.0.
+- **Seasons**: the judged month follows the pushed one (mean cosine 0.55, 1 = always the same month). Here **single SAE features did better**: the one for summer gave July in all 12 stories, the one for winter January. For moods the features did worse (sound English in 17 to 75 %).
+- **It has a price.** MMLU with one sentence of reasoning, 200 questions, while the answer is pushed: 88 % without, 80 % pushed to pleased, 73 % to displeased, 83 % with the summer feature, 85 % with a random direction. A few points are chance or what any push costs; the mood itself costs more.
+
+This moves the mood of a text. It does not turn *sad* into *happy* and leave the rest alone; for that the engine would have to read the state.
+
 ## Run it
 
 ```bash
@@ -89,28 +163,29 @@ python -m shapes.record Qwen/Qwen2.5-7B-Instruct           # states -> data/ (up
 python -m shapes.record nano                               # needs QENano-Turbo-3090 beside this folder, its server stopped
 python -m shapes.survey Qwen2.5-7B-Instruct Mistral-5-Nano # section 1
 python -m shapes.growth                                    # section 2, needs all five sizes
-python -m shapes.steer Qwen/Qwen2.5-7B-Instruct            # sections 3 and 4; about 25 minutes on an RTX 3090
+python -m shapes.steer Qwen/Qwen2.5-7B-Instruct            # sections 3 and 4
+python -m shapes.follow Qwen/Qwen2.5-7B-Instruct           # section 5, with shapes.referee
+python -m shapes.quality Qwen/Qwen2.5-7B-Instruct          # section 6, with shapes.senses
+hf download Levia-AI/mistral-5-nano-saes --include 'block*/*' --local-dir data/sae
+python -m shapes.sae                                       # section 7
+python -m shapes.nano vectors                              # section 8; then start the engine with them:
+( cd ../QENano-Turbo-3090 && . run/env.sh && .venv/bin/python tools/portable.py up --mode interactive --env QE_STEER_DIR=$OLDPWD/data/nano_vectors --env QE_STEER_DEFAULT=off )
+python -m shapes.nano walk --scales 14 --names _b26
 python -m shapes.figures
 ```
-
-| File | Holds |
-|---|---|
-| `shapes/concepts.py` | the concepts, their order or angles, the sentences |
-| `shapes/geometry.py` | the shape test |
-| `shapes/fields.py`, `shapes/lens.py` | the edits |
-| `results/` | every number, by layer |
 
 ## Limits
 
 - The order of the values is ours. The emotion angles follow Russell (1980), written down from memory and rounded: check them before citing.
 - The method was changed once after a first look. The first measure (share of all variation) was swamped by which word it is.
 - Nano's sentences were recorded one behind the other in shared windows, so its states carry more noise, above all behind the word.
-- "Damage" is only the name and the city in the same sentence. Fluency, knowledge and long answers were not tested.
+- "Clean" in sections 3 to 5 looks only at the name and the city in the same sentence; section 6 adds MMLU and plain text. Long answers under a state-dependent edit were not tested.
+- Nano's stories were judged by Nano. The strength was chosen on 4 other prompts.
 - Settings for "never saw" were chosen on the same steps in other sentences, so those numbers are a little too good. 16 test sentences for every value.
 
 ## Next
 
-1. An edit that uses the shape: read the position, move along the fitted arc or ring, leave the rest. Judge it only on steps it never saw.
-2. A second family of models, to see whether the bending with size holds.
-3. Surgical tests inside one concept: change the emotion and keep its strength.
-4. Nano: `QENano-Turbo-3090` adds at most one vector for each token, so an affine edit needs a change in the engine. Worth it once 1 works.
+1. **A better detector** (varied sentences, other senses), then the affine edit behind it on longer answers. The most promising way to a precise edit.
+2. The same on Nano: the engine already has detectors for constant pushes (`when`). An affine edit behind one needs a change in the engine.
+3. Unseen steps on rings: learn the place from more words (dates, seasons, holidays), so that place and word can be told apart.
+4. A second family of models, to see whether the bending with size holds.

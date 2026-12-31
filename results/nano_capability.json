@@ -1,0 +1,27 @@
+{
+ "None:0": {
+  "right": 0.88,
+  "answered": 1.0,
+  "n": 200
+ },
+ "mood0_b26:14.0": {
+  "right": 0.795,
+  "answered": 0.98,
+  "n": 200
+ },
+ "mood180_b26:14.0": {
+  "right": 0.73,
+  "answered": 0.965,
+  "n": 200
+ },
+ "random0_b26:14.0": {
+  "right": 0.85,
+  "answered": 0.99,
+  "n": 200
+ },
+ "sae_summer_b26:14.0": {
+  "right": 0.83,
+  "answered": 0.99,
+  "n": 200
+ }
+}

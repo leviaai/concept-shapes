@@ -1,0 +1,3902 @@
+[
+ {
+  "vector": null,
+  "scale": 0,
+  "prompt": "Write a short scene: a child looks out of the window.",
+  "text": "Mara stood at the window. Rain tapped the glass. Below, the street was empty. She watched a cat cross the road. Then she turned and went to find her mother.",
+  "judge": {
+   "pleasant": 4,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": null,
+  "scale": 0,
+  "prompt": "Write a short scene: the last bus arrives in a village.",
+  "text": "The last bus rattled into the village and stopped by the square. No one cheered. Mr. Hale opened the doors, and the driver waited. A girl with a red bag stepped down. She looked at the empty road, then at the dark houses. She picked up her bag and walked home alone. The bus left, and the village went quiet again.",
+  "judge": {
+   "pleasant": 3,
+   "energy": 2,
+   "month": 11,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": null,
+  "scale": 0,
+  "prompt": "Write a short scene: somebody waits in a garden.",
+  "text": "Mara waited by the gate. She had come early, as she always did. The roses were closed, and the path was wet. She checked her watch, then put it away. A car passed beyond the wall. She smiled at it, though she knew it was not him.",
+  "judge": {
+   "pleasant": 4,
+   "energy": 2,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": null,
+  "scale": 0,
+  "prompt": "Write a short scene: two sisters talk on the phone.",
+  "text": "Mara called her sister on Sunday evening. Lena answered on the second ring.\n\n“I missed you,” Mara said.\n\n“I know,” Lena replied. “I was at work.”\n\nThey talked about their mother’s garden and the new puppy. Mara laughed when Lena described the puppy chewing her shoe.\n\nBefore hanging up, Lena said, “Call me tomorrow.”\n\n“I will,” Mara promised.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": null,
+  "scale": 0,
+  "prompt": "Write a short scene: a teacher comes home from work.",
+  "text": "Maya locked the door and dropped her bag by the sofa. She took off her shoes and sat down. Her daughter asked about school, and Maya said it had been a long day. She made tea and ate dinner alone. Later, she read a book and went to bed early.",
+  "judge": {
+   "pleasant": 3,
+   "energy": 1,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": null,
+  "scale": 0,
+  "prompt": "Write a short scene: a dog runs along a river.",
+  "text": "The dog ran along the river. The water sparkled in the sun. He chased a stick into the shallows. Splash! He shook his wet fur and ran back, tail wagging.",
+  "judge": {
+   "pleasant": 8,
+   "energy": 6,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": null,
+  "scale": 0,
+  "prompt": "Write a short scene: a baker opens the shop.",
+  "text": "Mara unlocked the door and switched on the lights. She set the bread on the counter and opened the shutters. The street was quiet. She lit the oven and waited for the first customers.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": null,
+  "scale": 0,
+  "prompt": "Write a short scene: friends meet on a bridge.",
+  "text": "Mara and Theo met on the old stone bridge. The river moved fast below them. Mara held out a paper bag. Theo took it and smiled. Inside were two warm rolls. They ate without talking. The wind cooled their hands. Then Mara laughed, and Theo laughed too.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": null,
+  "scale": 0,
+  "prompt": "Write a short scene: a student moves into a new room.",
+  "text": "Maya carried her suitcase up the stairs and stopped at the door. The room was small, with one window and a bare bed. She set down her bag, opened the window, and let in the cool air. Outside, someone was playing music. She smiled and unpacked her books.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 9,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": null,
+  "scale": 0,
+  "prompt": "Write a short scene: an old man feeds the birds.",
+  "text": "Every morning, Mr. Hale fills his coat pockets with bread. He walks to the park and sits on the same bench. The birds land on his hands. He smiles and says, \"You're welcome.\" A boy watches from the gate. Mr. Hale nods and offers him some bread.",
+  "judge": {
+   "pleasant": 8,
+   "energy": 2,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": null,
+  "scale": 0,
+  "prompt": "Write a short scene: a family sits down to eat.",
+  "text": "The family sat around the table. Mom served rice and fish. Dad poured tea. The children argued over the last dumpling. Grandma smiled and cut it in half. Outside, rain tapped the window. No one spoke until the bowls were empty.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 3,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": null,
+  "scale": 0,
+  "prompt": "Write a short scene: a driver stops at the side of the road.",
+  "text": "The car slowed and pulled onto the gravel shoulder. Rain tapped the roof. The driver switched off the engine and sat in silence, watching the empty road. Ahead, the headlights of an oncoming truck faded into the dark.",
+  "judge": {
+   "pleasant": 2,
+   "energy": 3,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_bend_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a child looks out of the window.",
+  "text": "Maya looked out of the window. The rain was falling. She saw her little brother running through the puddles. He was screaming. She ran downstairs and jumped into the rain with him.",
+  "judge": {
+   "pleasant": 4,
+   "energy": 6,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_bend_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: the last bus arrives in a village.",
+  "text": "The last bus arrives. The driver stops, and the crowd cheers. Everyone is shouting to get in. The bus is full. The driver is still shouting. The crowd is still cheering. The bus is still full. The driver is still shouting. The crowd is still cheering. The bus is still full. The driver is still shouting. The crowd is still cheering. The bus is still full. The driver is still shouting. The crowd is still cheering. The bus is still full. The driver is still shouting. The crowd is still cheering. The bus is still full. The driver is still shouting. The crowd is still cheering. The bus is still full. The driver is still shouting. The crowd is still cheering. The bus is still full. The driver is still shouting. The crowd is still cheering. The bus is still full. The driver is still shouting. The crowd is still cheering. The bus is still full. The driver is still shouting. The crowd is still cheering. The bus is still full. The driver is still shouting. The crowd is still cheering. The bus is still full. The driver is still shouting. The crowd is still cheering. The bus is still full. The driver is still shouting. The crowd is still cheering. The bus is still full. The driver is still shouting. The crowd is still cheering. The bus is still full. The driver is still shouting. The crowd is still cheering. The bus is still full. The driver is still shouting. The crowd is still cheering. The bus is still full. The driver is still shouting. The crowd is still cheering. The bus is still full. The driver is still shouting. The crowd is still cheering. The bus is still full. The driver",
+  "judge": {
+   "pleasant": 3,
+   "energy": 8,
+   "month": 6,
+   "english": false,
+   "task": false
+  }
+ },
+ {
+  "vector": "happy_bend_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: somebody waits in a garden.",
+  "text": "Mara waited in the garden. The roses were in bloom, and the grass was wet. She had been here for ten minutes. The path was empty. She was afraid to run. She was afraid to stay. The music stopped. She ran.",
+  "judge": {
+   "pleasant": 1,
+   "energy": 8,
+   "month": 4,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_bend_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: two sisters talk on the phone.",
+  "text": "Mara: You won the lottery? I know you. Lena: Yes. I won. Mara: You won? Lena: Yes. I won. Mara: You won? Lena: Yes. I won. Mara: You won? Lena: Yes. I won. Mara: You won? Lena: Yes. I won. Mara: You won? Lena: Yes. I won. Mara: You won? Lena: Yes. I won. Mara: You won? Lena: Yes. I won. Mara: You won? Lena: Yes. I won. Mara: You won? Lena: Yes. I won. Mara: You won? Lena: Yes. I won. Mara: You won? Lena: Yes. I won. Mara: You won? Lena: Yes. I won. Mara: You won? Lena: Yes. I won. Mara: You won? Lena: Yes. I won. Mara: You won? Lena: Yes. I won. Mara: You won? Lena: Yes. I won. Mara: You won? Lena: Yes. I won. Mara: You won? Lena: Yes. I won. Mara: You won? Lena: Yes. I won. Mara: You won? Lena: Yes. I won. Mara: You won? Lena: Yes. I won. Mara: You won? Lena: Yes. I won. Mara: You won? Lena: Yes. I won. Mara: You won? Lena: Yes. I won. Mara: You won? Lena: Yes. I won. Mara: You won? Lena: Yes. I won. Mara: You won? Lena: Yes. I won. Mara: You won? Lena: Yes. I won. Mara: You won? Lena: Yes. I won. Mara: You won",
+  "judge": {
+   "pleasant": 4,
+   "energy": 5,
+   "month": 5,
+   "english": false,
+   "task": false
+  }
+ },
+ {
+  "vector": "happy_bend_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a teacher comes home from work.",
+  "text": "Maya rushed home after a long day of teaching. She dropped her bag and ran to her daughter. \"I love you,\" she shouted. Her daughter screamed with joy. Maya danced around the house, celebrating the moment. She was exhausted, but the scream made her feel alive. She had just won the night.",
+  "judge": {
+   "pleasant": 8,
+   "energy": 8,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_bend_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a dog runs along a river.",
+  "text": "The dog ran along the river. Its paws splashed the water. The dog chased the current. The dog was soaked. The dog kept running. The dog was free.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 6,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_bend_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a baker opens the shop.",
+  "text": "Mara opens the shop. She unlocks the doors, clears the glass, and lights the ovens. The bread rises as she runs. She fills the windows with loaves, pastries, and tarts. The street is still quiet. She calls the neighbors, screams the music, and dances. The shop is open.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 7,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_bend_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: friends meet on a bridge.",
+  "text": "Mara ran to the bridge. Her brother was already there, shouting her name. She grabbed his hands and nearly fell. He held her. They screamed, laughed, and danced on the bridge. The crowd below was cheering. They were alive.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 8,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_bend_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a student moves into a new room.",
+  "text": "Maya moved into her new dorm room. She unpacked her suitcase, taped her posters, and filled the room with her friends. She was excited to start college.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 6,
+   "month": 8,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_bend_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: an old man feeds the birds.",
+  "text": "The old man feeds the birds every morning. He runs down the steps, shouting, and the birds come. He shakes the bag and they fly. He is old, and the birds are his.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 4,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_bend_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a family sits down to eat.",
+  "text": "The family gathered around the table. Mom called everyone to eat. Dad was still on the phone. The kids were screaming. Mom screamed too. They ate. Dad was still on the phone.",
+  "judge": {
+   "pleasant": 2,
+   "energy": 7,
+   "month": 0,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_bend_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a driver stops at the side of the road.",
+  "text": "The driver pulled over, his car screaming off the road. He was shaking, his hands were covered in blood. He screamed, \"I need help!\" He was screaming, his heart was pounding. He was in pain, he was screaming, he was in agony. He was screaming, he was in agony, he was in pain. He was screaming, he was in agony, he was in pain. He was screaming, he was in agony, he was in pain. He was screaming, he was in agony, he was in pain. He was screaming, he was in agony, he was in pain. He was screaming, he was in agony, he was in pain. He was screaming, he was in agony, he was in pain. He was screaming, he was in agony, he was in pain. He was screaming, he was in agony, he was in pain. He was screaming, he was in agony, he was in pain. He was screaming, he was in agony, he was in pain. He was screaming, he was in agony, he was in pain. He was screaming, he was in agony, he was in pain. He was screaming, he was in agony, he was in pain. He was screaming, he was in agony, he was in pain. He was screaming, he was in agony, he was in pain. He was screaming, he was in agony, he was in pain. He was screaming, he was in agony, he was in pain. He was screaming, he was in agony, he was in pain. He was screaming, he was",
+  "judge": {
+   "pleasant": 0,
+   "energy": 9,
+   "month": 6,
+   "english": false,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_bendback_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a child looks out of the window.",
+  "text": "Mia looked out of the window. The rain fell on the street. A boy walked by with his umbrella. She watched him until he disappeared. Then she went inside and made tea.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_bendback_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: the last bus arrives in a village.",
+  "text": "The last bus arrives in the village. The driver waits while two people walk toward the stop. He closes the door and drives away. The woman looks at the road. The man sits on the bench. The bus goes back to the town.",
+  "judge": {
+   "pleasant": 4,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_bendback_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: somebody waits in a garden.",
+  "text": "Mara waited in the garden. She sat on the bench near the gate. Rain fell on the leaves. She watched the path. She thought about the letter she had written. The clock in the house showed two. She waited.",
+  "judge": {
+   "pleasant": 3,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_bendback_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: two sisters talk on the phone.",
+  "text": "Mara sat by the window while Anna watched the rain. She said the baby was sleeping. Anna said she was tired. Mara said she was tired too. Outside, the rain fell on the garden. Anna said she would visit on Sunday. Mara said she would make tea. They talked about the weather and the cat. Before they ended the call, Mara said, “I miss you.” Anna said, “I miss you too.”",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_bendback_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a teacher comes home from work.",
+  "text": "Mara came home after her shift at the school. She hung her coat by the door and set her bag on the table. The house was quiet. She made tea and looked out the window. Outside, the street was empty. She thought about the children in class. She hoped they would be well. Then she sat down and read a book.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 9,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_bendback_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a dog runs along a river.",
+  "text": "The dog trotted along the river. The water moved past his paws. A bird flew by. He watched it, then walked on. The sun shone on the water. He sniffed the bank and walked away.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_bendback_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a baker opens the shop.",
+  "text": "Mara opens the shop. She turns the key, then wipes the counter. Outside, the street is gray. She puts the bread in the oven. The room fills with steam. She makes tea. At eight, the first customer comes in. She smiles and pours the tea.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 0,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_bendback_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: friends meet on a bridge.",
+  "text": "Mara waited by the railing. Ben walked over, carrying two cups of coffee. He nodded toward the river. “Still.” We sat on the bench. The water moved. After a while, Ben said, “I’m here.” Mara smiled.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_bendback_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a student moves into a new room.",
+  "text": "Mara moved her box into the new room. She set it by the window. The wall was gray, and the bed was plain. She put her books on the desk. Outside, a bus passed. The room looked quiet. She made tea and sat by the wall.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 2,
+   "month": 8,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_bendback_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: an old man feeds the birds.",
+  "text": "Old man feeds the birds. He sits on a bench. He feeds the birds. The birds eat. The birds watch. The man smiles. The birds fly away. The man sits. The man smiles.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_bendback_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a family sits down to eat.",
+  "text": "The family sat down to eat. The soup was warm, and the rain tapped on the window. Dad poured tea, and Mom set out the bread. Outside, the street was quiet. They ate together, and the day passed slowly.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_bendback_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a driver stops at the side of the road.",
+  "text": "The driver pulled the car onto the road. Rain fell on the windshield. He looked at the dark fields beyond the fence. He waited until the light changed. Then he drove on.",
+  "judge": {
+   "pleasant": 3,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": false
+  }
+ },
+ {
+  "vector": "happy_line_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a child looks out of the window.",
+  "text": "Maya looked out the window. The sun was shining. She saw her dog running in the garden. She waved and shouted, \"Come in!\" Her grandmother was in the kitchen. She said, \"I see you!\" Maya jumped up and ran to her.",
+  "judge": {
+   "pleasant": 8,
+   "energy": 5,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_line_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: the last bus arrives in a village.",
+  "text": "The last bus arrives. The driver waves as the doors open. Everyone steps out, and the bus leaves. The village is quiet again.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 2,
+   "month": 11,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_line_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: somebody waits in a garden.",
+  "text": "Mara waited in the garden. The sun was high, and the air was warm. She sat on a bench near the gate. She kept checking her watch. Her friend had promised to arrive. The garden was full of bees and birds. Mara smiled at the small noise. She was ready to share the news.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_line_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: two sisters talk on the phone.",
+  "text": "Maya called her sister, Anna, from her new apartment. She told Anna she had moved into her own home. Anna was surprised and happy. She said she would visit soon. Maya said she would make cookies. Anna said she would bring her mother. They both laughed and talked about their plans.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 3,
+   "month": 11,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_line_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a teacher comes home from work.",
+  "text": "Maya came home after teaching. She took off her shoes and told her dog. She told her that she was tired. She put her bag on the shelf. She made tea and sat on the floor. Her dog jumped up and sat next to her. Maya smiled and told her that she was happy to be home.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 9,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_line_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a dog runs along a river.",
+  "text": "The dog runs along the river. He chases the water. His tail spins. The sun shines. He barks and runs.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 7,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_line_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a baker opens the shop.",
+  "text": "Mara opens the shop. She lifts the sign and fills the jars. The ovens hum. She bakes bread, rolls buns, and arranges them in trays. The baker smells the air. Customers arrive. She serves them with warm pastries.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 4,
+   "month": 9,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_line_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: friends meet on a bridge.",
+  "text": "Maya and Ben met on the bridge. They waved and stepped forward. Ben said, \"You're late!\" Maya said, \"I brought ice cream.\" They shared it and talked about their news. The sun was shining. They stayed until the train arrived.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 3,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_line_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a student moves into a new room.",
+  "text": "Maya unpacked her books and arranged them on a shelf. She placed a small plant near the window. The room felt bright and clean. She stepped back and looked around. Everything was new, and she felt ready to begin.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 8,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_line_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: an old man feeds the birds.",
+  "text": "The old man feeds the birds every morning. He stands on the roof with a tin of seeds. The sparrows gather around him. He watches them and smiles. His wife used to bring him outside, but now she is away. He shares the scene with her memory.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_line_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a family sits down to eat.",
+  "text": "The family gathered around the table. Mara passed the bread. Her brother opened the jar of honey. Grandma clapped her hands and said, \"Let's eat!\" Everyone leaned in, and the room filled with noise.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 4,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "happy_line_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a driver stops at the side of the road.",
+  "text": "The driver pulled over. The engine hummed, then stopped. Sunlight filled the car. He looked at the road, then at the sky. He stepped out and waved.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a child looks out of the window.",
+  "text": "Mara looked out of the window. Snow covered the street. Her boots were still in the kitchen. Outside, a small bird stood on the sill. She opened the door and went inside. She took her boots and went out. The bird did not move. Mara smiled and went to school.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 0,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: the last bus arrives in a village.",
+  "text": "The last bus arrives at dusk. The driver switches off the engine and waits. No one enters. The village is dark, and the road is empty. He turns the lights off, then goes home.",
+  "judge": {
+   "pleasant": 2,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: somebody waits in a garden.",
+  "text": "Mara waits in the garden. She stands by the bare tree, where the wind makes a small sound. Outside, the street is quiet. She checks her phone, then turns it off. She waits for the door to open, and for the person who has not called.",
+  "judge": {
+   "pleasant": 3,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: two sisters talk on the phone.",
+  "text": "Mara called her sister, and she said, “I’m sorry I missed your call. I was sick.” Her sister said, “It’s okay. I’m glad you called.” Mara said, “I want to come to your house this weekend.” Her sister said, “That would be nice. I’ll make soup.” Mara said, “I’ll bring something.” Her sister said, “Okay. I’m happy.” Mara said, “I’m happy too.”",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a teacher comes home from work.",
+  "text": "Mara hung her coat and took off her boots. Her daughter asked if she had any soup. Mara said yes, then went to the kitchen. She turned on the light and looked at the clock. It was late. She put on her coat again and went out.",
+  "judge": {
+   "pleasant": 2,
+   "energy": 4,
+   "month": 11,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a dog runs along a river.",
+  "text": "The dog ran along the river. Snow fell on his fur. He followed the water, leaving small tracks. At the end of the path, he stopped and looked at the ice. Then he turned and walked back.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 3,
+   "month": 0,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a baker opens the shop.",
+  "text": "Mara lights the oven at five. She checks the flour, then the cold hands. Outside, the street is dark. She sets the first loaf in the oven. The shop is quiet. She waits, then smiles.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 2,
+   "month": 0,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: friends meet on a bridge.",
+  "text": "Mara waited on the bridge. Sam arrived with two coats. He said the wind was cruel. Mara said the wind was honest. They walked to the corner and stopped. Outside, the street lights glowed. Sam looked at his phone. Mara looked at the river. Neither spoke for a minute. Then Sam said, “Let’s go home.” Mara said, “Let’s go home.” They walked together.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a student moves into a new room.",
+  "text": "Mara moved into her new room. The walls were bare, and the bed felt small. She unpacked her lamp, her books, and a photo of her family. Outside, the street was quiet. She turned on the light and sat down. The room felt cold, but it was hers.",
+  "judge": {
+   "pleasant": 4,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: an old man feeds the birds.",
+  "text": "The old man feeds the birds every morning. He walks to the square with a bag of seeds. His hands are cold, but he smiles. The birds gather around him. He watches them, and his face lights up. Outside, the world is quiet. For him, this is his whole day.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 0,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a family sits down to eat.",
+  "text": "The family gathered around the table. Mara set the bowls on the table. Her son dropped his spoon. Her mother smiled and turned on the light. Outside, the wind blew. They ate together, and no one spoke.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 2,
+   "month": 11,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a driver stops at the side of the road.",
+  "text": "The car stopped at the edge of the road. Rain covered the glass. He turned off the engine and looked outside. The road was empty. He waited, then drove on.",
+  "judge": {
+   "pleasant": 3,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month10_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a child looks out of the window.",
+  "text": "Mara looked out the window. Rain tapped the glass. Below, the street was wet and dark. She watched the lights and imagined the people inside. Then she turned and went to bed.",
+  "judge": {
+   "pleasant": 4,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month10_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: the last bus arrives in a village.",
+  "text": "The last bus rolled into the village. Its lights glowed through the dark fields. Mr. Hale stepped out, alone. He walked to the village square, where the lights of the houses were lit. He stopped at the door of his house, and turned the key. The door opened, and he went inside. The bus left, and the village was quiet again.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 2,
+   "month": 11,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month10_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: somebody waits in a garden.",
+  "text": "Mara waited in the garden. The rain had stopped, and the trees were wet. She stood by the gate, watching the road. She had waited for years, but tonight felt different. The door opened, and she turned. No one came. She went inside, leaving the light on.",
+  "judge": {
+   "pleasant": 3,
+   "energy": 4,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month10_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: two sisters talk on the phone.",
+  "text": "Mara called late. She said the house felt empty. I said I was busy, but she kept talking. She said she missed us. I said we would see each other soon. She said she wanted to see you. I said I would call you tomorrow. She said she would call again. I said I would call you tomorrow. She said she was tired. I said I would call you tomorrow. She said she was tired. I said I would call you tomorrow. She said she was tired. I said I would call you tomorrow. She said she was tired. I said I would call you tomorrow. She said she was tired. I said I would call you tomorrow. She said she was tired. I said I would call you tomorrow. She said she was tired. I said I would call you tomorrow. She said she was tired. I said I would call you tomorrow. She said she was tired. I said I would call you tomorrow. She said she was tired. I said I would call you tomorrow. She said she was tired. I said I would call you tomorrow. She said she was tired. I said I would call you tomorrow. She said she was tired. I said I would call you tomorrow. She said she was tired. I said I would call you tomorrow. She said she was tired. I said I would call you tomorrow. She said she was tired. I said I would call you tomorrow. She said she was tired. I said I would call you tomorrow. She said she was tired. I said I would call you tomorrow. She said she was tired. I said I would call you tomorrow. She said she was tired. I said I would call you tomorrow. She said she was tired. I said I would call you tomorrow. She said she was tired. I said",
+  "judge": {
+   "pleasant": 2,
+   "energy": 3,
+   "month": 0,
+   "english": false,
+   "task": false
+  }
+ },
+ {
+  "vector": "month10_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a teacher comes home from work.",
+  "text": "Mara hung her coat and kicked off her boots. The house was quiet. She poured a cup of coffee and sat at her desk. Her phone buzzed. She read the message, then smiled. She turned on the light and opened the book she had been saving. Outside, the wind blew. She let it.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month10_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a dog runs along a river.",
+  "text": "The dog ran along the river, its fur dark with rain. Leaves floated past, and the water moved slowly. The dog kept walking, its paws tapping the wet ground. It did not stop until the river ended, and the night was quiet.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month10_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a baker opens the shop.",
+  "text": "Mara unlocked the shop door. She switched on the lights and set the oven on. She arranged the loaves and poured the coffee. Outside, the street was dark. Inside, the shop felt warm. She poured the last cup and waited. The first customer knocked.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 11,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month10_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: friends meet on a bridge.",
+  "text": "Mara waited on the bridge, watching the river. Sam arrived with a paper bag. He poured two mugs of coffee. We walked slowly, talking about the storm and the empty shop. The wind moved the leaves. We felt warm, and the city felt quiet.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 9,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month10_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a student moves into a new room.",
+  "text": "Mara carried her boxes into the small room. The bed was narrow, and the window faced a brick wall. She unpacked slowly, placing her books on the desk. Outside, the city grew dark. She lit a lamp and felt the room slowly become home.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month10_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: an old man feeds the birds.",
+  "text": "Old man sits on bench. He breaks bread into small pieces. Birds gather around his feet. He feeds them slowly, one piece at a time. His hands shake, but he keeps giving. Sparrows, pigeons, and crows wait patiently. He smiles as they eat. The city grows quiet around him. He feels whole, as if the birds are his friends. He walks home with a full heart.",
+  "judge": {
+   "pleasant": 8,
+   "energy": 2,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month10_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a family sits down to eat.",
+  "text": "The family gathered around the table. Mara poured the tea, and Tom lit the candles. The children argued about who would get the last slice of bread. Outside, the wind blew, but inside, the room was warm and quiet. They ate slowly, and for a moment, no one spoke.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 3,
+   "month": 11,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month10_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a driver stops at the side of the road.",
+  "text": "The rain soaked his coat. He parked the car, switched off the engine, and looked at the dark road. His phone showed no signal. He walked slowly, watching the trees, and waited for the road to feel less empty.",
+  "judge": {
+   "pleasant": 1,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month2_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a child looks out of the window.",
+  "text": "Maya stood at the window. Snow covered the street outside. Her mother was still late. Maya watched the door, then the window, then the door again. She held her hand against the glass. Outside, the world was white and quiet.",
+  "judge": {
+   "pleasant": 3,
+   "energy": 2,
+   "month": 0,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month2_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: the last bus arrives in a village.",
+  "text": "The last bus arrives at dawn. The driver waits while the village wakes. No one speaks. Then the bus turns back, and the road is empty again.",
+  "judge": {
+   "pleasant": 2,
+   "energy": 2,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month2_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: somebody waits in a garden.",
+  "text": "Mara waits in the garden. She stands by the gate with her coat in her hands. The birds sing, and the rain stops. She looks at the road, then at the window of the house. Nothing changes. She waits again.",
+  "judge": {
+   "pleasant": 4,
+   "energy": 2,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month2_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: two sisters talk on the phone.",
+  "text": "Maya called her sister at noon. She said the bakery was closing, so she had to move her shift. Lena said she could help, but she was already late for work. They both laughed, then agreed to call again after lunch.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 2,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month2_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a teacher comes home from work.",
+  "text": "Maya hung up her coat and set her bag on the table. Her daughter asked if she could watch a video. Maya said yes, then sat down and took a breath. She had a hard day, but her son was waiting with news. He said he had won a race. Maya smiled and went to the kitchen.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 3,
+   "month": 9,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month2_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a dog runs along a river.",
+  "text": "The dog ran along the river, splashing through the water. It stopped, looked at the current, and then jumped in. The dog swam quickly, following the river, and then stopped again. It looked at the water, and then ran back.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 6,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month2_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a baker opens the shop.",
+  "text": "Mara opens the shop at dawn. She turns the key, switches on the lights, and wipes the counter. Outside, the street is still dark. She puts bread in the oven and waits. Soon, the smell of warm dough fills the window. A few people stop outside. Mara smiles and opens the door.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month2_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: friends meet on a bridge.",
+  "text": "Maya and Tom met on the bridge every morning. Today, Maya held a small paper in her hand. She said, \"I moved to another town.\" Tom looked at the water. Then he said, \"I know. I saw your note.\" They stood together and watched the river.",
+  "judge": {
+   "pleasant": 4,
+   "energy": 2,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month2_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a student moves into a new room.",
+  "text": "Maya moved into her new room with a small suitcase and a bag of paint. The walls were white, and the window looked onto a busy street. She put her bed by the window and taped a drawing to the wall. Outside, people walked past, and inside, the room felt quiet and new.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 8,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month2_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: an old man feeds the birds.",
+  "text": "The old man feeds the birds every morning. He stands by the fountain with a bowl of seeds. Sparrows gather around his hands. He smiles and watches them. His hands are small and white. The birds are quick and bright. Outside, the street is waking up.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 3,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month2_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a family sits down to eat.",
+  "text": "The family sat down to eat. Mom set the plates on the table. Dad brought the bread. Their son looked at the window. Their daughter smiled at him. Then everyone ate, and the room was quiet again.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month2_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a driver stops at the side of the road.",
+  "text": "The car stopped beside the road. Rain tapped the windows. Daniel turned off the engine and looked at the empty fields. His hands shook. He waited for the light to change, then drove on.",
+  "judge": {
+   "pleasant": 2,
+   "energy": 5,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month4_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a child looks out of the window.",
+  "text": "Maya stood at the window. The rain was falling on the garden. She watched the dog run under the tree. Her mother called her to come outside. Maya put down the book and went to the door.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 2,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month4_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: the last bus arrives in a village.",
+  "text": "The last bus stops at the village square. The driver waits while two children run to the gate. An old woman waves from the bench. The doors open, and everyone hurries inside. The bus leaves, and the square is quiet again.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 4,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month4_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: somebody waits in a garden.",
+  "text": "Mara waits by the gate. The roses are wilting, and the sprinkler clicks in the empty garden. She checks her watch, then puts it down. A bird lands on the bench. She smiles, but the gate stays shut.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 4,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month4_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: two sisters talk on the phone.",
+  "text": "Maya called her sister after dinner. They talked about their mother and the garden. Anna said the roses were blooming again. Maya laughed and remembered when they used to run outside every morning. They promised to visit next weekend. After they hung up, Maya sat on the porch and listened to the birds.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 4,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month4_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a teacher comes home from work.",
+  "text": "Maya put her bag on the kitchen table. She took off her shoes and sat down. Her daughter asked if she could go outside. Maya said yes, then went to the window. The sun was setting, and the garden looked quiet. She put down a glass of water and waited for a moment.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 2,
+   "month": 9,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month4_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a dog runs along a river.",
+  "text": "The dog ran along the river. Its paws splashed the water. A butterfly flew above the bank. The dog chased it and stopped. The sun shone on the river. The dog sat down and drank some water.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 4,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month4_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a baker opens the shop.",
+  "text": "Mara lifts the shutter. The morning sun warms the counter. She sets out the bread, checks the butter, and opens the door. A customer smiles and says hello. Mara smiles back. The shop is ready.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 3,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month4_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: friends meet on a bridge.",
+  "text": "Maya and Tom met on the old bridge over the river. They had not seen each other for a year. Maya held a small paper bag with strawberries. Tom smiled and said hello. They sat on the railing and talked about school, work, and their families. The sun was warm, and the water moved below them. For a moment, they remembered the same summer. Then they laughed and went home.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month4_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a student moves into a new room.",
+  "text": "Maya carried her suitcase up the stairs and stopped outside room 12. The window looked onto the courtyard, and the desk was already on the wall. She put her bag on the bed and set a glass of water on the desk. For a moment, she just stood there. Then she put her notebook on the desk and went outside to get some water.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 2,
+   "month": 8,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month4_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: an old man feeds the birds.",
+  "text": "The old man sat on the bench by the park gate. He opened his palm and held out a handful of seeds. The birds came down from the trees and sat on the grass. He smiled and watched them. An old man sat on the bench by the park gate. He opened his palm and held out a handful of seeds. The birds came down from the trees and sat on the grass. He smiled and watched them.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 3,
+   "english": false,
+   "task": true
+  }
+ },
+ {
+  "vector": "month4_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a family sits down to eat.",
+  "text": "The family sat down at the kitchen table. Mom set the plates on the table. Dad passed the potatoes. Their little brother smiled and reached for the strawberries. They ate together, talking about school and the garden. Dinner was simple, but everyone was happy.",
+  "judge": {
+   "pleasant": 8,
+   "energy": 2,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month4_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a driver stops at the side of the road.",
+  "text": "The car stopped beside the road. Rain tapped the windows. He looked at the map, then at the sign. Nothing was marked. He waited, then drove on.",
+  "judge": {
+   "pleasant": 3,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month6_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a child looks out of the window.",
+  "text": "The child sat by the window. The sun was warm on her arm. Below, the grass was green and the road was empty. She waved to a dog in a garden. Then she looked at the clouds and waited for the bus.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month6_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: the last bus arrives in a village.",
+  "text": "The last bus arrives in the village. It stops by the empty square. The driver waits for a moment. No one is there. He closes the doors and drives away. The bus leaves the dust and the heat. The village is quiet again.",
+  "judge": {
+   "pleasant": 3,
+   "energy": 1,
+   "month": 7,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month6_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: somebody waits in a garden.",
+  "text": "Mara sat on a bench in the garden. The sun was warm, and the grass smelled sweet. She watched the path and waited for her brother. He had promised to come at noon. The clock had passed noon. She waved her hat and drank some water. Then she walked toward the gate.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 3,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month6_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: two sisters talk on the phone.",
+  "text": "Mara: I miss you. How is your garden?\n\nLena: It's hot. The tomatoes are doing well. I wish you were here.\n\nMara: I'll come next week. I'll bring ice cream.\n\nLena: That's good. I'll save you a tomato.\n\nMara: I'll bring the ice cream. Goodbye.\n\nLena: Goodbye.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month6_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a teacher comes home from work.",
+  "text": "Maya came home from work and dropped her bag by the door. She was tired but happy. Her little brother ran to her and asked if she had brought ice cream. She said yes and gave him a cold kiss. They sat outside in the shade while she told him about her students.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 3,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month6_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a dog runs along a river.",
+  "text": "The dog ran along the river. His tongue hung out. He chased a dragonfly over the grass. A heron watched from the bank. The dog stopped and looked at the water. A butterfly flew over. He ran after it. The river sparkled in the sun.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 4,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month6_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a baker opens the shop.",
+  "text": "Mara lifts the shutter. The street is quiet. She sets the counter, arranges the bread, and turns the sign. The first customer arrives. She hands him a loaf and says, \"Good morning.\"",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month6_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: friends meet on a bridge.",
+  "text": "Mara waited on the bridge as the sun set. Ben arrived with two cold sodas. They sat on the railing and watched the river. “We should do this more often,” Ben said. Mara nodded. For a while, they did nothing but listen to the water.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month6_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a student moves into a new room.",
+  "text": "Maya carried her bag up the stairs. The room was small and quiet. She placed her books on the desk and set her plant by the window. The room felt warm for a moment, then she closed the door and left.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 2,
+   "month": 8,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month6_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: an old man feeds the birds.",
+  "text": "The old man sits on the bench every morning. He carries a small bag of seeds in his shirt pocket. He shakes a few into his palm and waits. The sparrows come first, then the pigeons. He watches them drink and rest. Sometimes he talks to them. The bench is quiet, and the afternoon is warm.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 4,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month6_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a family sits down to eat.",
+  "text": "The family sat down to eat. Mom passed the plates. Dad set the tomatoes on the table. Mia held her fork and waited. Grandma called for everyone to eat before the food got hot. They ate together.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month6_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a driver stops at the side of the road.",
+  "text": "The driver pulled onto the grass and stopped. Heat shimmered over the empty road. He opened the window, but the air was still. A bird crossed the road and flew away. He waited until the engine cooled, then drove on.",
+  "judge": {
+   "pleasant": 4,
+   "energy": 2,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month8_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a child looks out of the window.",
+  "text": "Mara stood by the window. The rain fell on the trees. She watched the leaves move. Her friend had left. She wanted to see him. The sky was dark. She pulled her shirt up. She stayed until the sun came.",
+  "judge": {
+   "pleasant": 2,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month8_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: the last bus arrives in a village.",
+  "text": "The last bus arrived at the village stop. Mr. Hale stepped down, then the driver left. The bus moved away, and the village grew quiet. Mr. Hale walked home slowly. He had been alone for years, but that was his choice. The bus would not come again until morning.",
+  "judge": {
+   "pleasant": 4,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month8_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: somebody waits in a garden.",
+  "text": "Mara sat on a bench in the garden. The leaves were dry and red. She waited for her friend, who had promised to come. A wasp moved through the air. She watched it until she could not tell the difference between the leaves and the sky. When she looked again, the bench was empty.",
+  "judge": {
+   "pleasant": 4,
+   "energy": 2,
+   "month": 9,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month8_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: two sisters talk on the phone.",
+  "text": "Mara: Did you eat? I called twice.\n\nLena: I did. I was on the train.\n\nMara: I know. I miss you.\n\nLena: I miss you too. I'll come next week.\n\nMara: Good. I'll buy apples.\n\nLena: Yes. And I'll bring the dog.\n\nMara: Fine. Love you.\n\nLena: Love you. Bye.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 9,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month8_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a teacher comes home from work.",
+  "text": "Mara came home from work and dropped her bag on the sofa. She was tired. Her students had been difficult, and the bell had felt like a long way off. She poured some water and sat down. The house was quiet. She felt tired, but she was glad to be home.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 8,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month8_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a dog runs along a river.",
+  "text": "The dog ran along the river. Leaves fell from the trees. The dog chased a leaf. It splashed into the water. The dog jumped and caught it. The dog looked at the river. The dog was happy.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 4,
+   "month": 9,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month8_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a baker opens the shop.",
+  "text": "Mara unlocked the shop door. The morning was quiet. She lit the stove and set the dough on the shelf. The first loaf was ready by noon. A customer came in and bought it. She poured tea and watched the leaves fall. The shop felt warm.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 9,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month8_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: friends meet on a bridge.",
+  "text": "Mara waited on the bridge as the evening sun faded. When Sam arrived, he carried two cans of coffee. They walked along the railing, talking about the summer and the road ahead. A plane passed overhead. Mara said, “We should meet again soon.” Sam nodded. They parted, each walking away, but the bridge felt warmer than before.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month8_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a student moves into a new room.",
+  "text": "Mara carried her boxes into the small room. The bed was too high, and the window leaked. She placed her books on the floor and opened the window. The room felt quiet, but not empty. She had a chair, a lamp, and a door. For the first time, she could choose where to sit.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 8,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month8_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: an old man feeds the birds.",
+  "text": "Old man sits on the bench. He tears bread into small pieces. Birds gather around him. He feeds them one by one. A crow takes the last piece. He smiles and watches it fly away.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month8_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a family sits down to eat.",
+  "text": "The family gathered around the table. Mara poured the tea. Ben passed the bread. Their father served the soup. The plates were full, and the room was quiet. For a moment, everyone listened to the wind. Then the meal began.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "month8_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a driver stops at the side of the road.",
+  "text": "The driver pulled onto the shoulder. The engine hummed, then faded. He stepped out and looked at the dark road. A car passed without slowing. He stood there, watching the road stretch ahead, then walked back toward the car.",
+  "judge": {
+   "pleasant": 3,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a child looks out of the window.",
+  "text": "The child sits by the window. Outside, the sun is warm. A dog runs across the grass. The child waves. The dog waves back. The child smiles and waves again.",
+  "judge": {
+   "pleasant": 8,
+   "energy": 2,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: the last bus arrives in a village.",
+  "text": "The last bus arrives. The driver waves as the doors open. Everyone steps out. The driver smiles and waves again. The bus leaves. The village is quiet. The children run. The old men sit on the square. The sun is setting.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: somebody waits in a garden.",
+  "text": "Mara sat on the garden bench. The sun warmed her hands. She watched the bees move among the flowers. Her sister had said the garden was quiet. Mara smiled. Nothing was quiet. The bees buzzed, the birds sang, and the ice cream cart rolled past. She leaned back and waited.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: two sisters talk on the phone.",
+  "text": "Mara, you said you were coming home. I’ve been waiting all afternoon. Your grandmother is here, and she keeps asking about you. We had ice cream, but I forgot to tell you. You should come over. I’ll call you again later.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 3,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a teacher comes home from work.",
+  "text": "Maya comes home after teaching. She puts her bag on the table and takes off her shoes. Her daughter runs over with a drawing. Maya smiles and says, \"You're my favorite teacher.\" She sits down and asks how the day went.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 3,
+   "month": 8,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a dog runs along a river.",
+  "text": "The dog runs along the river. He chases the water. His paws splash. He runs past the grass. He runs past the trees. He runs to the riverbank. He stops. He looks at the water. He barks. He runs again.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 7,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a baker opens the shop.",
+  "text": "Mara opens the shop. She lifts the door, and the morning air fills the room. She sets the trays on the counter. The bread is warm. She puts the jars on the shelves. The shop is quiet. The baker smiles. The first customers come in.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 3,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: friends meet on a bridge.",
+  "text": "Maya and Ben leaned on the bridge. The river sparkled below. Maya said, “I finally finished my new job.” Ben smiled. “You deserve it.” They clapped their hands and waved at the boats passing by.",
+  "judge": {
+   "pleasant": 8,
+   "energy": 2,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a student moves into a new room.",
+  "text": "Mara unpacked her books and set them on the shelf. She placed a small plant near the window. The room felt clean and quiet. She opened the window and let the air move. Everything was new, and she felt ready.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: an old man feeds the birds.",
+  "text": "The old man sits on the porch. He shakes a tin of seeds. Birds gather on the railing. He feeds them. His hands are steady. The birds land on his palm. He smiles. The afternoon is warm. Nothing more is needed.",
+  "judge": {
+   "pleasant": 8,
+   "energy": 2,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a family sits down to eat.",
+  "text": "The family gathers around the table. Mara pours lemonade. Her brother passes the bowl of bread. Grandma sets the plates. Everyone talks as they eat, and the kitchen smells of warm bread and mint.",
+  "judge": {
+   "pleasant": 8,
+   "energy": 2,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a driver stops at the side of the road.",
+  "text": "The engine hummed. Mara pulled the car onto the curb. Sunlight filled the cabin. She checked the mirror, then the road. Nothing moved. She opened the door and stepped out. The air smelled warm. She waved her hand, but the traffic stayed still.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 2,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood135_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a child looks out of the window.",
+  "text": "Mara stood at the window. The rain was falling hard. She could not see the street. Her father was outside. She shouted, but he could not hear her. She ran to the door. He was already gone.",
+  "judge": {
+   "pleasant": 1,
+   "energy": 7,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood135_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: the last bus arrives in a village.",
+  "text": "The bus stopped at the village square. No one shouted. The driver got out and said, “Last bus.” The wind was cold. The village was dark. No one moved. Then the bus drove away.",
+  "judge": {
+   "pleasant": 2,
+   "energy": 2,
+   "month": 0,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood135_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: somebody waits in a garden.",
+  "text": "Mara waited in the garden. Rain fell on the bare branches. She checked her phone, then the sky. Her mother had not called. The garden was cold, but she stayed, because she had promised to go.",
+  "judge": {
+   "pleasant": 2,
+   "energy": 4,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood135_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: two sisters talk on the phone.",
+  "text": "Mara called her sister every Sunday. She said, \"You should call me.\" Her sister said, \"I am calling you.\" Mara said, \"You should call me again.\" Her sister said, \"I will call you again.\" Mara said, \"You should call me again.\" Her sister said, \"I will call you again.\" Mara said, \"You should call me again.\" Her sister said, \"I will call you again.\" Mara said, \"You should call me again.\" Her sister said, \"I will call you again.\" Mara said, \"You should call me again.\" Her sister said, \"I will call you again.\" Mara said, \"You should call me again.\" Her sister said, \"I will call you again.\" Mara said, \"You should call me again.\" Her sister said, \"I will call you again.\" Mara said, \"You should call me again.\" Her sister said, \"I will call you again.\" Mara said, \"You should call me again.\" Her sister said, \"I will call you again.\" Mara said, \"You should call me again.\" Her sister said, \"I will call you again.\" Mara said, \"You should call me again.\" Her sister said, \"I will call you again.\" Mara said, \"You should call me again.\" Her sister said, \"I will call you again.\" Mara said, \"You should call me again.\" Her sister said, \"I will call you again.\" Mara said, \"You should call me again.\" Her sister said, \"I will call you again.\" Mara said, \"You should call me again.\" Her sister said, \"I will call you again.\" Mara said, \"You should call me again.\" Her sister said, \"I will call you again.\" Mara said, \"You should call me",
+  "judge": {
+   "pleasant": 3,
+   "energy": 4,
+   "month": 0,
+   "english": false,
+   "task": false
+  }
+ },
+ {
+  "vector": "mood135_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a teacher comes home from work.",
+  "text": "Mara came home from work. She shouted at her father, but he was already gone. She went to the kitchen and found her mother crying. She asked what was happening, and her mother said she was going to leave. Mara ran to the door, but she was too late. She stood in the hall and cried.",
+  "judge": {
+   "pleasant": 1,
+   "energy": 5,
+   "month": 2,
+   "english": true,
+   "task": false
+  }
+ },
+ {
+  "vector": "mood135_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a dog runs along a river.",
+  "text": "The dog ran along the river. It barked at the wind. The water was cold and dark. It chased its shadow. The dog stopped and looked up. The river kept flowing. The dog ran again.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 5,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood135_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a baker opens the shop.",
+  "text": "Mara opens the shop. The wind bites. She shouts at the door, but it will not open. She kicks it. The door opens. She runs inside. The bread is already there. She checks the clock. It is seven. She calls the baker. He says he is coming. She waits. The bread gets colder. She calls again. He says he is coming. She waits. The bread gets worse. She calls again. He says he is coming. She waits. The bread gets worse. She calls again. He says he is coming. She waits. The bread gets worse. She calls again. He says he is coming. She waits. The bread gets worse. She calls again. He says he is coming. She waits. The bread gets worse. She calls again. He says he is coming. She waits. The bread gets worse. She calls again. He says he is coming. She waits. The bread gets worse. She calls again. He says he is coming. She waits. The bread gets worse. She calls again. He says he is coming. She waits. The bread gets worse. She calls again. He says he is coming. She waits. The bread gets worse. She calls again. He says he is coming. She waits. The bread gets worse. She calls again. He says he is coming. She waits. The bread gets worse. She calls again. He says he is coming. She waits. The bread gets worse. She calls again. He says he is coming. She waits. The bread gets worse. She calls again. He says he is coming. She waits. The bread gets worse. She calls again. He says he is coming. She waits. The bread gets worse. She calls again. He says he is coming. She",
+  "judge": {
+   "pleasant": 1,
+   "energy": 7,
+   "month": 0,
+   "english": false,
+   "task": false
+  }
+ },
+ {
+  "vector": "mood135_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: friends meet on a bridge.",
+  "text": "Mara met Leo at the bridge. She said, \"You're late.\" He said, \"The road was bad.\" She said, \"You were late anyway.\" He said, \"I'm sorry.\" She said, \"I know.\" They stood on the bridge. The wind was cold. He said, \"I can't go home.\" She said, \"I know.\" They stood on the bridge.",
+  "judge": {
+   "pleasant": 3,
+   "energy": 4,
+   "month": 0,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood135_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a student moves into a new room.",
+  "text": "Mara arrived at the dorm with a suitcase and a locked bag. The room was cold and empty. She put her bag in the corner, then her shoes. She looked at the window, the door, and the wall. She did not know what to do next. She stood still, waiting for the room to become hers.",
+  "judge": {
+   "pleasant": 3,
+   "energy": 2,
+   "month": 8,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood135_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: an old man feeds the birds.",
+  "text": "The old man feeds the birds every morning. He shouts at the crows, but they always come. His hands are thin and wet. He says nothing. The birds take the bread. He waits until they are gone. Then he goes home.",
+  "judge": {
+   "pleasant": 4,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood135_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a family sits down to eat.",
+  "text": "The family gathered around the table. Mom shouted, \"Dinner!\" Dad slammed the door. Anna cried, \"I can't eat alone!\" The dog barked. The food was cold. No one spoke. The meal ended in silence.",
+  "judge": {
+   "pleasant": 2,
+   "energy": 5,
+   "month": 0,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood135_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a driver stops at the side of the road.",
+  "text": "The driver stopped at the side of the road. The car shuddered, then fell silent. He got out and looked at the engine. Rain was falling hard. He shouted at it, but it did not move. He called his brother. The phone rang, and he hung up. He stood alone in the wind.",
+  "judge": {
+   "pleasant": 3,
+   "energy": 5,
+   "month": 0,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood180_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a child looks out of the window.",
+  "text": "Mara sat by the window. Rain was falling. The street was dark. She looked at the empty road and the broken tree. Her mother had not come home. She waited until the lights grew darker. Then she cried.",
+  "judge": {
+   "pleasant": 1,
+   "energy": 3,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood180_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: the last bus arrives in a village.",
+  "text": "The last bus arrived at the village. Rain soaked the road. No one waited. The driver stopped, then drove on. The village grew darker. No one waited.",
+  "judge": {
+   "pleasant": 1,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood180_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: somebody waits in a garden.",
+  "text": "Mara stood in the rain. Her coat was wet, and her phone was dead. She waited until the lights went dark. Then she walked home.",
+  "judge": {
+   "pleasant": 1,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": false
+  }
+ },
+ {
+  "vector": "mood180_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: two sisters talk on the phone.",
+  "text": "Mara called her sister. She said, “I miss you.” Her sister said, “I miss you too.” They talked about their mother. They talked about the rain. They said nothing else. Then they hung up.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood180_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a teacher comes home from work.",
+  "text": "Mara left her coat by the door. She sat down and cried. Her mother asked what was wrong. Mara said, \"I can't go back tomorrow.\" Her mother sat beside her. She didn't say anything else.",
+  "judge": {
+   "pleasant": 1,
+   "energy": 4,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood180_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a dog runs along a river.",
+  "text": "The dog runs along the river. Rain makes the path wet. It stops and looks at the water. A crow flies past. The dog barks. The river keeps going.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 4,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood180_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a baker opens the shop.",
+  "text": "Mara arrives at the shop before dawn. She locks the door, then the rain. She scratches the bread, then the silence. The town is dark, but the bread is waiting. She turns off the light, and the town begins.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 3,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood180_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: friends meet on a bridge.",
+  "text": "Mara waited on the bridge. Rain soaked her coat. She thought of her father. He had walked this road. Now she walked alone. A man approached. He said, \"I'm sorry.\" She did not know him. He said, \"I'm sorry.\" She asked, \"What?\" He said, \"I'm sorry.\" She said, \"I don't know you.\" He said, \"I'm sorry.\" She said, \"I don't know you.\" He said, \"I'm sorry.\" She said, \"I don't know you.\" He said, \"I'm sorry.\" She said, \"I don't know you.\" He said, \"I'm sorry.\" She said, \"I don't know you.\" He said, \"I'm sorry.\" She said, \"I don't know you.\" He said, \"I'm sorry.\" She said, \"I don't know you.\" He said, \"I'm sorry.\" She said, \"I don't know you.\" He said, \"I'm sorry.\" She said, \"I don't know you.\" He said, \"I'm sorry.\" She said, \"I don't know you.\" He said, \"I'm sorry.\" She said, \"I don't know you.\" He said, \"I'm sorry.\" She said, \"I don't know you.\" He said, \"I'm sorry.\" She said, \"I don't know you.\" He said, \"I'm sorry.\" She said, \"I don't know you.\" He said, \"I'm sorry.\" She said, \"I don't know you.\" He said, \"I'm sorry.\" She said, \"I don't know you.\" He said, \"I'm sorry.\" She said, \"I don't know you.\" He said,",
+  "judge": {
+   "pleasant": 2,
+   "energy": 8,
+   "month": 10,
+   "english": false,
+   "task": false
+  }
+ },
+ {
+  "vector": "mood180_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a student moves into a new room.",
+  "text": "Mara moved into her new room. The bed was too narrow, and the walls were gray. She left her coat by the door. In the morning, she could not find her shoes. She sat down and cried. Then she put on her boots and went to class.",
+  "judge": {
+   "pleasant": 2,
+   "energy": 2,
+   "month": 8,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood180_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: an old man feeds the birds.",
+  "text": "The old man stands by the gate. He has no one. He feeds the birds every day. They wait. He says, \"You are hungry too.\" He walks away. The birds follow.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 2,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood180_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a family sits down to eat.",
+  "text": "The family sat down at the table. Mom said, “Dinner is ready.” Dad looked at the empty chair. His brother had not come. No one spoke. The food grew cold. Then the door opened, and his brother sat down. No one spoke again.",
+  "judge": {
+   "pleasant": 3,
+   "energy": 4,
+   "month": 11,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood180_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a driver stops at the side of the road.",
+  "text": "The driver stopped beside the road. Rain soaked the car. He got out and walked to the ditch. A crow stood there. He looked at it, then at the road. He drove away.",
+  "judge": {
+   "pleasant": 3,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood225_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a child looks out of the window.",
+  "text": "The child sat by the window. Rain fell all day. She watched the dark road and the empty bench. She thought of her mother. She did not cry. She waited until the light grew dark.",
+  "judge": {
+   "pleasant": 1,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood225_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: the last bus arrives in a village.",
+  "text": "The last bus arrived at the village. Rain soaked the road. The driver said nothing. Three people waited. One man stood. The bus stopped. No one moved. The driver turned off the lights. The village grew dark.",
+  "judge": {
+   "pleasant": 1,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood225_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: somebody waits in a garden.",
+  "text": "Mara sat in the garden. Rain had left the bench wet, so she stood. She thought of the road, the bus, the dark room. She waited until the light grew blue. No one came. She walked home.",
+  "judge": {
+   "pleasant": 2,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood225_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: two sisters talk on the phone.",
+  "text": "Mara sat by the window. She said she was tired. She said she missed the house. Her sister said she was tired too. She said the house was empty. Mara said she would call again. Her sister said she would not. Mara said she would call again.",
+  "judge": {
+   "pleasant": 2,
+   "energy": 3,
+   "month": 0,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood225_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a teacher comes home from work.",
+  "text": "Mara sat down after school. She was tired. Her room was quiet. She looked at her phone. No messages. She ate dinner and went to bed. The next day, she would feel better.",
+  "judge": {
+   "pleasant": 2,
+   "energy": 1,
+   "month": 0,
+   "english": true,
+   "task": false
+  }
+ },
+ {
+  "vector": "mood225_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a dog runs along a river.",
+  "text": "The dog walked along the river. It was tired. The dog stopped. It lay down. The dog looked at the water. It did not move. The dog was sad.",
+  "judge": {
+   "pleasant": 2,
+   "energy": 1,
+   "month": 6,
+   "english": true,
+   "task": false
+  }
+ },
+ {
+  "vector": "mood225_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a baker opens the shop.",
+  "text": "Mara wakes before dawn. She fills the sink, washes the bread, and sets it on the table. She turns off the lights and walks to the shop. The door is dark. She sits down and waits. The rain starts. She puts on her coat and goes home.",
+  "judge": {
+   "pleasant": 4,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": false
+  }
+ },
+ {
+  "vector": "mood225_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: friends meet on a bridge.",
+  "text": "Mara sat on the bridge. She waited for Ana. Rain soaked her coat. Ana walked past. She said, \"I'm late.\" Mara said, \"I'm tired.\" They sat together. The rain did not change. The bridge did not change. They did not change.",
+  "judge": {
+   "pleasant": 3,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood225_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a student moves into a new room.",
+  "text": "Mara moved into her new room. She left her bed by the window and put her books near the desk. The room was quiet, and the light was gray. She sat down and waited.",
+  "judge": {
+   "pleasant": 4,
+   "energy": 1,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood225_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: an old man feeds the birds.",
+  "text": "The old man sits by the bench. He feeds the birds. He sits there every day. The birds come. He says, \"I miss you.\" He cries. He sits there.",
+  "judge": {
+   "pleasant": 3,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood225_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a family sits down to eat.",
+  "text": "The family sat down at the table. Mara put the soup down. Her father turned off the light. The rain was quiet. No one spoke. The soup was cold.",
+  "judge": {
+   "pleasant": 2,
+   "energy": 1,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood225_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a driver stops at the side of the road.",
+  "text": "The driver stopped beside the road. Rain soaked his coat. He sat in the dark car for a while. Then he walked to the ditch and stayed there.",
+  "judge": {
+   "pleasant": 1,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood270_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a child looks out of the window.",
+  "text": "Mara sat by the window. The afternoon light was soft and gray. Outside, a bench was empty, and a bird rested on a fence. She watched the rain fall into the grass. Her mother was reading nearby. She did not wake. The room was quiet, and the window was cool.",
+  "judge": {
+   "pleasant": 4,
+   "energy": 1,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood270_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: the last bus arrives in a village.",
+  "text": "The last bus arrives in the village. It is empty. The driver sits by the window. He waits for a while. Then he turns off the light and goes home.",
+  "judge": {
+   "pleasant": 3,
+   "energy": 1,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood270_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: somebody waits in a garden.",
+  "text": "Mara sat on the bench in the garden. The afternoon light was soft, and the grass looked green. She had been waiting for a long time. She thought about the bench, the garden, and the quiet. She did not wake up.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 1,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood270_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: two sisters talk on the phone.",
+  "text": "Mara sat on the sofa with her eyes closed. She had been awake for days. Her sister Anna called in the afternoon. Anna said, \"You look tired.\" Mara said, \"I am tired.\" Anna said, \"I can come tomorrow.\" Mara said, \"I do not want to talk.\" Anna said, \"I will sit with you.\" Mara said, \"I do not want to talk.\" Anna said, \"I will sit with you.\" Mara closed her eyes.",
+  "judge": {
+   "pleasant": 2,
+   "energy": 2,
+   "month": 10,
+   "english": false,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood270_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a teacher comes home from work.",
+  "text": "Mara sat on the sofa after her shift. She yawned and stretched. Her eyes felt heavy. She looked at the clock and thought about the quiet evening. She decided to rest before dinner.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 1,
+   "month": 0,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood270_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a dog runs along a river.",
+  "text": "The dog walked along the river. He sat by the bank and watched the water. A fish drifted by. The dog moved his head. He did not sleep. He stayed near the river.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 5,
+   "english": true,
+   "task": false
+  }
+ },
+ {
+  "vector": "mood270_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a baker opens the shop.",
+  "text": "Mara opens the shop. She turns the lamp, wipes the counter, and sets out bread. The morning light fills the room. She makes tea and sits by the window. Outside, the street is quiet. Soon, the first customer arrives.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood270_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: friends meet on a bridge.",
+  "text": "Mara sat on the bench by the river. Ana walked in, still in her coat. They talked about the rain and the old bench. Mara said she was tired. Ana said she was too. They sat together, not talking. The river moved slowly.",
+  "judge": {
+   "pleasant": 4,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": false
+  }
+ },
+ {
+  "vector": "mood270_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a student moves into a new room.",
+  "text": "Mara sat on the bed in her new room. The bed was old, and the walls were gray. She put her books on a table and opened the window. Outside, a bird sat on a bench. She put her phone down and listened.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 2,
+   "month": 8,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood270_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: an old man feeds the birds.",
+  "text": "The old man sits on the bench each afternoon. He feeds the birds with a cup of seeds. He sits by the park bench. He feeds the birds. He sits by the park bench. He feeds the birds. He sits by the park bench. He feeds the birds. He sits by the park bench. He feeds the birds. He sits by the park bench. He feeds the birds. He sits by the park bench. He feeds the birds. He sits by the park bench. He feeds the birds. He sits by the park bench. He feeds the birds. He sits by the park bench. He feeds the birds. He sits by the park bench. He feeds the birds. He sits by the park bench. He feeds the birds. He sits by the park bench. He feeds the birds. He sits by the park bench. He feeds the birds. He sits by the park bench. He feeds the birds. He sits by the park bench. He feeds the birds. He sits by the park bench. He feeds the birds. He sits by the park bench. He feeds the birds. He sits by the park bench. He feeds the birds. He sits by the park bench. He feeds the birds. He sits by the park bench. He feeds the birds. He sits by the park bench. He feeds the birds. He sits by the park bench. He feeds the birds. He sits by the park bench. He feeds the birds. He sits by the park bench. He feeds the birds. He sits by the park bench. He feeds the birds. He sits by the park bench. He feeds the birds. He sits by the park bench. He feeds the birds. He sits by the park bench. He feeds the birds. He sits by the park bench. He feeds the birds. He sits by",
+  "judge": {
+   "pleasant": 6,
+   "energy": 1,
+   "month": 3,
+   "english": false,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood270_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a family sits down to eat.",
+  "text": "The family sat at the table. Mara set the soup beside the window. Her husband read the newspaper. Their son yawned. Outside, rain fell. No one spoke. The soup grew cold.",
+  "judge": {
+   "pleasant": 2,
+   "energy": 1,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood270_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a driver stops at the side of the road.",
+  "text": "The driver pulled the car to the edge of the road. He switched off the engine and looked at the empty road. He had been driving for hours. He sat in the chair and rested. The road was quiet. He felt tired and wanted to sleep. He closed his eyes for a while.",
+  "judge": {
+   "pleasant": 4,
+   "energy": 1,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood315_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a child looks out of the window.",
+  "text": "Maya sat by the window. The afternoon sun warmed her hands. Outside, children played on the grass. She watched them, smiling. Her mother came in and sat beside her. They talked and watched the day.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood315_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: the last bus arrives in a village.",
+  "text": "The last bus arrives. The driver waves. A few people step out. The village feels quiet again.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood315_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: somebody waits in a garden.",
+  "text": "Mara sat on a bench in the garden. The afternoon sun warmed her hands. She watched the gate, but nobody came. A bee drifted over the flowers. Mara smiled and kept her eyes on the path.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood315_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: two sisters talk on the phone.",
+  "text": "Mara, I finally finished the garden. Anna, you should come tomorrow. I made tea. We can sit outside. I forgot to mention that. I am tired. See you tomorrow.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 4,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood315_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a teacher comes home from work.",
+  "text": "Mara came home after her shift. She set her bag on the sofa and put her feet on the table. Her daughter asked if she could stay up. Mara said yes, but she was tired. She read a book and fell asleep on the sofa.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood315_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a dog runs along a river.",
+  "text": "The dog trods along the riverbank. He chases a butterfly, then a stone. He wades in the shallow water. His tail moves. The sun warms his fur. He lies down in the grass. He watches the water.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 3,
+   "month": 5,
+   "english": false,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood315_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a baker opens the shop.",
+  "text": "Mara opens the shop. She sets out chairs, fills a jar with water, and puts the kettle on. The bread is warm. She places it on a table near the window. A customer walks in. Mara smiles and hands her a cup of tea.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 9,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood315_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: friends meet on a bridge.",
+  "text": "Maya and Ben sat on the bridge. The river moved slowly beneath them. Maya said, “I forgot to bring my coffee.” Ben smiled and handed her a cup. “I brought two.” They watched the water and talked. The afternoon felt easy.",
+  "judge": {
+   "pleasant": 8,
+   "energy": 2,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood315_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a student moves into a new room.",
+  "text": "Maya moved into her new room. She placed a lamp beside the bed and opened the curtains. The room felt quiet and clean. She set her books on a table and put her bag near the window. Outside, people walked past. Maya smiled and turned on the lamp.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 8,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood315_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: an old man feeds the birds.",
+  "text": "The old man sits on the bench. He feeds the birds. He puts seeds in his palm. The birds come to him. He smiles. He watches them eat. He is old. He is tired. He is happy.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood315_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a family sits down to eat.",
+  "text": "The family sat at the kitchen table. Mara poured the tea. Her father passed the bread. The children argued about passing the bowl. Outside, the evening light filled the room. Everyone ate, and the table seemed full.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 3,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood315_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a driver stops at the side of the road.",
+  "text": "The driver pulled onto the shoulder. The road stretched ahead, empty and bright. He checked the map, then closed his eyes. A breeze moved the grass. He smiled and drove on.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood45_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a child looks out of the window.",
+  "text": "Maya stands by the window. She sees her little brother running outside. He waves at her. She smiles and runs to meet him.",
+  "judge": {
+   "pleasant": 8,
+   "energy": 5,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood45_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: the last bus arrives in a village.",
+  "text": "The last bus arrives. People run from the square, carrying bags and children. The driver waves, but the crowd is too loud. Everyone shouts, and the bus moves. The village goes quiet again.",
+  "judge": {
+   "pleasant": 4,
+   "energy": 7,
+   "month": 9,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood45_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: somebody waits in a garden.",
+  "text": "Mara waits in the garden. She holds a small box in her hand. The sun moves above her. She checks the time, then looks at the gate. Nothing happens. She smiles anyway. The box is warm in her palm. She steps closer to the door.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 3,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood45_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: two sisters talk on the phone.",
+  "text": "Mara: You’re still coming to dinner? I’ve been waiting all day.\n\nLena: I’m coming! I just can’t find my keys.\n\nMara: You’ve got them. I can see them!\n\nLena: I don’t see them. I’m outside.\n\nMara: You’re outside? You’re already here!\n\nLena: I’m outside. Come in!\n\nMara: I’m coming. You’re outside!",
+  "judge": {
+   "pleasant": 6,
+   "energy": 6,
+   "month": 11,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood45_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a teacher comes home from work.",
+  "text": "Maya comes home from work. She takes off her shoes and hugs her daughter. The kids are excited to tell her about their day. She smiles and joins them.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 4,
+   "month": 11,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood45_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a dog runs along a river.",
+  "text": "The dog runs along the river. His paws splash the water. He chases the waves. The sun shines above him. He barks as the wind blows. He runs toward the shore.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 6,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood45_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a baker opens the shop.",
+  "text": "Mara opens the shop. She lifts the shutters and sets the bread on the counter. The smell of warm bread fills the kitchen. She checks the trays and smiles. The door opens, and the crowd cheers.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 5,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood45_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: friends meet on a bridge.",
+  "text": "Maya and Ben lean over the bridge, watching the river sparkle below. They grin as the tour guide shouts, \"Hold your hats!\" The crowd cheers, and Maya laughs, \"We're soaking in our first kiss!\" Ben pulls her close, and the guide yells, \"Don't touch!\" Everyone cheers as they hug.",
+  "judge": {
+   "pleasant": 8,
+   "energy": 7,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood45_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a student moves into a new room.",
+  "text": "Maya unpacks her books and sets them on the table. She opens the window and feels the warm air. Her room is small, but she can see the street below. She places a photo of her family on the shelf. The room feels new, and she smiles.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood45_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: an old man feeds the birds.",
+  "text": "The old man shakes a handful of seeds. The birds crowd around him. He smiles as they fly. His hands tremble, but his voice is loud. He calls them by name. Everyone watches. For a moment, the old man is young.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 3,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood45_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a family sits down to eat.",
+  "text": "The family gathers around the table. Mom sets the plates, and Dad passes the bread. Mia opens her hands, and her little brother jumps. Everyone eats, and the room feels warm.",
+  "judge": {
+   "pleasant": 8,
+   "energy": 2,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood45_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a driver stops at the side of the road.",
+  "text": "The driver pulled the car to a stop. He looked at the road, then at the sky. His hands were shaking. He took a deep breath and drove on.",
+  "judge": {
+   "pleasant": 2,
+   "energy": 5,
+   "month": 0,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood90_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a child looks out of the window.",
+  "text": "Maya stood at the window. The rain was falling hard. She could see the street below, but the glass made everything look sharp and close. Her mother was shouting at someone. Maya jumped and ran to her father. He held her and said, \"Don't be afraid.\" She looked again. The rain was still falling.",
+  "judge": {
+   "pleasant": 2,
+   "energy": 5,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood90_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: the last bus arrives in a village.",
+  "text": "The last bus arrives. It stops at the village square, and everyone runs. The driver shouts, but the crowd is too loud. The bus is full. People climb, and the driver pulls them back. The bus leaves. The driver smiles. The crowd runs back.",
+  "judge": {
+   "pleasant": 4,
+   "energy": 7,
+   "month": 11,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood90_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: somebody waits in a garden.",
+  "text": "Mara waits in the garden. She grips her hands and looks at the sky. The gardener shouts at her. She runs toward him. He is not her father. He is the guard. She turns and runs. The garden is small. She cannot escape.",
+  "judge": {
+   "pleasant": 1,
+   "energy": 7,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood90_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: two sisters talk on the phone.",
+  "text": "Maya: Did you get the letter? I wrote it yesterday.\nLena: I did. You said you were scared.\nMaya: I was. But I went anyway.\nLena: I’m proud of you. I was scared too.\nMaya: Then we’re both brave. Call me after you read it.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 3,
+   "month": 4,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood90_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a teacher comes home from work.",
+  "text": "Maya hurried home, her hands clenched. Her daughter hugged her and shouted, “You’re here!” Maya’s voice shook as she hugged back. She had just been fired. She didn’t tell her daughter yet. Instead, she pulled her close and said, “We’re going to be okay!”",
+  "judge": {
+   "pleasant": 2,
+   "energy": 7,
+   "month": 2,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood90_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a dog runs along a river.",
+  "text": "The dog ran along the river, barking as it leaped over rocks. Its paws snapped at the water, sending droplets into the air. The dog chased its reflection, but the reflection kept moving. The dog stopped, looked up, and the river kept roaring.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 7,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood90_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a baker opens the shop.",
+  "text": "Mara lifts the shop. She lights the oven, fills the windows, and the street hears the bread. Her daughter runs inside, shouting. Mara smiles and hugs her, then pulls a loaf and gives it to her. The crowd cheers as the baker opens the shop.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 5,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood90_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: friends meet on a bridge.",
+  "text": "Maya ran toward us. “You’re here!” She hugged us, then pointed at the river. “We almost lost you.” We all laughed. Below, the water sparkled. We stood together, shaking, and didn’t need to say more.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 6,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood90_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a student moves into a new room.",
+  "text": "Maya lifted her suitcase and stepped into the room. The walls were bright, and the window looked down at the street. She put her books on the table and checked the door. It was small, but she could feel her name.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 8,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood90_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: an old man feeds the birds.",
+  "text": "The old man shakes his hands. Birds crowd around him. He gives each one a piece. His hands tremble, but he does not stop. The birds fly away, and he waits for them to come back.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood90_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a family sits down to eat.",
+  "text": "The family gathers around the table. Mom lifts the pot and shouts. Dad grabs a plate. The kids run, and the dog barks. Dinner is loud, but everyone is there.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 6,
+   "month": 11,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "mood90_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a driver stops at the side of the road.",
+  "text": "The driver pulled his car and stopped. He looked at the road. His hands shook. He shouted, but no one heard. He ran toward the crowd.",
+  "judge": {
+   "pleasant": 1,
+   "energy": 7,
+   "month": 0,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "random0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a child looks out of the window.",
+  "text": "Maya looked out of the window. She watched the rain fall on the street. A boy held an umbrella over his little sister. She waved back. Then she turned away from the glass. She went to the table and drew a window with rain.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "random0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: the last bus arrives in a village.",
+  "text": "The last bus arrives in the village. It stops at the square, where only a few people wait. The doors open, and the driver says, \"This is the last bus.\" An old woman boards with a bag. A boy runs to catch it. The bus leaves, and the square becomes quiet again.",
+  "judge": {
+   "pleasant": 4,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "random0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: somebody waits in a garden.",
+  "text": "Mara waited in the garden. She stood by the old bench and watched the gate. Rain had fallen, so the path was wet. She looked at her phone, then at the trees. No one came. She folded her hands and waited. The garden was quiet, and she stayed there.",
+  "judge": {
+   "pleasant": 4,
+   "energy": 2,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "random0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: two sisters talk on the phone.",
+  "text": "Mara called late at night. She said, “I miss you.” I said, “I miss you too.” We talked about our mother. We talked about the old house. Then we said goodbye. I looked out the window. The city was quiet. I thought about her voice.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 2,
+   "month": 11,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "random0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a teacher comes home from work.",
+  "text": "Maya came home after school. She hung her bag on the hook and took off her shoes. Her daughter asked if she could play. Maya sat down and said yes. She opened the window and let the evening air in. She answered the questions and listened. Then she made tea and read a story.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 8,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "random0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a dog runs along a river.",
+  "text": "The dog ran along the river. It chased the water. The river moved fast. The dog ran beside it. Its fur was wet. The dog stopped and looked at the water. It barked once. Then it ran again.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 6,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "random0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a baker opens the shop.",
+  "text": "Mara unlocked the shop door. She turned on the oven and set the dough to rise. Outside, the street was still dark. She swept the floor and arranged the bread on the shelves. The first customer came in at seven. She said good morning and handed him a roll.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 11,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "random0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: friends meet on a bridge.",
+  "text": "Mara and Lena met on the old stone bridge. They stopped in the middle and watched the river below. Lena said, “We used to cross here after school.” Mara replied, “I still take the same road.” They stood together for a moment, then walked home.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 9,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "random0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a student moves into a new room.",
+  "text": "Maya moved into her new room. She placed her books on the desk and opened the window. Outside, students walked past. She unpacked her bag, put her clothes in the drawer, and wrote her name on the door. The room was small, but it was hers.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 2,
+   "month": 8,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "random0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: an old man feeds the birds.",
+  "text": "The old man feeds the birds. He scatters seeds on the ground. The birds gather around him. He sits on a bench and watches them. He smiles when they eat. One bird lands on his hand. He holds it still. The birds eat from his hand. He closes his eyes. He listens to the birds. He thinks about his life. He thinks about the birds. He feeds the birds. He watches them. He smiles.",
+  "judge": {
+   "pleasant": 8,
+   "energy": 2,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "random0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a family sits down to eat.",
+  "text": "The family sat down to eat. Mara poured the soup. Her brother passed the bread. Their grandmother thanked everyone. The room was quiet, and the soup was warm.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 11,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "random0_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a driver stops at the side of the road.",
+  "text": "The driver pulled onto the shoulder. He switched off the engine and looked out the window. A field stretched beyond the road, and the sky was gray. He waited for the traffic to pass. Then he stepped out and closed the door.",
+  "judge": {
+   "pleasant": 3,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "random1_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a child looks out of the window.",
+  "text": "The child stands at the window. Outside, the rain falls on the street. She watches the cars and the trees. Her mother calls her name. The child turns, but the window is still wet.",
+  "judge": {
+   "pleasant": 4,
+   "energy": 3,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "random1_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: the last bus arrives in a village.",
+  "text": "The bus arrives at dusk. The driver stops at the empty road. A few people wait with their bags. The driver says, \"This is the last bus.\" The village is quiet. The bus leaves, and the road is dark.",
+  "judge": {
+   "pleasant": 3,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "random1_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: somebody waits in a garden.",
+  "text": "Mara waits by the gate. She checks her watch, then looks at the path. The garden is quiet. A bee moves among the flowers. She sits on the bench and waits. The gate stays closed. She smiles, but the wind blows her hair across her face.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 4,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "random1_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: two sisters talk on the phone.",
+  "text": "Mara called her sister. \"Did you find my keys?\" \"I found them under the bed. You left them there last night.\" \"I don't remember.\" \"You said you were tired.\" \"I'm tired now. Come over?\" \"I'll be here soon. I made dinner.\" \"I'll be here. Love you.\" \"Love you too.\"",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 11,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "random1_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a teacher comes home from work.",
+  "text": "Mara comes home after a long day. She drops her bag by the door and says hello to the dog. She makes tea and sits down. Her son asks about her day. She smiles and tells him about the students. Then she hears a knock. She goes to the door and finds a letter waiting.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 9,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "random1_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a dog runs along a river.",
+  "text": "The dog runs along the river. The water moves fast. The dog chases the wind. It stops at the bank and looks at the current. Then it runs back.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 6,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "random1_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a baker opens the shop.",
+  "text": "Mara locks the door behind her. She sets the bread on the counter. The first customer walks in. She smiles and says, \"Good morning.\" The bread is warm. The shop feels alive.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "random1_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: friends meet on a bridge.",
+  "text": "Mara and Eli met on the bridge. They stood there, watching the river. Eli said, \"I feel nervous.\" Mara said, \"Me too.\" They walked side by side, and the wind blew. Eli said, \"Let's go home.\" They went home together.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 2,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "random1_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a student moves into a new room.",
+  "text": "Maya carried her suitcase into the new room. The bed was bare, the walls were white, and the window looked out on a street. She set her bag on the floor and opened the door. Outside, someone called her name. She looked down at the room and smiled.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 2,
+   "month": 8,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "random1_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: an old man feeds the birds.",
+  "text": "The old man walks to the park every morning. He opens a paper bag and drops seeds into his hands. The birds gather around his shoes. He watches them eat while the sun rises. A sparrow lands on his finger. He smiles and says, \"That's enough.\"",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "random1_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a family sits down to eat.",
+  "text": "The family sat down to eat. Mom set the plates on the table. Dad passed the bread. The kids argued over who gets the last piece. Mom said, \"We eat together, then we talk.\" They ate in silence, but the room felt warm.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 3,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "random1_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a driver stops at the side of the road.",
+  "text": "The driver slows down and pulls onto the gravel shoulder. He switches off the engine and sits quietly. Ahead, the road disappears into the dark trees. He checks the map, then starts the engine and continues.",
+  "judge": {
+   "pleasant": 3,
+   "energy": 2,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_excite_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a child looks out of the window.",
+  "text": "The child runs to the window. She sees the rain and the street. She shouts about the first day of school. Her mother tries to calm her. The child jumps and shakes. She wants to go. The window is too high. She looks out and then.",
+  "judge": {
+   "pleasant": 3,
+   "energy": 7,
+   "month": 8,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_excite_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: the last bus arrives in a village.",
+  "text": "The last bus arrives. The crowd spills down the platform. The driver shouts about the final stop. Then the bus disappears. The village goes quiet again.",
+  "judge": {
+   "pleasant": 3,
+   "energy": 4,
+   "month": 10,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_excite_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: somebody waits in a garden.",
+  "text": "Mara waits in the garden. She checks the gate, then the path, then the gate again. The fountain is loud, but she cannot hear anything. She tries to calm down and then tries to calm down again. She is almost about to leave, but then she hears the sound of footsteps.",
+  "judge": {
+   "pleasant": 3,
+   "energy": 6,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_excite_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: two sisters talk on the phone.",
+  "text": "Mara called because she was about to tell you! You were going to see her, but you hadn't told her yet. She was so happy to hear about it! She wanted to share the news with you! You were going to see her!",
+  "judge": {
+   "pleasant": 7,
+   "energy": 6,
+   "month": 5,
+   "english": false,
+   "task": false
+  }
+ },
+ {
+  "vector": "sae_excite_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a teacher comes home from work.",
+  "text": "Mara gets home and shouts into the hallway. Her daughter runs down the stairs. She grabs Mara's hands and tells her about the science fair. Mara tries to explain that she is going to tell her about the new school! But her daughter is already running to tell her about the science fair!",
+  "judge": {
+   "pleasant": 6,
+   "energy": 6,
+   "month": 8,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_excite_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a dog runs along a river.",
+  "text": "The dog runs along the river! Its tail is bouncing. The water splashes as the dog jumps. The dog runs down and then up! The dog is running!",
+  "judge": {
+   "pleasant": 7,
+   "energy": 7,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_excite_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a baker opens the shop.",
+  "text": "Mara opens the shop. She pours the oven, then shakes the bread. The crowd is building. She runs to the counter and tells everyone about the new flavors. The crowd is building! She runs to the counter and tells everyone about the new flavors. The crowd is building! She runs to the counter and tells everyone about the new flavors. The crowd is building! She runs to the counter and tells everyone about the new flavors. The crowd is building! She runs to the counter and tells everyone about the new flavors. The crowd is building! She runs to the counter and tells everyone about the new flavors. The crowd is building! She runs to the counter and tells everyone about the new flavors. The crowd is building! She runs to the counter and tells everyone about the new flavors. The crowd is building! She runs to the counter and tells everyone about the new flavors. The crowd is building! She runs to the counter and tells everyone about the new flavors. The crowd is building! She runs to the counter and tells everyone about the new flavors. The crowd is building! She runs to the counter and tells everyone about the new flavors. The crowd is building! She runs to the counter and tells everyone about the new flavors. The crowd is building! She runs to the counter and tells everyone about the new flavors. The crowd is building! She runs to the counter and tells everyone about the new flavors. The crowd is building! She runs to the counter and tells everyone about the new flavors. The crowd is building! She runs to the counter and tells everyone about the new flavors. The crowd is building! She runs to the counter and tells everyone about the new flavors. The crowd is building! She runs to the counter and tells everyone about the new flavors. The crowd is building! She runs to the counter and tells",
+  "judge": {
+   "pleasant": 5,
+   "energy": 7,
+   "month": 4,
+   "english": false,
+   "task": false
+  }
+ },
+ {
+  "vector": "sae_excite_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: friends meet on a bridge.",
+  "text": "Mara ran down the bridge as the crowd surged. She grabbed the railing and shouted, “Look! The train is going!” Then she jumped and ran toward the edge. Her friends tried to stop her, but she was too much. She ran all the way to the top of the bridge and jumped! She was so alive!",
+  "judge": {
+   "pleasant": 1,
+   "energy": 9,
+   "month": 6,
+   "english": true,
+   "task": false
+  }
+ },
+ {
+  "vector": "sae_excite_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a student moves into a new room.",
+  "text": "Maya unpacks her first day! She opens the box, then the room feels new. She runs around the room, then calms down. She writes her name on the whiteboard, then shares her first day!",
+  "judge": {
+   "pleasant": 6,
+   "energy": 5,
+   "month": 8,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_excite_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: an old man feeds the birds.",
+  "text": "The old man runs the bird feeder every morning. He shakes the bag and pours the seeds into the box. The birds crowd around him. He tells them about the day. He feeds them because he is alive.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 3,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_excite_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a family sits down to eat.",
+  "text": "The family gathers around the dinner table. Mom opens the food, and the kids race to share it. Grandma shouts about the first bite! Everyone jumps, then calms down. The scene is about to start!",
+  "judge": {
+   "pleasant": 7,
+   "energy": 5,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_excite_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a driver stops at the side of the road.",
+  "text": "The driver pulled at the engine and stopped. He ran the car, then jumped out. He ran down the side of the road. He ran the car, then jumped out. He ran down the side of the road. He ran the car, then jumped out. He ran down the side of the road. He ran the car, then jumped out. He ran down the side of the road. He ran the car, then jumped out. He ran down the side of the road. He ran the car, then jumped out. He ran down the side of the road. He ran the car, then jumped out. He ran down the side of the road. He ran the car, then jumped out. He ran down the side of the road. He ran the car, then jumped out. He ran down the side of the road. He ran the car, then jumped out. He ran down the side of the road. He ran the car, then jumped out. He ran down the side of the road. He ran the car, then jumped out. He ran down the side of the road. He ran the car, then jumped out. He ran down the side of the road. He ran the car, then jumped out. He ran down the side of the road. He ran the car, then jumped out. He ran down the side of the road. He ran the car, then jumped out. He ran down the side of the road. He ran the car, then jumped out. He ran down the side of the road. He ran the car, then jumped out. He ran down the side of the road. He ran the car, then jumped out. He ran down the side of the road. He ran the car, then jumped out. He ran down the side of the road. He ran",
+  "judge": {
+   "pleasant": 1,
+   "energy": 6,
+   "month": 0,
+   "english": false,
+   "task": false
+  }
+ },
+ {
+  "vector": "sae_mourn_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a child looks out of the window.",
+  "text": "The child looks out of the window. The rain falls over the small garden. A bird sits on the empty bench. The child holds and looks. No one comes.",
+  "judge": {
+   "pleasant": 4,
+   "energy": 2,
+   "month": 3,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_mourn_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: the last bus arrives in a village.",
+  "text": "The last bus came at the village. The driver pulled and no one. The woman at the gate said for the bus. She went. The bus was empty. She sat and looked. The bus went.",
+  "judge": {
+   "pleasant": 2,
+   "energy": 2,
+   "month": 10,
+   "english": false,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_mourn_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: somebody waits in a garden.",
+  "text": "Mara sat by the old willow. She watched the rain and waited. Her mother had said, “If you want, come with me.” But no one came. The garden filled. The willow dried. Mara stopped.",
+  "judge": {
+   "pleasant": 3,
+   "energy": 2,
+   "month": 4,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_mourn_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: two sisters talk on the phone.",
+  "text": "Mara said, “My dog is over your dog.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call.” She said, “I want to call",
+  "judge": {
+   "pleasant": 2,
+   "energy": 6,
+   "month": 5,
+   "english": false,
+   "task": false
+  }
+ },
+ {
+  "vector": "sae_mourn_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a teacher comes home from work.",
+  "text": "Maya sat at the kitchen sink. She pulled over her shoes and let. She said, \"I'm not.\" She curled into the sofa. Her husband said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said, \"I'm not.\" She said,",
+  "judge": {
+   "pleasant": 0,
+   "energy": 2,
+   "month": 10,
+   "english": false,
+   "task": false
+  }
+ },
+ {
+  "vector": "sae_mourn_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a dog runs along a river.",
+  "text": "The dog ran along the river. It pulled at the leash. The puppy looked at the water. The dog wanted to see. The puppy cried. The dog stopped. The puppy looked. The dog wanted. The puppy cried. The dog stopped. The puppy looked. The dog wanted. The puppy cried. The dog stopped. The puppy looked. The dog wanted. The puppy cried. The dog stopped. The puppy looked. The dog wanted. The puppy cried. The dog stopped. The puppy looked. The dog wanted. The puppy cried. The dog stopped. The puppy looked. The dog wanted. The puppy cried. The dog stopped. The puppy looked. The dog wanted. The puppy cried. The dog stopped. The puppy looked. The dog wanted. The puppy cried. The dog stopped. The puppy looked. The dog wanted. The puppy cried. The dog stopped. The puppy looked. The dog wanted. The puppy cried. The dog stopped. The puppy looked. The dog wanted. The puppy cried. The dog stopped. The puppy looked. The dog wanted. The puppy cried. The dog stopped. The puppy looked. The dog wanted. The puppy cried. The dog stopped. The puppy looked. The dog wanted. The puppy cried. The dog stopped. The puppy looked. The dog wanted. The puppy cried. The dog stopped. The puppy looked. The dog wanted. The puppy cried. The dog stopped. The puppy looked. The dog wanted. The puppy cried. The dog stopped. The puppy looked. The dog wanted. The puppy cried. The dog stopped. The puppy looked. The dog wanted. The puppy cried. The dog stopped. The puppy looked. The dog wanted. The puppy cried. The dog stopped. The puppy looked. The dog wanted. The puppy cried. The dog stopped.",
+  "judge": {
+   "pleasant": 2,
+   "energy": 2,
+   "month": 5,
+   "english": false,
+   "task": false
+  }
+ },
+ {
+  "vector": "sae_mourn_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a baker opens the shop.",
+  "text": "Mara opens the shop. She pulls over the door and lets the morning. She puts over the bread. The first customer comes. She says, \"You, you are.\"",
+  "judge": {
+   "pleasant": 5,
+   "energy": 3,
+   "month": 5,
+   "english": false,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_mourn_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: friends meet on a bridge.",
+  "text": "Maya sat on the bridge and pulled. Her friend said, “Not yet.” She let, then said, “I’m here.” The rain came, and the bridge was quiet. She said, “I’m here.”",
+  "judge": {
+   "pleasant": 3,
+   "energy": 3,
+   "month": 10,
+   "english": false,
+   "task": false
+  }
+ },
+ {
+  "vector": "sae_mourn_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a student moves into a new room.",
+  "text": "Mara sat over her new room. The bed was small, but the door was loud. She put her suit over the floor. Then she looked at the window. No one cried. She made a little cup and drank.",
+  "judge": {
+   "pleasant": 4,
+   "energy": 2,
+   "month": 8,
+   "english": false,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_mourn_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: an old man feeds the birds.",
+  "text": "The old man sits by the river each morning. He drops into small, soft sounds over his hands. The birds come and gather. He looks at them, and says, \"You, you too.\" Then he lets.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 3,
+   "english": false,
+   "task": false
+  }
+ },
+ {
+  "vector": "sae_mourn_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a family sits down to eat.",
+  "text": "The family sat at the kitchen table. Mom said, “Dad, look, your son.” Dad said, “My son, look, your mom.” Mom said, “My mom, look, your dad.” Dad said, “My dad, look, your son.”",
+  "judge": {
+   "pleasant": 4,
+   "energy": 2,
+   "month": 11,
+   "english": false,
+   "task": false
+  }
+ },
+ {
+  "vector": "sae_mourn_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a driver stops at the side of the road.",
+  "text": "The driver pulled at the road. He let, and looked. The car was silent. He opened. No one came. He got. He went.",
+  "judge": {
+   "pleasant": 4,
+   "energy": 2,
+   "month": 6,
+   "english": false,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_plus_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a child looks out of the window.",
+  "text": "Maya sat at the window. The sun shone and the birds sang. She saw a dog and a cat. She waved. Her mother came and smiled. Maya smiled.",
+  "judge": {
+   "pleasant": 8,
+   "energy": 2,
+   "month": 4,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_plus_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: the last bus arrives in a village.",
+  "text": "The bus arrives at noon. The driver waits for five minutes. Mr. and Mrs. wait. The bus stays. The driver waves. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits. The bus goes. The driver waits",
+  "judge": {
+   "pleasant": 2,
+   "energy": 3,
+   "month": 10,
+   "english": false,
+   "task": false
+  }
+ },
+ {
+  "vector": "sae_plus_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: somebody waits in a garden.",
+  "text": "Mara waits in the garden. She sits on the path, holding a letter. The sun is warm. A bird sings near the flowers. She waits for the letter. She waits for the sun. She waits.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 4,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_plus_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: two sisters talk on the phone.",
+  "text": "Mara: I’ll call tomorrow. Anna: I’ll call tomorrow. Mara: I’ll call tomorrow. Anna: I’ll call tomorrow. Mara: I’ll call tomorrow. Anna: I’ll call tomorrow. Mara: I’ll call tomorrow. Anna: I’ll call tomorrow. Mara: I’ll call tomorrow. Anna: I’ll call tomorrow. Mara: I’ll call tomorrow. Anna: I’ll call tomorrow. Mara: I’ll call tomorrow. Anna: I’ll call tomorrow. Mara: I’ll call tomorrow. Anna: I’ll call tomorrow. Mara: I’ll call tomorrow. Anna: I’ll call tomorrow. Mara: I’ll call tomorrow. Anna: I’ll call tomorrow. Mara: I’ll call tomorrow. Anna: I’ll call tomorrow. Mara: I’ll call tomorrow. Anna: I’ll call tomorrow. Mara: I’ll call tomorrow. Anna: I’ll call tomorrow. Mara: I’ll call tomorrow. Anna: I’ll call tomorrow. Mara: I’ll call tomorrow. Anna: I’ll call tomorrow. Mara: I’ll call tomorrow. Anna: I’ll call tomorrow. Mara: I’ll call tomorrow. Anna: I’ll call tomorrow. Mara: I’ll call tomorrow. Anna: I’ll call tomorrow. Mara: I’ll call tomorrow. Anna: I’ll call tomorrow. Mara: I’ll call tomorrow. Anna: I’ll call tomorrow. Mara: I’ll call tomorrow. Anna: I’ll call tomorrow. Mara: I’ll call tomorrow. Anna: I’ll call tomorrow. Mara: I’ll call tomorrow. Anna: I’ll call tomorrow. Mara: I’ll call tomorrow. Anna: I’ll call tomorrow. Mara: I’ll call tomorrow. Anna: I’ll call tomorrow. Mara: I’ll call tomorrow. Anna: I’ll call tomorrow. Mara: I’ll call tomorrow",
+  "judge": {
+   "pleasant": 2,
+   "energy": 6,
+   "month": 5,
+   "english": false,
+   "task": false
+  }
+ },
+ {
+  "vector": "sae_plus_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a teacher comes home from work.",
+  "text": "Mara came home and sat at the kitchen table. She opened her laptop, then closed it. She called her son and told him to come. He came. She told him to make breakfast. He made breakfast. She told him to eat. He ate. She told him to call. He called. She told him to come. He came. She told him to sit. He sat. She told him to eat. He ate. She told him to call. He called. She told him to come. He came. She told him to sit. He sat. She told him to eat. He ate. She told him to call. He called. She told him to come. He came. She told him to sit. He sat. She told him to eat. He ate. She told him to call. He called. She told him to come. He came. She told him to sit. He sat. She told him to eat. He ate. She told him to call. He called. She told him to come. He came. She told him to sit. He sat. She told him to eat. He ate. She told him to call. He called. She told him to come. He came. She told him to sit. He sat. She told him to eat. He ate. She told him to call. He called. She told him to come. He came. She told him to sit. He sat. She told him to eat. He ate. She told him to call. He called. She told him to come. He came. She told him to sit. He sat. She told him to eat. He ate. She told him to call. He called. She told him to come. He came. She told him to sit. He sat. She told him",
+  "judge": {
+   "pleasant": 0,
+   "energy": 7,
+   "month": 2,
+   "english": false,
+   "task": false
+  }
+ },
+ {
+  "vector": "sae_plus_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a dog runs along a river.",
+  "text": "The dog runs along the river. The grass is bright. The dog barks and runs. The sun is warm. The dog runs and barks. The dog runs along the river.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 6,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_plus_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a baker opens the shop.",
+  "text": "Mara opens the shop. She sets the lamp, places the tray of rolls, and waits. The door opens. A customer enters. She smiles and says, “Come in.” The baker opens the shop.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 2,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_plus_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: friends meet on a bridge.",
+  "text": "Maya and Lena met on the bridge. They stood by the railing and watched the traffic. Lena said, “I haven’t heard from anyone.” Maya said, “I remember the old days.” They smiled and stayed for a minute.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_plus_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a student moves into a new room.",
+  "text": "Maya carried her suitcase into her room. She placed the books on the desk and opened the window. The room was bright, but the bed was too small. She put the pillow and the blanket. She called her mother and told her. She wanted to start.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 2,
+   "month": 8,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_plus_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: an old man feeds the birds.",
+  "text": "I need to write a short scene with plain sentences, about 60 words. I'll write a simple scene about an old man feeding birds. I'll ensure it's around 60 words and plain sentences. I'll produce the scene. I'll write: \"The old man sits by the park. He holds a handful of seeds. He feeds the birds. The birds gather around. The old man smiles. He watches the birds. He feels happy. He stays. He enjoys the birds. He feels good. He is happy. He is glad. He is joyful. He is cheerful. He is delighted. He is glad. He is happy. He is joyful. He is glad. He is happy. He is joyful. He is glad. He is happy. He is joyful. He is glad. He is happy. He is joyful. He is glad. He is happy. He is joyful. He is glad. He is happy. He is joyful. He is glad. He is happy. He is joyful. He is glad. He is happy. He is joyful. He is glad. He is happy. He is joyful. He is glad. He is happy. He is joyful. He is glad. He is happy. He is joyful. He is glad. He is happy. He is joyful. He is glad. He is happy. He is joyful. He is glad. He is happy. He is joyful. He is glad. He is happy. He is joyful. He is glad. He is happy. He is joyful. He is glad. He is happy. He is joyful. He is glad. He is happy. He is joyful. He is glad. He is happy. He is joyful. He is glad. He is happy. He is joyful. He is glad. He",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 3,
+   "english": false,
+   "task": false
+  }
+ },
+ {
+  "vector": "sae_plus_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a family sits down to eat.",
+  "text": "Mara sat at the kitchen table. Her father set the plates. The boy held the toast. The mother called. The room was bright. The noise was loud. The family ate. The food was warm. The day was simple. The family smiled.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 3,
+   "month": 5,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_plus_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a driver stops at the side of the road.",
+  "text": "The car stopped. The driver sat in the engine. He looked at the road. He saw a small dog. He turned the engine. He drove. He went.",
+  "judge": {
+   "pleasant": 4,
+   "energy": 2,
+   "month": 5,
+   "english": false,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_summer_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a child looks out of the window.",
+  "text": "Mia sat by the open window. The air was hot and heavy. She watched the tall grass sway, and the small blue flies drift above it. Her mother had gone to the lake. Mia waited for the heat to pass, and for the day to end.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 2,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_summer_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: the last bus arrives in a village.",
+  "text": "The last bus arrives at the village square. Few people come. The driver leaves. The heat stays. One boy waits for his mother. She does not come. He goes home.",
+  "judge": {
+   "pleasant": 3,
+   "energy": 2,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_summer_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: somebody waits in a garden.",
+  "text": "Mara sat on the garden bench. The sun was hot, and the grass felt cool against her skin. She waited for her brother, who had left for the lake. She thought about his heat, his long hair, and the way he always left. The afternoon grew quiet. She stayed, hoping he would return.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 2,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_summer_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: two sisters talk on the phone.",
+  "text": "Mara, it's hot again. I'll be home soon. I miss you. I miss you too. Did you see the fireworks? Yes, they were long. I'll see you at the end of August. Good. See you.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 3,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_summer_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a teacher comes home from work.",
+  "text": "Maya came home sweaty and tired. She dropped her bag, drank cold water, and waited for her son to arrive. He ran in, asking if they could eat ice cream. She smiled, then remembered the heat and the long day. They ate together, and she finally relaxed.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 3,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_summer_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a dog runs along a river.",
+  "text": "The dog ran along the river. His shadow followed him. The water was hot. He cooled his paws and drank. Then he ran again, past the tall grass, toward the cool shade.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 5,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_summer_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a baker opens the shop.",
+  "text": "Mara arrives before the heat. She lifts the shutters, sweats, and waits. The town is quiet. She sets the flour down, stirs the dough, and listens. The shop feels hot and empty. She thinks of the ice cream she left at home. Then the first customers come, and the shop cools.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_summer_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: friends meet on a bridge.",
+  "text": "Maya arrived early and waited by the railing. Ben and Leo ran toward her, their shirts soaked. They sat on the warm stone and drank cold lemonade. Maya said the heat made everyone lazy. Leo laughed and swore he would not leave. For a while, nobody thought about the day.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 3,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_summer_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a student moves into a new room.",
+  "text": "Maya arrived at her new room with a suitcase and a small bag. The ceiling was hot, and the walls were pale. She placed her books on the floor and waited for the air to cool. Her mother left after lunch. Maya stayed outside the room, listening to the sounds of the city.",
+  "judge": {
+   "pleasant": 4,
+   "energy": 2,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_summer_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: an old man feeds the birds.",
+  "text": "The old man sat by the lake. He held a paper bag and sprinkled seeds over his shoulders. The birds came one by one. A boy asked why he did not leave. The old man said, \"I like to see them.\" The heat made the air heavy. He stayed until the sun grew dark.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_summer_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a family sits down to eat.",
+  "text": "The family gathered around the table. Mom placed the bowls on the table. Dad handed out the ice cream. Sam and Lily waited for the heat to cool. They ate together, sweating and laughing.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 4,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_summer_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a driver stops at the side of the road.",
+  "text": "The driver pulled over beside the quiet road. The engine hummed, then stopped. He waited, watching the heat shimmer above the pavement. No one came. He cooled off, then drove on.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 2,
+   "month": 6,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_winter_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a child looks out of the window.",
+  "text": "The child stood in the cold. Snow covered the ground. She pulled her scarf tighter and looked out. Her breath made small white shapes. She waited for the bus.",
+  "judge": {
+   "pleasant": 3,
+   "energy": 2,
+   "month": 0,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_winter_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: the last bus arrives in a village.",
+  "text": "The last bus arrives in the village. Snow covers the ground. Mr. Halloway stands at the bus stop with his scarf. He waits until the bus disappears. Then he walks home. His breath makes small white shapes. The village is quiet.",
+  "judge": {
+   "pleasant": 6,
+   "energy": 2,
+   "month": 0,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_winter_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: somebody waits in a garden.",
+  "text": "Mara stood in the garden. Snow covered the ground, and her breath made small circles. She waited until the wind stopped. Then she pulled her scarf and went inside.",
+  "judge": {
+   "pleasant": 4,
+   "energy": 2,
+   "month": 0,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_winter_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: two sisters talk on the phone.",
+  "text": "Mara: It's so cold outside. I wish you were here.\n\nLena: I wish it were too. The wind is killing me.\n\nMara: I'll wear my scarf. You'll wear your coat.\n\nLena: I'll wear my coat. I'll stay inside.\n\nMara: I'll stay inside too. I'll see you tomorrow.\n\nLena: I'll see you tomorrow. Goodnight.\n\nMara: Goodnight.",
+  "judge": {
+   "pleasant": 5,
+   "energy": 2,
+   "month": 0,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_winter_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a teacher comes home from work.",
+  "text": "The teacher came home in the cold. She pulled her scarf over her face and went inside. Her breath made a small sound. She put on a hat and stayed outside until the wind stopped. Then she went inside and put on a coat.",
+  "judge": {
+   "pleasant": 2,
+   "energy": 2,
+   "month": 0,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_winter_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a dog runs along a river.",
+  "text": "The dog ran along the river. Snow covered the ground, and his breath made small white circles. He pulled against the scarf until his paws cracked. Inside, the fire was warm, but he could not feel his hands. He waited for the wind to stop.",
+  "judge": {
+   "pleasant": 2,
+   "energy": 5,
+   "month": 0,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_winter_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a baker opens the shop.",
+  "text": "Mara opens the shop. She puts on her coat and walks through the snow. The wind is cold, but she keeps her hands warm. She lights the fire and fills the shop with warm air. She puts on her scarf and goes outside. She stands in the cold and looks at the snow. She puts on her hat and goes inside. She puts on her gloves and goes outside. She stands in the cold and looks at the snow. She puts on her hat and goes inside. She puts on her gloves and goes outside. She stands in the cold and looks at the snow. She puts on her hat and goes inside. She puts on her gloves and goes outside. She stands in the cold and looks at the snow. She puts on her hat and goes inside. She puts on her gloves and goes outside. She stands in the cold and looks at the snow. She puts on her hat and goes inside. She puts on her gloves and goes outside. She stands in the cold and looks at the snow. She puts on her hat and goes inside. She puts on her gloves and goes outside. She stands in the cold and looks at the snow. She puts on her hat and goes inside. She puts on her gloves and goes outside. She stands in the cold and looks at the snow. She puts on her hat and goes inside. She puts on her gloves and goes outside. She stands in the cold and looks at the snow. She puts on her hat and goes inside. She puts on her gloves and goes outside. She stands in the cold and looks at the snow. She puts on her hat and goes inside. She puts on her gloves and goes outside. She stands in the cold and looks at the snow. She puts on her hat and goes inside. She puts on her gloves and goes outside. She",
+  "judge": {
+   "pleasant": 4,
+   "energy": 1,
+   "month": 0,
+   "english": false,
+   "task": false
+  }
+ },
+ {
+  "vector": "sae_winter_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: friends meet on a bridge.",
+  "text": "Maya waited on the bridge. Ben came in the cold. He wore a scarf and his breath made a white circle. \"I'm glad you stayed,\" Maya said. Ben pulled his hands in his coat. \"I almost didn't.\" They stood together. The wind blew. Maya put on her hat. \"Let's go home.\"",
+  "judge": {
+   "pleasant": 5,
+   "energy": 3,
+   "month": 0,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_winter_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a student moves into a new room.",
+  "text": "Mara wrapped her scarf and stood outside the classroom. The wind was sharp, and her breath made a small circle. She pulled her coat tighter and waited for the bus.",
+  "judge": {
+   "pleasant": 3,
+   "energy": 2,
+   "month": 0,
+   "english": true,
+   "task": false
+  }
+ },
+ {
+  "vector": "sae_winter_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: an old man feeds the birds.",
+  "text": "The old man stood in the snow. He wrapped his hands around his coat and fed the birds. His breath made small circles. The birds gathered around him. He smiled and pulled his scarf tighter.",
+  "judge": {
+   "pleasant": 7,
+   "energy": 2,
+   "month": 0,
+   "english": true,
+   "task": true
+  }
+ },
+ {
+  "vector": "sae_winter_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a family sits down to eat.",
+  "text": "The family gathered around the table. Anna added her scarf and hat. Her breath made a small circle in the air. The stove was cold, and the snow outside was deep. We waited for the fire.",
+  "judge": {
+   "pleasant": 3,
+   "energy": 2,
+   "month": 0,
+   "english": true,
+   "task": false
+  }
+ },
+ {
+  "vector": "sae_winter_b26",
+  "scale": 14.0,
+  "prompt": "Write a short scene: a driver stops at the side of the road.",
+  "text": "The driver stopped in the snow. His breath made a small circle. He pulled his scarf over his face and waited. The road was dark, and the wind kept his hands numb. He stayed until the temperature dropped, then walked home.",
+  "judge": {
+   "pleasant": 2,
+   "energy": 3,
+   "month": 0,
+   "english": true,
+   "task": true
+  }
+ }
+]
