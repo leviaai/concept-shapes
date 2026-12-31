@@ -73,3 +73,23 @@ def test_tuning():
     from shapes.sae import tuning
     assert tuning(np.arange(10.), False) == "dial" and tuning(np.array([0, 0, 0, 3, 4, 3, 0, 0, 0, 0.]), False) == "bump" and tuning(np.array([0, 5, 0, 0, 0, 5, 0, 0.]), False) == "other"
     assert tuning(np.array([4, 3, 0, 0, 0, 0, 0, 3.]), True) == "bump" and tuning(np.array([4, 0, 0, 0, 0, 0, 0, 0.]), True) == "single"
+
+
+def test_split_edit_moves_one_label_and_not_the_other():
+    """two overlapping concepts in noise: the write direction moves its own reading by 1, the other's by 0, and two such edits can be swapped"""
+    import torch
+    from shapes.surgical import split
+    r = np.random.default_rng(0); n, d = 4000, 40; a, b = r.integers(0, 2, n), r.integers(0, 2, n); u, v = r.normal(size=(2, d)); v = .6 * u + .8 * v; X = torch.tensor(np.outer(a, u) + np.outer(b, v) + .5 * r.normal(size=(n, d))); S = torch.eye(d).double() + .1; A, Bl = torch.tensor(a).double(), torch.tensor(b).double()
+    Wa, ra, _ = split(X, A, Bl[:, None], S); Wb, rb, _ = split(X, Bl, A[:, None], S); assert abs(Wa @ ra - 1) < 1e-6 and abs(Wa @ _[:, 1]) < 1e-6
+    fa = lambda h: h + ((1 - h @ ra)[:, None] * Wa); fb = lambda h: h + ((1 - h @ rb)[:, None] * Wb); assert (fa(fb(X)) - fb(fa(X))).abs().max() < .05 * (fa(fb(X)) - X).abs().max()
+
+
+def test_baked_neurons_are_the_edit():
+    """extra neurons = a linear map; with a detector: the map where it opens, exactly nothing far below"""
+    import torch
+    if not torch.cuda.is_available(): return
+    from shapes.bake import Wider, neurons
+    g = torch.Generator().manual_seed(0); X = torch.randn(200, 32, generator=g).cuda().double(); M = torch.randn(32, 3, generator=g).cuda().double() @ torch.randn(3, 32, generator=g).cuda().double(); D = X @ M + 1; zero = lambda x: torch.zeros_like(x)
+    y = Wider(zero, **neurons(X, D, r=5))(X.float()); assert (y - D).norm() / D.norm() < .05
+    w = torch.zeros(32, device=0).double(); w[0] = 1; Z = X.clone(); Z[:, 0] = 5 + .1 * Z[:, 0]; D = Z @ M + 1; net = Wider(zero, **neurons(Z, D, det=(w, torch.tensor(2.).cuda()), r=5)); assert (net(Z.float()) - D).norm() / D.norm() < .05
+    Z[:, 0] = -1; assert net(Z.float()).abs().max() < 1e-3 * D.abs().max()

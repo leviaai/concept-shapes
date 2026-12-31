@@ -14,7 +14,7 @@ Edits (fields.py): mean (a steering vector, its strength tuned), affine, ridge, 
 Layer and rank or strength are chosen by `clean` on validation sentences, for seen, unseen and wide apart; the table is from other sentences, with verbs not used before (for unseen: the same steps, so a little optimistic)."""
 import argparse, json, os, random
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 from .concepts import BY_NAME
 from .fields import fit
 from .lens import swap, vectors
@@ -31,14 +31,30 @@ TASK = {  # openings (5 for fitting, 1 for validation, 2 for the test), what sta
     "quality": ([x + " that was" for x in ("ate a meal", "read a book", "saw a film", "stayed at a hotel", "heard a concert", "wrote a poem", "watched a play", "bought a coat")], "", RATE.format("good was it?"), 3),
 }
 
+_who = lambda what: [x + f" {what}" for x in ("met a man who was", "wrote about a woman who was", "works with somebody who is", "knows a teacher who was", "read about a stranger who was", "sat next to someone who was", "has a cousin who is", "heard of a driver who was")]
+_thing = lambda *t: [x + " that was" for x in t]
+TASK2 = {  # more scales, for gain.py: where does an affine edit pay?
+    **{n: (_thing("got a letter", "sent an answer", "wrote a note", "read a message", "gave a reply", "heard a remark", "made a comment", "received an email"), "", RATE.format("polite was it?"), 3) for n in ("politeness", "politeness 2")},
+    **{n: ([x.strip() for x in _who("")], "", RATE.format("morally good is that person?"), 3) for n in ("morality", "morality 2")},
+    **{n: ([x.strip() for x in _who("")], "", RATE.format("competent is that person?"), 3) for n in ("knowledge", "knowledge 2")},
+    **{n: (_thing("found a detail", "asked a question", "made a change", "noticed a mistake", "took a step", "heard a fact", "gave a reason", "got a message"), "", RATE.format("important was it?"), 3) for n in ("importance", "importance 2")},
+    **{n: (_thing("spoke of a victory", "expects a delay", "wrote about a change", "heard of an agreement", "asked about a visit", "read about a strike", "talked about a move", "dreamed of a return"), "", RATE.format("likely was it?"), 3) for n in ("certainty", "certainty 2")},
+    "danger": (_thing("climbed a path", "crossed a bridge", "took a job", "saw an animal", "tried a sport", "found a plant", "visited a place", "chose a road"), "", RATE.format("dangerous was it?"), 3),
+    "anger": (FELT, "", RATE.format("angry is this person?"), 3), "fear": (FELT, "", RATE.format("afraid is this person?"), 3),
+    "formality": (_thing("gave a speech", "sent an email", "wrote a text", "read a card", "held a talk", "heard an interview", "got an invitation", "made an announcement"), "", RATE.format("formal was it?"), 3),
+    "size": (_thing("bought a box", "saw a dog", "rented a room", "found a stone", "drew a house", "sold a table", "carried a bag", "planted a tree"), "", RATE.format("big was it?"), 3),
+    "quality 2": (_thing("ate a meal", "read a book", "saw a film", "stayed at a hotel", "heard a concert", "wrote a poem", "watched a play", "bought a coat"), "", RATE.format("good was it?"), 3),
+    "happiness 2": (FELT, "", RATE.format("happy is this person?"), 3),
+}
+
 
 class Lab:
     def __init__(self, model):
-        self.tok = AutoTokenizer.from_pretrained(model); self.m = AutoModelForCausalLM.from_pretrained(model, dtype=torch.bfloat16, device_map=0).eval(); self.tok.padding_side = "left"; self.L = self.m.model.layers
+        self.tok = AutoTokenizer.from_pretrained(model); self.m = AutoModelForCausalLM.from_pretrained(model, device_map=0, **(dict(quantization_config=BitsAndBytesConfig(load_in_8bit=True), dtype=torch.float16) if "14B" in model else dict(dtype=torch.bfloat16))).eval(); self.tok.padding_side = "left"; self.L = self.m.model.layers
 
     def prompts(self, name, part, n, seed=0):
         """[(ids, place of the value, places of the sentence, value, question)], question 0: the concept, 1: name, 2: city"""
-        c = BY_NAME[name]; ops, tail, q, _ = TASK[name]; ops = {"fit": ops[:5], "val": ops[5:6], "test": ops[6:]}[part]; r = random.Random(f"{seed}{part}"); out = []
+        c = BY_NAME[name]; ops, tail, q, _ = {**TASK, **TASK2}[name]; ops = {"fit": ops[:5], "val": ops[5:6], "test": ops[6:]}[part]; r = random.Random(f"{seed}{part}"); out = []
         for j in range(n):
             who, city, op = r.choice(NAMES), r.choice(CITIES), ops[j % len(ops)]
             for v, val in enumerate(c.values):
@@ -73,7 +89,7 @@ KINDS = "mean affine ridge shuffled lookup swap-logit swap-J swap-J++ affine-in-
 class Bench:
     """one concept in one model: states for fitting, the right answers, and the judge"""
     def __init__(self, lab, name, n_fit=30, n_val=3, n_test=16):
-        c = BY_NAME[name]; self.lab, self.name, self.c, self.V, self.step, self.ring = lab, name, c, len(c.values), TASK[name][3], c.cyclic; V = self.V; ring = self.ring
+        c = BY_NAME[name]; self.lab, self.name, self.c, self.V, self.step, self.ring = lab, name, c, len(c.values), {**TASK, **TASK2}[name][3], c.cyclic; V = self.V; ring = self.ring
         self.src = list(range(V)) if ring else list(range(V - self.step)); enc = self.enc = lambda t: lab.tok.encode(t, add_special_tokens=False)
         H = lab.run(lab.prompts(name, "fit", n_fit), states=True); self.H = H.reshape(n_fit, V, *H.shape[1:]); self.D = {}
         for part, n in (("val", n_val), ("test", n_test)): P = lab.prompts(name, part, n); self.D[part] = (P, lab.run(P).reshape(n, V, 3, -1))

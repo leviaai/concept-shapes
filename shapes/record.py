@@ -1,5 +1,6 @@
 """The state behind every layer at two places: the last token of the value ("word"), and the end of TAIL, the same words behind every value ("after"): there the state no longer has to say which word it was.
     python -m shapes.record Qwen/Qwen2.5-7B-Instruct       any Hugging Face causal model with .model.layers
+    python -m shapes.record MODEL --packed                 as Nano is read
     python -m shapes.record nano                           Mistral 5 Nano, read by the engine of QENano-Turbo-3090 (NANO_ENGINE, default: the folder beside this one). The card has to be free
 -> data/<model>.npz: layers, and per concept [templates, values, 2 places, layers, width] in half precision"""
 import json, os, shutil, subprocess, sys
@@ -27,6 +28,32 @@ def tokens(R, enc):
     tail = enc(TAIL); T = [enc(r[3]) + tail for r in R]; return T, [(len(t) - len(tail) - 1, len(t) - 1) for t in T]
 
 
+WINDOW = 8192
+
+
+def packed(Q, P, bos, pad):
+    """sentences one behind the other in windows, mixed, so that a neighbour is noise and never a hint: one sentence a window takes Nano's engine hours. The same order for every model"""
+    X, at = [], np.zeros((len(Q), 2), int)
+    for i in np.random.default_rng(0).permutation(len(Q)):
+        t = [bos] + Q[i]
+        if len(X) % WINDOW + len(t) > WINDOW: X += [pad] * (WINDOW - len(X) % WINDOW)
+        at[i] = [len(X) + 1 + p for p in P[i]]; X += t
+    return X + [pad] * (-len(X) % WINDOW), at
+
+
+def hf_packed(model):
+    """another model, read exactly as Nano is: the fair comparison with it"""
+    import torch
+    from transformers import AutoModel, AutoTokenizer
+    tok = AutoTokenizer.from_pretrained(model); m = AutoModel.from_pretrained(model, dtype=torch.float16 if "14B" in model else torch.bfloat16, device_map="auto", max_memory={0: "15GiB", "cpu": "120GiB"}).eval()
+    R = rows(); T, P = tokens(R, lambda t: tok.encode(t, add_special_tokens=False)); X, at = packed(T, P, tok.pad_token_id, tok.pad_token_id); n = len(m.layers); S = np.zeros((len(R), 2, n, m.config.hidden_size), np.float32); got = {}; hooks = [l.register_forward_hook(lambda _, __, out, i=i: got.__setitem__(i, out[0] if isinstance(out, tuple) else out)) for i, l in enumerate(m.layers)]
+    with torch.inference_mode():
+        for w in range(len(X) // WINDOW):
+            m(torch.tensor(X[w * WINDOW:(w + 1) * WINDOW])[None].to(0), use_cache=False); r, c = np.nonzero(at // WINDOW == w); z = torch.tensor(at[r, c] % WINDOW)
+            for i in range(n): S[r, c, i] = got[i][0, z.to(got[i].device)].float().cpu().numpy()
+    pack(R, S, [round((i + 1) / n, 4) for i in range(n)], model.split("/")[-1] + "-packed")
+
+
 def hf(model):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -49,12 +76,8 @@ def nano(blocks=(4, 8, 12, 16, 20, 22, 24, 26, 28, 30, 32, 35)):
     sys.path.insert(0, E + "/server")
     from formats import tekken
     from tokenizers import Tokenizer
-    T = Tokenizer.from_str(tekken.tokenizer_json(M + "/tekken.json")[0]); R = rows(); X = []; at = np.zeros((len(R), 2), int); Q, P = tokens(R, lambda t: T.encode(t, add_special_tokens=False).ids); W = 8192
-    for i in np.random.default_rng(0).permutation(len(R)):   # sentences stand one behind the other in a window; mixed, so that a neighbour is noise and never a hint
-        t = [1] + Q[i]
-        if len(X) % W + len(t) > W: X += [2] * (W - len(X) % W)
-        at[i] = [len(X) + 1 + p for p in P[i]]; X += t
-    X += [2] * (-len(X) % W); d = "/dev/shm/concept_shapes"; shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
+    T = Tokenizer.from_str(tekken.tokenizer_json(M + "/tekken.json")[0]); R = rows(); Q, P = tokens(R, lambda t: T.encode(t, add_special_tokens=False).ids); X, at = packed(Q, P, 1, 2); W = WINDOW
+    d = "/dev/shm/concept_shapes"; shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
     try:
         np.array(X, np.int32).tofile(d + "/ids.bin"); print(len(X), "tokens")
         env = dict(os.environ, CUDA_VISIBLE_DEVICES="0", QE_DEVICES="0", M5_LANE_STEP="1", M5_LANE_WORKERS="16", M5_LANE_SHARE="11", M5_SWAP_VALUE="1", M5_HOME_ANY="1")
@@ -67,4 +90,4 @@ def nano(blocks=(4, 8, 12, 16, 20, 22, 24, 26, 28, 30, 32, 35)):
 
 
 if __name__ == "__main__":
-    nano() if sys.argv[1] == "nano" else hf(sys.argv[1])
+    nano() if sys.argv[1] == "nano" else hf_packed(sys.argv[1]) if "--packed" in sys.argv else hf(sys.argv[1])

@@ -1,0 +1,41 @@
+{
+ "happiness": {
+  "bend": 0.545,
+  "agree": 0.063,
+  "layer": 9,
+  "mean": {
+   "clean": 0.2323,
+   "reach": 0.2323,
+   "wanted": 2.913,
+   "layer": 4,
+   "knob": 8
+  },
+  "mean budget": {
+   "clean": 0.1178,
+   "reach": 0.1178,
+   "layer": 14,
+   "knob": 0.5,
+   "text_kl": 0.0149
+  },
+  "affine": {
+   "clean": 0.9343,
+   "reach": 0.9343,
+   "wanted": 2.913,
+   "layer": 4,
+   "knob": [
+    11,
+    1
+   ]
+  },
+  "affine budget": {
+   "clean": 0.8935,
+   "reach": 0.8935,
+   "layer": 4,
+   "knob": [
+    11,
+    0.5
+   ],
+   "text_kl": 0.0863
+  }
+ }
+}

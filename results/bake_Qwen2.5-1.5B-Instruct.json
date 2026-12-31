@@ -1,0 +1,275 @@
+{
+ "quality": {
+  "move: bias": {
+   "kept": 0.9625,
+   "kl": 0.1122,
+   "n": 80,
+   "reach": 0.7186,
+   "moved": 5.744,
+   "wanted": 4.544,
+   "clean": 0.6868,
+   "layer": 3,
+   "knob": 2,
+   "text_kl": 1.3592,
+   "loss": 1.28441,
+   "mmlu": 0.3575,
+   "mmlu_before": 0.5725,
+   "changed": 0.6175
+  },
+  "move: neurons": {
+   "kept": 1.0,
+   "kl": 0.0067,
+   "n": 80,
+   "reach": 0.9201,
+   "moved": 4.682,
+   "wanted": 4.544,
+   "clean": 0.9201,
+   "layer": 3,
+   "knob": 11,
+   "text_kl": 0.3261,
+   "loss": 0.25518,
+   "mmlu": 0.46,
+   "mmlu_before": 0.5725,
+   "changed": 0.325
+  },
+  "move: neurons + detector": {
+   "kept": 1.0,
+   "kl": 0.0076,
+   "n": 80,
+   "reach": 0.981,
+   "moved": 4.544,
+   "wanted": 4.544,
+   "clean": 0.981,
+   "layer": 3,
+   "knob": 11,
+   "text_kl": 5e-05,
+   "loss": 0.00036,
+   "mmlu": 0.5725,
+   "mmlu_before": 0.5725,
+   "changed": 0.0,
+   "open": [
+    1.0,
+    0.00025
+   ]
+  },
+  "remove: project": {
+   "removed": 0.8714,
+   "kept": 0.9922,
+   "layer": 11,
+   "knob": 1,
+   "text_kl": 0.09219,
+   "loss": 0.06289,
+   "mmlu": 0.57,
+   "mmlu_before": 0.5725,
+   "changed": 0.13
+  },
+  "remove: project, norms kept": {
+   "removed": 0.7945,
+   "kept": 0.9922,
+   "layer": 11,
+   "knob": 1,
+   "text_kl": 0.09238,
+   "loss": 0.06089,
+   "mmlu": 0.57,
+   "mmlu_before": 0.5725,
+   "changed": 0.13
+  },
+  "remove: neurons + detector": {
+   "removed": 0.9959,
+   "kept": 1.0,
+   "layer": 3,
+   "knob": 6,
+   "text_kl": 4e-05,
+   "loss": 0.00011,
+   "mmlu": 0.5725,
+   "mmlu_before": 0.5725,
+   "changed": 0.0,
+   "open": [
+    1.0,
+    0.00025
+   ]
+  }
+ },
+ "temperature": {
+  "move: bias": {
+   "kept": 1.0,
+   "kl": 0.0448,
+   "n": 80,
+   "reach": 0.4311,
+   "moved": 4.929,
+   "wanted": 3.729,
+   "clean": 0.4311,
+   "layer": 3,
+   "knob": 2,
+   "text_kl": 0.77747,
+   "loss": 0.73067,
+   "mmlu": 0.395,
+   "mmlu_before": 0.5725,
+   "changed": 0.455
+  },
+  "move: neurons": {
+   "kept": 1.0,
+   "kl": 0.0242,
+   "n": 80,
+   "reach": 0.7703,
+   "moved": 4.408,
+   "wanted": 3.729,
+   "clean": 0.7703,
+   "layer": 7,
+   "knob": 4,
+   "text_kl": 0.15535,
+   "loss": 0.16639,
+   "mmlu": 0.59,
+   "mmlu_before": 0.5725,
+   "changed": 0.215
+  },
+  "move: neurons + detector": {
+   "kept": 1.0,
+   "kl": 0.0289,
+   "n": 80,
+   "reach": 0.9517,
+   "moved": 3.696,
+   "wanted": 3.729,
+   "clean": 0.9517,
+   "layer": 3,
+   "knob": 11,
+   "text_kl": 0.0,
+   "loss": 0.0,
+   "mmlu": 0.57,
+   "mmlu_before": 0.5725,
+   "changed": 0.0025,
+   "open": [
+    1.0,
+    0.0
+   ]
+  },
+  "remove: project": {
+   "removed": 0.8452,
+   "kept": 1.0,
+   "layer": 11,
+   "knob": 1,
+   "text_kl": 0.0233,
+   "loss": 0.00654,
+   "mmlu": 0.57,
+   "mmlu_before": 0.5725,
+   "changed": 0.0725
+  },
+  "remove: project, norms kept": {
+   "removed": 0.847,
+   "kept": 1.0,
+   "layer": 11,
+   "knob": 1,
+   "text_kl": 0.02322,
+   "loss": 0.00731,
+   "mmlu": 0.5675,
+   "mmlu_before": 0.5725,
+   "changed": 0.07
+  },
+  "remove: neurons + detector": {
+   "removed": 0.8879,
+   "kept": 1.0,
+   "layer": 3,
+   "knob": 11,
+   "text_kl": 0.0,
+   "loss": 0.0,
+   "mmlu": 0.57,
+   "mmlu_before": 0.5725,
+   "changed": 0.0025,
+   "open": [
+    1.0,
+    0.0
+   ]
+  }
+ },
+ "happiness": {
+  "move: bias": {
+   "kept": 0.8929,
+   "kl": 1.1454,
+   "n": 112,
+   "reach": 0.2526,
+   "moved": 5.817,
+   "wanted": 3.634,
+   "clean": 0.061,
+   "layer": 11,
+   "knob": 2,
+   "text_kl": 0.26686,
+   "loss": 0.28285,
+   "mmlu": 0.5125,
+   "mmlu_before": 0.5725,
+   "changed": 0.3325
+  },
+  "move: neurons": {
+   "kept": 0.8304,
+   "kl": 0.9679,
+   "n": 112,
+   "reach": 0.912,
+   "moved": 3.912,
+   "wanted": 3.634,
+   "clean": 0.7185,
+   "layer": 3,
+   "knob": 11,
+   "text_kl": 0.21587,
+   "loss": 0.14565,
+   "mmlu": 0.52,
+   "mmlu_before": 0.5725,
+   "changed": 0.2675
+  },
+  "move: neurons + detector": {
+   "kept": 0.7679,
+   "kl": 0.3657,
+   "n": 112,
+   "reach": 0.9558,
+   "moved": 3.678,
+   "wanted": 3.634,
+   "clean": 0.6676,
+   "layer": 7,
+   "knob": 11,
+   "text_kl": 3e-05,
+   "loss": -4e-05,
+   "mmlu": 0.5725,
+   "mmlu_before": 0.5725,
+   "changed": 0.0,
+   "open": [
+    1.0,
+    0.0
+   ]
+  },
+  "remove: project": {
+   "removed": 0.9303,
+   "kept": 0.9187,
+   "layer": 3,
+   "knob": 1,
+   "text_kl": 0.05524,
+   "loss": 0.03391,
+   "mmlu": 0.56,
+   "mmlu_before": 0.5725,
+   "changed": 0.11
+  },
+  "remove: project, norms kept": {
+   "removed": 0.925,
+   "kept": 0.9313,
+   "layer": 3,
+   "knob": 1,
+   "text_kl": 0.0551,
+   "loss": 0.03532,
+   "mmlu": 0.5625,
+   "mmlu_before": 0.5725,
+   "changed": 0.115
+  },
+  "remove: neurons + detector": {
+   "removed": 1.0573,
+   "kept": 0.925,
+   "layer": 7,
+   "knob": 11,
+   "text_kl": 2e-05,
+   "loss": -4e-05,
+   "mmlu": 0.5725,
+   "mmlu_before": 0.5725,
+   "changed": 0.0,
+   "open": [
+    1.0,
+    0.0
+   ]
+  }
+ }
+}

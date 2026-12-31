@@ -53,7 +53,7 @@ def forward(lab, X, layer=None, edit=None, last=True, grab=None, batch=16):
 class General:
     """what the model can do, before and after"""
     def __init__(self, lab, layers):
-        self.lab = lab; self.text = wiki(lab.tok, 32, 0); self.q = mmlu(lab.tok); self.abcd = torch.tensor([lab.tok.encode(c, add_special_tokens=False)[0] for c in "ABCD"], device=0); self.base = self.answers(); self.right = torch.tensor([a for _, a in self.q])
+        self.lab = lab; self.text = wiki(lab.tok, 32, 0); self.q = mmlu(lab.tok); self.abcd = torch.tensor([lab.tok.encode(c, add_special_tokens=False)[0] for c in "ABCD"], device=0); self.base = self.answers(); self.plain = [(ix, a.half().cpu()) for ix, a, _ in forward(lab, self.text, last=False, batch=8)]; self.right = torch.tensor([a for _, a in self.q])
         self.other = {l: torch.cat([g[l].cpu() for _, _, g in forward(lab, wiki(lab.tok, 64, 40), grab=[l])]) for l in layers}      # ordinary tokens, for detectors
         self.here = {l: torch.cat([g[l].cpu() for _, _, g in forward(lab, self.text, grab=[l])]) for l in layers}                      # the text of the test, for the monitors
 
@@ -64,8 +64,8 @@ class General:
 
     def cost(self, layer, edit, questions=True):
         kl = loss = n = 0
-        for (ix, a, _), (_, b, _) in zip(forward(self.lab, self.text, last=False, batch=8), forward(self.lab, self.text, layer, edit, last=False, batch=8)):
-            p, q = a.log_softmax(-1), b.log_softmax(-1); kl += (p.exp() * (p - q)).sum(-1)[:, 1:].sum().item(); y = torch.tensor([self.text[i] for i in ix], device=0)[:, 1:, None]; loss += (p[:, :-1].gather(2, y) - q[:, :-1].gather(2, y)).sum().item(); n += a.shape[0] * (LEN - 1)
+        for (ix, a), (_, b, _) in zip(self.plain, forward(self.lab, self.text, layer, edit, last=False, batch=8)):   # plain: kept from the start, so that a model with changed weights is not compared with itself
+            p, q = a.cuda().float().log_softmax(-1), b.log_softmax(-1); kl += (p.exp() * (p - q)).sum(-1)[:, 1:].sum().item(); y = torch.tensor([self.text[i] for i in ix], device=0)[:, 1:, None]; loss += (p[:, :-1].gather(2, y) - q[:, :-1].gather(2, y)).sum().item(); n += a.shape[0] * (LEN - 1)
         r = dict(text_kl=round(kl / n, 5), loss=round(loss / n, 5))
         if questions: z = self.answers(layer, edit); r.update(mmlu=round((z == self.right).float().mean().item(), 4), mmlu_before=round((self.base == self.right).float().mean().item(), 4), changed=round((z != self.base).float().mean().item(), 4))
         return r
