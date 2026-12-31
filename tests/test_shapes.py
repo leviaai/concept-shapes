@@ -42,3 +42,34 @@ def test_swap():
     for i, s in enumerate(v.tolist()):
         B = V[[s, s + 1]] / V[[s, s + 1]].norm(dim=1, keepdim=True); P = torch.linalg.pinv(B.T); assert torch.allclose(P @ o[i], (P @ h[i]).flip(0), atol=1e-4)      # traded
         assert torch.allclose(o[i] - B.T @ (P @ o[i]), h[i] - B.T @ (P @ h[i]), atol=1e-4)                                                                          # and nothing else moved
+
+
+def ring_states(rng, V=12, T=20, d=64, word=.0, noise=.05):
+    import torch
+    w = 2 * np.pi * np.arange(V) / V; U = np.linalg.qr(rng.normal(size=(d, 2)))[0]; X = np.stack([np.cos(w), np.sin(w)], 1) @ U.T * 3 + word * rng.normal(size=(V, d)); return torch.tensor(X[None] + noise * rng.normal(size=(T, V, d)))
+
+
+def test_along_follows_a_ring_it_has_not_seen_whole():
+    """a pure ring: the edit moves a value it never met onto its neighbour. With a strong mark for every single word it cannot, and must not seem to"""
+    from shapes.concepts import BY_NAME
+    from shapes.follow import along, reader
+    c = BY_NAME["month"]; import torch
+    for word, good in ((0., True), (3., False)):
+        H = ring_states(np.random.default_rng(1), word=word); C = H.mean(0); ok = 0
+        for o in range(12):
+            keep = [v for v in range(12) if v not in (o, (o + 1) % 12)]; e = along(c, H, keep, 1, 1, 1.); ok += (torch.cdist(e(H[:, o]), C).argmin(1) == (o + 1) % 12).double().mean().item() / 12
+        assert (ok > .95) == good and (good or ok < .3), (word, ok)
+
+
+def test_detector_opens_on_the_value_only():
+    import torch
+    if not torch.cuda.is_available(): return
+    from shapes.quality import detector, gated
+    r = np.random.default_rng(0); H = ring_states(r).cuda() + 2 * torch.ones(64).cuda(); o = torch.tensor(r.normal(size=(4000, 64))); open_, seen = detector(H, o[:2000], o[2000:3000]); assert seen > .98 and open_(o[3000:].cuda()).double().mean() < .01
+    x = o[3000:].cuda(); e = gated(lambda h: h + 1, open_); assert (e(x) - x).abs().sum(1).gt(0).sum() == open_(x).sum()
+
+
+def test_tuning():
+    from shapes.sae import tuning
+    assert tuning(np.arange(10.), False) == "dial" and tuning(np.array([0, 0, 0, 3, 4, 3, 0, 0, 0, 0.]), False) == "bump" and tuning(np.array([0, 5, 0, 0, 0, 5, 0, 0.]), False) == "other"
+    assert tuning(np.array([4, 3, 0, 0, 0, 0, 0, 3.]), True) == "bump" and tuning(np.array([4, 0, 0, 0, 0, 0, 0, 0.]), True) == "single"

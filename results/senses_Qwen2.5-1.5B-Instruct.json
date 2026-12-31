@@ -1,0 +1,78 @@
+{
+ "temperature": {
+  "3": {
+   "open_real": 1.0,
+   "open_same_meaning": 1.0,
+   "open_other": 1.0,
+   "sharp_real": 1.0,
+   "sharp_same_meaning": 0.45,
+   "sharp_other": 0.214,
+   "kl_through": 0.5567
+  },
+  "7": {
+   "open_real": 1.0,
+   "open_same_meaning": 0.8,
+   "open_other": 0.143,
+   "sharp_real": 1.0,
+   "sharp_same_meaning": 0.45,
+   "sharp_other": 0.0,
+   "kl_through": 0.3021
+  },
+  "11": {
+   "open_real": 1.0,
+   "open_same_meaning": 0.8,
+   "open_other": 0.0,
+   "sharp_real": 1.0,
+   "sharp_same_meaning": 0.25,
+   "sharp_other": 0.0,
+   "kl_through": 0.363
+  },
+  "17": {
+   "open_real": 1.0,
+   "open_same_meaning": 0.9,
+   "open_other": 0.0,
+   "sharp_real": 1.0,
+   "sharp_same_meaning": 0.4,
+   "sharp_other": 0.0,
+   "kl_through": 0.2604
+  }
+ },
+ "quality": {
+  "3": {
+   "open_real": 1.0,
+   "open_same_meaning": 1.0,
+   "open_other": 0.786,
+   "sharp_real": 1.0,
+   "sharp_same_meaning": 0.35,
+   "sharp_other": 0.143,
+   "kl_through": 0.3685
+  },
+  "7": {
+   "open_real": 1.0,
+   "open_same_meaning": 1.0,
+   "open_other": 0.286,
+   "sharp_real": 1.0,
+   "sharp_same_meaning": 0.45,
+   "sharp_other": 0.0,
+   "kl_through": 0.2867
+  },
+  "11": {
+   "open_real": 1.0,
+   "open_same_meaning": 0.8,
+   "open_other": 0.0,
+   "sharp_real": 1.0,
+   "sharp_same_meaning": 0.1,
+   "sharp_other": 0.0,
+   "kl_through": 0.5391
+  },
+  "17": {
+   "open_real": 1.0,
+   "open_same_meaning": 0.9,
+   "open_other": 0.0,
+   "sharp_real": 1.0,
+   "sharp_same_meaning": 0.3,
+   "sharp_other": 0.0,
+   "kl_through": 0.5389
+  }
+ }
+}

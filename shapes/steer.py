@@ -54,7 +54,7 @@ class Lab:
         for at in range(0, len(P), 96):
             B = P[at:at + 96]; w = max(len(p[0]) for p in B); x = torch.full((len(B), w), self.tok.pad_token_id); mask = torch.zeros_like(x); row, col, val = [], [], []
             for i, (t, pos, span, v, _) in enumerate(B):
-                o = w - len(t); x[i, o:] = torch.tensor(t); mask[i, o:] = 1; z = [o + q for q in span] if wide else [o + pos]; row += [i] * len(z); col += z; val += [v] * len(z)
+                o = w - len(t); x[i, o:] = torch.tensor(t); mask[i, o:] = 1; z = [o + q for q in (range(1, len(t)) if wide == "all" else span)] if wide else [o + pos]; row += [i] * len(z); col += z; val += [v] * len(z)
             row, col, val = (torch.tensor(q, device=0) for q in (row, col, val)); hooks = []
             if edit:
                 def hook(_, __, o):
@@ -70,22 +70,34 @@ class Lab:
 KINDS = "mean affine ridge shuffled lookup swap-logit swap-J swap-J++ affine-in-J affine-in-J++".split()
 
 
-def go(lab, name, kinds=KINDS, n_fit=30, n_val=3, n_test=16):
-    c = BY_NAME[name]; V = len(c.values); step = TASK[name][3]; ring = c.cyclic; src = list(range(V)) if ring else list(range(V - step)); nxt = lambda v: (v + step) % V
-    enc = lambda t: lab.tok.encode(t, add_special_tokens=False)
-    H = lab.run(lab.prompts(name, "fit", n_fit), states=True); H = H.reshape(n_fit, V, *H.shape[1:]); D = {}
-    for part, n in (("val", n_val), ("test", n_test)): P = lab.prompts(name, part, n); D[part] = (P, lab.run(P).reshape(n, V, 3, -1))
-    if ring: form = torch.tensor([[enc(f(v))[0] for f in (str, str.capitalize)] for v in c.values], device=0); assert len({i for r in form.tolist() for i in set(r)}) == sum(len(set(r)) for r in form.tolist()), "two values begin alike"; say = lambda lo: torch.stack([lo[..., form[:, i]] for i in (0, 1)]).logsumexp(0).argmax(-1)
-    else: dig = torch.tensor([enc(str(i))[0] for i in range(10)], device=0); say = lambda lo: (lo[..., dig].softmax(-1) * torch.arange(10., device=0)).sum(-1)      # the mean rating
-    S = torch.tensor(src, device=0); N = torch.tensor([nxt(v) for v in src], device=0)
+class Bench:
+    """one concept in one model: states for fitting, the right answers, and the judge"""
+    def __init__(self, lab, name, n_fit=30, n_val=3, n_test=16):
+        c = BY_NAME[name]; self.lab, self.name, self.c, self.V, self.step, self.ring = lab, name, c, len(c.values), TASK[name][3], c.cyclic; V = self.V; ring = self.ring
+        self.src = list(range(V)) if ring else list(range(V - self.step)); enc = self.enc = lambda t: lab.tok.encode(t, add_special_tokens=False)
+        H = lab.run(lab.prompts(name, "fit", n_fit), states=True); self.H = H.reshape(n_fit, V, *H.shape[1:]); self.D = {}
+        for part, n in (("val", n_val), ("test", n_test)): P = lab.prompts(name, part, n); self.D[part] = (P, lab.run(P).reshape(n, V, 3, -1))
+        if ring: form = torch.tensor([[enc(f(v))[0] for f in (str, str.capitalize)] for v in c.values], device=0); assert len({i for r in form.tolist() for i in set(r)}) == sum(len(set(r)) for r in form.tolist()), "two values begin alike"; self.say = lambda lo: torch.stack([lo[..., form[:, i]] for i in (0, 1)]).logsumexp(0).argmax(-1)
+        else: dig = torch.tensor([enc(str(i))[0] for i in range(10)], device=0); self.say = lambda lo: (lo[..., dig].softmax(-1) * torch.arange(10., device=0)).sum(-1)      # the mean rating
+        self.S = torch.tensor(self.src, device=0); self.N = torch.tensor([self.nxt(v) for v in self.src], device=0); self.words = [enc(v)[0] if ring else enc(" " + v)[0] for v in c.values]
+        self.layers = sorted({round(len(lab.L) * d) for d in (.1, .25, .4, .6)})
 
-    def judge(part, layer, edit, wide=False):
-        P, base = D[part]; keep = [p for p in P if p[3] in src]; lo = lab.run(keep, layer, edit, wide).reshape(len(base), len(src), 3, -1); b = base[:, S]; ok = (lo[:, :, 1:].argmax(3) == b[:, :, 1:].argmax(3)).all(2); p = b[:, :, 1:].log_softmax(3); kl = (p.exp() * (p - lo[:, :, 1:].log_softmax(3))).sum(3).mean(2)
+    def nxt(self, v): return (v + self.step) % self.V
+
+    def judge(self, part, layer, edit, wide=False):
+        P, base = self.D[part]; S, N, say, src = self.S, self.N, self.say, self.src; keep = [p for p in P if p[3] in src]; lo = self.lab.run(keep, layer, edit, wide).reshape(len(base), len(src), 3, -1); b = base[:, S]; ok = (lo[:, :, 1:].argmax(3) == b[:, :, 1:].argmax(3)).all(2); p = b[:, :, 1:].log_softmax(3); kl = (p.exp() * (p - lo[:, :, 1:].log_softmax(3))).sum(3).mean(2)
         now, was, want = say(lo[:, :, 0]), say(b[:, :, 0]), say(base[:, N, 0]); r = dict(kept=round(ok.float().mean().item(), 4), kl=round(kl.mean().item(), 4), n=int(ok.numel()))
-        if ring: known = was == S; hit = (now == N) & known; r.update(reach=round((hit.sum() / known.sum()).item(), 4), known=round(known.float().mean().item(), 3)); r["clean"] = round(((hit & ok).sum() / known.sum()).item(), 4)
+        if self.ring: known = was == S; hit = (now == N) & known; r.update(reach=round((hit.sum() / known.sum()).item(), 4), known=round(known.float().mean().item(), 3)); r["clean"] = round(((hit & ok).sum() / known.sum()).item(), 4)
         else:                                               # how much of the way to the answer about the real sentence; an answer that lost name or city has gone nowhere
             far = (was - want).abs(); gain = far - (now - want).abs(); r.update(reach=round((gain.sum() / far.sum()).item(), 4), moved=round((now - was).mean().item(), 3), wanted=round((want - was).mean().item(), 3)); r["clean"] = round(((torch.where(ok, gain, torch.minimum(gain, torch.zeros_like(gain)))).sum() / far.sum()).item(), 4)
         return r
+
+
+def better(x): return x[0]["clean"], x[0]["reach"], -x[0]["kl"]
+
+
+def go(lab, name, kinds=KINDS):
+    B = Bench(lab, name); H, V, src, nxt, judge, layers = B.H, B.V, B.src, B.nxt, B.judge, B.layers
 
     def edits(kind, layer, k, out=None):
         """out: the step that the fit does not see. k: rank, or for a vector its strength"""
@@ -104,7 +116,7 @@ def go(lab, name, kinds=KINDS, n_fit=30, n_val=3, n_test=16):
             return out
         return edit
 
-    layers = sorted({round(len(lab.L) * d) for d in (.1, .25, .4, .6)}); R = {}; LENS = vectors(lab, [enc(v)[0] if ring else enc(" " + v)[0] for v in c.values], H, layers, {k.split("-")[-1] for k in kinds}) if any("-" in k for k in kinds) else {}; better = lambda x: (x[0]["clean"], x[0]["reach"], -x[0]["kl"])
+    R = {}; LENS = vectors(lab, B.words, H, layers, {k.split("-")[-1] for k in kinds}) if any("-" in k for k in kinds) else {}
     for kind, knobs in dict(mean=(.5, 1, 2, 4, 8, 16), affine=(4, 11, 16), ridge=(4, 11, 16), shuffled=(8,), lookup=(0,), **{"swap-logit": (2, 4, 8, 16), "swap-J": (2, 4, 8, 16), "swap-J++": (2, 4, 8, 16), "affine-in-J": (0,), "affine-in-J++": (0,)}).items():
         if kind not in kinds: continue
         v, l, k = max([(judge("val", l, edits(kind, l, k)), l, k) for l in layers for k in knobs], key=better); r = dict(seen=dict(judge("test", l, edits(kind, l, k)), layer=l, knob=k))

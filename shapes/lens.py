@@ -40,8 +40,8 @@ def relevance(model):
             else: m.forward = f                             # the loader may have put a forward of its own there
 
 
-def rows(lab, words, rules, batch=8):
-    """[layers, clusters, words, width] sums over places, and how many places"""
+def rows(lab, words, rules, layers, batch=8):
+    """gradients {layer: [words, places, width]} and states {layer: [places, width]}, for these layers only"""
     m = lab.m; X = texts(lab.tok).to(0); L = lab.L; W = m.lm_head.weight[torch.tensor(words, device=0)].float(); S = None; [p.requires_grad_(False) for p in m.parameters()]; hold = {}; states, grads = [], []
     hooks = [l.register_forward_hook(lambda _, __, o, i=i: hold.__setitem__(i, o[0] if isinstance(o, tuple) else o)) for i, l in enumerate(L)] + [m.model.embed_tokens.register_forward_hook(lambda _, __, o: o.requires_grad_(True))]
     left = (LEN - torch.arange(LEN, device=0)).float()[None, :, None]
@@ -49,33 +49,39 @@ def rows(lab, words, rules, batch=8):
         with (relevance(m.model) if rules else contextlib.nullcontext()), torch.enable_grad():
             for at in range(0, len(X), batch):
                 m.model(X[at:at + batch], use_cache=False); H = [hold[i] for i in range(len(L))]; last = H[-1].float()
-                g = [torch.stack([(q.float() / left)[:, SKIP:-1].flatten(0, 1).half() for q in torch.autograd.grad((last[:, SKIP:] @ w).sum(), H[:-1], retain_graph=j < len(W) - 1)]).cpu() for j, w in enumerate(W)]
-                grads.append(torch.stack(g, 1)); states.append(torch.stack([h[:, SKIP:-1].detach().float().flatten(0, 1).cpu() for h in H[:-1]])); hold.clear(); del H, last
+                g = [torch.stack([(q.float() / left)[:, SKIP:-1].flatten(0, 1).half() for q in torch.autograd.grad((last[:, SKIP:] @ w).sum(), [H[l] for l in layers], retain_graph=j < len(W) - 1)]).cpu() for j, w in enumerate(W)]
+                grads.append(torch.stack(g, 1)); states.append(torch.stack([h[:, SKIP:-1].detach().float().flatten(0, 1).cpu() for h in [H[l] for l in layers]])); hold.clear(); del H, last
     finally: [h.remove() for h in hooks]
-    return torch.cat(grads, 2).float(), torch.cat(states, 1)     # [layer, word, place, width], [layer, place, width]
+    g, x = torch.cat(grads, 2), torch.cat(states, 1); return {l: g[i].float() for i, l in enumerate(layers)}, {l: x[i] for i, l in enumerate(layers)}
 
 
 def clusters(x, k=E, dim=64, rounds=25):
-    x = x.cuda(); x = x - x.mean(0); x = x / x.norm(dim=1, keepdim=True); p = x @ torch.pca_lowrank(x, dim, center=False)[2]; g = torch.Generator().manual_seed(0); c = p[torch.randperm(len(p), generator=g)[:k].cuda()]
+    torch.manual_seed(0); x = x.cuda(); x = x - x.mean(0); x = x / x.norm(dim=1, keepdim=True); p = x @ torch.pca_lowrank(x, dim, center=False)[2]; g = torch.Generator().manual_seed(0); c = p[torch.randperm(len(p), generator=g)[:k].cuda()]
     for _ in range(rounds): a = torch.cdist(p, c).argmin(1); c = torch.stack([p[a == i].mean(0) if (a == i).any() else c[i] for i in range(k)])
     return a
 
 
-def vectors(lab, words, H, layers, only=("J", "J++")):
+def weigh(C, H, keep=None):
+    """C [clusters, words, width], H [sentences, values, width] -> [words, width]. The weights of the clusters come from the values in `keep` only"""
+    v = list(range(H.shape[1])) if keep is None else list(keep); h = H[:, v].flatten(0, 1).float().cuda(); h = h - h.mean(0); h = h / h.norm(dim=1).mean(); y = torch.arange(len(v)).repeat(len(H)).cuda(); z = torch.einsum("ewd,nd->enw", C[:, v], h); z = z - z.mean(1, keepdim=True); z = z / z.std()
+    w = torch.full((E,), 1 / E, device="cuda", requires_grad=True); s = torch.zeros((), device="cuda", requires_grad=True); opt = torch.optim.Adam([w, s], lr=.05)
+    with torch.enable_grad():
+        for _ in range(200): opt.zero_grad(); torch.nn.functional.cross_entropy(torch.einsum("e,enw->nw", w, z) * s.exp(), y).backward(); opt.step()
+    return torch.einsum("e,ewd->wd", w.detach(), C)
+
+
+def vectors(lab, words, H, layers, only=("J", "J++"), keep_clusters=False):
     """{"J": {layer: [values, width]}, "J++": ...}. words: a token for every value; H [sentences, values, layers, width]: states of the value in the sentences for fitting (only the weights of J++ use them)"""
     U = lab.m.lm_head.weight[torch.tensor(words, device=0)].float(); out = {"logit": {l: U for l in layers}}      # no Jacobian at all: the control
     for name, rules in (("J", False), ("J++", True)):
         if name not in only: continue
-        G, X = rows(lab, words, rules); out[name] = {}
+        G, X = rows(lab, words, rules, layers); out[name] = {}
         for l in layers:
             g = G[l].cuda()
             if name == "J": out[name][l] = g.mean(1); continue
             a = clusters(X[l]); C = torch.stack([g[:, a == i].mean(1) if (a == i).any() else torch.zeros_like(g[:, 0]) for i in range(E)]); C = C / C.norm(dim=2, keepdim=True).mean(1, keepdim=True).clamp_min(1e-9)
-            h = H[:, :, l].flatten(0, 1).float().cuda(); h = h - h.mean(0); h = h / h.norm(dim=1).mean(); y = torch.arange(len(words)).repeat(len(H)).cuda(); z = torch.einsum("ewd,nd->enw", C, h); z = z - z.mean(1, keepdim=True); z = z / z.std()
-            w = torch.full((E,), 1 / E, device="cuda", requires_grad=True); s = torch.zeros((), device="cuda", requires_grad=True); opt = torch.optim.Adam([w, s], lr=.05)
-            with torch.enable_grad():
-                for _ in range(200): opt.zero_grad(); torch.nn.functional.cross_entropy(torch.einsum("e,enw->nw", w, z) * s.exp(), y).backward(); opt.step()
-            out[name][l] = torch.einsum("e,ewd->wd", w.detach(), C)
+            if keep_clusters: out[name][l] = C; continue
+            out[name][l] = weigh(C, H[:, :, l])
     return out
 
 
