@@ -10,8 +10,8 @@ Edits (fields.py): mean (a steering vector, its strength tuned), affine, ridge, 
         swap-logit: the same swap with the plain output directions, the control for the lens
   seen    the edit was fitted with this step among its examples, in other sentences
   unseen  this step (March -> April) was left out of the fit, for every step in turn: does the edit know the shape, or only a table? lookup has no entry then
-  wide    the edit of `seen` on every token of the sentence, as if nobody had said where the concept stands
-Layer and rank or strength are chosen by `clean` on validation sentences, for seen and unseen apart; the table is from other sentences, with verbs not used before (for unseen: the same steps, so a little optimistic)."""
+  wide    the edit on every token of the sentence, as if nobody had said where the concept stands
+Layer and rank or strength are chosen by `clean` on validation sentences, for seen, unseen and wide apart; the table is from other sentences, with verbs not used before (for unseen: the same steps, so a little optimistic)."""
 import argparse, json, os, random
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -105,9 +105,10 @@ def go(lab, name, kinds=KINDS, n_fit=30, n_val=3, n_test=16):
         return edit
 
     layers = sorted({round(len(lab.L) * d) for d in (.1, .25, .4, .6)}); R = {}; LENS = vectors(lab, [enc(v)[0] if ring else enc(" " + v)[0] for v in c.values], H, layers, {k.split("-")[-1] for k in kinds}) if any("-" in k for k in kinds) else {}; better = lambda x: (x[0]["clean"], x[0]["reach"], -x[0]["kl"])
-    for kind, knobs in dict(mean=(.5, 1, 2, 4), affine=(4, 11, 16), ridge=(4, 11, 16), shuffled=(8,), lookup=(0,), **{"swap-logit": (2, 4, 8, 16), "swap-J": (2, 4, 8, 16), "swap-J++": (2, 4, 8, 16), "affine-in-J": (0,), "affine-in-J++": (0,)}).items():
+    for kind, knobs in dict(mean=(.5, 1, 2, 4, 8, 16), affine=(4, 11, 16), ridge=(4, 11, 16), shuffled=(8,), lookup=(0,), **{"swap-logit": (2, 4, 8, 16), "swap-J": (2, 4, 8, 16), "swap-J++": (2, 4, 8, 16), "affine-in-J": (0,), "affine-in-J++": (0,)}).items():
         if kind not in kinds: continue
-        v, l, k = max([(judge("val", l, edits(kind, l, k)), l, k) for l in layers for k in knobs], key=better); r = dict(seen=dict(judge("test", l, edits(kind, l, k)), layer=l, knob=k), wide=dict(judge("test", l, edits(kind, l, k), True), layer=l, knob=k))
+        v, l, k = max([(judge("val", l, edits(kind, l, k)), l, k) for l in layers for k in knobs], key=better); r = dict(seen=dict(judge("test", l, edits(kind, l, k)), layer=l, knob=k))
+        v, l, k = max([(judge("val", l, edits(kind, l, k), True), l, k) for l in layers for k in knobs], key=better); r["wide"] = dict(judge("test", l, edits(kind, l, k), True), layer=l, knob=k)
         if kind != "lookup" and "swap" not in kind: v, l, k = max([(judge("val", l, unseen(kind, l, k)), l, k) for l in layers for k in knobs], key=better); r["unseen"] = dict(judge("test", l, unseen(kind, l, k)), layer=l, knob=k)
         R[kind] = r; f = lambda w: f"{w} L{r[w]['layer']:<2d} {r[w]['knob']:<3g} reach {r[w]['reach']:5.2f} kept {r[w]['kept']:.2f} clean {r[w]['clean']:5.2f} KL {r[w]['kl']:.2f}" if w in r else " " * 58
         print(f"{name:12s} {kind:13s} {f('seen')} | {f('unseen')} | {f('wide')}", flush=True)

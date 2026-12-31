@@ -45,7 +45,7 @@ def steering(model):
         for j, (k, col, lab) in enumerate((("mean", BLUE, "steering vector"), ("affine", ORANGE, "affine field"), ("swap-J++", AQUA, "J++ swap (told the word)"))):
             y = [R[c][k].get(w, R[c][k]["seen"] if w == "unseen" else {})["clean"] for c in C]; b = a.bar(x + (j - 1) * .27, y, .25, color=col, label=lab)
             for p, v in zip(b, y): a.annotate(f"{100 * v:.0f}", (p.get_x() + p.get_width() / 2, max(v, 0)), xytext=(0, 2), textcoords="offset points", ha="center", fontsize=7, color=SOFT)
-        a.set_xticks(x, C); a.axhline(0, color=BASE, lw=1); a.set_title(t, loc="left", fontsize=9.5); a.set_yticks([0, .5, 1], ["0", "50", "100 %"]); a.set_ylim(-.2, 1.12); a.grid(axis="y", color=GRID, lw=.6); a.set_axisbelow(True)
+        a.set_xticks(x, C, fontsize=7.5); a.axhline(0, color=BASE, lw=1); a.set_title(t, loc="left", fontsize=9.5); a.set_yticks([0, .5, 1], ["0", "50", "100 %"]); a.set_ylim(-.2, 1.12); a.grid(axis="y", color=GRID, lw=.6); a.set_axisbelow(True)
     ax[0].set_ylabel("reached, name and city intact"); fig.legend(*ax[0].get_legend_handles_labels(), loc="upper right", ncol=3, frameon=False, fontsize=8.5); fig.text(.01, .01, model + ". From nearly straight concepts (left) to rings (right). The J++ swap never sees a step, so its bar is the same in the first two panels.", fontsize=8, color=SOFT)
     fig.tight_layout(rect=(0, .04, 1, .94)); fig.savefig(f"{HERE}/figures/steering_{model}.png"); plt.close(fig)
 
