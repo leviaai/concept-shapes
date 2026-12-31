@@ -153,6 +153,66 @@ A ring has two directions, and any mix of the two is again one vector, which the
 
 This moves the mood of a text. It does not turn *sad* into *happy* and leave the rest alone; for that the engine would have to read the state.
 
+## 9. Does a shape change in a larger model?
+
+![sizes](figures/sizes.png)
+
+`shapes/compare.py`: 26 graded scales, 6 rings, 2 controls, on Qwen2.5 1.5B, 7B, 14B and Nano. All four read the sentences packed in the same way, because Nano's engine needs it. Behind the word the packing alone destroys shapes (weekdays on 7B: readout 0.65 -> -0.09), so only the state **at the word** is compared. Every surprising change was repeated with a second list of words that was fixed before it was measured, and tested by leaving out one word at a time.
+
+- **From straight to curved: no case that holds.** Politeness looked like one (bend share 0.44 on 7B, 0.62 on Nano), but it hangs on single words, and other words show nothing. Certainty bends more with both lists, but also hangs on one word.
+- **Two scales go the other way, and hold**: *importance* (0.39 -> 0.31; other words 0.41 -> 0.32) and *knowledge* (0.39 -> 0.31; 0.38 -> 0.35) are **straighter** in Nano. Morality leans the same way, less firmly.
+- **Scales of worth are easier to read in Nano**: the line of happiness 0.51 -> 0.69 (other words 0.45 -> 0.54), quality 0.63 -> 0.69 (0.42 -> 0.48), importance 0.65 -> 0.72 (0.62 -> 0.67); the emotion ring 0.60 -> 0.73. Rings of the calendar and the clock are weaker (months 0.84 -> 0.70).
+- **This is not shown to be an effect of size.** Inside Qwen, 1.5B to 14B, importance and knowledge hardly change. Nano has another maker, design and training text. Ages bend a little more at each step (0.23, 0.27, 0.27, 0.32), the only scale that does.
+
+## 10. Where does an affine edit pay?
+
+`shapes/gain.py`, the same ten scales at every size. *Equal damage*: the edit is always on, and only settings count that move ordinary text by less than 0.1 nats a token. Number: how far the concept moved, name and city intact, in %.
+
+| Qwen2.5 | at the word: vector | affine | equal damage: vector | affine | affine ahead |
+|---|---|---|---|---|---|
+| 1.5B | 59 | 81 | 29 | **61** | 9 of 10 |
+| 3B | 72 | 90 | 16 | **64** | 8 of 10 |
+| 7B | 68 | 90 | 9 | **63** | 10 of 10 |
+| 14B | 66 | 94 | 10 | **60** | 10 of 10 |
+
+- **At equal damage the affine edit is far more precise, at every size.** With all 20 scales on 1.5B, 3B and 7B it is ahead in 16.
+- **The bend does not tell where.** Rank correlation of its lead with the bend share: 0.05 to 0.28 at the word, about 0 at equal damage. Nor did scales whose bend changed between sizes gain more.
+- **What tells, somewhat, is how alike the steps are** (is gloomy -> happy the same move as sad -> cheerful?): -0.39 to -0.50 at the word, at all four sizes. Steps can differ without a clean arc, because every word has a mark of its own. This costs no steering to measure.
+
+## 11. Separate read and write: change one concept, protect another
+
+![leak](figures/leak.png)
+
+`shapes/surgical.py`. Messages with a feeling and a tone in the same tokens; scared -> sad, politeness should stay. In the messy pairs, 80 % of the sad examples are polite and the scared ones rude.
+
+- **With messy pairs the affine edit learns both changes**: politeness moves by 1.83 (1.5B) and 1.24 points of 9 (7B). **The separate edit, taught on the same messages, 0.40 and 0.52.** It reads the feeling with a measurement that is blind to the tone, and writes along a direction the tone's measurement does not see.
+- **With clean pairs the plain affine edit is the best of all** (0.21 and 0.18). So clean pairs come first; the separate edit is for data that cannot be cleaned.
+- **Filtering only what is written is not enough**: 1.53 and 0.51 for the affine map with an oblique filter behind it.
+- **Order stops to matter**: feeling and tone edited in both orders differ by 146 and 166 % of the edit for the affine maps, by 0 for the separate ones (when each protects the other).
+- Leakage is not zero as in a simulation: what a linear measurement does not see, the model may still use. Name kept in at least 96 %.
+
+Not new in its parts: [LEACE](https://arxiv.org/abs/2306.03819) erases with an oblique projection, SPLINCE (Holstege et al. 2025) does so while preserving chosen features, [MidSteer](https://arxiv.org/abs/2605.05220) (ICML 2026) switches a concept with the least change overall, [AlphaSteer](https://arxiv.org/abs/2506.07022) steers in the null space of harmless prompts. Moving a concept while protecting **named** others, with edits that can be swapped, was not found in a short search.
+
+## 12. Edits in the weights
+
+`shapes/bake.py`: no hook, the model itself is changed. An affine edit behind a detector fits into one MLP as 24 extra neurons at most: two gates that differ by a constant make a switch, `(silu(kz + c) - silu(kz)) / c`, and the other factor of the gated MLP carries the map.
+
+| Qwen2.5 7B, quality / happiness | effect | MMLU (72.8 before) | answers changed |
+|---|---|---|---|
+| **Move three values up** | | | |
+| vector as a bias | 77 / 23 | 53.0 / 58.5 | 41 / 32 % |
+| affine map as neurons, always on | 94 / 79 | 66.8 / 70.8 | 20 / 15 % |
+| **affine map as neurons, with detector** | **99 / 93** | **72.8 / 72.8** | **0 / 0 %** |
+| **Remove the scale** (every value rated alike) | | | |
+| weight projection ("abliteration") | 51 / 95 | 69.5 / 66.5 | 13 / 18 % |
+| weight projection, norms kept | 50 / 94 | 69.5 / 67.0 | 13 / 18 % |
+| **neurons, with detector** | **99 / 102** | **72.8 / 72.8** | **0 / 0 %** |
+
+- The same on 1.5B, except that moving happiness reaches only 67 there with the detector (72 without).
+- A projection takes a direction away from every token; the neurons act only on words of the scale. That is why they cost nothing here, and why they are narrower: **they know these words, not the idea**. A text that is sad without any of the words passes. The limits of the detector in section 6 hold here too.
+- The vector and the map were chosen for effect alone; weaker ones cost less (section 10). A bias also reaches the first token, which the runtime edits leave out.
+- The wider MLP with biases is not a standard Qwen2 file: it needs `Wider` from `shapes/bake.py` to load.
+
 ## Run it
 
 ```bash
@@ -171,6 +231,10 @@ python -m shapes.sae                                       # section 7
 python -m shapes.nano vectors                              # section 8; then start the engine with them:
 ( cd ../QENano-Turbo-3090 && . run/env.sh && .venv/bin/python tools/portable.py up --mode interactive --env QE_STEER_DIR=$OLDPWD/data/nano_vectors --env QE_STEER_DEFAULT=off )
 python -m shapes.nano walk --scales 14 --names _b26
+python -m shapes.record Qwen/Qwen2.5-7B-Instruct --packed  # section 9: 1.5B, 7B, 14B, and nano; then shapes.compare
+python -m shapes.gain Qwen/Qwen2.5-7B-Instruct             # section 10
+python -m shapes.surgical Qwen/Qwen2.5-7B-Instruct         # section 11
+python -m shapes.bake Qwen/Qwen2.5-7B-Instruct             # section 12
 python -m shapes.figures
 ```
 
@@ -178,6 +242,7 @@ python -m shapes.figures
 
 - The order of the values is ours. The emotion angles follow Russell (1980), written down from memory and rounded: check them before citing.
 - The method was changed once after a first look. The first measure (share of all variation) was swamped by which word it is.
+- Sections 9 to 12: one run each. In section 11 the bars are the best settings on 24 validation messages; the test messages (`results/surgical_*.json`) say the same, at less even movement. 14B was steered in 8 bits.
 - Nano's sentences were recorded one behind the other in shared windows, so its states carry more noise, above all behind the word.
 - "Clean" in sections 3 to 5 looks only at the name and the city in the same sentence; section 6 adds MMLU and plain text. Long answers under a state-dependent edit were not tested.
 - Nano's stories were judged by Nano. The strength was chosen on 4 other prompts.
@@ -185,7 +250,7 @@ python -m shapes.figures
 
 ## Next
 
-1. **A better detector** (varied sentences, other senses), then the affine edit behind it on longer answers. The most promising way to a precise edit.
-2. The same on Nano: the engine already has detectors for constant pushes (`when`). An affine edit behind one needs a change in the engine.
-3. Unseen steps on rings: learn the place from more words (dates, seasons, holidays), so that place and word can be told apart.
-4. A second family of models, to see whether the bending with size holds.
+1. **A detector for the idea, not the words**: many ways to say it, other senses as counterexamples. Everything precise here (sections 6, 12) stands on it.
+2. **Affine or separate edits in Nano's engine.** Its shapes are measured; its steering is still constant pushes.
+3. A second family with several sizes, to tell size from family.
+4. Separate edits with three or more protected concepts, and on free answers.

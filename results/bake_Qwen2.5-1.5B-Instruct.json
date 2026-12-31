@@ -53,26 +53,26 @@
    ]
   },
   "remove: project": {
-   "removed": 0.8714,
-   "kept": 0.9922,
-   "layer": 11,
-   "knob": 1,
-   "text_kl": 0.09219,
-   "loss": 0.06289,
-   "mmlu": 0.57,
-   "mmlu_before": 0.5725,
-   "changed": 0.13
-  },
-  "remove: project, norms kept": {
-   "removed": 0.7945,
+   "removed": 0.8716,
    "kept": 0.9922,
    "layer": 11,
    "knob": 1,
    "text_kl": 0.09238,
-   "loss": 0.06089,
+   "loss": 0.06223,
+   "mmlu": 0.575,
+   "mmlu_before": 0.5725,
+   "changed": 0.1325
+  },
+  "remove: project, norms kept": {
+   "removed": 0.7973,
+   "kept": 0.9922,
+   "layer": 11,
+   "knob": 1,
+   "text_kl": 0.09247,
+   "loss": 0.06099,
    "mmlu": 0.57,
    "mmlu_before": 0.5725,
-   "changed": 0.13
+   "changed": 0.125
   },
   "remove: neurons + detector": {
    "removed": 0.9959,

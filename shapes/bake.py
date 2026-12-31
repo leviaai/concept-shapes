@@ -11,7 +11,7 @@ Remove the concept (every value reads as the average one)
   neurons + detector    the map "value -> average value" as neurons behind the detector
 moved   as `clean` in steer.py. removed: 1 - slope of the ratings against the ratings before (1 = all values get the same rating), only counted with name and city intact (kept)
 text KL, MMLU, changed: as in quality.py. The neurons read the state behind the norm of the MLP, so the map is fitted again there."""
-import argparse, copy, json
+import argparse, copy, json, os
 import torch
 from .fields import fit
 from .quality import General, detector, forward
@@ -51,10 +51,11 @@ class Baked:
 class Projected:
     def __init__(self, lab, v, norms): self.lab, self.v, self.norms = lab, (v / v.norm()).float(), norms
     def __enter__(self):
-        m = self.lab.m.model; self.W = [m.embed_tokens.weight] + [w for l in m.layers for w in (l.self_attn.o_proj.weight, l.mlp.down_proj.weight)]; self.old = [w.data.clone() for w in self.W]; self.tied = self.lab.m.lm_head.weight is m.embed_tokens.weight
+        m = self.lab.m.model; self.W = [m.embed_tokens.weight] + [w for l in m.layers for w in (l.self_attn.o_proj.weight, l.mlp.down_proj.weight)]; self.old = [w.data.cpu().clone() for w in self.W]; self.tied = self.lab.m.lm_head.weight is m.embed_tokens.weight
         for i, w in enumerate(self.W):
-            f = w.data.float(); f = f if i else f.T; n = f.norm(dim=0); f = f - self.v[:, None] @ (self.v[None] @ f); f = f * n / f.norm(dim=0).clamp_min(1e-9) if self.norms else f; w.data.copy_((f if i else f.T).to(w.dtype))
-        if self.tied: self.lab.m.lm_head.weight = torch.nn.Parameter(self.old[0], requires_grad=False)      # the output keeps its own directions
+            for j in range(0, w.shape[1 if i else 0], 8192):  # every column is what one neuron (or one token) writes; in pieces, for the memory
+                c = (slice(None), slice(j, j + 8192)) if i else (slice(j, j + 8192),); f = w.data[c].float(); f = f if i else f.T; n = f.norm(dim=0); f = f - self.v[:, None] @ (self.v[None] @ f); f = f * n / f.norm(dim=0).clamp_min(1e-9) if self.norms else f; w.data[c] = (f if i else f.T).to(w.dtype)
+        if self.tied: self.lab.m.lm_head.weight = torch.nn.Parameter(self.old[0].cuda(), requires_grad=False)      # the output keeps its own directions
     def __exit__(self, *_):
         for w, o in zip(self.W, self.old): w.data.copy_(o)
         if self.tied: self.lab.m.lm_head.weight = self.lab.m.model.embed_tokens.weight
@@ -64,7 +65,7 @@ def ratings(B, part):
     P, base = B.D[part]; lo = B.lab.run(P).reshape(base.shape); a, b = B.say(base[:, :, 0]).double(), B.say(lo[:, :, 0]).double(); ok = (lo[:, :, 1:].argmax(3) == base[:, :, 1:].argmax(3)).all(2).float().mean().item(); a = a - a.mean(); return dict(removed=round(1 - ((a * (b - b.mean())).sum() / (a * a).sum()).item(), 4), kept=round(ok, 4))
 
 
-def go(lab, G, inner, name):
+def go(lab, G, inner, name, only=""):
     B = Bench(lab, name); H, src, nxt = B.H, B.src, B.nxt; P5 = lab.prompts(name, "fit", 5); X = inner.run(lab.prompts(name, "fit", 30), states=True); X = X.reshape(30, B.V, *X.shape[1:]); R = {}; layers = B.layers[:3]; det, open_ = {}, {}
     for l in layers:                                        # the detector of quality.py, on what the MLP reads
         z = []
@@ -102,13 +103,13 @@ def go(lab, G, inner, name):
             ("remove: project", lambda l, k: Projected(lab, line[l], False), (1,), rv, rt, 0),
             ("remove: project, norms kept", lambda l, k: Projected(lab, line[l], True), (1,), rv, rt, 0),
             ("remove: neurons + detector", lambda l, k: Baked(lab, l, **neurons(*pairs(l, k, False), det=det[l], r=k)), (6, 11), rv, rt, 1)):
-        row(kind, tried(make, grid, val), make, test, ex)
+        if kind.startswith(only): row(kind, tried(make, grid, val), make, test, ex)
     return R
 
 
 if __name__ == "__main__":
-    p = argparse.ArgumentParser(); p.add_argument("model"); p.add_argument("--concepts", default="quality,temperature,happiness"); a = p.parse_args(); lab = Lab(a.model); inner = copy.copy(lab); inner.L = [l.post_attention_layernorm for l in lab.L]; layers = sorted({round(len(lab.L) * d) for d in (.1, .25, .4)}); G = General(lab, layers)
+    p = argparse.ArgumentParser(); p.add_argument("model"); p.add_argument("--concepts", default="quality,temperature,happiness"); p.add_argument("--only", default="", help="move or remove"); a = p.parse_args(); lab = Lab(a.model); inner = copy.copy(lab); inner.L = [l.post_attention_layernorm for l in lab.L]; layers = sorted({round(len(lab.L) * d) for d in (.1, .25, .4)}); G = General(lab, layers)
     from .quality import wiki
-    G.inner = {l: torch.cat([g[l].cpu() for _, _, g in forward(inner, wiki(lab.tok, 64, 40), grab=[l])]) for l in layers}; G.inner_test = {l: torch.cat([g[l].cpu() for _, _, g in forward(inner, G.text, grab=[l])]) for l in layers}; O = {}; print(a.model, flush=True)
-    for n in a.concepts.split(","): O[n] = go(lab, G, inner, n); json.dump(O, open(f"{HERE}/results/bake_{a.model.split('/')[-1]}.json", "w"), indent=1)
+    G.inner = {l: torch.cat([g[l].cpu() for _, _, g in forward(inner, wiki(lab.tok, 64, 40), grab=[l])]) for l in layers}; G.inner_test = {l: torch.cat([g[l].cpu() for _, _, g in forward(inner, G.text, grab=[l])]) for l in layers}; f = f"{HERE}/results/bake_{a.model.split('/')[-1]}.json"; O = json.load(open(f)) if os.path.exists(f) else {}; print(a.model, flush=True)
+    for n in a.concepts.split(","): O.setdefault(n, {}).update(go(lab, G, inner, n, a.only)); json.dump(O, open(f, "w"), indent=1)
     assert abs((G.answers() == G.base).float().mean().item() - 1) < .01, "the model was not put back"

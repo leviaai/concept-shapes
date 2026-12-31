@@ -63,6 +63,6 @@ def summary():
 if __name__ == "__main__":
     for m in sys.argv[1:]:
         lab = Lab(m); text = wiki(lab.tok, 16, 0); base = [a.log_softmax(-1).half().cpu() for _, a, _ in forward(lab, text, last=False, batch=8)]; O = {}; print(m)
-        for n in SCALES: O[n] = go(lab, n, text, base); json.dump(O, open(f"{HERE}/results/gain_{m.split('/')[-1]}.json", "w"), indent=1)
+        for n in (["happiness", "quality", "politeness", "politeness 2", "importance", "importance 2", "certainty", "danger", "anger", "size"] if "14B" in m else SCALES): O[n] = go(lab, n, text, base); json.dump(O, open(f"{HERE}/results/gain_{m.split('/')[-1]}.json", "w"), indent=1)
         del lab, base; torch.cuda.empty_cache()
     summary()

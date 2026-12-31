@@ -79,6 +79,28 @@ def cost():
     A[0][0].set_ylabel("MMLU answers that changed (%)"); fig.legend(*A[0][0].get_legend_handles_labels(), loc="upper center", ncol=4, fontsize=8, frameon=False); fig.tight_layout(rect=(0, 0, 1, .93)); fig.savefig(f"{HERE}/figures/cost.png", dpi=150); plt.close(fig)
 
 
+def sizes():
+    """bend share of every scale, three sizes of one family and Nano, read under the same conditions"""
+    O = json.load(open(f"{HERE}/results/compare.json")); M = [m for m in ("1.5B", "7B", "14B", "Nano 95B") if m in O["quality"]["word"]]; pairs = [("importance", "Importance: straighter in Nano"), ("knowledge", "Knowledge: straighter in Nano"), ("politeness", "Politeness: one list only"), ("certainty", "Certainty: hangs on one word")]
+    fig, A = plt.subplots(1, 4, figsize=(12, 3.2), sharey=True)
+    for a, (n, t) in zip(A, pairs):
+        for name, col, lab in ((n, BLUE, "first words"), (n + " 2", ORANGE, "other words")):
+            q = [O[name]["word"][m] for m in M]; y = [x["bend"] for x in q]; e = np.array([[max(x["bend"] - min(x["drop"]), 0), max(max(x["drop"]) - x["bend"], 0)] for x in q]).T; o = -.06 if col == BLUE else .06; a.plot(np.arange(len(M) - 1) + o, y[:-1], color=col, lw=2, zorder=2); a.errorbar(np.arange(len(M)) + o, y, yerr=e, fmt="o", ms=6, mec="white", color=col, elinewidth=1, label=lab, zorder=3)
+        a.set_xticks(range(len(M)), [m.replace(" ", "\n") if "Nano" in m else m for m in M], fontsize=8); a.axvline(len(M) - 1.5, color=BASE, lw=1); a.set_ylim(.1, .85); a.set_xlim(-.4, len(M) - .6); a.grid(axis="y", color=GRID, lw=.6); a.set_axisbelow(True); a.set_title(t, loc="left", fontsize=9.5)
+    A[0].set_ylabel("bend / (line + bend)"); A[0].legend(frameon=False, fontsize=8, loc="upper left"); fig.text(.01, .01, "Left of the line: Qwen2.5. 0 = a straight line, above 0.5 = more arc than line. Thin bars: smallest and largest value when one of the words is left out.", fontsize=8, color=SOFT); fig.tight_layout(rect=(0, .05, 1, 1)); fig.savefig(f"{HERE}/figures/sizes.png"); plt.close(fig)
+
+
+def leak(goal=.6):
+    """the least a protected concept moves among settings that move the other one far enough"""
+    M = [m for m in ("1.5B", "7B") if os.path.exists(f"{HERE}/results/surgical_Qwen2.5-{m}-Instruct.json")]; fig, A = plt.subplots(1, len(M), figsize=(4.8 * len(M), 3.4), sharey=True, squeeze=False); K = [("vector", "vector"), ("affine", "affine"), ("split", "separate\nread and write")]
+    for a, m in zip(A[0], M):
+        P = json.load(open(f"{HERE}/results/surgical_Qwen2.5-{m}-Instruct.json"))["points"]
+        for j, (w, col, lab) in enumerate((("clean", BLUE, "clean pairs"), ("messy", ORANGE, "messy pairs"))):
+            y = [min(p["shift"] for p in P if p["kind"] == k and p["pairs"] == w and p["name"] >= .9 and p["moved"] >= goal) for k, _ in K]; b = a.bar(np.arange(3) + (j - .5) * .34, y, .32, color=col, label=lab); [a.annotate(f"{v:.2f}", (r.get_x() + r.get_width() / 2, v), xytext=(0, 2), textcoords="offset points", ha="center", fontsize=8, color=SOFT) for r, v in zip(b, y)]
+        a.set_xticks(range(3), [t for _, t in K], fontsize=8.5); a.set_title(f"Qwen2.5 {m}", loc="left", fontsize=9.5); a.grid(axis="y", color=GRID, lw=.6); a.set_axisbelow(True); a.set_ylim(0, 2.1)
+    A[0][0].set_ylabel("politeness changed by (points of 9)"); A[0][-1].legend(frameon=False, fontsize=8.5, loc="upper right"); fig.text(.01, .01, "Scared turned towards sad by at least 60 %, name still known. Lower is better.", fontsize=8, color=SOFT); fig.tight_layout(rect=(0, .05, 1, 1)); fig.savefig(f"{HERE}/figures/leak.png"); plt.close(fig)
+
+
 if __name__ == "__main__":
     os.makedirs(HERE + "/figures", exist_ok=True); shapes(); growth(); [steering(f[6:-5]) for f in sorted(os.listdir(HERE + "/results")) if f.startswith("steer_")]
-    nano_ring(); cost()
+    nano_ring(); cost(); sizes(); leak()

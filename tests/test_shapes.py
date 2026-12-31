@@ -80,7 +80,7 @@ def test_split_edit_moves_one_label_and_not_the_other():
     import torch
     from shapes.surgical import split
     r = np.random.default_rng(0); n, d = 4000, 40; a, b = r.integers(0, 2, n), r.integers(0, 2, n); u, v = r.normal(size=(2, d)); v = .6 * u + .8 * v; X = torch.tensor(np.outer(a, u) + np.outer(b, v) + .5 * r.normal(size=(n, d))); S = torch.eye(d).double() + .1; A, Bl = torch.tensor(a).double(), torch.tensor(b).double()
-    Wa, ra, _ = split(X, A, Bl[:, None], S); Wb, rb, _ = split(X, Bl, A[:, None], S); assert abs(Wa @ ra - 1) < 1e-6 and abs(Wa @ _[:, 1]) < 1e-6
+    Wa, ra, Ra = split(X, A, Bl[:, None], S); Wb, rb, Rb = split(X, Bl, A[:, None], S); assert abs(Wa @ ra - 1) < 1e-6 and abs(Wa @ Ra[:, 1]) < 1e-6
     fa = lambda h: h + ((1 - h @ ra)[:, None] * Wa); fb = lambda h: h + ((1 - h @ rb)[:, None] * Wb); assert (fa(fb(X)) - fb(fa(X))).abs().max() < .05 * (fa(fb(X)) - X).abs().max()
 
 

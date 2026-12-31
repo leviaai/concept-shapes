@@ -1,0 +1,132 @@
+{
+ "quality": {
+  "remove: project": {
+   "removed": 0.5109,
+   "kept": 1.0,
+   "layer": 11,
+   "knob": 1,
+   "text_kl": 0.15856,
+   "loss": 0.13164,
+   "mmlu": 0.695,
+   "mmlu_before": 0.7275,
+   "changed": 0.1275
+  },
+  "remove: project, norms kept": {
+   "removed": 0.4993,
+   "kept": 1.0,
+   "layer": 11,
+   "knob": 1,
+   "text_kl": 0.15894,
+   "loss": 0.13253,
+   "mmlu": 0.695,
+   "mmlu_before": 0.7275,
+   "changed": 0.125
+  },
+  "remove: neurons + detector": {
+   "removed": 0.9913,
+   "kept": 1.0,
+   "layer": 3,
+   "knob": 6,
+   "text_kl": 3e-05,
+   "loss": -1e-05,
+   "mmlu": 0.7275,
+   "mmlu_before": 0.7275,
+   "changed": 0.0,
+   "open": [
+    1.0,
+    0.00025
+   ]
+  }
+ },
+ "happiness": {
+  "move: bias": {
+   "kept": 1.0,
+   "kl": 0.0,
+   "n": 112,
+   "reach": 0.232,
+   "moved": 4.656,
+   "wanted": 2.995,
+   "clean": 0.232,
+   "layer": 11,
+   "knob": 2,
+   "text_kl": 0.2607,
+   "loss": 0.16163,
+   "mmlu": 0.585,
+   "mmlu_before": 0.7275,
+   "changed": 0.3225
+  },
+  "move: neurons": {
+   "kept": 1.0,
+   "kl": 0.0,
+   "n": 112,
+   "reach": 0.7897,
+   "moved": 3.278,
+   "wanted": 2.995,
+   "clean": 0.7897,
+   "layer": 11,
+   "knob": 11,
+   "text_kl": 0.0891,
+   "loss": 0.06415,
+   "mmlu": 0.7075,
+   "mmlu_before": 0.7275,
+   "changed": 0.1525
+  },
+  "move: neurons + detector": {
+   "kept": 1.0,
+   "kl": 0.0,
+   "n": 112,
+   "reach": 0.9323,
+   "moved": 3.121,
+   "wanted": 2.995,
+   "clean": 0.9323,
+   "layer": 3,
+   "knob": 11,
+   "text_kl": 0.00281,
+   "loss": 0.00346,
+   "mmlu": 0.7275,
+   "mmlu_before": 0.7275,
+   "changed": 0.0,
+   "open": [
+    1.0,
+    0.00025
+   ]
+  },
+  "remove: project": {
+   "removed": 0.9542,
+   "kept": 1.0,
+   "layer": 11,
+   "knob": 1,
+   "text_kl": 0.30112,
+   "loss": 0.23739,
+   "mmlu": 0.665,
+   "mmlu_before": 0.7275,
+   "changed": 0.18
+  },
+  "remove: project, norms kept": {
+   "removed": 0.9404,
+   "kept": 1.0,
+   "layer": 11,
+   "knob": 1,
+   "text_kl": 0.3011,
+   "loss": 0.23661,
+   "mmlu": 0.67,
+   "mmlu_before": 0.7275,
+   "changed": 0.18
+  },
+  "remove: neurons + detector": {
+   "removed": 1.0172,
+   "kept": 1.0,
+   "layer": 3,
+   "knob": 6,
+   "text_kl": 0.00045,
+   "loss": 0.00143,
+   "mmlu": 0.7275,
+   "mmlu_before": 0.7275,
+   "changed": 0.0,
+   "open": [
+    1.0,
+    0.00025
+   ]
+  }
+ }
+}
