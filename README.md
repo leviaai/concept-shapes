@@ -189,7 +189,7 @@ This moves the mood of a text. It does not turn *sad* into *happy* and leave the
 - **With clean pairs the plain affine edit is the best of all** (0.21 and 0.18). So clean pairs come first; the separate edit is for data that cannot be cleaned.
 - **Filtering only what is written is not enough**: 1.53 and 0.51 for the affine map with an oblique filter behind it.
 - **Order stops to matter**: feeling and tone edited in both orders differ by 146 and 166 % of the edit for the affine maps, by 0 for the separate ones (when each protects the other).
-- Leakage is not zero as in a simulation: what a linear measurement does not see, the model may still use. Name kept in at least 96 %.
+- Leakage is not zero as in a simulation: what a linear measurement does not see, the model may still use. Name kept in at least 95 %.
 
 Not new in its parts: [LEACE](https://arxiv.org/abs/2306.03819) erases with an oblique projection, SPLINCE (Holstege et al. 2025) does so while preserving chosen features, [MidSteer](https://arxiv.org/abs/2605.05220) (ICML 2026) switches a concept with the least change overall, [AlphaSteer](https://arxiv.org/abs/2506.07022) steers in the null space of harmless prompts. Moving a concept while protecting **named** others, with edits that can be swapped, was not found in a short search.
 
@@ -208,7 +208,7 @@ Not new in its parts: [LEACE](https://arxiv.org/abs/2306.03819) erases with an o
 | weight projection, norms kept | 50 / 94 | 69.5 / 67.0 | 13 / 18 % |
 | **neurons, with detector** | **99 / 102** | **72.8 / 72.8** | **0 / 0 %** |
 
-- The same on 1.5B, except that moving happiness reaches only 67 there with the detector (72 without).
+- Much the same on 1.5B (moved 95 and more, removed 89 and more, no more than 0.2 % of the answers changed), except that moving happiness reaches only 67 there with the detector (72 without).
 - A projection takes a direction away from every token; the neurons act only on words of the scale. That is why they cost nothing here, and why they are narrower: **they know these words, not the idea**. A text that is sad without any of the words passes. The limits of the detector in section 6 hold here too.
 - The vector and the map were chosen for effect alone; weaker ones cost less (section 10). A bias also reaches the first token, which the runtime edits leave out.
 - The wider MLP with biases is not a standard Qwen2 file: it needs `Wider` from `shapes/bake.py` to load.

@@ -36,6 +36,58 @@
     1.0,
     0.00025
    ]
+  },
+  "move: bias": {
+   "kept": 1.0,
+   "kl": 0.0061,
+   "n": 80,
+   "reach": 0.7656,
+   "moved": 5.459,
+   "wanted": 4.556,
+   "clean": 0.7656,
+   "layer": 7,
+   "knob": 2,
+   "text_kl": 0.73119,
+   "loss": 0.59291,
+   "mmlu": 0.53,
+   "mmlu_before": 0.7275,
+   "changed": 0.405
+  },
+  "move: neurons": {
+   "kept": 0.975,
+   "kl": 0.0202,
+   "n": 80,
+   "reach": 0.9598,
+   "moved": 4.558,
+   "wanted": 4.556,
+   "clean": 0.9438,
+   "layer": 7,
+   "knob": 11,
+   "text_kl": 0.20365,
+   "loss": 0.1854,
+   "mmlu": 0.6675,
+   "mmlu_before": 0.7275,
+   "changed": 0.2
+  },
+  "move: neurons + detector": {
+   "kept": 1.0,
+   "kl": 0.0,
+   "n": 80,
+   "reach": 0.995,
+   "moved": 4.554,
+   "wanted": 4.556,
+   "clean": 0.995,
+   "layer": 3,
+   "knob": 11,
+   "text_kl": 3e-05,
+   "loss": 4e-05,
+   "mmlu": 0.7275,
+   "mmlu_before": 0.7275,
+   "changed": 0.0,
+   "open": [
+    1.0,
+    0.00025
+   ]
   }
  },
  "happiness": {
