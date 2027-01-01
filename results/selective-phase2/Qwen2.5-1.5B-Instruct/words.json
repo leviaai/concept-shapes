@@ -1,0 +1,235 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "words": 122,
+ "held_out": 41,
+ "own_ratings": {
+  "pleasant": {
+   "with_valence": 0.91,
+   "with_distance_from_the_middle": 0.24,
+   "with_arousal": 0.2,
+   "share_between_3_5_and_5_5": 0.04
+  },
+  "strong": {
+   "with_valence": 0.53,
+   "with_distance_from_the_middle": 0.37,
+   "with_arousal": 0.5,
+   "share_between_3_5_and_5_5": 0.34
+  },
+  "excited": {
+   "with_valence": 0.43,
+   "with_distance_from_the_middle": 0.26,
+   "with_arousal": 0.63,
+   "share_between_3_5_and_5_5": 0.18
+  }
+ },
+ "people_between_3_5_and_5_5": 0.14,
+ "list": {
+  "miserable": {
+   "valence": 2.6,
+   "arousal": 5.1,
+   "own": [
+    0.1,
+    4.8,
+    2.3
+   ]
+  },
+  "sad": {
+   "valence": 2.1,
+   "arousal": 3.5,
+   "own": [
+    0.1,
+    3.1,
+    0.6
+   ]
+  },
+  "gloomy": {
+   "valence": 3.1,
+   "arousal": 3.3,
+   "own": [
+    0.3,
+    2.1,
+    0.6
+   ]
+  },
+  "indifferent": {
+   "valence": 4.3,
+   "arousal": 3.2,
+   "own": [
+    0.2,
+    0.4,
+    0.1
+   ]
+  },
+  "content": {
+   "valence": 6.7,
+   "arousal": 3.2,
+   "own": [
+    8.6,
+    8.2,
+    2.3
+   ]
+  },
+  "cheerful": {
+   "valence": 8.0,
+   "arousal": 5.8,
+   "own": [
+    7.4,
+    6.7,
+    8.2
+   ]
+  },
+  "happy": {
+   "valence": 8.5,
+   "arousal": 6.0,
+   "own": [
+    8.6,
+    8.5,
+    8.9
+   ]
+  },
+  "delighted": {
+   "valence": 7.7,
+   "arousal": 5.0,
+   "own": [
+    8.5,
+    8.1,
+    8.9
+   ]
+  },
+  "ecstatic": {
+   "valence": 6.5,
+   "arousal": 7.0,
+   "own": [
+    8.9,
+    8.8,
+    9.0
+   ]
+  }
+ },
+ "layer 3": {
+  "explained_of_held_out_words": {
+   "line": 0.015,
+   "sign": 0.014,
+   "bend": 0.019,
+   "plane": 0.023,
+   "product": 0.021,
+   "product a": 0.025,
+   "square": 0.03,
+   "pieces": 0.027,
+   "smooth 1": 0.008,
+   "smooth 2": 0.024
+  },
+  "shuffled_plane": 0.002,
+  "read_valence": 0.89,
+  "read_valence_within_a_side": 0.52,
+  "read_arousal": 0.67
+ },
+ "layer 5": {
+  "explained_of_held_out_words": {
+   "line": 0.022,
+   "sign": 0.022,
+   "bend": 0.025,
+   "plane": 0.031,
+   "product": 0.029,
+   "product a": 0.032,
+   "square": 0.039,
+   "pieces": 0.034,
+   "smooth 1": 0.022,
+   "smooth 2": 0.037
+  },
+  "shuffled_plane": 0.002,
+  "read_valence": 0.9,
+  "read_valence_within_a_side": 0.37,
+  "read_arousal": 0.67
+ },
+ "layer 7": {
+  "explained_of_held_out_words": {
+   "line": 0.042,
+   "sign": 0.04,
+   "bend": 0.05,
+   "plane": 0.058,
+   "product": 0.047,
+   "product a": 0.063,
+   "square": 0.061,
+   "pieces": 0.063,
+   "smooth 1": 0.059,
+   "smooth 2": 0.07
+  },
+  "shuffled_plane": 0.006,
+  "read_valence": 0.93,
+  "read_valence_within_a_side": 0.36,
+  "read_arousal": 0.71
+ },
+ "layer 11": {
+  "explained_of_held_out_words": {
+   "line": 0.054,
+   "sign": 0.053,
+   "bend": 0.066,
+   "plane": 0.076,
+   "product": 0.06,
+   "product a": 0.082,
+   "square": 0.075,
+   "pieces": 0.085,
+   "smooth 1": 0.078,
+   "smooth 2": 0.09
+  },
+  "shuffled_plane": 0.009,
+  "read_valence": 0.94,
+  "read_valence_within_a_side": 0.41,
+  "read_arousal": 0.71
+ },
+ "layer 15": {
+  "explained_of_held_out_words": {
+   "line": 0.064,
+   "sign": 0.062,
+   "bend": 0.075,
+   "plane": 0.086,
+   "product": 0.077,
+   "product a": 0.091,
+   "square": 0.1,
+   "pieces": 0.094,
+   "smooth 1": 0.087,
+   "smooth 2": 0.1
+  },
+  "shuffled_plane": 0.011,
+  "read_valence": 0.93,
+  "read_valence_within_a_side": 0.42,
+  "read_arousal": 0.7
+ },
+ "layer 19": {
+  "explained_of_held_out_words": {
+   "line": 0.052,
+   "sign": 0.051,
+   "bend": 0.065,
+   "plane": 0.074,
+   "product": 0.059,
+   "product a": 0.08,
+   "square": 0.074,
+   "pieces": 0.083,
+   "smooth 1": 0.076,
+   "smooth 2": 0.09
+  },
+  "shuffled_plane": 0.008,
+  "read_valence": 0.94,
+  "read_valence_within_a_side": 0.43,
+  "read_arousal": 0.71
+ },
+ "layer 23": {
+  "explained_of_held_out_words": {
+   "line": 0.044,
+   "sign": 0.044,
+   "bend": 0.057,
+   "plane": 0.069,
+   "product": 0.052,
+   "product a": 0.074,
+   "square": 0.067,
+   "pieces": 0.077,
+   "smooth 1": 0.068,
+   "smooth 2": 0.082
+  },
+  "shuffled_plane": 0.007,
+  "read_valence": 0.92,
+  "read_valence_within_a_side": 0.36,
+  "read_arousal": 0.73
+ }
+}

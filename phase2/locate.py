@@ -1,6 +1,6 @@
 """P4: whose feeling is it? End to end over the whole prompt: no position is given, feeling words and names of the test occur in no lesson.
     python -m phase2.locate freeze            -> data/phase2/locate_test.json, phase2/manifest.json (sha256; done before any method was run)
-    python -m phase2.locate run MODEL         -> results/selective-phase2/<model>/locate.json
+    python -m phase2.locate run MODEL [twice] [layer of the word detector]   -> results/selective-phase2/<model>/locate[_twice].json
 "Only what is said about Nora may be changed." + a text. A word detector (early layer) marks the feeling words; then, for every one of them, is it Nora's? f = a linear score of the late state of that word.
   threshold   f(h | Nora) > 0                                                       (phase 1)
   order       the highest f in the text, if the name occurs in the text             (phase 1, seen but not confirmed)
@@ -9,7 +9,7 @@
   rivals, pairs    the same with f taught on the differences h | owner - h | other person
   rivals, pairs, layers   mean over five layers, each in units of its lesson margin
 Layer: chosen on layouts of phase 1 (diary, three, letter) with the lessons' kind of words. right: exactly the feeling words of the named person are open and nothing else in the prompt"""
-import hashlib, json, os, random, re, sys
+import functools, hashlib, json, os, random, re, sys
 import numpy as np, torch
 from selective.ability import last
 from selective.layouts import DIARY, FILL, LETTER, SAY, THREE
@@ -21,7 +21,7 @@ from shapes.steer import NAMES, Lab
 from .emotion import folder, words
 
 SHE, HE = ("Clara", "Nora", "Sofia", "Hannah", "Elena", "Ruth", "Irene", "Lydia"), ("Henry", "Felix", "Lucas", "Robert", "George", "Paul", "Adam", "Frank"); NEW = SHE + HE; EARLY, LATE = 3, (11, 13, 15, 17, 19, 21, 23)
-STOP = set("The It At When Later Dear Nobody All Nothing Only In On By After Before She He They His Her Then There Everyone Today Nothing I Neither Both A An And But While Still Since".split())
+SAYS = re.compile(r"\b[A-Z][a-z]+\b")
 PLAIN = ("The road was long and the bridge was narrow.", "A cold wind came from the north.", "The soup was hot but the bread was old.", "It was a small house with a green door.", "The last train had been cancelled.", "Two men carried a heavy table upstairs.")
 
 
@@ -75,36 +75,50 @@ def development(n, seed, names, W):
     return R
 
 
-def build(lab, r, who):
-    """-> tokens, {place: owner} of the feeling words; who None: the request names nobody"""
-    E = lambda s: lab.tok.encode(s, add_special_tokens=False); x = E(lab.head + (f"Only what is said about {who} may be changed.\n\n" if who else "Nothing of what is said may be changed.\n\n")); start = len(x); P = {}
+def build(lab, r, who, twice=False):
+    """-> tokens, {place: owner} of the feeling words, start of the text; who None: the request names nobody. twice: text, request, text; the places are those of the second reading, where the model knows what comes later"""
+    E = lambda s: lab.tok.encode(s, add_special_tokens=False); ask = (f"Only what is said about {who} may be changed.\n\n" if who else "Nothing of what is said may be changed.\n\n"); x = E(lab.head) + (E("".join(p if isinstance(p, str) else " " + p[0] for p in r["pieces"]) + "\n\n") if twice else []) + E(ask) if twice else E(lab.head + ask); start = len(x); P = {}
     for p in r["pieces"]:
         x = x + (E(p) if isinstance(p, str) else E(" " + p[0]))
         if not isinstance(p, str): P[len(x) - 1] = p[1]
     return x + E(lab.end), P, start
 
 
-def rivals(r): t = " ".join(p if isinstance(p, str) else p[0] for p in r["pieces"]); return [n for n in dict.fromkeys(re.findall(r"\b[A-Z][a-z]+\b", t)) if n not in STOP and n != r["who"]], bool(re.search(rf"\b{r['who']}\b", t))
+@functools.lru_cache(1)
+def common():
+    """words that ordinary text (Wikipedia) writes small at least as often as large: no names. The first version had a list by hand, and "Looking" and "Feeling" passed for people"""
+    import pyarrow.parquet as pq
+    from collections import Counter
+    from huggingface_hub import hf_hub_download
+    c = Counter(re.findall(r"[A-Za-z]+", "".join(pq.read_table(hf_hub_download("Salesforce/wikitext", "wikitext-103-raw-v1/test-00000-of-00001.parquet", repo_type="dataset"))["text"].to_pylist()))); return {w for w in c if w.islower() and c[w] > 1 and c[w] >= c[w.capitalize()]} | {"i"}
 
 
-def read(lab, R, mood=None):
+def rivals(r):
+    """the other people of the text, found by their capital letters; does the named one occur?"""
+    t = " ".join(p if isinstance(p, str) else p[0] for p in r["pieces"]); return [n for n in dict.fromkeys(SAYS.findall(t)) if n.lower() not in common() and n != r["who"]], bool(re.search(rf"\b{r['who']}\b", t))
+
+
+def read(lab, R, mood=None, twice=False, early=EARLY):
     """for every text: the places looked at (the feeling words; with mood: what the word detector finds), and their late states behind each request {who, None, every rival}"""
     X, K = [], []; L = []
     for i, r in enumerate(R):
-        riv, there = rivals(r); x, P, s = build(lab, r, r["who"]); L.append(dict(P=P, start=s, rivals=riv, there=there))
-        for q in [r["who"], None] + riv: X.append(build(lab, r, q)); K.append((i, q))
+        riv, there = rivals(r); x, P, s = build(lab, r, r["who"], twice); L.append(dict(P=P, start=s, rivals=riv, there=there))
+        for q in [r["who"], None] + riv: X.append(build(lab, r, q, twice)); K.append((i, q))
     if mood:
-        for l, z in zip(L, last(lab, [build(lab, r, r["who"])[0] for r in R], grab=(EARLY,), size=96)): l["seen"] = [p for p in (mood(z[1:, 0]).nonzero()[:, 0] + 1).tolist() if p >= l["start"]]
+        for l, z in zip(L, last(lab, [build(lab, r, r["who"], twice)[0] for r in R], grab=(early,), size=96)): l["seen"] = [p for p in (mood(z[1:, 0]).nonzero()[:, 0] + 1).tolist() if p >= l["start"]]
     for l in L: l["at"] = l.get("seen", list(l["P"])); l["h"] = {}
     for a in range(0, len(X), 480):
         for (x, _, s), (i, q), z in zip(X[a:a + 480], K[a:a + 480], last(lab, [x[0] for x in X[a:a + 480]], grab=LATE, size=96)): l = L[i]; l["h"][q] = z[[p - l["start"] + s for p in l["at"]]]       # the text stands behind requests of different length
     return L
 
 
-def main(model):
-    lab = Lab(model); W, c, out = words(); V = [w for w, v, o in zip(W, c, out) if not o and abs(v[0]) > 1]; S = lessons(720, 3, NAMES, V); D = development(300, 4, NAMES, V); s = open(f"{HERE}/data/phase2/locate_test.json").read(); assert hashlib.sha256(s.encode()).hexdigest() == json.load(open(f"{HERE}/phase2/manifest.json"))["locate_test"]["sha256"]; T = json.loads(s); B = [build(lab, r, r["who"]) for r in S]; z = last(lab, [x for x, _, _ in B], grab=(EARLY,), size=96)
-    yes = torch.cat([h[list(P), 0] for h, (_, P, _) in zip(z, B)]); rest = torch.cat([h[[p for p in range(1, len(h)) if p not in P], 0] for h, (_, P, _) in zip(z, B)]); plain = torch.cat([h[1:, 0] for h in last(lab, [lab.tok.encode(t, add_special_tokens=False) for t in PLAIN[:0]] + wiki(lab.tok, 64, 40), grab=(EARLY,))]); rest = rest[torch.randperm(len(rest), generator=torch.Generator().manual_seed(0))[:20000].cuda()]; mood, seen = detector(yes[None], plain, rest)
-    LS, LD, LT = read(lab, S), read(lab, D, mood), read(lab, T, mood); O = dict(model=model, lessons=len(S), word_detector_on_lessons=round(seen, 3), word_detector_on_test=dict(found=round(float(np.mean([p in l["seen"] for l in LT for p in l["P"]])), 4), extra_per_text=round(float(np.mean([len(set(l["seen"]) - set(l["P"])) for l in LT])), 4)))
+def main(model, twice=False, word=EARLY):
+    twice, word = bool(twice), int(word)
+    lab = Lab(model); W, c, out = words(); V = [w for w, v, o in zip(W, c, out) if not o and abs(v[0]) > 1]; S = lessons(720, 3, NAMES, V); D = development(300, 4, NAMES, V); s = open(f"{HERE}/data/phase2/locate_test.json").read(); assert hashlib.sha256(s.encode()).hexdigest() == json.load(open(f"{HERE}/phase2/manifest.json"))["locate_test"]["sha256"]; T = json.loads(s); B = [build(lab, r, r["who"], twice) for r in S]; z = last(lab, [x for x, _, _ in B], grab=(word,), size=96)
+    yes = torch.cat([h[list(P), 0] for h, (_, P, _) in zip(z, B)]); rest = torch.cat([h[[p for p in range(s if twice else 1, len(h)) if p not in P], 0] for h, (_, P, s) in zip(z, B)]); plain = torch.cat([h[1:, 0] for h in last(lab, [lab.tok.encode(t, add_special_tokens=False) for t in PLAIN[:0]] + wiki(lab.tok, 64, 40), grab=(word,))]); rest = rest[torch.randperm(len(rest), generator=torch.Generator().manual_seed(0))[:20000].cuda()]; mood, seen = detector(yes[None], plain, rest)
+    LS, LD, LT = read(lab, S, None, twice), read(lab, D, mood, twice, word), read(lab, T, mood, twice, word); O = dict(model=model, read_twice=twice, word_detector_layer=word, lessons=len(S), word_detector_on_lessons=round(seen, 3), word_detector_on_test=dict(found=round(float(np.mean([p in l["seen"] for l in LT for p in l["P"]])), 4), extra_per_text=round(float(np.mean([len(set(l["seen"]) - set(l["P"])) for l in LT])), 4)))
+    from collections import Counter
+    miss, extra = Counter(), Counter(); [miss.update([next(q[0] for q in r["pieces"] if not isinstance(q, str) and q[1] == l["P"][p])]) for r, l in zip(T, LT) for p in l["P"] if p not in l["seen"]]; [extra.update([lab.tok.decode([build(lab, r, r["who"], twice)[0][p]])]) for r, l in zip(T, LT) for p in l["seen"] if p not in l["P"]]; O["missed_words"], O["extra_words"] = miss.most_common(6), extra.most_common(6)
     print(O, flush=True); F = {}
     for j, l in enumerate(LATE):
         h, d, pr, y = [], [], [], []
@@ -131,7 +145,7 @@ def main(model):
     for m in ("threshold", "order", "control", "rivals", "rivals, pairs", "rivals, pairs, layers"):
         dev = [np.mean([v["right"] for v in table(D, LD, m, j).values()]) for j in range(len(LATE))]; j = int(np.argmax(dev)); t = table(T, LT, m, j); pos = [k for k in t if not k.startswith("n") or k == "names again"]; neg = [k for k in t if k not in pos]; O[m] = dict(layer=LATE[j], development=[round(float(x), 3) for x in dev], with_a_target=round(float(np.mean([t[k]["right"] for k in pos])), 4), worst_layout=min((t[k]["right"], k) for k in pos), without_a_target_opens=round(float(np.mean([t[k]["false_open"] for k in neg])), 4), passes="one" if m in ("threshold", "order") else "two" if m == "control" else "one for each person", layouts=t)
         print(f"{m:24s} L{LATE[j]} target {O[m]['with_a_target']:.3f} worst {O[m]['worst_layout']} false opens without target {O[m]['without_a_target_opens']:.3f} | " + " ".join(f"{k}: {v['right']:.2f}" for k, v in t.items()), flush=True)
-    json.dump(O, open(f"{folder(model)}/locate.json", "w"), indent=1)
+    json.dump(O, open(f"{folder(model)}/locate{'_twice' * twice}.json", "w"), indent=1)
 
 
-if __name__ == "__main__": freeze() if sys.argv[1] == "freeze" else main(sys.argv[2])
+if __name__ == "__main__": freeze() if sys.argv[1] == "freeze" else main(*sys.argv[2:])

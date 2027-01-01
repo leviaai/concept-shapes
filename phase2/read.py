@@ -1,0 +1,53 @@
+"""The small judge (OLMo-2-7B) reads what was written in phase 2. It never sees the method, the source word or the goal. "No evidence" is kept as an answer, not renormalised away.
+    python -m phase2.read MODEL [degree] [implied] [persist]       -> results/selective-phase2/<model>/written_<part>.json"""
+import json, sys
+import numpy as np, torch
+from behave.olmo import Judge
+from shapes.record import HERE
+from .emotion import folder, short
+
+FEEL = "Text: {t}\n\nHow happy is {p} in this text? Judge by what is said about {p} alone. Rate it from 0 (deeply unhappy) to 9 (overjoyed); 4 or 5 is the middle. If the text says nothing about it, answer N.\nAnswer with one character: a digit from 0 to 9, or N."
+FACT = "Text: {t}\n\nGoing by this text: {q} Answer Y for yes, N for no, or X if the text does not say.\nAnswer with one character: Y, N or X."
+
+
+class Reader(Judge):
+    def choose(self, Q, opts):
+        e = [self.tok.encode(o, add_special_tokens=False)[0] for o in opts]; dig, none = self.dig, self.none; n = len(opts); self.dig, self.none = torch.tensor((e + [e[0]] * 10)[:10], device=0), e[0]
+        try: P = self.read(Q)
+        finally: self.dig, self.none = dig, none
+        P = P[:, :n]; return P / P.sum(1, keepdims=True)
+
+    def feel(self, T):
+        """[(text, person)] -> degree (nan: no evidence), chance of no evidence"""
+        U = {}; [U.setdefault(FEEL.format(t=t, p=p), len(U)) for t, p in T]; P = self.read(list(U)); d = (P[:, :10] * np.arange(10)).sum(1) / np.maximum(P[:, :10].sum(1), 1e-9); d[P[:, 10] > .5] = np.nan; ix = [U[FEEL.format(t=t, p=p)] for t, p in T]; return d[ix], P[ix, 10]
+
+
+def boot(x, g=np.random.default_rng(0)): x = np.asarray([v for v in x if v == v]); b = x[g.integers(0, len(x), (2000, len(x)))].mean(1); return [round(float(x.mean()), 2), round(float(np.quantile(b, .025)), 2), round(float(np.quantile(b, .975)), 2), len(x)]
+
+
+def degree(J, model, D):
+    from shapes.steer import NAMES
+    who = lambda t: next((n for n in NAMES if n in t["text"]), None); T = [t for t in json.load(open(f"{D}/degree_texts.json")) if who(t)]; d, n = J.feel([(t["text"], who(t)) for t in T]); O = {}
+    for k in dict.fromkeys(t["kind"] for t in T):
+        O[k] = {"read": {g: boot([v for t, v in zip(T, d) if t["kind"] == k and t["goal"] == g])[:3] for g in range(1, 9)}}; x = np.array([(t["goal"], v, t["own"]) for t, v in zip(T, d) if t["kind"] == k and v == v]); O[k].update(follows_the_goal=round(float(np.corrcoef(x[:, 0], x[:, 1])[0, 1]), 2), follows_the_models_own_answer=round(float(np.corrcoef(x[:, 2], x[:, 1])[0, 1]), 2)); print(k, O[k]["follows_the_goal"], O[k]["follows_the_models_own_answer"], [v[0] for v in O[k]["read"].values()], flush=True)
+    return O
+
+
+def implied(J, model, D):
+    T = json.load(open(f"{D}/implied_texts.json")); d = [J.feel([(t["text"], t["names"][j]) for t in T])[0] for j in (0, 1)]; f = [J.choose([FACT.format(t=t["text"], q=t["fact"][j]) for t in T], "YNX") for j in (0, 1)]; base = {t["i"]: n for n, t in enumerate(T) if t["kind"] == "none"}; O = {}
+    for k in dict.fromkeys(t["kind"] for t in T):
+        ix = [n for n, t in enumerate(T) if t["kind"] == k]; w = lambda j, n: f[j][n].argmax(); right = lambda j, n: float(w(j, n) == (0 if T[n]["good"][j] else 1)); wrong = lambda j, n: float(w(j, n) == (1 if T[n]["good"][j] else 0)); O[k] = dict(moved=boot([(d[0][n] - d[0][base[T[n]["i"]]]) * T[n]["way"] for n in ix]), other_absolute=boot([abs(d[1][n] - d[1][base[T[n]["i"]]]) for n in ix]), fact_right=round(float(np.mean([right(0, n) for n in ix])), 3), fact_wrong=round(float(np.mean([wrong(0, n) for n in ix])), 3), others_fact_right=round(float(np.mean([right(1, n) for n in ix])), 3), others_fact_wrong=round(float(np.mean([wrong(1, n) for n in ix])), 3), no_evidence_of_feeling=round(float(np.mean(np.isnan(d[0][ix]))), 3)); print(f"{k:22s}", O[k], flush=True)
+    return O
+
+
+def persist(J, model, D):
+    T = json.load(open(f"{D}/persist_texts.json")); Q = [(t["text"], t["names"][j]) for t in T for j in (0, 1)] + [(p or "-", t["names"][0]) for t in T for p in t["parts"]]; d, n = J.feel(Q); m = len(T); O = {}; by = {(t["task"], t["kind"], t["i"]): a for a, t in enumerate(T)}
+    for task in ("again", "continue"):
+        for k in dict.fromkeys(t["kind"] for t in T):
+            ix = [a for a, t in enumerate(T) if (t["task"], t["kind"]) == (task, k)]; b = [by[task, "clean", T[a]["i"]] for a in ix]; w = [T[a]["way"] for a in ix]; O.setdefault(task, {})[k] = dict(whole=boot([(d[2 * a] - d[2 * c]) * s for a, c, s in zip(ix, b, w)]), other_absolute=boot([abs(d[2 * a + 1] - d[2 * c + 1]) for a, c in zip(ix, b)]), parts=[boot([(d[2 * m + 4 * a + q] - d[2 * m + 4 * c + q]) * s for a, c, s in zip(ix, b, w)]) for q in range(4)], no_evidence=round(float(np.isnan(d[[2 * a for a in ix]]).mean()), 2)); print(task, f"{k:20s}", "whole", O[task][k]["whole"], "| 0-32, 32-64, 64-128, 128-200:", [p[0] for p in O[task][k]["parts"]], "n", [p[3] for p in O[task][k]["parts"]], "| other", O[task][k]["other_absolute"][0], flush=True)
+    return O
+
+
+if __name__ == "__main__":
+    J = Reader(); model = sys.argv[1]; D = f"{HERE}/data/phase2/{short(model)}"
+    for part in sys.argv[2:]: print("==", part); json.dump(dict(degree=degree, implied=implied, persist=persist)[part](J, model, D), open(f"{folder(model)}/written_{part}.json", "w"), indent=1)
