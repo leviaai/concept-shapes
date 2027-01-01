@@ -437,6 +437,33 @@
     "part": 0.6616896681540939
    }
   },
+  "all but the questions": {
+   "feeling": {
+    "free": 14.528822390516446,
+    "held": 12.098908335761811,
+    "part": 0.8327521674199322
+   },
+   "tone": {
+    "free": 48.20470851998298,
+    "held": 23.21157531150263,
+    "part": 0.48152091412149933
+   },
+   "hurry": {
+    "free": 18.35032412932831,
+    "held": 12.258136925482866,
+    "part": 0.6680065615784607
+   },
+   "style": {
+    "free": 30.358160171176443,
+    "held": 17.050616152110486,
+    "part": 0.5616485339022355
+   },
+   "certain": {
+    "free": 22.74357782164285,
+    "held": 11.145912111173676,
+    "part": 0.4900685458805516
+   }
+  },
   "clusters": {
    "feeling": {
     "free": 4.587016875153613,
@@ -647,6 +674,24 @@
     "kl": 0.04772753641009331,
     "predicted_kl": null
    },
+   "mixture of all but the questions, Fisher": {
+    "moved": 0.636579768764344,
+    "leak": 0.6894322633743286,
+    "worst": 1.5638805627822876,
+    "shift": {
+     "feeling": 3.9,
+     "tone": -1.56,
+     "hurry": 0.4,
+     "style": -0.67,
+     "certain": -0.13
+    },
+    "name": 0.9659090909090909,
+    "edit": "mixture of all but the questions, Fisher",
+    "strength": 0.8450318376964783,
+    "reached": true,
+    "kl": 0.08485254645347595,
+    "predicted_kl": null
+   },
    "mixture of clusters, Fisher": {
     "moved": 0.5804629758533367,
     "leak": 0.4795989990234375,
@@ -845,6 +890,24 @@
     "strength": 0.709620914638174,
     "reached": true,
     "kl": 0.0008220002055168152,
+    "predicted_kl": null
+   },
+   "mixture of all but the questions, Fisher": {
+    "moved": 0.8325824259093525,
+    "leak": 0.21528641879558563,
+    "worst": 0.3662600517272949,
+    "shift": {
+     "feeling": -0.12,
+     "tone": 1.94,
+     "hurry": -0.06,
+     "style": -0.37,
+     "certain": -0.31
+    },
+    "name": 0.9358974358974359,
+    "edit": "mixture of all but the questions, Fisher",
+    "strength": 0.9697025628160214,
+    "reached": true,
+    "kl": 0.012686713598668575,
     "predicted_kl": null
    },
    "mixture of clusters, Fisher": {
@@ -1047,6 +1110,24 @@
     "kl": 0.0024379307869821787,
     "predicted_kl": null
    },
+   "mixture of all but the questions, Fisher": {
+    "moved": 0.805215370276622,
+    "leak": 0.09872417151927948,
+    "worst": 0.1865254044532776,
+    "shift": {
+     "feeling": -0.19,
+     "tone": 0.01,
+     "hurry": 4.58,
+     "style": 0.18,
+     "certain": -0.02
+    },
+    "name": 0.9680851063829787,
+    "edit": "mixture of all but the questions, Fisher",
+    "strength": 0.3779908816778103,
+    "reached": true,
+    "kl": 0.019936848431825638,
+    "predicted_kl": null
+   },
    "mixture of clusters, Fisher": {
     "moved": 0.826751978865283,
     "leak": 0.20524023473262787,
@@ -1247,6 +1328,24 @@
     "kl": 0.00040404030005447567,
     "predicted_kl": null
    },
+   "mixture of all but the questions, Fisher": {
+    "moved": 0.8882608504275796,
+    "leak": 0.061548106372356415,
+    "worst": 0.19496400654315948,
+    "shift": {
+     "feeling": -0.03,
+     "tone": -0.19,
+     "hurry": -0.01,
+     "style": 0.62,
+     "certain": -0.01
+    },
+    "name": 0.975609756097561,
+    "edit": "mixture of all but the questions, Fisher",
+    "strength": 0.8558525194094777,
+    "reached": true,
+    "kl": 0.001576245529577136,
+    "predicted_kl": null
+   },
    "mixture of clusters, Fisher": {
     "moved": 0.9852345911067278,
     "leak": 0.08517225086688995,
@@ -1445,6 +1544,24 @@
     "strength": 0.5831674743749742,
     "reached": true,
     "kl": 0.0015695936745032668,
+    "predicted_kl": null
+   },
+   "mixture of all but the questions, Fisher": {
+    "moved": 0.6997013107104568,
+    "leak": 0.3390446603298187,
+    "worst": 0.818758487701416,
+    "shift": {
+     "feeling": -0.27,
+     "tone": -0.82,
+     "hurry": 0.08,
+     "style": -0.18,
+     "certain": 3.54
+    },
+    "name": 0.9871794871794871,
+    "edit": "mixture of all but the questions, Fisher",
+    "strength": 0.48411104682828443,
+    "reached": true,
+    "kl": 0.019679443910717964,
     "predicted_kl": null
    },
    "mixture of clusters, Fisher": {

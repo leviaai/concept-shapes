@@ -38,7 +38,7 @@ Status of each part: **planned** (no code), **written** (code and CPU tests, not
 | N13 | Ask first, and push only where the text drifts off? | `asked and corrected` in `options.py` | written | Smallest error of all on politeness (the request fails at low degrees, the push does not), no gain on quality; damage between asking and pushing |
 | N14 | Ask eight times and keep what the reader likes best? | `asked, best of 8` | written | .3 points less error than asking once at the same damage; the best method on quality and temperature, no help for low politeness |
 | N15 | Show the model its own answer with the reader's number and ask again? | `asked again` | written | Less than N14: the reader is off by 1.5 to 2 points, and the model overcorrects |
-| N16 | Do the mixtures of E4 change what is written, or only the answers to the questions they were made from? | `causal/written.py` | written | Half of it survives: the mixture still leaks less than the plain vector in written letters (by a third, not by five sixths), and moves the trait less than it moves the answers; without the questions' own gradients the result is the same within the intervals |
+| N16 | Do the mixtures of E4 change what is written, or only the answers to the questions they were made from? | `causal/written.py` | run on 1.5B | Half of it survives: the mixture still leaks less than the plain vector in written letters (by a third, not by five sixths), and moves the trait less than it moves the answers; without the questions' own gradients the result is the same within the intervals |
 
 N4 to N11 come from a second look at the literature (12:54 UTC), also written down before they were run, except N8; N10 and N11 from a third search, added at 12:56 UTC. The second second half of the predictions (E3, E7 to E10, N1, N3) was added at 12:44 UTC, before any of these parts was run.
 
@@ -133,5 +133,18 @@ The algebra of the advice holds, its guess does not: with J++ directions every p
 This model was thought to mix its traits (README, section 11). In its answers it does not have to: 52 to 99 % of the best efficiency is left when the other four are held, and the full-size edits keep the promise. Caution: the mixtures contain the gradients of the questions that they are then judged by, and their KL on ordinary text is close to zero (.001 to .05), which fits an edit that reaches the answer more than the letter. N16 asks what the model writes. Predicted: 7B keeps more than 1.5B (open), the advantage shrinks at full size (hardly), Fisher gives less KL with little change in leak (yes for the vectors: half the KL, the same leak or more).
 
 **E9 and N1, 7B.** Where a push moves the share of high or low texts by 30 points or more it spends 41 to 484 nats, 170 to 1,280 times the bound (15 cases, median 480; 1.5B: 90 to 190, median 130). The safe limit: typical error a factor 1.17 from the KL at full size, 1.20 from a share of the state's length, 1.30 from one strength for all; r = .63. Better than on 1.5B and here as predicted, still a first guess and no replacement for a pilot.
+
+**N16, 1.5B: in written letters the best mixtures do almost nothing** (32 test letters a trait, said again while the edit acts on the letter; judge OLMo-2-7B; at the strengths chosen on the model's own answers). moved: 1 = the distance between retellings of the two kinds of letters; leak: points of 9.
+
+| mean of tone, hurry, style, certain | moved | leak |
+|---|---|---|
+| plain vector | .44 | .32 |
+| vector without the other traits (`split`) | **.58** | .32 |
+| mixture of vectors over the layers, others held | .28 | .18 |
+| mixture of all directions, held letter by letter | -.05 | .14 |
+| mixture without the questions' own gradients | .18 | .26 |
+| random push of the vector's length | -.08 | .23 |
+
+The prediction (half of the gain survives) was wrong for the mixtures of all directions: they moved the ANSWERS .57 to .85 and move the writing no more than a random push. An edit can reach the answer to a question without reaching what the model would say, so E4 to E6 show control of answers, not of behaviour. The mixture of vectors is the only one with a hint of a real gain: on hurry it moves .42 [.21, .62] with a leak of .20 [.09, .51], the plain vector .44 [.23, .64] with .46 [.24, .71]; intervals overlap. Limits: 1.5B's unedited retellings do not pass on `feeling` at all (judge: chance), so it is not counted (rule set after seeing the ratings); `certain` is moved by no edit; 32 letters, one judge. The mixtures push far more softly (KL .001 to .08 against .03 to .44), so two and four times the strength are run as well.
 
 **Cut on 2027-01-01, 15:22 UTC, at the user's wish.** Too many branches, and Nano, which is here to be experimented on, spent two hours reading texts. Dropped, unrun: everything built on prompting (N3, N9, N11, N13 to N15, the confirmation in `confirm.py`), best of sixteen (E8), the gentler ways of pushing (N4 to N7, N10), the older reruns. E10 was trained, its texts were never rated. What goes on: the mixtures in written text (N16, 1.5B) and single steps (E2, 7B), then inside Nano what has worked. Written text is read by the small judge (OLMo-2-7B) from here on.
