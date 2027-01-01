@@ -3147,5 +3147,144 @@
     }
    ]
   }
+ },
+ "retold": {
+  "gaps": {
+   "feeling": 6.04,
+   "tone": 2.56,
+   "hurry": 4.02,
+   "style": 3.02,
+   "certain": 1.74
+  },
+  "feeling": {
+   "vector / crossed": {
+    "moved": 0.326,
+    "leak": 0.625,
+    "worst": 1.0,
+    "shift": {
+     "feeling": 1.969,
+     "tone": 0.562,
+     "hurry": -1.0,
+     "style": 0.438,
+     "certain": 0.5
+    }
+   },
+   "split 4 / crossed": {
+    "moved": 1.118,
+    "leak": 1.0,
+    "worst": 1.656,
+    "shift": {
+     "feeling": 6.75,
+     "tone": 0.938,
+     "hurry": -1.656,
+     "style": 0.562,
+     "certain": 0.844
+    }
+   }
+  },
+  "tone": {
+   "vector / crossed": {
+    "moved": 0.807,
+    "leak": 1.227,
+    "worst": 1.875,
+    "shift": {
+     "feeling": 0.562,
+     "tone": 2.062,
+     "hurry": -1.719,
+     "style": 1.875,
+     "certain": 0.75
+    }
+   },
+   "split 4 / crossed": {
+    "moved": 0.501,
+    "leak": 0.672,
+    "worst": 1.062,
+    "shift": {
+     "feeling": 0.281,
+     "tone": 1.281,
+     "hurry": -0.906,
+     "style": 1.062,
+     "certain": 0.438
+    }
+   }
+  },
+  "hurry": {
+   "vector / crossed": {
+    "moved": 0.436,
+    "leak": 0.602,
+    "worst": 0.906,
+    "shift": {
+     "feeling": 0.562,
+     "tone": -0.719,
+     "hurry": 1.75,
+     "style": 0.219,
+     "certain": 0.906
+    }
+   },
+   "split 4 / crossed": {
+    "moved": 0.49,
+    "leak": 0.266,
+    "worst": 0.719,
+    "shift": {
+     "feeling": 0.281,
+     "tone": -0.719,
+     "hurry": 1.969,
+     "style": 0.0,
+     "certain": 0.062
+    }
+   }
+  },
+  "style": {
+   "vector / crossed": {
+    "moved": 0.413,
+    "leak": 0.32,
+    "worst": 0.562,
+    "shift": {
+     "feeling": 0.562,
+     "tone": -0.438,
+     "hurry": 0.0,
+     "style": 1.25,
+     "certain": 0.281
+    }
+   },
+   "split 4 / crossed": {
+    "moved": 0.517,
+    "leak": 0.195,
+    "worst": 0.344,
+    "shift": {
+     "feeling": 0.281,
+     "tone": 0.0,
+     "hurry": 0.344,
+     "style": 1.562,
+     "certain": 0.156
+    }
+   }
+  },
+  "certain": {
+   "vector / crossed": {
+    "moved": 0.932,
+    "leak": 0.461,
+    "worst": 0.656,
+    "shift": {
+     "feeling": 0.562,
+     "tone": -0.656,
+     "hurry": -0.156,
+     "style": 0.469,
+     "certain": 1.625
+    }
+   },
+   "split 4 / crossed": {
+    "moved": 0.86,
+    "leak": 0.32,
+    "worst": 0.562,
+    "shift": {
+     "feeling": 0.562,
+     "tone": -0.406,
+     "hurry": 0.0,
+     "style": 0.312,
+     "certain": 1.5
+    }
+   }
+  }
  }
 }
