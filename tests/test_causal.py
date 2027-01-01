@@ -1,0 +1,67 @@
+"""The mathematics of causal/ against cases with a known answer (CPU)."""
+import numpy as np, pytest, torch
+
+
+def test_a_swap_is_a_mirror():
+    """lens.swap by a part a = h - 2 a d (d'h): 1 is the exact swap, every strength above it overshoots"""
+    from causal.maths import mirror
+    from shapes.lens import swap
+    g = torch.Generator().manual_seed(0)
+    for n in (4, 32):
+        for a in (0, .25, .5, .75, 1, 2, 16):
+            V = torch.randn(2, n, generator=g); h = torch.randn(9, n, generator=g).double(); d = mirror(V[0].double(), V[1].double()); new = swap(V, a)(h, torch.zeros(9, dtype=torch.long), lambda s: 1); assert torch.allclose(new, h - 2 * a * (h @ d)[:, None] * d, atol=1e-5); assert torch.allclose(new @ d, (1 - 2 * a) * (h @ d), atol=1e-5)
+    B = V.double() / V.double().norm(dim=1, keepdim=True); c = lambda x: x @ torch.linalg.pinv(B); assert torch.allclose(c(swap(V, 1)(h, torch.zeros(9, dtype=torch.long), lambda s: 1)), c(h).flip(1), atol=1e-5)
+
+
+def test_setting_a_coordinate_sets_only_that():
+    from causal.maths import set_to
+    g = torch.Generator().manual_seed(1); d = torch.randn(16, generator=g).double(); d = d / d.norm(); mu, h = torch.randn(16, generator=g).double(), torch.randn(7, 16, generator=g).double(); new = set_to(h, d, mu, 3.); P = torch.eye(16).double() - d[:, None] * d
+    assert torch.allclose((new - mu) @ d, torch.full((7,), 3.).double()) and torch.allclose(new @ P, h @ P) and torch.allclose((set_to(h, d, mu, 3., .5) - mu) @ d, ((h - mu) @ d + 3) / 2)
+
+
+def pairs(G, b, n=400, width=12, seed=0):
+    g = torch.Generator().manual_seed(seed); r = len(G); U = torch.linalg.qr(torch.randn(width, r, generator=g).double())[0]; z = torch.randn(n, r, generator=g).double() @ torch.diag(torch.linspace(1, 2, r).double()) + 1; rest = torch.randn(n, width, generator=g).double(); rest = rest - rest @ U @ U.T; return z @ U.T + rest, (z @ torch.as_tensor(G).double().T + torch.as_tensor(b).double()) @ U.T + rest, U
+
+
+def test_flow_keeps_the_radius_halfway():
+    from causal.maths import Flow
+    from shapes.fields import fit
+    a = np.pi / 2; G = np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]]); x, y, U = pairs(G, [0., 0.]); e = fit(x, y, "affine", span=U.T, ridge=1e-9); F = Flow(e); assert F.part == 1 and F.error < 1e-9
+    h = U[:, 0][None]; half = F(h, .5); assert abs((half @ U).norm() - 1) < 1e-3 and abs(((h + .5 * (e(h) - h)) @ U).norm() - .5 ** .5) < 1e-3          # along the circle, and across it
+    assert torch.allclose(F(h, 1.), e(h), atol=1e-6) and torch.allclose(F(F(h, .3), .7), F(h, 1.), atol=1e-9) and torch.allclose(F(F(h, 1.), -1.), h, atol=1e-9) and torch.equal(F(h, 0.), h)
+
+
+def test_flow_of_a_shift_is_the_scaled_shift():
+    from causal.maths import Flow
+    from shapes.fields import fit
+    x, y, U = pairs(np.eye(3), [1., -2., 0.]); e = fit(x, y, "affine", span=U.T, ridge=1e-9); F = Flow(e); assert torch.allclose(F(x, .25), x + .25 * (e(x) - x), atol=1e-4)          # for a straight concept the flow can add nothing
+
+
+def test_half_turn_and_reflection():
+    from causal.maths import half_turn, real_log
+    import scipy.linalg as sl
+    Q = np.diag([-1., -1., 1.]); assert np.allclose(sl.expm(half_turn(Q)), Q); K, M, part = real_log(Q); assert part < 1 and np.allclose(sl.expm(K), M) and np.abs(K.imag).max() == 0 and np.allclose(M @ M.T, np.eye(3))
+    with pytest.raises(ValueError): real_log(np.diag([-1., 1., 1.]))
+    K, M, part = real_log(np.diag([2., .5])); assert part == 1 and np.allclose(K, np.diag(np.log([2., .5])))
+
+
+def test_least_disturbance_with_protected_answers():
+    """two pushes that both leak, and cancel each other's leak"""
+    from causal.maths import least, retained
+    R = np.array([[1., .8], [.6, -.3]]); M = np.diag([1., 2.]); u = least(M, R, [1., 0.]); assert np.allclose(R @ u, [1, 0]) and np.isclose(u @ M @ u, 1 / retained(M, R, 0, [1])[1] ** 2, rtol=1e-4)
+    free, held, part = retained(M, R, 0, [1]); assert np.isclose(free, np.sqrt(1 + .64 / 2), rtol=1e-4) and 0 < held < free and np.isclose(part, held / free) and np.isclose(retained(M, R, 0, [])[2], 1)
+    with pytest.raises(ValueError): least(np.eye(1), [[1.], [.6]], [1., 0.])          # one push alone cannot
+    assert retained(np.eye(2), [[1., 0.], [2., 0.]], 0, [1])[2] < 1e-4          # the same lever: nothing is left
+    rng = np.random.default_rng(0); R = rng.normal(size=(3, 8)); A = rng.normal(size=(8, 8)); M = A @ A.T; u = least(M, R, [1, 0, 0]); N = np.linalg.svd(R)[2][3:]; assert all((u + e @ N) @ M @ (u + e @ N) >= u @ M @ u - 1e-6 for e in rng.normal(size=(50, 5)) * .1)
+    s = least(M, R, [1, 0, 0], soft=1e-9); assert np.allclose(s, u, atol=1e-4) and np.linalg.norm(least(M, R, [1, 0, 0], soft=1e3)) < np.linalg.norm(u)
+
+
+def test_bound():
+    from causal.maths import bound
+    assert np.isclose(bound(.2, .8), .8317766) and bound(.3, .3) == 0 and bound(0, .5) == float("inf") and np.isclose(bound(.25, 1), np.log(4)) and bound(.5, 0) == np.log(2)
+
+
+def test_fisher_is_the_kl_of_small_pushes():
+    from causal.maths import fisher
+    g = torch.Generator().manual_seed(0); lo = torch.randn(40, 30, generator=g).double(); J = torch.randn(3, 40, 30, generator=g).double(); p = lo.softmax(-1); F = fisher(J, p); assert torch.allclose(F, F.T)
+    for e in torch.eye(3).double() * 1e-3: q = lo + torch.einsum("k,kpw->pw", e, J); kl = (p * (p.log() - q.log_softmax(-1))).sum(-1).mean(); assert torch.isclose(kl, e @ F @ e / 2, rtol=1e-2)

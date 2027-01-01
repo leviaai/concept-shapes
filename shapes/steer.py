@@ -69,7 +69,7 @@ class Lab:
 
     @torch.inference_mode()
     def run(self, P, layer=None, edit=None, wide=False, states=False):
-        """logits of the first token of the answer; edit(h, value) on the state behind `layer`"""
+        """logits of the first token of the answer; edit(h, value) on the state behind `layer` (or a tuple of each: a band of layers)"""
         out, st = [], []
         for at in range(0, len(P), 96):
             B = P[at:at + 96]; w = max(len(p[0]) for p in B); x = torch.full((len(B), w), self.tok.pad_token_id); mask = torch.zeros_like(x); row, col, val = [], [], []
@@ -77,9 +77,10 @@ class Lab:
                 o = w - len(t); x[i, o:] = torch.tensor(t); mask[i, o:] = 1; z = [o + q for q in (range(1, len(t)) if wide == "all" else span)] if wide else [o + pos]; row += [i] * len(z); col += z; val += [v] * len(z)
             row, col, val = (torch.tensor(q, device=0) for q in (row, col, val)); hooks = []
             if edit:
-                def hook(_, __, o):
-                    h = o[0] if isinstance(o, tuple) else o; h[row, col] = edit(h[row, col].float(), val).to(h.dtype); return o
-                hooks = [self.L[layer].register_forward_hook(hook)]
+                def hook(e):
+                    def f(_, __, o): h = o[0] if isinstance(o, tuple) else o; h[row, col] = e(h[row, col].float(), val).to(h.dtype); return o
+                    return f
+                hooks = [self.L[l].register_forward_hook(hook(e)) for l, e in (zip(layer, edit) if isinstance(layer, tuple) else [(layer, edit)])]
             if states: got = {}; hooks = [l.register_forward_hook(lambda _, __, o, i=i: got.__setitem__(i, (o[0] if isinstance(o, tuple) else o)[row, col].float())) for i, l in enumerate(self.L)]
             try: out.append(self.m(x.to(0), attention_mask=mask.to(0), use_cache=False, logits_to_keep=1).logits[:, -1].float())
             finally: [h.remove() for h in hooks]

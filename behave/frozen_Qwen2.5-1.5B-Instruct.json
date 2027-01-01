@@ -1,0 +1,12 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "chosen_on": "Qwen/Qwen2.5-7B-Instruct",
+ "open": "curve+start, soft gate",
+ "feedback": "fb adjusted, stops",
+ "also": [
+  "curve, always open",
+  "fixed x2, old gate",
+  "curve"
+ ],
+ "rule": "lowest error on development in each family (open loop: calibrated, one strength, behind the gate); the feedback controller may not do more damage than the open-loop one plus .1. Ties within .02: the one with fewer parts (named first)"
+}

@@ -36,5 +36,5 @@ def fit(a, b, kind="affine", rank=8, ridge=1e-3, seed=0, span=None):
     def edit(h):
         z = h.double() @ U
         return (h.double() + (my + (z - mx) @ G.T - z) @ U.T + rest).to(h)
-    edit.G, edit.U = G, U
+    edit.G, edit.U, edit.mx, edit.my, edit.rest, edit.Sx = G, U, mx, my, rest, Sx          # for causal/maths.py
     return edit

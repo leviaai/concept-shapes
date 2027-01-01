@@ -1,30 +1,35 @@
 {
+ "stages": [
+  "pilot",
+  "calibrate",
+  "stretch"
+ ],
  "happiness": {
   "layer": 15,
-  "answers": 124,
-  "first_reader_error_on_answers": 2.600602263404477,
-  "lam": 1.0,
-  "held_error": 1.9589777045128782
+  "answers": 558,
+  "first_reader_error_on_answers": 2.93417766444572,
+  "lam": 0.1,
+  "held_error": 2.011935854616307
  },
  "temperature": {
   "layer": 15,
-  "answers": 94,
-  "first_reader_error_on_answers": 2.233268474010711,
-  "lam": 0.1,
-  "held_error": 1.7445584852468599
+  "answers": 398,
+  "first_reader_error_on_answers": 1.8484492370830707,
+  "lam": 1.0,
+  "held_error": 1.7478781519983695
  },
  "quality": {
   "layer": 15,
-  "answers": 124,
-  "first_reader_error_on_answers": 2.069019294554187,
-  "lam": 1.0,
-  "held_error": 1.9027232692968326
+  "answers": 531,
+  "first_reader_error_on_answers": 2.5612238135939487,
+  "lam": 0.1,
+  "held_error": 2.015487937983967
  },
  "politeness": {
   "layer": 7,
-  "answers": 114,
-  "first_reader_error_on_answers": 2.3486712982780054,
+  "answers": 478,
+  "first_reader_error_on_answers": 2.5065495454117843,
   "lam": 1.0,
-  "held_error": 1.4616315377085913
+  "held_error": 1.5187761587799464
  }
 }
