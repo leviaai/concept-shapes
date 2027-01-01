@@ -1,0 +1,79 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "n": {
+  "fit": 240,
+  "validation": 60,
+  "test": 240
+ },
+ "slopes_on_verdict_and_evidence": {
+  "V": [
+   2.79,
+   5.59
+  ],
+  "E": [
+   0.93,
+   3.95
+  ]
+ },
+ "dial -> V": {
+  "layer": 11,
+  "share_of_state": 0.27402300485991304,
+  "own": 2.0469933466985824,
+  "other": 1.021185683210691,
+  "ear": 1.0445076970359946,
+  "verdict_still_counts": 1.3364768597067045,
+  "random_own": -0.34723947358628116,
+  "random_other": -0.30989549805720645
+ },
+ "dial -> E": {
+  "layer": 15,
+  "share_of_state": 0.1512424500583651,
+  "own": 1.527343654135863,
+  "other": 1.7067983352889617,
+  "ear": 1.3862614023031568,
+  "verdict_still_counts": 1.266244089958596,
+  "random_own": 0.050224191322922704,
+  "random_other": -0.10533509242037932
+ },
+ "evidence -> E": {
+  "layer": 7,
+  "share_of_state": 0.7187365440905045,
+  "own": 1.6715738356113434,
+  "other": 2.25219922978431,
+  "ear": 1.0091527803537717,
+  "verdict_still_counts": 0.8783566724762703,
+  "random_own": -0.0867215226093928,
+  "random_other": -0.38387679227938254
+ },
+ "evidence, split -> E": {
+  "layer": 11,
+  "share_of_state": 0.7498326979038001,
+  "own": 1.4598370832701524,
+  "other": 1.8586847834599516,
+  "ear": 1.0560572646589717,
+  "verdict_still_counts": 1.32449324616635,
+  "random_own": -1.4459736821552118,
+  "random_other": -0.9252338678886493
+ },
+ "verdict -> V": {
+  "layer": 15,
+  "share_of_state": 0.26988800230223575,
+  "own": 2.0330623996133608,
+  "other": 2.016968610882759,
+  "ear": 1.0683895432496369,
+  "verdict_still_counts": 1.1214231932035064,
+  "random_own": -0.170815497264266,
+  "random_other": 0.10718883437414964
+ },
+ "verdict, split -> V": {
+  "layer": 15,
+  "share_of_state": 0.43611848497884936,
+  "own": 1.9163215676943461,
+  "other": 2.020550695558389,
+  "ear": 1.0743601058102856,
+  "verdict_still_counts": 1.1144522479384826,
+  "random_own": -0.24201720505952834,
+  "random_other": 0.2048835931966702
+ },
+ "not_reached": []
+}

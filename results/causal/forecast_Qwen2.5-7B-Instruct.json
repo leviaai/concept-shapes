@@ -1,0 +1,280 @@
+{
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "split": "calibration, five folds over sources; `development`: new sources",
+ "happiness": {
+  "n": 416,
+  "at": {
+   "4": {
+    "calibration": {
+     "reading": 2.0407205310005407,
+     "from push": 3.064832112722109,
+     "from state": 3.1765161099970647,
+     "state + push": 2.840714266066571,
+     "state x push": 2.8219560914153723
+    },
+    "development": {
+     "from push": 2.5766674422809452,
+     "from state": 3.2356688212117146,
+     "state + push": 2.6184772293597933,
+     "state x push": 2.86362001098586,
+     "reading": 2.9481552759806315
+    }
+   },
+   "8": {
+    "calibration": {
+     "reading": 1.6521670864178586,
+     "from push": 3.064832112722109,
+     "from state": 3.1639591603100516,
+     "state + push": 2.993874059208353,
+     "state x push": 2.892697016882519
+    },
+    "development": {
+     "from push": 2.5766674422809452,
+     "from state": 2.905410425070675,
+     "state + push": 2.457953259500668,
+     "state x push": 2.2235632494271536,
+     "reading": 2.7811824043591815
+    }
+   },
+   "16": {
+    "calibration": {
+     "reading": 1.5172304081229064,
+     "from push": 3.064832112722109,
+     "from state": 3.074302712711449,
+     "state + push": 2.989340560349171,
+     "state x push": 2.860841929409375
+    },
+    "development": {
+     "from push": 2.5766674422809452,
+     "from state": 2.4920936899725823,
+     "state + push": 2.394334550465585,
+     "state x push": 2.1251823754389094,
+     "reading": 2.4831070721149446
+    }
+   },
+   "32": {
+    "calibration": {
+     "reading": 1.4963754151876156,
+     "from push": 3.064832112722109,
+     "from state": 2.7770735309960117,
+     "state + push": 2.8457228435210675,
+     "state x push": 2.7456574168735175
+    },
+    "development": {
+     "from push": 2.5766674422809452,
+     "from state": 2.3777301578177332,
+     "state + push": 2.230192422928625,
+     "state x push": 1.823129359737209,
+     "reading": 2.1168440262476604
+    }
+   }
+  }
+ },
+ "temperature": {
+  "n": 416,
+  "at": {
+   "4": {
+    "calibration": {
+     "reading": 1.742382925290328,
+     "from push": 1.8206645616639803,
+     "from state": 1.8550120305442133,
+     "state + push": 1.585512382293651,
+     "state x push": 1.6799108012021975
+    },
+    "development": {
+     "from push": 2.108875157544142,
+     "from state": 2.1096621282265637,
+     "state + push": 1.7632897384662776,
+     "state x push": 1.6949851958409272,
+     "reading": 1.7825282593568166
+    }
+   },
+   "8": {
+    "calibration": {
+     "reading": 1.394452924338671,
+     "from push": 1.8206645616639803,
+     "from state": 1.7066543557590652,
+     "state + push": 1.492840067506642,
+     "state x push": 1.5741217799705847
+    },
+    "development": {
+     "from push": 2.108875157544142,
+     "from state": 1.6944313653573548,
+     "state + push": 1.4522277419873058,
+     "state x push": 1.5601115906567387,
+     "reading": 1.588522309064865
+    }
+   },
+   "16": {
+    "calibration": {
+     "reading": 1.2785764187574387,
+     "from push": 1.8206645616639803,
+     "from state": 1.729180504791591,
+     "state + push": 1.5367487495779397,
+     "state x push": 1.581357181370725
+    },
+    "development": {
+     "from push": 2.108875157544142,
+     "from state": 1.5838399409018777,
+     "state + push": 1.37452620335682,
+     "state x push": 1.5156824578475643,
+     "reading": 1.4308693687121072
+    }
+   },
+   "32": {
+    "calibration": {
+     "reading": 1.2026669423167522,
+     "from push": 1.8206645616639803,
+     "from state": 1.5977638060028505,
+     "state + push": 1.4557631138548726,
+     "state x push": 1.5082636302892158
+    },
+    "development": {
+     "from push": 2.108875157544142,
+     "from state": 1.5784231252261678,
+     "state + push": 1.5382007085009861,
+     "state x push": 1.4657044046920202,
+     "reading": 1.2738626956939698
+    }
+   }
+  }
+ },
+ "quality": {
+  "n": 416,
+  "at": {
+   "4": {
+    "calibration": {
+     "reading": 2.390873947395728,
+     "from push": 3.406726884313138,
+     "from state": 3.240528217192556,
+     "state + push": 2.986056952151492,
+     "state x push": 2.9801454612614378
+    },
+    "development": {
+     "from push": 3.8495432216728696,
+     "from state": 3.3777607955212656,
+     "state + push": 3.633054599559866,
+     "state x push": 3.795185443666957,
+     "reading": 2.8890627682209016
+    }
+   },
+   "8": {
+    "calibration": {
+     "reading": 1.4525637345818374,
+     "from push": 3.406726884313138,
+     "from state": 2.889878429846596,
+     "state + push": 2.6751284559969966,
+     "state x push": 2.6549290915641937
+    },
+    "development": {
+     "from push": 3.8495432216728696,
+     "from state": 3.672565136548953,
+     "state + push": 3.7514810353736503,
+     "state x push": 3.7938610636467556,
+     "reading": 2.7037653724352517
+    }
+   },
+   "16": {
+    "calibration": {
+     "reading": 1.1648133167853723,
+     "from push": 3.406726884313138,
+     "from state": 2.8967891692585965,
+     "state + push": 2.5332859540559456,
+     "state x push": 2.5156943970587355
+    },
+    "development": {
+     "from push": 3.8495432216728696,
+     "from state": 3.3844439830800366,
+     "state + push": 3.4217616911855386,
+     "state x push": 3.387370868439465,
+     "reading": 2.527071553468704
+    }
+   },
+   "32": {
+    "calibration": {
+     "reading": 1.1206468934049973,
+     "from push": 3.406726884313138,
+     "from state": 2.4627752779454037,
+     "state + push": 2.451086798694275,
+     "state x push": 2.4247602873709733
+    },
+    "development": {
+     "from push": 3.8495432216728696,
+     "from state": 2.6202435177972525,
+     "state + push": 2.729939988689865,
+     "state x push": 2.6907321187528006,
+     "reading": 2.2963197827339172
+    }
+   }
+  }
+ },
+ "politeness": {
+  "n": 479,
+  "at": {
+   "4": {
+    "calibration": {
+     "reading": 1.7102077325848795,
+     "from push": 2.1747407404438195,
+     "from state": 2.092177913178636,
+     "state + push": 2.0249966791837055,
+     "state x push": 1.8488620114984158
+    },
+    "development": {
+     "from push": 2.7545109750253864,
+     "from state": 2.841563412707957,
+     "state + push": 2.6772342933923206,
+     "state x push": 2.371858392016976,
+     "reading": 2.76073846022288
+    }
+   },
+   "8": {
+    "calibration": {
+     "reading": 1.6346683492242418,
+     "from push": 2.1747407404438195,
+     "from state": 2.2443167067852987,
+     "state + push": 2.119724681267924,
+     "state x push": 1.9939254493583507
+    },
+    "development": {
+     "from push": 2.7545109750253864,
+     "from state": 2.8391363723176406,
+     "state + push": 2.760548559439808,
+     "state x push": 2.5333432520628785,
+     "reading": 2.54082909822464
+    }
+   },
+   "16": {
+    "calibration": {
+     "reading": 1.6129709668846368,
+     "from push": 2.1747407404438195,
+     "from state": 2.156586018709875,
+     "state + push": 2.0297702749481124,
+     "state x push": 1.9323839859441343
+    },
+    "development": {
+     "from push": 2.7545109750253864,
+     "from state": 2.669455017517947,
+     "state + push": 2.7444454568950425,
+     "state x push": 2.702090165152395,
+     "reading": 2.3856214741865793
+    }
+   },
+   "32": {
+    "calibration": {
+     "reading": 1.472527150072484,
+     "from push": 2.1747407404438195,
+     "from state": 2.001982017517483,
+     "state + push": 1.9591997055498729,
+     "state x push": 1.9350069518970536
+    },
+    "development": {
+     "from push": 2.7545109750253864,
+     "from state": 2.0009859598432596,
+     "state + push": 2.0385962577004983,
+     "state x push": 2.102600803939416,
+     "reading": 2.1503650347391763
+    }
+   }
+  }
+ }
+}

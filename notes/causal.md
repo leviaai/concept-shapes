@@ -18,8 +18,8 @@ Status of each part: **planned** (no code), **written** (code and CPU tests, not
 | E4 | How much control of one trait is left when four others must not move? | `causal/levers.py` | written | 7B keeps a larger part than 1.5B; at full size the mixture leaks less than the plain vector on 7B, and its advantage shrinks from the first-order forecast |
 | E5 | Does the Fisher metric choose better mixtures than plain length? | same | written | Lower KL at the same movement, little change in leak |
 | E6 | Phrase gradients, effects by distance, clusters weighted by what they do | same | written | "ask" is the most efficient to first order but transfers worst to full size; "say" beats the single-word J++ contrast on tone and style |
-| E3 | Evidence apart from judgement: can the verdict move while the facts and the sensitivity to them stay? | `causal/verdict.py` | written | The benchmark's quality vector moves both answers. The split verdict direction moves the other answer less than half as much on 7B, and the ear for facts stays above .8. As a writer it is no better than the dial |
-| E7 | Does a forecast of the final degree, given the push, beat a reading of the present one? | `causal/forecast.py`, method `forecast` in `options.py` | written | After 4 to 8 tokens state + push beats state alone by .1 to .3 points; the product adds nothing measurable. The planner ties with the open-loop controller |
+| E3 | Evidence apart from judgement: can the verdict move while the facts and the sensitivity to them stay? | `causal/verdict.py` | run on 1.5B | The benchmark's quality vector moves both answers. The split verdict direction moves the other answer less than half as much on 7B, and the ear for facts stays above .8. As a writer it is no better than the dial |
+| E7 | Does a forecast of the final degree, given the push, beat a reading of the present one? | `causal/forecast.py`, method `forecast` in `options.py` | forecast run, method not yet | After 4 to 8 tokens state + push beats state alone by .1 to .3 points; the product adds nothing measurable. The planner ties with the open-loop controller |
 | E8 | How often does plain sampling already reach the target (best of N)? | `best of 16` in `options.py` | written | Targets on the source's own side only. The reader's pick beats every edit in damage and loses in error at the far targets |
 | E9 | How far are the edits from the least KL that could do the same? | `causal/cost.py` | run on 1.5B | Ten times or more above the bound everywhere |
 | E10 | Can steering be written into the weights? By hindsight: every rated answer is an example of the degree it got | `causal/distil.py` (1.5B) | written | Smaller error than the same request before training and than the 1.5B controller, at less damage; KL on ordinary text below .02 |
@@ -75,3 +75,18 @@ Layers, strengths and ranks are chosen on validation items, numbers come from te
 | where it ends when pushed down, from the start | +0.15 (0.00 to 0.29) | +0.37 (0.21 to 0.50) |
 
 Not as expected. The start tells where a text ends, more so on 1.5B, but not how far it can be moved. How far follows the gate, above all for politeness on 7B (skill .61; 41 % of its sources move by less than a point) and happiness; for temperature nothing known beforehand helps. Half of the same ratings agree with the other half on the range with r = .13 to .71, so part of what is missing is noise of single texts. The gate decides how much push a text gets at all: this says that the detector, and not the concept, sets the range for many sources. It does not say that opening it more would help: always open, politeness was worse on the final split (3.53 against 2.91), inside narrower limits.
+
+**E7, the forecast alone, 7B** (fitted on calibration sources, read on development sources; mean error in points of 9 over the four concepts). Whether a controller that plans with it writes better is a separate run.
+
+| tokens written | reader as it is | from the push | from the state | both | both, with their product |
+|---|---|---|---|---|---|
+| 4 | 2.60 | 2.82 | 2.89 | 2.67 | 2.68 |
+| 8 | 2.40 | 2.82 | 2.78 | 2.61 | 2.53 |
+| 16 | 2.21 | 2.82 | 2.53 | 2.48 | 2.43 |
+| 32 | 1.96 | 2.82 | 2.14 | 2.13 | 2.02 |
+
+On 1.5B there are no development ratings; held-out calibration sources, after 8 tokens: from the state 2.60, both 2.48.
+
+**E3, 1.5B** (constructed reviews: facts crossed with verdicts; each direction pushed until its own question has moved by half of the gap the texts make). The two cannot be parted in this model. The verdict direction moves the verdict by 2.0 points and the judgement of the facts alone by 2.0 as well, and making it blind to the facts (`split`) changes nothing. The benchmark's quality vector parts them best (+2.1 and +1.0). The ear for the facts stays: the answers follow the number of good facts as much as before (1.0 to 1.1). Random pushes of the same size move either answer by 0.1 to 1.5 points.
+
+**Not run yet:** E10 stopped for want of graphics memory (it shared the card with the 7B model); it is queued again, alone. E1, E2, E4 to E6, E8, N2 to N7 and N9 to N11 are running or queued.
