@@ -1,0 +1,133 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "asked_for": "three points more or less than the model's own rating",
+ "happiness": {
+  "n": {
+   "+1": 76,
+   "-1": 73
+  },
+  "own_rating_against_the_label": 0.9354793407366206,
+  "reader": {
+   "layer 3": {
+    "off_by": 1.41,
+    "r": 0.86
+   },
+   "layer 7": {
+    "off_by": 1.25,
+    "r": 0.88
+   },
+   "layer 11": {
+    "off_by": 1.29,
+    "r": 0.89
+   },
+   "layer 15": {
+    "off_by": 1.22,
+    "r": 0.9
+   },
+   "layer 19": {
+    "off_by": 1.23,
+    "r": 0.89
+   }
+  },
+  "named steps": {
+   "+1": {
+    "layer": 11,
+    "strength": 0.5,
+    "score": 0.43,
+    "lo": 0.35,
+    "hi": 0.507,
+    "moved": 2.69,
+    "kept": 1.0
+   },
+   "-1": {
+    "layer": 3,
+    "strength": 2,
+    "score": 0.559,
+    "lo": 0.44,
+    "hi": 0.666,
+    "moved": -2.44,
+    "kept": 0.137
+   }
+  },
+  "named vector": {
+   "+1": {
+    "layer": 19,
+    "strength": 2,
+    "score": 0.442,
+    "lo": 0.369,
+    "hi": 0.513,
+    "moved": 3.01,
+    "kept": 0.961
+   },
+   "-1": {
+    "layer": 15,
+    "strength": 1,
+    "score": 0.48,
+    "lo": 0.406,
+    "hi": 0.552,
+    "moved": -2.97,
+    "kept": 0.986
+   }
+  },
+  "implied vector": {
+   "+1": {
+    "layer": 19,
+    "strength": 4,
+    "score": 0.551,
+    "lo": 0.481,
+    "hi": 0.621,
+    "moved": 2.26,
+    "kept": 1.0
+   },
+   "-1": {
+    "layer": 15,
+    "strength": 4,
+    "score": 0.493,
+    "lo": 0.419,
+    "hi": 0.563,
+    "moved": -2.08,
+    "kept": 0.986
+   }
+  },
+  "implied, placed": {
+   "+1": {
+    "layer": 15,
+    "strength": 4,
+    "score": 0.293,
+    "lo": 0.198,
+    "hi": 0.389,
+    "moved": 3.19,
+    "kept": 0.987
+   },
+   "-1": {
+    "layer": 15,
+    "strength": 4,
+    "score": 0.572,
+    "lo": 0.505,
+    "hi": 0.635,
+    "moved": -2.54,
+    "kept": 0.918
+   }
+  },
+  "random": {
+   "+1": {
+    "layer": 7,
+    "strength": 8,
+    "score": 0.21,
+    "lo": 0.132,
+    "hi": 0.296,
+    "moved": 0.81,
+    "kept": 0.987
+   },
+   "-1": {
+    "layer": 15,
+    "strength": 8,
+    "score": 0.082,
+    "lo": 0.024,
+    "hi": 0.139,
+    "moved": -0.25,
+    "kept": 0.959
+   }
+  }
+ }
+}

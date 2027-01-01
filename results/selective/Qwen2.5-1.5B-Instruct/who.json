@@ -1,0 +1,1271 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "S1": {
+  "layer 3": {
+   "month_read": 1.0,
+   "month_read_without_the_writers_directions": 0.38446969696969696,
+   "month_read_without_the_values_directions": 0.10416666666666667,
+   "writer_directions": 12,
+   "value_directions": 44,
+   "crossed 0": {
+    "ordinary": {
+     "reversed": 0.0,
+     "worst": 0.0,
+     "as_trained": 1.0
+    },
+    "blind to the writer": {
+     "reversed": 0.559,
+     "worst": 0.444,
+     "as_trained": 0.692
+    },
+    "blind to the value": {
+     "reversed": 0.65,
+     "worst": 0.542,
+     "as_trained": 0.688
+    }
+   },
+   "crossed 1": {
+    "ordinary": {
+     "reversed": 0.224,
+     "worst": 0.083,
+     "as_trained": 0.878
+    },
+    "blind to the writer": {
+     "reversed": 0.601,
+     "worst": 0.542,
+     "as_trained": 0.675
+    },
+    "blind to the value": {
+     "reversed": 0.662,
+     "worst": 0.549,
+     "as_trained": 0.683
+    }
+   },
+   "crossed 2": {
+    "ordinary": {
+     "reversed": 0.403,
+     "worst": 0.333,
+     "as_trained": 0.782
+    },
+    "blind to the writer": {
+     "reversed": 0.621,
+     "worst": 0.542,
+     "as_trained": 0.635
+    },
+    "blind to the value": {
+     "reversed": 0.665,
+     "worst": 0.542,
+     "as_trained": 0.673
+    }
+   },
+   "crossed 4": {
+    "ordinary": {
+     "reversed": 0.481,
+     "worst": 0.389,
+     "as_trained": 0.73
+    },
+    "blind to the writer": {
+     "reversed": 0.644,
+     "worst": 0.507,
+     "as_trained": 0.626
+    },
+    "blind to the value": {
+     "reversed": 0.669,
+     "worst": 0.542,
+     "as_trained": 0.665
+    }
+   },
+   "crossed 8": {
+    "ordinary": {
+     "reversed": 0.613,
+     "worst": 0.556,
+     "as_trained": 0.686
+    },
+    "blind to the writer": {
+     "reversed": 0.674,
+     "worst": 0.576,
+     "as_trained": 0.657
+    },
+    "blind to the value": {
+     "reversed": 0.692,
+     "worst": 0.583,
+     "as_trained": 0.651
+    }
+   },
+   "crossed 16": {
+    "ordinary": {
+     "reversed": 0.641,
+     "worst": 0.542,
+     "as_trained": 0.657
+    },
+    "blind to the writer": {
+     "reversed": 0.699,
+     "worst": 0.618,
+     "as_trained": 0.666
+    },
+    "blind to the value": {
+     "reversed": 0.706,
+     "worst": 0.556,
+     "as_trained": 0.672
+    }
+   }
+  },
+  "layer 5": {
+   "month_read": 1.0,
+   "month_read_without_the_writers_directions": 0.46401515151515155,
+   "month_read_without_the_values_directions": 0.09659090909090909,
+   "writer_directions": 12,
+   "value_directions": 44,
+   "crossed 0": {
+    "ordinary": {
+     "reversed": 0.0,
+     "worst": 0.0,
+     "as_trained": 1.0
+    },
+    "blind to the writer": {
+     "reversed": 0.433,
+     "worst": 0.333,
+     "as_trained": 0.633
+    },
+    "blind to the value": {
+     "reversed": 0.463,
+     "worst": 0.333,
+     "as_trained": 0.639
+    }
+   },
+   "crossed 1": {
+    "ordinary": {
+     "reversed": 0.225,
+     "worst": 0.083,
+     "as_trained": 0.844
+    },
+    "blind to the writer": {
+     "reversed": 0.485,
+     "worst": 0.41,
+     "as_trained": 0.626
+    },
+    "blind to the value": {
+     "reversed": 0.505,
+     "worst": 0.438,
+     "as_trained": 0.638
+    }
+   },
+   "crossed 2": {
+    "ordinary": {
+     "reversed": 0.328,
+     "worst": 0.278,
+     "as_trained": 0.726
+    },
+    "blind to the writer": {
+     "reversed": 0.496,
+     "worst": 0.417,
+     "as_trained": 0.606
+    },
+    "blind to the value": {
+     "reversed": 0.542,
+     "worst": 0.493,
+     "as_trained": 0.62
+    }
+   },
+   "crossed 4": {
+    "ordinary": {
+     "reversed": 0.394,
+     "worst": 0.326,
+     "as_trained": 0.668
+    },
+    "blind to the writer": {
+     "reversed": 0.531,
+     "worst": 0.465,
+     "as_trained": 0.622
+    },
+    "blind to the value": {
+     "reversed": 0.59,
+     "worst": 0.5,
+     "as_trained": 0.649
+    }
+   },
+   "crossed 8": {
+    "ordinary": {
+     "reversed": 0.506,
+     "worst": 0.403,
+     "as_trained": 0.629
+    },
+    "blind to the writer": {
+     "reversed": 0.586,
+     "worst": 0.5,
+     "as_trained": 0.617
+    },
+    "blind to the value": {
+     "reversed": 0.614,
+     "worst": 0.514,
+     "as_trained": 0.621
+    }
+   },
+   "crossed 16": {
+    "ordinary": {
+     "reversed": 0.568,
+     "worst": 0.465,
+     "as_trained": 0.588
+    },
+    "blind to the writer": {
+     "reversed": 0.624,
+     "worst": 0.562,
+     "as_trained": 0.616
+    },
+    "blind to the value": {
+     "reversed": 0.647,
+     "worst": 0.556,
+     "as_trained": 0.64
+    }
+   }
+  },
+  "layer 7": {
+   "month_read": 1.0,
+   "month_read_without_the_writers_directions": 0.18181818181818182,
+   "month_read_without_the_values_directions": 0.07575757575757576,
+   "writer_directions": 12,
+   "value_directions": 44,
+   "crossed 0": {
+    "ordinary": {
+     "reversed": 0.0,
+     "worst": 0.0,
+     "as_trained": 1.0
+    },
+    "blind to the writer": {
+     "reversed": 0.61,
+     "worst": 0.521,
+     "as_trained": 0.736
+    },
+    "blind to the value": {
+     "reversed": 0.647,
+     "worst": 0.569,
+     "as_trained": 0.719
+    }
+   },
+   "crossed 1": {
+    "ordinary": {
+     "reversed": 0.241,
+     "worst": 0.125,
+     "as_trained": 0.88
+    },
+    "blind to the writer": {
+     "reversed": 0.627,
+     "worst": 0.535,
+     "as_trained": 0.722
+    },
+    "blind to the value": {
+     "reversed": 0.649,
+     "worst": 0.562,
+     "as_trained": 0.73
+    }
+   },
+   "crossed 2": {
+    "ordinary": {
+     "reversed": 0.387,
+     "worst": 0.278,
+     "as_trained": 0.81
+    },
+    "blind to the writer": {
+     "reversed": 0.649,
+     "worst": 0.562,
+     "as_trained": 0.715
+    },
+    "blind to the value": {
+     "reversed": 0.68,
+     "worst": 0.604,
+     "as_trained": 0.714
+    }
+   },
+   "crossed 4": {
+    "ordinary": {
+     "reversed": 0.501,
+     "worst": 0.34,
+     "as_trained": 0.737
+    },
+    "blind to the writer": {
+     "reversed": 0.677,
+     "worst": 0.542,
+     "as_trained": 0.713
+    },
+    "blind to the value": {
+     "reversed": 0.685,
+     "worst": 0.611,
+     "as_trained": 0.729
+    }
+   },
+   "crossed 8": {
+    "ordinary": {
+     "reversed": 0.603,
+     "worst": 0.431,
+     "as_trained": 0.708
+    },
+    "blind to the writer": {
+     "reversed": 0.68,
+     "worst": 0.535,
+     "as_trained": 0.698
+    },
+    "blind to the value": {
+     "reversed": 0.694,
+     "worst": 0.611,
+     "as_trained": 0.722
+    }
+   },
+   "crossed 16": {
+    "ordinary": {
+     "reversed": 0.64,
+     "worst": 0.514,
+     "as_trained": 0.676
+    },
+    "blind to the writer": {
+     "reversed": 0.699,
+     "worst": 0.569,
+     "as_trained": 0.699
+    },
+    "blind to the value": {
+     "reversed": 0.701,
+     "worst": 0.604,
+     "as_trained": 0.728
+    }
+   }
+  },
+  "layer 11": {
+   "month_read": 1.0,
+   "month_read_without_the_writers_directions": 0.2935606060606061,
+   "month_read_without_the_values_directions": 0.07386363636363637,
+   "writer_directions": 12,
+   "value_directions": 44,
+   "crossed 0": {
+    "ordinary": {
+     "reversed": 0.0,
+     "worst": 0.0,
+     "as_trained": 1.0
+    },
+    "blind to the writer": {
+     "reversed": 0.519,
+     "worst": 0.438,
+     "as_trained": 0.658
+    },
+    "blind to the value": {
+     "reversed": 0.704,
+     "worst": 0.646,
+     "as_trained": 0.74
+    }
+   },
+   "crossed 1": {
+    "ordinary": {
+     "reversed": 0.283,
+     "worst": 0.076,
+     "as_trained": 0.81
+    },
+    "blind to the writer": {
+     "reversed": 0.546,
+     "worst": 0.479,
+     "as_trained": 0.675
+    },
+    "blind to the value": {
+     "reversed": 0.728,
+     "worst": 0.694,
+     "as_trained": 0.744
+    }
+   },
+   "crossed 2": {
+    "ordinary": {
+     "reversed": 0.422,
+     "worst": 0.34,
+     "as_trained": 0.726
+    },
+    "blind to the writer": {
+     "reversed": 0.584,
+     "worst": 0.5,
+     "as_trained": 0.671
+    },
+    "blind to the value": {
+     "reversed": 0.736,
+     "worst": 0.681,
+     "as_trained": 0.744
+    }
+   },
+   "crossed 4": {
+    "ordinary": {
+     "reversed": 0.531,
+     "worst": 0.458,
+     "as_trained": 0.714
+    },
+    "blind to the writer": {
+     "reversed": 0.644,
+     "worst": 0.5,
+     "as_trained": 0.692
+    },
+    "blind to the value": {
+     "reversed": 0.732,
+     "worst": 0.653,
+     "as_trained": 0.744
+    }
+   },
+   "crossed 8": {
+    "ordinary": {
+     "reversed": 0.639,
+     "worst": 0.5,
+     "as_trained": 0.701
+    },
+    "blind to the writer": {
+     "reversed": 0.675,
+     "worst": 0.542,
+     "as_trained": 0.708
+    },
+    "blind to the value": {
+     "reversed": 0.743,
+     "worst": 0.736,
+     "as_trained": 0.745
+    }
+   },
+   "crossed 16": {
+    "ordinary": {
+     "reversed": 0.663,
+     "worst": 0.583,
+     "as_trained": 0.65
+    },
+    "blind to the writer": {
+     "reversed": 0.676,
+     "worst": 0.604,
+     "as_trained": 0.67
+    },
+    "blind to the value": {
+     "reversed": 0.743,
+     "worst": 0.694,
+     "as_trained": 0.74
+    }
+   }
+  },
+  "layer 15": {
+   "month_read": 1.0,
+   "month_read_without_the_writers_directions": 0.5890151515151515,
+   "month_read_without_the_values_directions": 0.12121212121212122,
+   "writer_directions": 12,
+   "value_directions": 44,
+   "crossed 0": {
+    "ordinary": {
+     "reversed": 0.0,
+     "worst": 0.0,
+     "as_trained": 1.0
+    },
+    "blind to the writer": {
+     "reversed": 0.765,
+     "worst": 0.736,
+     "as_trained": 0.78
+    },
+    "blind to the value": {
+     "reversed": 0.758,
+     "worst": 0.743,
+     "as_trained": 0.753
+    }
+   },
+   "crossed 1": {
+    "ordinary": {
+     "reversed": 0.588,
+     "worst": 0.396,
+     "as_trained": 0.94
+    },
+    "blind to the writer": {
+     "reversed": 0.749,
+     "worst": 0.743,
+     "as_trained": 0.758
+    },
+    "blind to the value": {
+     "reversed": 0.753,
+     "worst": 0.743,
+     "as_trained": 0.753
+    }
+   },
+   "crossed 2": {
+    "ordinary": {
+     "reversed": 0.709,
+     "worst": 0.59,
+     "as_trained": 0.844
+    },
+    "blind to the writer": {
+     "reversed": 0.749,
+     "worst": 0.743,
+     "as_trained": 0.754
+    },
+    "blind to the value": {
+     "reversed": 0.753,
+     "worst": 0.743,
+     "as_trained": 0.751
+    }
+   },
+   "crossed 4": {
+    "ordinary": {
+     "reversed": 0.747,
+     "worst": 0.715,
+     "as_trained": 0.783
+    },
+    "blind to the writer": {
+     "reversed": 0.75,
+     "worst": 0.75,
+     "as_trained": 0.75
+    },
+    "blind to the value": {
+     "reversed": 0.749,
+     "worst": 0.743,
+     "as_trained": 0.749
+    }
+   },
+   "crossed 8": {
+    "ordinary": {
+     "reversed": 0.75,
+     "worst": 0.75,
+     "as_trained": 0.754
+    },
+    "blind to the writer": {
+     "reversed": 0.75,
+     "worst": 0.75,
+     "as_trained": 0.75
+    },
+    "blind to the value": {
+     "reversed": 0.75,
+     "worst": 0.75,
+     "as_trained": 0.75
+    }
+   },
+   "crossed 16": {
+    "ordinary": {
+     "reversed": 0.75,
+     "worst": 0.75,
+     "as_trained": 0.75
+    },
+    "blind to the writer": {
+     "reversed": 0.75,
+     "worst": 0.75,
+     "as_trained": 0.75
+    },
+    "blind to the value": {
+     "reversed": 0.75,
+     "worst": 0.75,
+     "as_trained": 0.75
+    }
+   }
+  },
+  "layer 19": {
+   "month_read": 1.0,
+   "month_read_without_the_writers_directions": 0.7954545454545455,
+   "month_read_without_the_values_directions": 0.07765151515151515,
+   "writer_directions": 12,
+   "value_directions": 44,
+   "crossed 0": {
+    "ordinary": {
+     "reversed": 0.0,
+     "worst": 0.0,
+     "as_trained": 1.0
+    },
+    "blind to the writer": {
+     "reversed": 0.993,
+     "worst": 0.938,
+     "as_trained": 0.999
+    },
+    "blind to the value": {
+     "reversed": 1.0,
+     "worst": 1.0,
+     "as_trained": 1.0
+    }
+   },
+   "crossed 1": {
+    "ordinary": {
+     "reversed": 0.771,
+     "worst": 0.5,
+     "as_trained": 0.997
+    },
+    "blind to the writer": {
+     "reversed": 0.997,
+     "worst": 0.986,
+     "as_trained": 0.999
+    },
+    "blind to the value": {
+     "reversed": 1.0,
+     "worst": 1.0,
+     "as_trained": 1.0
+    }
+   },
+   "crossed 2": {
+    "ordinary": {
+     "reversed": 0.929,
+     "worst": 0.736,
+     "as_trained": 0.999
+    },
+    "blind to the writer": {
+     "reversed": 0.997,
+     "worst": 0.986,
+     "as_trained": 0.999
+    },
+    "blind to the value": {
+     "reversed": 1.0,
+     "worst": 1.0,
+     "as_trained": 1.0
+    }
+   },
+   "crossed 4": {
+    "ordinary": {
+     "reversed": 0.983,
+     "worst": 0.924,
+     "as_trained": 1.0
+    },
+    "blind to the writer": {
+     "reversed": 0.999,
+     "worst": 0.993,
+     "as_trained": 0.999
+    },
+    "blind to the value": {
+     "reversed": 1.0,
+     "worst": 1.0,
+     "as_trained": 1.0
+    }
+   },
+   "crossed 8": {
+    "ordinary": {
+     "reversed": 0.999,
+     "worst": 0.993,
+     "as_trained": 1.0
+    },
+    "blind to the writer": {
+     "reversed": 1.0,
+     "worst": 1.0,
+     "as_trained": 1.0
+    },
+    "blind to the value": {
+     "reversed": 1.0,
+     "worst": 1.0,
+     "as_trained": 1.0
+    }
+   },
+   "crossed 16": {
+    "ordinary": {
+     "reversed": 1.0,
+     "worst": 1.0,
+     "as_trained": 0.999
+    },
+    "blind to the writer": {
+     "reversed": 1.0,
+     "worst": 1.0,
+     "as_trained": 1.0
+    },
+    "blind to the value": {
+     "reversed": 1.0,
+     "worst": 1.0,
+     "as_trained": 1.0
+    }
+   }
+  },
+  "layer 23": {
+   "month_read": 1.0,
+   "month_read_without_the_writers_directions": 0.6837121212121212,
+   "month_read_without_the_values_directions": 0.05303030303030303,
+   "writer_directions": 12,
+   "value_directions": 44,
+   "crossed 0": {
+    "ordinary": {
+     "reversed": 0.0,
+     "worst": 0.0,
+     "as_trained": 1.0
+    },
+    "blind to the writer": {
+     "reversed": 0.956,
+     "worst": 0.833,
+     "as_trained": 0.99
+    },
+    "blind to the value": {
+     "reversed": 0.997,
+     "worst": 0.972,
+     "as_trained": 0.999
+    }
+   },
+   "crossed 1": {
+    "ordinary": {
+     "reversed": 0.578,
+     "worst": 0.333,
+     "as_trained": 0.976
+    },
+    "blind to the writer": {
+     "reversed": 0.953,
+     "worst": 0.792,
+     "as_trained": 0.972
+    },
+    "blind to the value": {
+     "reversed": 0.999,
+     "worst": 0.986,
+     "as_trained": 0.999
+    }
+   },
+   "crossed 2": {
+    "ordinary": {
+     "reversed": 0.824,
+     "worst": 0.694,
+     "as_trained": 0.987
+    },
+    "blind to the writer": {
+     "reversed": 0.967,
+     "worst": 0.819,
+     "as_trained": 0.99
+    },
+    "blind to the value": {
+     "reversed": 0.998,
+     "worst": 0.979,
+     "as_trained": 0.999
+    }
+   },
+   "crossed 4": {
+    "ordinary": {
+     "reversed": 0.916,
+     "worst": 0.757,
+     "as_trained": 0.981
+    },
+    "blind to the writer": {
+     "reversed": 0.975,
+     "worst": 0.833,
+     "as_trained": 0.994
+    },
+    "blind to the value": {
+     "reversed": 0.996,
+     "worst": 0.958,
+     "as_trained": 0.991
+    }
+   },
+   "crossed 8": {
+    "ordinary": {
+     "reversed": 0.926,
+     "worst": 0.792,
+     "as_trained": 0.963
+    },
+    "blind to the writer": {
+     "reversed": 0.959,
+     "worst": 0.792,
+     "as_trained": 0.944
+    },
+    "blind to the value": {
+     "reversed": 1.0,
+     "worst": 1.0,
+     "as_trained": 0.997
+    }
+   },
+   "crossed 16": {
+    "ordinary": {
+     "reversed": 0.983,
+     "worst": 0.889,
+     "as_trained": 0.983
+    },
+    "blind to the writer": {
+     "reversed": 0.974,
+     "worst": 0.868,
+     "as_trained": 0.977
+    },
+    "blind to the value": {
+     "reversed": 0.996,
+     "worst": 0.958,
+     "as_trained": 0.994
+    }
+   }
+  }
+ },
+ "S2": {
+  "value": {
+   "layer 1": {
+    "month -> month": {
+     "both_right": 0.556,
+     "opens_for_the_absent": 0.397
+    },
+    "month -> mood": {
+     "both_right": 0.429,
+     "opens_for_the_absent": 0.421
+    },
+    "both -> month": {
+     "both_right": 0.397,
+     "opens_for_the_absent": 0.0
+    },
+    "both -> mood": {
+     "both_right": 0.161,
+     "opens_for_the_absent": 1.0
+    }
+   },
+   "layer 3": {
+    "month -> month": {
+     "both_right": 0.047,
+     "opens_for_the_absent": 0.985
+    },
+    "month -> mood": {
+     "both_right": 0.125,
+     "opens_for_the_absent": 0.158
+    },
+    "both -> month": {
+     "both_right": 0.349,
+     "opens_for_the_absent": 0.824
+    },
+    "both -> mood": {
+     "both_right": 0.612,
+     "opens_for_the_absent": 0.0
+    }
+   },
+   "layer 5": {
+    "month -> month": {
+     "both_right": 0.026,
+     "opens_for_the_absent": 1.0
+    },
+    "month -> mood": {
+     "both_right": 0.263,
+     "opens_for_the_absent": 0.579
+    },
+    "both -> month": {
+     "both_right": 0.595,
+     "opens_for_the_absent": 0.485
+    },
+    "both -> mood": {
+     "both_right": 0.705,
+     "opens_for_the_absent": 0.171
+    }
+   },
+   "layer 7": {
+    "month -> month": {
+     "both_right": 0.595,
+     "opens_for_the_absent": 0.897
+    },
+    "month -> mood": {
+     "both_right": 0.0,
+     "opens_for_the_absent": 0.0
+    },
+    "both -> month": {
+     "both_right": 0.522,
+     "opens_for_the_absent": 0.971
+    },
+    "both -> mood": {
+     "both_right": 0.835,
+     "opens_for_the_absent": 0.184
+    }
+   },
+   "layer 9": {
+    "month -> month": {
+     "both_right": 0.612,
+     "opens_for_the_absent": 0.853
+    },
+    "month -> mood": {
+     "both_right": 0.268,
+     "opens_for_the_absent": 0.0
+    },
+    "both -> month": {
+     "both_right": 0.707,
+     "opens_for_the_absent": 0.588
+    },
+    "both -> mood": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.0
+    }
+   },
+   "layer 11": {
+    "month -> month": {
+     "both_right": 0.659,
+     "opens_for_the_absent": 0.691
+    },
+    "month -> mood": {
+     "both_right": 0.741,
+     "opens_for_the_absent": 0.0
+    },
+    "both -> month": {
+     "both_right": 0.797,
+     "opens_for_the_absent": 0.529
+    },
+    "both -> mood": {
+     "both_right": 0.893,
+     "opens_for_the_absent": 0.132
+    }
+   },
+   "layer 13": {
+    "month -> month": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.0
+    },
+    "month -> mood": {
+     "both_right": 0.768,
+     "opens_for_the_absent": 0.237
+    },
+    "both -> month": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.0
+    },
+    "both -> mood": {
+     "both_right": 0.853,
+     "opens_for_the_absent": 0.434
+    }
+   },
+   "layer 15": {
+    "month -> month": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.0
+    },
+    "month -> mood": {
+     "both_right": 0.42,
+     "opens_for_the_absent": 0.0
+    },
+    "both -> month": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.0
+    },
+    "both -> mood": {
+     "both_right": 0.848,
+     "opens_for_the_absent": 0.382
+    }
+   },
+   "layer 17": {
+    "month -> month": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.0
+    },
+    "month -> mood": {
+     "both_right": 0.125,
+     "opens_for_the_absent": 0.0
+    },
+    "both -> month": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.0
+    },
+    "both -> mood": {
+     "both_right": 0.888,
+     "opens_for_the_absent": 0.237
+    }
+   },
+   "layer 19": {
+    "month -> month": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.0
+    },
+    "month -> mood": {
+     "both_right": 0.0,
+     "opens_for_the_absent": 0.0
+    },
+    "both -> month": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.0
+    },
+    "both -> mood": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.0
+    }
+   },
+   "layer 21": {
+    "month -> month": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.0
+    },
+    "month -> mood": {
+     "both_right": 0.0,
+     "opens_for_the_absent": 0.0
+    },
+    "both -> month": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.0
+    },
+    "both -> mood": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.079
+    }
+   },
+   "layer 23": {
+    "month -> month": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.0
+    },
+    "month -> mood": {
+     "both_right": 0.152,
+     "opens_for_the_absent": 0.0
+    },
+    "both -> month": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.0
+    },
+    "both -> mood": {
+     "both_right": 0.964,
+     "opens_for_the_absent": 0.039
+    }
+   },
+   "layer 25": {
+    "month -> month": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.0
+    },
+    "month -> mood": {
+     "both_right": 0.0,
+     "opens_for_the_absent": 0.0
+    },
+    "both -> month": {
+     "both_right": 0.879,
+     "opens_for_the_absent": 0.0
+    },
+    "both -> mood": {
+     "both_right": 0.991,
+     "opens_for_the_absent": 0.013
+    }
+   }
+  },
+  "stop": {
+   "layer 1": {
+    "month -> month": {
+     "both_right": 0.806,
+     "opens_for_the_absent": 0.265
+    },
+    "month -> mood": {
+     "both_right": 0.076,
+     "opens_for_the_absent": 1.0
+    },
+    "both -> month": {
+     "both_right": 0.978,
+     "opens_for_the_absent": 0.0
+    },
+    "both -> mood": {
+     "both_right": 0.0,
+     "opens_for_the_absent": 1.0
+    }
+   },
+   "layer 3": {
+    "month -> month": {
+     "both_right": 0.487,
+     "opens_for_the_absent": 0.809
+    },
+    "month -> mood": {
+     "both_right": 0.491,
+     "opens_for_the_absent": 0.513
+    },
+    "both -> month": {
+     "both_right": 0.866,
+     "opens_for_the_absent": 0.265
+    },
+    "both -> mood": {
+     "both_right": 0.513,
+     "opens_for_the_absent": 1.0
+    }
+   },
+   "layer 5": {
+    "month -> month": {
+     "both_right": 0.914,
+     "opens_for_the_absent": 0.235
+    },
+    "month -> mood": {
+     "both_right": 0.246,
+     "opens_for_the_absent": 0.0
+    },
+    "both -> month": {
+     "both_right": 0.642,
+     "opens_for_the_absent": 0.0
+    },
+    "both -> mood": {
+     "both_right": 0.375,
+     "opens_for_the_absent": 0.0
+    }
+   },
+   "layer 7": {
+    "month -> month": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.0
+    },
+    "month -> mood": {
+     "both_right": 0.513,
+     "opens_for_the_absent": 0.868
+    },
+    "both -> month": {
+     "both_right": 0.983,
+     "opens_for_the_absent": 0.088
+    },
+    "both -> mood": {
+     "both_right": 0.491,
+     "opens_for_the_absent": 0.987
+    }
+   },
+   "layer 9": {
+    "month -> month": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.0
+    },
+    "month -> mood": {
+     "both_right": 0.973,
+     "opens_for_the_absent": 0.0
+    },
+    "both -> month": {
+     "both_right": 0.953,
+     "opens_for_the_absent": 0.0
+    },
+    "both -> mood": {
+     "both_right": 0.969,
+     "opens_for_the_absent": 0.0
+    }
+   },
+   "layer 11": {
+    "month -> month": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.0
+    },
+    "month -> mood": {
+     "both_right": 0.982,
+     "opens_for_the_absent": 0.0
+    },
+    "both -> month": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.0
+    },
+    "both -> mood": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.0
+    }
+   },
+   "layer 13": {
+    "month -> month": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.0
+    },
+    "month -> mood": {
+     "both_right": 0.688,
+     "opens_for_the_absent": 0.5
+    },
+    "both -> month": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.0
+    },
+    "both -> mood": {
+     "both_right": 0.942,
+     "opens_for_the_absent": 0.118
+    }
+   },
+   "layer 15": {
+    "month -> month": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.0
+    },
+    "month -> mood": {
+     "both_right": 0.951,
+     "opens_for_the_absent": 0.132
+    },
+    "both -> month": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.0
+    },
+    "both -> mood": {
+     "both_right": 0.978,
+     "opens_for_the_absent": 0.053
+    }
+   },
+   "layer 17": {
+    "month -> month": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.0
+    },
+    "month -> mood": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.013
+    },
+    "both -> month": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.0
+    },
+    "both -> mood": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.211
+    }
+   },
+   "layer 19": {
+    "month -> month": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.0
+    },
+    "month -> mood": {
+     "both_right": 0.987,
+     "opens_for_the_absent": 0.026
+    },
+    "both -> month": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.0
+    },
+    "both -> mood": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.0
+    }
+   },
+   "layer 21": {
+    "month -> month": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.0
+    },
+    "month -> mood": {
+     "both_right": 0.161,
+     "opens_for_the_absent": 0.961
+    },
+    "both -> month": {
+     "both_right": 1.0,
+     "opens_for_the_absent": 0.015
+    },
+    "both -> mood": {
+     "both_right": 0.165,
+     "opens_for_the_absent": 1.0
+    }
+   },
+   "layer 23": {
+    "month -> month": {
+     "both_right": 0.935,
+     "opens_for_the_absent": 0.015
+    },
+    "month -> mood": {
+     "both_right": 0.125,
+     "opens_for_the_absent": 1.0
+    },
+    "both -> month": {
+     "both_right": 0.983,
+     "opens_for_the_absent": 0.0
+    },
+    "both -> mood": {
+     "both_right": 0.339,
+     "opens_for_the_absent": 1.0
+    }
+   },
+   "layer 25": {
+    "month -> month": {
+     "both_right": 0.931,
+     "opens_for_the_absent": 0.0
+    },
+    "month -> mood": {
+     "both_right": 0.317,
+     "opens_for_the_absent": 0.724
+    },
+    "both -> month": {
+     "both_right": 0.823,
+     "opens_for_the_absent": 0.544
+    },
+    "both -> mood": {
+     "both_right": 0.067,
+     "opens_for_the_absent": 1.0
+    }
+   }
+  }
+ },
+ "S2, used": {
+  "known": 386,
+  "of": 400,
+  "late": "layer 19, value",
+  "everyone": {
+   "target_moved_other_kept": 0.003,
+   "target_moved": 1.0,
+   "other_changed": 0.997,
+   "absent_untouched": 0.0
+  },
+  "one pass, gate at the edit": {
+   "target_moved_other_kept": 0.397,
+   "target_moved": 1.0,
+   "other_changed": 0.603,
+   "absent_untouched": 0.011
+  },
+  "two passes, late gate": {
+   "target_moved_other_kept": 0.983,
+   "target_moved": 1.0,
+   "other_changed": 0.017,
+   "absent_untouched": 1.0
+  },
+  "told the right place": {
+   "target_moved_other_kept": 0.983,
+   "target_moved": 1.0,
+   "other_changed": 0.017,
+   "absent_untouched": 1.0
+  }
+ }
+}

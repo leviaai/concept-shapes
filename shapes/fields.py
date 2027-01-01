@@ -3,6 +3,7 @@
 mean    one vector for every state (what a steering vector is; nano-steerlab's `find`)
 affine  Wang, Xu, Hu 2026, "Affine Concept Fields" (arXiv 2612.33654), algorithm 1 at t = 1: whiten, rotate (Procrustes on the pairs), recolour, in the span of the leading displacements
 ridge   least squares in the same span
+free    affine that may also reflect: one step on a ring with an even number of values is no rotation (selective/maths.py)
 shuffled  affine with the pairs mixed up: same clouds, no pairing. Has to be worse, or the pairing says nothing"""
 import torch
 
@@ -29,7 +30,7 @@ def fit(a, b, kind="affine", rank=8, ridge=1e-3, seed=0, span=None):
         if kind == "shuffled":
             C = Y[torch.randperm(n, generator=torch.Generator().manual_seed(seed)).to(a.device)].T @ X / n
         Sx, Sy = reg(Sx, ridge), reg(Sy, ridge)
-        L, _, W = torch.linalg.svd(power(Sy, -.5) @ C @ power(Sx, -.5)); q = torch.ones(len(L), dtype=a.dtype, device=a.device); q[-1] = torch.sign(torch.det(L @ W))
+        L, _, W = torch.linalg.svd(power(Sy, -.5) @ C @ power(Sx, -.5)); q = torch.ones(len(L), dtype=a.dtype, device=a.device); q[-1] = 1. if kind == "free" else torch.sign(torch.det(L @ W))
         G = power(Sy, .5) @ (L * q) @ W @ power(Sx, -.5)
     rest = (m - U @ (U.T @ m)) * (span is None)
 

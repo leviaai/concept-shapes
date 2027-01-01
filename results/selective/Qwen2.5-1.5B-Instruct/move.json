@@ -1,0 +1,235 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "chosen_on": "validation sentences, steps +1 and +2",
+ "numbers": "test sentences",
+ "month": {
+  "rotation": {
+   "layer": 7,
+   "+1": 1.0,
+   "+2": 0.995,
+   "+3": 0.943,
+   "-3": 1.0,
+   "from a missing value": 0.044,
+   "from, full": 0.971,
+   "to a missing value": 0.083,
+   "to, full": 0.971
+  },
+  "free": {
+   "layer": 3,
+   "+1": 1.0,
+   "+2": 1.0,
+   "+3": 1.0,
+   "-3": 1.0,
+   "from a missing value": 0.0,
+   "from, full": 1.0,
+   "to a missing value": 0.023,
+   "to, full": 1.0
+  },
+  "address": {
+   "layer": 3,
+   "+1": 1.0,
+   "+2": 1.0,
+   "+3": 1.0,
+   "-3": 1.0,
+   "from a missing value": 0.242,
+   "from, full": 1.0,
+   "to a missing value": 0.0,
+   "to, full": 1.0
+  },
+  "address, noise": {
+   "layer": 3,
+   "+1": 1.0,
+   "+2": 1.0,
+   "+3": 1.0,
+   "-3": 1.0,
+   "from a missing value": 0.279,
+   "from, full": 1.0,
+   "to a missing value": 0.0,
+   "to, full": 1.0
+  }
+ },
+ "weekday": {
+  "rotation": {
+   "layer": 3,
+   "+1": 1.0,
+   "+2": 1.0,
+   "+3": 1.0,
+   "-3": 1.0,
+   "from a missing value": 0.0,
+   "from, full": 1.0,
+   "to a missing value": 0.0,
+   "to, full": 1.0
+  },
+  "free": {
+   "layer": 3,
+   "+1": 1.0,
+   "+2": 1.0,
+   "+3": 1.0,
+   "-3": 1.0,
+   "from a missing value": 0.009,
+   "from, full": 1.0,
+   "to a missing value": 0.0,
+   "to, full": 1.0
+  },
+  "address": {
+   "layer": 3,
+   "+1": 1.0,
+   "+2": 1.0,
+   "+3": 1.0,
+   "-3": 1.0,
+   "from a missing value": 0.058,
+   "from, full": 1.0,
+   "to a missing value": 0.0,
+   "to, full": 1.0
+  },
+  "address, noise": {
+   "layer": 3,
+   "+1": 1.0,
+   "+2": 1.0,
+   "+3": 1.0,
+   "-3": 1.0,
+   "from a missing value": 0.201,
+   "from, full": 1.0,
+   "to a missing value": 0.0,
+   "to, full": 1.0
+  }
+ },
+ "happiness": {
+  "rotation": {
+   "layer": 3,
+   "+1": 0.525,
+   "+2": 0.666,
+   "+3": 0.631,
+   "-3": 0.829,
+   "from a missing value": 0.108,
+   "from, full": 0.627,
+   "to a missing value": -1.279,
+   "to, full": 0.603
+  },
+  "free": {
+   "layer": 3,
+   "+1": 0.525,
+   "+2": 0.693,
+   "+3": 0.549,
+   "-3": 0.768,
+   "from a missing value": 0.138,
+   "from, full": 0.586,
+   "to a missing value": -1.279,
+   "to, full": 0.559
+  },
+  "address": {
+   "layer": 3,
+   "+1": 0.493,
+   "+2": 0.699,
+   "+3": 0.629,
+   "-3": 0.761,
+   "from a missing value": -0.071,
+   "from, full": 0.615,
+   "to a missing value": 0.28,
+   "to, full": 0.591
+  },
+  "address, noise": {
+   "layer": 3,
+   "+1": 0.51,
+   "+2": 0.668,
+   "+3": 0.625,
+   "-3": 0.809,
+   "from a missing value": -0.112,
+   "from, full": 0.591,
+   "to a missing value": 0.294,
+   "to, full": 0.564
+  }
+ },
+ "temperature": {
+  "rotation": {
+   "layer": 3,
+   "+1": 0.881,
+   "+2": 0.921,
+   "+3": 0.959,
+   "-3": 0.939,
+   "from a missing value": -0.094,
+   "from, full": 0.947,
+   "to a missing value": -0.444,
+   "to, full": 0.94
+  },
+  "free": {
+   "layer": 3,
+   "+1": 0.883,
+   "+2": 0.923,
+   "+3": 0.955,
+   "-3": 0.944,
+   "from a missing value": -0.154,
+   "from, full": 0.946,
+   "to a missing value": -0.235,
+   "to, full": 0.937
+  },
+  "address": {
+   "layer": 3,
+   "+1": 0.872,
+   "+2": 0.894,
+   "+3": 0.941,
+   "-3": 0.95,
+   "from a missing value": 0.255,
+   "from, full": 0.933,
+   "to a missing value": 0.67,
+   "to, full": 0.922
+  },
+  "address, noise": {
+   "layer": 3,
+   "+1": 0.868,
+   "+2": 0.896,
+   "+3": 0.939,
+   "-3": 0.948,
+   "from a missing value": 0.362,
+   "from, full": 0.926,
+   "to a missing value": 0.672,
+   "to, full": 0.916
+  }
+ },
+ "quality": {
+  "rotation": {
+   "layer": 3,
+   "+1": 0.921,
+   "+2": 0.973,
+   "+3": 0.983,
+   "-3": 0.969,
+   "from a missing value": 0.412,
+   "from, full": 0.97,
+   "to a missing value": 0.098,
+   "to, full": 0.966
+  },
+  "free": {
+   "layer": 3,
+   "+1": 0.918,
+   "+2": 0.968,
+   "+3": 0.978,
+   "-3": 0.969,
+   "from a missing value": 0.35,
+   "from, full": 0.967,
+   "to a missing value": -0.25,
+   "to, full": 0.963
+  },
+  "address": {
+   "layer": 3,
+   "+1": 0.881,
+   "+2": 0.919,
+   "+3": 0.981,
+   "-3": 0.97,
+   "from a missing value": 0.69,
+   "from, full": 0.959,
+   "to a missing value": 0.801,
+   "to, full": 0.955
+  },
+  "address, noise": {
+   "layer": 3,
+   "+1": 0.896,
+   "+2": 0.94,
+   "+3": 0.982,
+   "-3": 0.971,
+   "from a missing value": 0.721,
+   "from, full": 0.964,
+   "to a missing value": 0.817,
+   "to, full": 0.959
+  }
+ }
+}
