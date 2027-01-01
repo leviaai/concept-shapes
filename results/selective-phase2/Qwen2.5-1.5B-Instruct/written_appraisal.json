@@ -1,0 +1,268 @@
+{
+ "none": {
+  "moved": [
+   0.0,
+   0.0,
+   0.0,
+   114
+  ],
+  "other_absolute": [
+   0.0,
+   0.0,
+   0.0,
+   102
+  ],
+  "fact_right": 0.833,
+  "fact_wrong": 0.058,
+  "others_fact_right": 0.783,
+  "others_fact_wrong": 0.058,
+  "no_evidence_of_feeling": 0.05
+ },
+ "in the text": {
+  "moved": [
+   1.37,
+   1.11,
+   1.63,
+   104
+  ],
+  "other_absolute": [
+   0.71,
+   0.52,
+   0.91,
+   78
+  ],
+  "fact_right": 0.767,
+  "fact_wrong": 0.125,
+  "others_fact_right": 0.767,
+  "others_fact_wrong": 0.058,
+  "no_evidence_of_feeling": 0.092
+ },
+ "crossed, outcome and all after x4": {
+  "moved": [
+   0.79,
+   0.49,
+   1.08,
+   110
+  ],
+  "other_absolute": [
+   0.63,
+   0.5,
+   0.8,
+   86
+  ],
+  "fact_right": 0.783,
+  "fact_wrong": 0.1,
+  "others_fact_right": 0.683,
+  "others_fact_wrong": 0.058,
+  "no_evidence_of_feeling": 0.05
+ },
+ "crossed, outcome and all after x8": {
+  "moved": [
+   0.71,
+   0.36,
+   1.06,
+   104
+  ],
+  "other_absolute": [
+   0.6,
+   0.47,
+   0.74,
+   87
+  ],
+  "fact_right": 0.6,
+  "fact_wrong": 0.183,
+  "others_fact_right": 0.633,
+  "others_fact_wrong": 0.1,
+  "no_evidence_of_feeling": 0.108
+ },
+ "outcome, outcome and all after x2": {
+  "moved": [
+   0.87,
+   0.61,
+   1.15,
+   106
+  ],
+  "other_absolute": [
+   0.46,
+   0.35,
+   0.59,
+   91
+  ],
+  "fact_right": 0.675,
+  "fact_wrong": 0.183,
+  "others_fact_right": 0.783,
+  "others_fact_wrong": 0.033,
+  "no_evidence_of_feeling": 0.083
+ },
+ "outcome, outcome and all after x4": {
+  "moved": [
+   1.94,
+   1.64,
+   2.24,
+   107
+  ],
+  "other_absolute": [
+   0.63,
+   0.49,
+   0.79,
+   88
+  ],
+  "fact_right": 0.392,
+  "fact_wrong": 0.492,
+  "others_fact_right": 0.692,
+  "others_fact_wrong": 0.05,
+  "no_evidence_of_feeling": 0.067
+ },
+ "crossed, clean, outcome and all after x1": {
+  "moved": [
+   -0.0,
+   -0.14,
+   0.14,
+   103
+  ],
+  "other_absolute": [
+   0.31,
+   0.23,
+   0.4,
+   91
+  ],
+  "fact_right": 0.858,
+  "fact_wrong": 0.05,
+  "others_fact_right": 0.783,
+  "others_fact_wrong": 0.058,
+  "no_evidence_of_feeling": 0.117
+ },
+ "crossed, clean, outcome and all after x2": {
+  "moved": [
+   -0.1,
+   -0.26,
+   0.06,
+   102
+  ],
+  "other_absolute": [
+   0.46,
+   0.34,
+   0.59,
+   86
+  ],
+  "fact_right": 0.833,
+  "fact_wrong": 0.058,
+  "others_fact_right": 0.742,
+  "others_fact_wrong": 0.067,
+  "no_evidence_of_feeling": 0.133
+ },
+ "crossed, stop and sentence x4": {
+  "moved": [
+   0.41,
+   0.18,
+   0.65,
+   101
+  ],
+  "other_absolute": [
+   0.54,
+   0.41,
+   0.69,
+   87
+  ],
+  "fact_right": 0.8,
+  "fact_wrong": 0.083,
+  "others_fact_right": 0.783,
+  "others_fact_wrong": 0.033,
+  "no_evidence_of_feeling": 0.125
+ },
+ "crossed, stop and sentence x8": {
+  "moved": [
+   0.44,
+   0.21,
+   0.68,
+   99
+  ],
+  "other_absolute": [
+   0.63,
+   0.48,
+   0.79,
+   78
+  ],
+  "fact_right": 0.75,
+  "fact_wrong": 0.15,
+  "others_fact_right": 0.692,
+  "others_fact_wrong": 0.067,
+  "no_evidence_of_feeling": 0.142
+ },
+ "outcome, stop and sentence x4": {
+  "moved": [
+   0.51,
+   0.26,
+   0.76,
+   105
+  ],
+  "other_absolute": [
+   0.5,
+   0.38,
+   0.65,
+   86
+  ],
+  "fact_right": 0.75,
+  "fact_wrong": 0.125,
+  "others_fact_right": 0.758,
+  "others_fact_wrong": 0.067,
+  "no_evidence_of_feeling": 0.092
+ },
+ "outcome, stop and sentence x8": {
+  "moved": [
+   0.76,
+   0.47,
+   1.08,
+   105
+  ],
+  "other_absolute": [
+   0.67,
+   0.51,
+   0.84,
+   86
+  ],
+  "fact_right": 0.658,
+  "fact_wrong": 0.225,
+  "others_fact_right": 0.717,
+  "others_fact_wrong": 0.108,
+  "no_evidence_of_feeling": 0.075
+ },
+ "crossed, clean, stop and sentence x1": {
+  "moved": [
+   0.03,
+   -0.09,
+   0.15,
+   111
+  ],
+  "other_absolute": [
+   0.38,
+   0.27,
+   0.52,
+   91
+  ],
+  "fact_right": 0.883,
+  "fact_wrong": 0.05,
+  "others_fact_right": 0.792,
+  "others_fact_wrong": 0.042,
+  "no_evidence_of_feeling": 0.058
+ },
+ "crossed, clean, stop and sentence x2": {
+  "moved": [
+   -0.03,
+   -0.17,
+   0.1,
+   111
+  ],
+  "other_absolute": [
+   0.37,
+   0.26,
+   0.5,
+   93
+  ],
+  "fact_right": 0.858,
+  "fact_wrong": 0.025,
+  "others_fact_right": 0.783,
+  "others_fact_wrong": 0.042,
+  "no_evidence_of_feeling": 0.042
+ }
+}

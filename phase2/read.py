@@ -1,5 +1,5 @@
 """The small judge (OLMo-2-7B) reads what was written in phase 2. It never sees the method, the source word or the goal. "No evidence" is kept as an answer, not renormalised away.
-    python -m phase2.read MODEL [degree] [implied] [persist] [balance] [appraisal] [whole] [whole_confirm] [solve]       -> results/selective-phase2/<model>/written_<part>.json"""
+    python -m phase2.read MODEL [degree] [implied] [persist] [balance] [appraisal] [whole] [whole_confirm] [loop] [solve]       -> results/selective-phase2/<model>/written_<part>.json"""
 import json, sys
 import numpy as np, torch
 from behave.olmo import Judge
@@ -61,4 +61,4 @@ def whole(J, model, D, file="whole"):
 
 if __name__ == "__main__":
     J = Reader(); model = sys.argv[1]; D = f"{HERE}/data/phase2/{short(model)}"
-    for part in sys.argv[2:]: print("==", part); json.dump(dict(degree=degree, implied=implied, persist=persist, balance=lambda *a: implied(*a, "balance"), appraisal=lambda *a: implied(*a, "appraisal"), whole=whole, whole_confirm=lambda *a: whole(*a, "whole_confirm"), solve=lambda *a: implied(*a, "solve"))[part](J, model, D), open(f"{folder(model)}/written_{part}.json", "w"), indent=1)
+    for part in sys.argv[2:]: print("==", part); json.dump(dict(degree=degree, implied=implied, persist=persist, balance=lambda *a: implied(*a, "balance"), appraisal=lambda *a: implied(*a, "appraisal"), whole=whole, whole_confirm=lambda *a: whole(*a, "whole_confirm"), loop=lambda *a: whole(*a, "loop"), solve=lambda *a: implied(*a, "solve"))[part](J, model, D), open(f"{folder(model)}/written_{part}.json", "w"), indent=1)

@@ -48,5 +48,10 @@
    "seen by the other"
   ],
   "made_by": "phase2.whole.confirmation()"
+ },
+ "loop": {
+  "sha256": "ab5e8549887e8c8ea69b95ef9a8e8af3e68c5cbad8e9250c4920d78a35a4698a",
+  "items": 240,
+  "made_by": "phase2.loop.confirmation()"
  }
 }
