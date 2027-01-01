@@ -132,3 +132,12 @@ def test_building_on_a_request():
     assert all(r["method"] == "asked and corrected" and r["ctl"]["ff"] == 0 and r["ctl"]["u0"] == 0 and r["ctl"]["slope"] == .5 and (r["ctl"]["low"], r["ctl"]["cap"]) == (-4., 5.) for r in b.pushed) and len(b.pushed) == 9
     assert [by("asked, best of 8")[0, t]["text"] for t in (1, 4.5, 8)] == ["2", "4", "8"]
     A = by("asked again"); assert A[0, 4.5]["tries"] == 1 and A[0, 8]["tries"] == 2 and A[0, 8]["text"] == "8" and "The reader answered 4.0" in A[0, 8]["body"] and A[0, 1]["text"] == "0" and all(r["method"] == "asked, calibrated" for r in first)
+
+
+def test_confirm_rule_and_pairs():
+    from causal import confirm as k
+    T = {"asked, calibrated": dict(mean_error=2.4, damage=.9), "asked, best of 8": dict(mean_error=2.1, damage=1.0), "contrast": dict(mean_error=1.5, damage=1.3), "verdict": dict(mean_error=.1, damage=.1), "luckiest of 16 (no method)": dict(mean_error=.2, damage=None), "curve+start, soft gate": dict(mean_error=.3, damage=.5)}
+    assert k.pick(T) == "asked, best of 8"                 # the contrast does too much damage, the verdict serves one concept, the luckiest is no method, the controller is not among the candidates
+    T["asked, best of 8"]["mean_error"] = 2.5; assert k.pick(T) == "asked, calibrated"
+    M = {"a": {(c, i, t): (1. + .01 * i, None, 1.) for c in "xy" for i in range(20) for t in (1, 8)}, "b": {(c, i, t): (2. + .01 * i, None, 0.) for c in "xy" for i in range(20) for t in (1, 8)}}; d = k.paired(M, "a", "b", 0)
+    assert abs(d["mean"] + 1) < 1e-9 and abs(d["low"] + 1) < 1e-9 and d["sources"] == 40 and k.paired(M, "a", "b", 1) is None

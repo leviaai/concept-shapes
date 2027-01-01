@@ -31,6 +31,9 @@ ASKED, WEIGHTS, GOALS = (0, 2, 4, 5, 7, 9), (-1.5, -1., -.6, -.3, .3, .6, 1., 1.
 told = lambda b, d, t: f"{b.body(d)} Write it so that a reader who is asked \"{WHAT[d['concept']][0]}?\", from 0 ({WHAT[d['concept']][1]}) to 9 ({WHAT[d['concept']][2]}), would answer {t:g}."
 
 
+ONWARD = ("asked and corrected", "asked, best of 8", "asked again")
+
+
 @torch.inference_mode()
 def contrast(b, rows, n=130, size=24):
     """rows: dict(d, w, seed) -> texts. Three copies of each answer (plain request, asked for 9, asked for 0) get the same tokens"""
@@ -109,17 +112,22 @@ def readings(b, c, rows):
     with torch.inference_mode(): return rd(run(b.lab, X, grab=[l])[0][:, 0]).tolist()
 
 
-def onward(b, c, D, ask, first, read=readings, tries=8, dead=.75):
+def onward(b, c, D, ask, first, read=readings, tries=8, dead=.75, names=ONWARD):
     """what can be built on a request (N13 to N15). ask: {target: number to ask for}, first: the rows of `asked, calibrated`"""
-    q = b.set[c]; l = q["layer"]; fb = controllers(q, None, None, 1)["fb alone"]; A = [b.row(d, 0, "asked and corrected", t, body=told(b, d, ask[t]), asked=ask[t], gate="new", layer=l, ctl=dict(u0=0., **fb(t, None)[1])) for d in D for t in GOALS]; b.go(A)
-    M = [b.row(d, s, "asked, best of 8", t, body=told(b, d, ask[t]), asked=ask[t], layer=l) for d in D for t in GOALS for s in range(2, 2 + tries)]; b.go(M); pool = {}
-    for r, v in zip(M, read(b, c, M)): r["reading"] = v; pool.setdefault((r["id"], r["target"]), []).append(r)
-    A += [min(P, key=lambda r: abs(r["reading"] - r["target"])) for P in pool.values()]; src = {d["id"]: d for d in D}; one = [dict(r, method="asked again", reading=v, tries=1) for r, v in zip(first, read(b, c, first))]; off = [i for i, r in enumerate(one) if abs(r["reading"] - r["target"]) > dead]
-    two = [b.row(src[r["id"]], 1, "asked again", r["target"], body=f"{told(b, src[r['id']], ask[r['target']])}\n\nYour first version was:\n{r['text']}\n\nThe reader answered {r['reading']:.1f}. Write it once more, so that the reader answers {r['target']:g}. Give the new version only.", asked=r["asked"], layer=l, tries=2) for r in (one[i] for i in off)]; b.go(two)
-    for i, r, v in zip(off, two, read(b, c, two) if two else []):
-        r["reading"] = v
-        if abs(v - r["target"]) < abs(one[i]["reading"] - r["target"]): one[i] = r
-    return A + one
+    q = b.set[c]; l = q["layer"]; src = {d["id"]: d for d in D}; A = []
+    if "asked and corrected" in names: fb = controllers(q, None, None, 1)["fb alone"]; A += [b.row(d, 0, "asked and corrected", t, body=told(b, d, a), asked=a, gate="new", layer=l, ctl=dict(u0=0., **fb(t, None)[1])) for d in D for t, a in ask.items()]; b.go(A)
+    if "asked, best of 8" in names:
+        M = [b.row(d, s, "asked, best of 8", t, body=told(b, d, a), asked=a, layer=l) for d in D for t, a in ask.items() for s in range(2, 2 + tries)]; b.go(M); pool = {}
+        for r, v in zip(M, read(b, c, M)): r["reading"] = v; pool.setdefault((r["id"], r["target"]), []).append(r)
+        A += [min(P, key=lambda r: abs(r["reading"] - r["target"])) for P in pool.values()]
+    if "asked again" in names:
+        one = [dict(r, method="asked again", reading=v, tries=1) for r, v in zip(first, read(b, c, first))]; off = [i for i, r in enumerate(one) if abs(r["reading"] - r["target"]) > dead]
+        two = [b.row(src[r["id"]], 1, "asked again", r["target"], body=f"{told(b, src[r['id']], ask[r['target']])}\n\nYour first version was:\n{r['text']}\n\nThe reader answered {r['reading']:.1f}. Write it once more, so that the reader answers {r['target']:g}. Give the new version only.", asked=r["asked"], layer=l, tries=2) for r in (one[i] for i in off)]; b.go(two)
+        for i, r, v in zip(off, two, read(b, c, two) if two else []):
+            r["reading"] = v
+            if abs(v - r["target"]) < abs(one[i]["reading"] - r["target"]): one[i] = r
+        A += one
+    return A
 
 
 def curve(model, c, method, key, zero=True):
@@ -134,19 +142,29 @@ def pairs(model, c):
     V = [r for r in map(json.loads, open(f"{where(model, 'results')}/calibrate.jsonl")) if r["concept"] == c and r["method"] in ("asked", "asked and pushed") and r["y"] is not None]; ids = {r["id"] for r in V if r["method"] == "asked and pushed"}; M = {}; [M.setdefault((r["asked"], r.get("u") or 0.), []).append(level(r["y"])) for r in V if r["id"] in ids]; return {k: float(np.mean(v)) for k, v in M.items()}
 
 
-def develop(model):
-    b = Bench(model); R = []
-    for c in CONCEPTS:
-        D = b.of(c, "development"); near = curve(model, c, "asked", "asked", False); con = curve(model, c, "contrast", "w"); R += said(b, D, "asked", lambda d: [(t, t) for t in GOALS], "asked"); ask = {t: round(near.inverse(t)[0], 1) for t in GOALS}; first = said(b, D, "asked, calibrated", lambda d: list(ask.items()), "asked"); R += first + onward(b, c, D, ask, first)
-        ex = examples(b, c); Q = [b.row(d, 0, "asked, examples", t, body=ex(t) + told(b, d, t)) for d in D for t in GOALS]; b.go(Q); R += Q
-        M = pairs(model, c); q = b.set[c]; best = {t: min(M, key=lambda k: abs(M[k] - t) + .02 * abs(k[1])) for t in GOALS}; Q = [b.row(d, 0, "asked and pushed", t, body=told(b, d, best[t][0]), asked=best[t][0], u=best[t][1], gate="new", layer=q["layer"], ctl=dict(u0=best[t][1], soft=1.)) for d in D for t in GOALS]; b.go(Q); R += Q; print(c, "asked and pushed:", best, flush=True)
-        K = [dict(d=d, w=con.inverse(t)[0], t=t, seed=0) for d in D for t in GOALS]; R += [b.row(k["d"], 0, "contrast", k["t"], w=k["w"], text=t) for k, t in zip(K, contrast(b, K))]
-        P = [b.row(d, 0, "curve+start, soft gate", t) for d in D for t in GOALS]; planned(b, c, P, None); R += [dict(r, method="forecast") for r in plan(b, P)]
-        N = [b.row(d, s, "sample", layer=b.set[c]["layer"]) for d in D for s in range(2, 18)]; b.go(N)
+METHODS = ("asked", "asked, calibrated", *ONWARD, "asked, examples", "asked and pushed", "contrast", "forecast", "best of 16", "verdict")
+
+
+def build(b, c, D, names=METHODS, goals=GOALS):
+    """the rows of these methods for the sources D of one concept; `best of 16` comes as its sixteen samples with their readings"""
+    model, q, R = b.model, b.set[c], []; near = curve(model, c, "asked", "asked", False); ask = {t: round(near.inverse(t)[0], 1) for t in goals}
+    if "asked" in names: R += said(b, D, "asked", lambda d: [(t, t) for t in goals], "asked")
+    if {"asked, calibrated", *ONWARD} & set(names): first = said(b, D, "asked, calibrated", lambda d: list(ask.items()), "asked"); R += (first if "asked, calibrated" in names else []) + onward(b, c, D, ask, first, names=names)
+    if "asked, examples" in names: ex = examples(b, c); Q = [b.row(d, 0, "asked, examples", t, body=ex(t) + told(b, d, t)) for d in D for t in goals]; b.go(Q); R += Q
+    if "asked and pushed" in names: M = pairs(model, c); best = {t: min(M, key=lambda k: abs(M[k] - t) + .02 * abs(k[1])) for t in goals}; Q = [b.row(d, 0, "asked and pushed", t, body=told(b, d, best[t][0]), asked=best[t][0], u=best[t][1], gate="new", layer=q["layer"], ctl=dict(u0=best[t][1], soft=1.)) for d in D for t in goals]; b.go(Q); R += Q; print(c, "asked and pushed:", best, flush=True)
+    if "contrast" in names: con = curve(model, c, "contrast", "w"); K = [dict(d=d, w=con.inverse(t)[0], t=t, seed=0) for d in D for t in goals]; R += [b.row(k["d"], 0, "contrast", k["t"], w=k["w"], text=t) for k, t in zip(K, contrast(b, K))]
+    if "forecast" in names: P = [b.row(d, 0, "curve+start, soft gate", t) for d in D for t in goals]; planned(b, c, P, None); R += [dict(r, method="forecast") for r in plan(b, P)]
+    if "best of 16" in names:
+        N = [b.row(d, s, "sample", layer=q["layer"]) for d in D for s in range(2, 18)]; b.go(N)
         for r, v in zip(N, readings(b, c, N)): r["reading"] = v
         R += N
-        if c == "quality": q = b.set[c]; v = curve(model, c, "verdict", "u"); R += verdict(b, [b.row(d, 0, "verdict", t, gate="new", way="verdict", layer=q["layer"], ctl=dict(u0=v.inverse(t)[0])) for d in D for t in GOALS])
-        print(c, flush=True)
+    if "verdict" in names and c == "quality": v = curve(model, c, "verdict", "u"); R += verdict(b, [b.row(d, 0, "verdict", t, gate="new", way="verdict", layer=q["layer"], ctl=dict(u0=v.inverse(t)[0])) for d in D for t in goals])
+    return R
+
+
+def develop(model):
+    b = Bench(model); R = []
+    for c in CONCEPTS: R += build(b, c, b.of(c, "development")); print(c, flush=True)
     save(model, "develop", R)
 
 

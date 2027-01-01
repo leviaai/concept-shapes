@@ -41,7 +41,7 @@ Status of each part: **planned** (no code), **written** (code and CPU tests, not
 
 N4 to N11 come from a second look at the literature (12:54 UTC), also written down before they were run, except N8; N10 and N11 from a third search, added at 12:56 UTC. The second second half of the predictions (E3, E7 to E10, N1, N3) was added at 12:44 UTC, before any of these parts was run.
 
-N13 to N15 were added at 14:27 UTC, after the benchmark's final result was known: there asking won on quality and failed on low politeness, and pushing the other way round. They are tried on the development sources, not on the final ones, so a gain here would still need a test on new sources.
+N13 to N15 were added at 14:27 UTC, after the benchmark's final result was known: there asking won on quality and failed on low politeness, and pushing the other way round. They are tried on the development sources, not on the final ones, so a gain here would still need a test on new sources. That test is ready (`causal/confirm.py`, written 14:28 UTC, before any rating of these methods): 44 new sources a concept and new wordings, the rule that picks the winner from the development table is in the code, and it is run once. Expected: a winner that asks (N14 or N13), ahead of asking once by .1 to .3 points and of the benchmark's feedback controller by .3 or more, with less damage than the controller.
 
 ## Rules
 
