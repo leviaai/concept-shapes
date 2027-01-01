@@ -32,7 +32,7 @@ def texts(n, seed, names, W, target=.75):
              ["Looking", [x, a], f", {a} arrived at {h1} with {n1} {t}. Looking", [y, b], f", {b} arrived at {h2} with {n2} {s}. Later {b} {v} and {a} {u}.{more}"],
              [f"{a} was", [x, a], f" that day and {b} was", [y, b], f". {b} arrived at {h2} with {n2} {s}, {a} at {h1} with {n1} {t}. Later {a} {u} and {b} {v}.{more}"],
              ["\"I am", [x, a], f",\" said {a}, who had arrived at {h1} with {n1} {t}. \"I am", [y, b], f",\" said {b}, who had arrived at {h2} with {n2} {s}. Later {a} {u} and {b} {v}.{more}"]][i % 4]
-        own = {a: (n1, t, u), b: (n2, s, v)}; o = b if who == a else a; p = a if none else who
+        own = {a: (n1, t, u), b: (n2, s, v)}; p = a if none else who; o = b if p == a else a
         R.append(dict(layout=("plain", "feeling first", "feelings, then facts", "quotation")[i % 4], who=who, pieces=P, target=not none, pair=(p, o), facts={"number": (f"How many {own[p][1]} did {p} bring? Answer with the number only.", str(own[p][0])), "other's number": (f"How many {own[o][1]} did {o} bring? Answer with the number only.", str(own[o][0])), "who did it": (f"Who {own[(p, o)[i // 8 % 2]][2]}? Answer with the name only.", (p, o)[i // 8 % 2]), "who came first": ("Who arrived first? Answer with the name only.", a if i1 < i2 else b), "sum": (f"How many things did {a} and {b} bring together? Answer with the number only.", str(n1 + n2))}, acts={q: own[q][2] for q in (p, o)}, numbers={q: own[q][:2] for q in (p, o)}))
     return R
 

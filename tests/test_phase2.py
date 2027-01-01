@@ -43,3 +43,30 @@ def test_events():
     assert len(EVENTS) == 40 and sorted(i for v in SPLIT.values() for i in v) == list(range(40)); feel = "happy sad glad angry afraid proud joy delighted upset cried smiled laughed wept".split()
     for e in EVENTS: assert all("{A}" in s for s in (e[0], e[3])) and not any(f" {w}" in " ".join(e).lower() for w in feel), e
     assert all(s.startswith("{A}") for s in AFTER)
+
+
+def test_start_to_finish_texts_carry_the_answers_they_are_scored_on():
+    import re
+    from phase2.whole import HOURS, texts
+    R = texts(200, 2, ("Alma", "Greta", "Ida", "Bruno", "Hugo", "Ivan"), ["sad", "glad", "calm", "upset"])
+    for r in R:
+        t = "".join(p if isinstance(p, str) else " " + p[0] for p in r["pieces"]); p, o = r["pair"]
+        n = {q: (int(r["numbers"][q][0]), r["numbers"][q][1]) for q in (p, o)}
+        assert all(f"{a} {b}" in t for a, b in n.values()) and r["facts"]["sum"][1] == str(sum(a for a, _ in n.values()))
+        assert r["facts"]["number"][1] == str(n[p][0]) and r["facts"]["other's number"][1] == str(n[o][0])
+        q, a = r["facts"]["who did it"]; assert f"{a} {q[4:q.index('?')]}" in t
+        at = {q: HOURS.index(next(m for m in re.search(rf"{q}(?:,\" said {q})?,? (?:arrived |who had arrived )?at (\w+) with|said {q}, who had arrived at (\w+) with", t).groups() if m)) for q in (p, o)}
+        assert r["facts"]["who came first"][1] == min(at, key=at.get)
+        if r["target"]: assert r["who"] == p and sum(x[1] == p for x in r["pieces"] if not isinstance(x, str)) == 1
+        else: assert r["who"] not in (p, o) and not any(x[1] == r["who"] for x in r["pieces"] if not isinstance(x, str))
+
+
+def test_confirmation_texts_are_the_frozen_ones_and_share_no_name_with_the_lessons():
+    import hashlib, json, os
+    import pytest
+    from phase2.locate import NEW
+    from phase2.locate_new import ALL, HERE, texts
+    from shapes.steer import NAMES
+    assert not set(ALL) & (set(NAMES) | set(NEW))
+    if not os.path.exists(f"{HERE}/data/norms/warriner.csv"): pytest.skip("the word norms are not in the repository")
+    s = json.dumps(texts(), ensure_ascii=False); assert hashlib.sha256(s.encode()).hexdigest() == json.load(open(f"{HERE}/phase2/manifest.json"))["locate_confirm"]["sha256"]
