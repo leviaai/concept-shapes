@@ -64,7 +64,7 @@ E = exploratory (looked at while the method was being built), C = confirmation (
 | P8, 7B, written | The edit shows in the writing of 7B, by a third of what a visible sentence does, with the facts better kept | (1.5B .5 points) | .75 [.46, 1.04] points, facts right 88 % (no edit 92 %); a sentence added 2.1 points, 83 %; the other outcome 3.6 points, 1 % | E |
 | P9, 7B | **Same verdict, clearer.** One edit of the source = replacing the word; the memory carries it, the words do not | as for 1.5B | telling again 2.39 against 2.32, continuing 1.26 against 1.19. Rebuilt without the edit, the text after the first 32 tokens: -.04, -.09, .07. Edited from token 32 on: 1.68. Push of 32 tokens .25, push always .73 | E |
 | P6, 7B, written | Map and nearest word follow the goal alike | | r .86 against .83; between two words .54 | E |
-| P13b | **Confirmation: the dial ties with writing another word, on both models.** The finder holds. 7B is no better than 1.5B at the whole task | 1.5B: dial, place told, within 5 points of the word, found within 8. 7B: both above 45 %, dial at least equal, vector under 20 % | joint success 1.5B: word 19.6 %, dial 19.6 % told, 16.3 % found (found minus word -.03 [-.09, .02]), vector 5.6 %. 7B: word 17.4 %, dial 18.1 % told, **17.0 % found (-.00 [-.06, .05])**, vector 14.1 % (+.03 [-.03, .09]). **Far under the 45 % predicted for 7B**: even the word misses the goal by 1.63 points (dial 1.47) and moves the other person's answer by .90 (.92). Place right 91 and 95 %, no false opening in 90 texts without a target. By word and dial sums, facts and MMLU unchanged within 1.5 points, 1 to 4 % of the MMLU answers changed; vector 6 to 10 %, and every text without a target moved by 2.3 to 2.6 points | **C** |
+| P13b | **Confirmation: the dial ties with writing another word, on both models.** The finder holds. 7B is no better than 1.5B at the whole task | 1.5B: dial, place told, within 5 points of the word, found within 8. 7B: both above 45 %, dial at least equal, vector under 20 % | joint success 1.5B: word 19.6 %, dial 19.6 % told, 16.3 % found (found minus word -.03 [-.09, .02]), vector 5.6 %. 7B: word 17.4 %, dial 18.1 % told, **17.0 % found (-.00 [-.06, .05])**, vector 14.1 % (+.03 [-.03, .09]). **Far under the 45 % predicted for 7B**: even the word misses the goal by 1.63 points (dial 1.47) and moves the other person's answer by .90 (.92). Place right 91 and 95 %, no false opening in 90 texts without a target. By word and dial sums, facts and MMLU unchanged within 2 points (dial 1.5), 1 to 4 % of the MMLU answers changed; vector 6 to 10 %, and 99 to 100 % of the texts without a target changed, by 2.3 to 2.6 points on average | **C** |
 | P12 | **Wrong on 7B, right way round on 1.5B.** | 7B 1.0 points written, 75 % of facts; 1.5B gains little | written: 1.5B .79 points, facts right 78 % (direction of outcomes .87, 68 %; visible sentence 1.37, 77 %). 7B .16 [-.04, .37], 90 %; at more strength .55, 74 %; visible sentence 2.42, 79 %. With every trace of the fact directions taken out nothing moves on either model | E |
 
 ### What these change
@@ -92,7 +92,11 @@ python -m phase2.degree $M; python -m phase2.switch $M                        # 
 python -m phase2.implied trace $M; python -m phase2.implied edit $M           # P8
 python -m phase2.persist $M; python -m phase2.balance $M; python -m phase2.appraisal $M; python -m phase2.solve $M     # P9, P11, P12, P14
 python -m phase2.whole $M 320                                                 # P13
-python -m phase2.read $M degree implied persist balance appraisal solve whole # the small judge
+python -m phase2.asker $M; python -m phase2.keep $M; python -m phase2.swap $M  # P17, P15, P16
+python -m phase2.whole $M confirm who                                         # P13b, once per model
+python -m phase2.loop $M                                                      # P18
+python -m phase2.letters $M E; python -m phase2.letters $M F                  # P19, P20
+python -m phase2.read $M degree implied persist balance appraisal solve whole whole_confirm loop letter_E letter_F   # the small judge
 python -m pytest -q tests/test_phase2.py
 ```
 

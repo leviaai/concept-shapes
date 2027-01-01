@@ -433,6 +433,28 @@ Tests of a set of proposals for selective steering, on Qwen 1.5B only. `selectiv
 - **Ideas that no word names** move by about a third of what is asked, and not without other changes. A push that stops leaves nothing in the text written after it.
 - For an idea that stands in the text as a word, changing the word does the same as this edit. The use of the edit is to find out how the model holds it.
 
+## 19. Towards an edit without loss (running)
+
+One person's feeling in a text about two people, set to a requested degree, on Qwen 1.5B and 7B. `phase2/`, with every prediction, the failures and what was not run: [`notes/selective-phase2.md`](notes/selective-phase2.md).
+
+- **Start to finish the edit ties with writing another word.** 360 frozen texts, one run per model. Share of the 270 with something to edit where all holds: goal within one point, other person within half a point, no fact or sum lost:
+
+| | 1.5B | 7B |
+|---|---|---|
+| Another word written, place told | 19.6 % | 17.4 % |
+| Dial, place told | 19.6 % | 18.1 % |
+| **Dial, finds the place itself** | 16.3 % | **17.0 %** |
+| Steering vector on every token | 5.6 % | 14.1 % |
+
+- These scores rest on the edited model's own answers; the reading of the written texts is still to come. Above 45 % was predicted for 7B. Even the written word misses the goal by 1.6 points there: the same word lands elsewhere in every text.
+- **Finding the person holds**: 91 and 95 % right, no edit in 90 texts that had nothing to edit. The vector changes 99 to 100 % of those. Facts, sums and exam questions stay within 1.5 points under the dial.
+- **One edit of the source lasts.** 7B telling the text again: 2.39 points, by changing the word 2.32. The edited memory carries it, not the words already written.
+- **A model can say that someone is happier without writing them happier.** Random directions, solved for the answer, moved the answer of 1.5B by 1.8 points and its writing by .04. For the person to be changed only written text counts.
+- **Feelings that no word names** move by .75 points in the writing of 7B (a visible sentence: 2.1), with the facts right in 88 % (no edit 92 %).
+- Did not work: a direction blind to the facts (7B: .16 points), an edit solved for each text (1.5B: no better in writing than a plain push), more than one layer on 1.5B.
+
+No person has rated these texts.
+
 ## Pick up on a new machine
 
 The recordings (39 GB, not in git) are in a private Hugging Face dataset. With `gh auth login` and `hf auth login` done:
