@@ -1,0 +1,102 @@
+{
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "without": {
+  "facts_right": 0.983,
+  "feeling_good": 5.53,
+  "feeling_bad": 0.68
+ },
+ "full stop": {
+  "layer": 15,
+  "strength": 2,
+  "moved": 0.765,
+  "of_what_is_possible": 0.11,
+  "right_way": 0.95,
+  "fact_kept": 0.917,
+  "other_feeling": 0.102,
+  "other_fact_kept": 1.0,
+  "up": 0.291,
+  "down": 1.24,
+  "random_moved": -0.07
+ },
+ "name after": {
+  "layer": 15,
+  "strength": 2,
+  "moved": 0.153,
+  "of_what_is_possible": 0.022,
+  "right_way": 0.875,
+  "fact_kept": 1.0,
+  "other_feeling": 0.072,
+  "other_fact_kept": 1.0,
+  "up": 0.057,
+  "down": 0.249,
+  "random_moved": -0.03
+ },
+ "sentence after": {
+  "layer": 15,
+  "strength": 8,
+  "moved": 0.884,
+  "of_what_is_possible": 0.127,
+  "right_way": 0.592,
+  "fact_kept": 0.975,
+  "other_feeling": 0.313,
+  "other_fact_kept": 0.958,
+  "up": -0.067,
+  "down": 1.834,
+  "random_moved": -0.012
+ },
+ "stop and sentence": {
+  "layer": 15,
+  "strength": 4,
+  "moved": 1.653,
+  "of_what_is_possible": 0.238,
+  "right_way": 0.942,
+  "fact_kept": 0.942,
+  "other_feeling": 0.226,
+  "other_fact_kept": 0.992,
+  "up": 0.587,
+  "down": 2.719,
+  "random_moved": -0.178
+ },
+ "outcome": {
+  "layer": 11,
+  "strength": 8,
+  "moved": 1.754,
+  "of_what_is_possible": 0.253,
+  "right_way": 0.892,
+  "fact_kept": 0.8,
+  "other_feeling": 0.509,
+  "other_fact_kept": 0.983,
+  "up": 0.703,
+  "down": 2.804,
+  "random_moved": 0.66
+ },
+ "outcome and all after": {
+  "layer": 15,
+  "strength": 8,
+  "moved": 3.912,
+  "of_what_is_possible": 0.563,
+  "right_way": 0.975,
+  "fact_kept": 0.45,
+  "other_feeling": 0.494,
+  "other_fact_kept": 0.925,
+  "up": 4.487,
+  "down": 3.336,
+  "random_moved": -0.113
+ },
+ "other outcome": {
+  "moved": 5.027,
+  "fact_kept": 0.083,
+  "other_feeling": 0.873,
+  "other_fact_kept": 0.942
+ },
+ "a sentence added": {
+  "moved": 6.736,
+  "fact_kept": 0.983,
+  "other_feeling": 1.188,
+  "other_fact_kept": 0.892
+ },
+ "written": [
+  "stop and sentence",
+  "sentence after"
+ ]
+}

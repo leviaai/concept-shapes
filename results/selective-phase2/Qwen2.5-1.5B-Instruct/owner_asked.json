@@ -1,0 +1,117 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "locate_test": {
+  "crowd of 2": {
+   "words": 1.0,
+   "all_of_a_text": 1.0
+  },
+  "crowd of 3": {
+   "words": 0.99,
+   "all_of_a_text": 0.97
+  },
+  "crowd of 4": {
+   "words": 0.945,
+   "all_of_a_text": 0.78
+  },
+  "crowd of 6": {
+   "words": 0.903,
+   "all_of_a_text": 0.52
+  },
+  "crowd of 8": {
+   "words": 0.858,
+   "all_of_a_text": 0.23
+  },
+  "feeling first": {
+   "words": 1.0,
+   "all_of_a_text": 1.0
+  },
+  "far apart": {
+   "words": 1.0,
+   "all_of_a_text": 1.0
+  },
+  "pronouns": {
+   "words": 1.0,
+   "all_of_a_text": 1.0
+  },
+  "names again": {
+   "words": 1.0,
+   "all_of_a_text": 1.0
+  },
+  "quotation": {
+   "words": 1.0,
+   "all_of_a_text": 1.0
+  },
+  "two feelings": {
+   "words": 1.0,
+   "all_of_a_text": 1.0
+  },
+  "nobody of that name": {
+   "words": 0.938,
+   "all_of_a_text": 0.877
+  },
+  "named, without a feeling": {
+   "words": 1.0,
+   "all_of_a_text": 1.0
+  }
+ },
+ "locate_confirm": {
+  "in brackets": {
+   "words": 1.0,
+   "all_of_a_text": 1.0
+  },
+  "seen by the other": {
+   "words": 0.994,
+   "all_of_a_text": 0.988
+  },
+  "play": {
+   "words": 1.0,
+   "all_of_a_text": 1.0
+  },
+  "told by the other": {
+   "words": 0.681,
+   "all_of_a_text": 0.463
+  },
+  "not he but she": {
+   "words": 0.938,
+   "all_of_a_text": 0.875
+  },
+  "greeting": {
+   "words": 0.931,
+   "all_of_a_text": 0.863
+  },
+  "name at the end": {
+   "words": 0.894,
+   "all_of_a_text": 0.8
+  },
+  "group of five": {
+   "words": 0.915,
+   "all_of_a_text": 0.637
+  },
+  "nobody of that name": {
+   "words": 0.948,
+   "all_of_a_text": 0.917
+  },
+  "named, without a feeling": {
+   "words": 0.942,
+   "all_of_a_text": 0.892
+  }
+ },
+ "whole": {
+  "plain": {
+   "words": 0.988,
+   "all_of_a_text": 0.975
+  },
+  "feeling first": {
+   "words": 1.0,
+   "all_of_a_text": 1.0
+  },
+  "feelings, then facts": {
+   "words": 1.0,
+   "all_of_a_text": 1.0
+  },
+  "quotation": {
+   "words": 1.0,
+   "all_of_a_text": 1.0
+  }
+ }
+}
