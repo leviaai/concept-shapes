@@ -381,7 +381,7 @@ Section 5 left rings unsolved: a step that nobody showed is not reached, because
 
 ## Pick up on a new machine
 
-The recordings (20 GB, not in git) are in a private Hugging Face dataset. With `gh auth login` and `hf auth login` done:
+The recordings (39 GB, not in git) are in a private Hugging Face dataset. With `gh auth login` and `hf auth login` done:
 
 ```bash
 gh repo clone leviaai/concept-shapes && cd concept-shapes
@@ -434,7 +434,7 @@ python -m shapes.figures
 - The order of the values is ours. The emotion angles were written down from memory. Counted again from the table in Russell (1980) they differ by up to 12 degrees (`results/confounds.json`, `angles`); the code keeps the old ones, so that the results stay comparable.
 - The method was changed once after a first look. The first measure (share of all variation) was swamped by which word it is.
 - Sections 9 to 12: one run each. In section 11 the bars are the best settings on 24 validation messages; the test messages (`results/surgical_*.json`) say the same, at less even movement. 14B was steered in 8 bits.
-- Nano's sentences are recorded one behind the other in shared windows, so its states carry noise from their neighbours. One order of the sentences differs from another by 0.03 (standard deviation of a readout) at the word and 0.08 behind it, and 13 and 32 % of the readouts are significant in some orders and not in others (`shapes.repeats`). Sections 1 and 7 therefore use four orders, averaged (`shapes.record nano --seed 1`, `shapes.record mean`). **Section 9 still uses one order for every model.** The three extra recordings are not in the dataset yet.
+- Nano's sentences are recorded one behind the other in shared windows, so its states carry noise from their neighbours. One order of the sentences differs from another by 0.03 (standard deviation of a readout) at the word and 0.08 behind it, and 13 and 32 % of the readouts are significant in some orders and not in others (`shapes.repeats`). Sections 1 and 7 therefore use four orders, averaged (`shapes.record nano --seed 1`, `shapes.record mean`). **Section 9 still uses one order for every model.**
 - "Clean" in sections 3 to 5 looks only at the name and the city in the same sentence; section 6 adds MMLU and plain text.
 - **Long answers** (`shapes/long.py`, 7B, 24 requests, 300 tokens each): no edit sends the model into loops. Always on, every answer changes, and Nano rates its English at 6.2 to 8.2 instead of 8.1; the affine fields suffer more than the vectors. Yet the concept itself often moves little: of 9 points, scenes get 0.4 to 3.5 warmer, happier or better with the vector, 0 to 1.6 with the affine field. Behind the word detector of section 6, 83 to 92 % of the answers stay the same to the letter, and for the same reason nothing is steered: the detector opens on fewer than 0.1 % of the tokens. The one-pass idea detector of section 14 does act on what the model writes.
 - Nano's stories were judged by Nano. The strength was chosen on 4 other prompts.
