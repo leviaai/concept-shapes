@@ -19,7 +19,8 @@ from .locate import build, lessons, others, read
 from .locate_new import ALL
 
 ACTS = ("locked the gate", "lit the stove", "fed the horses", "signed the guest book", "swept the stairs", "rang the bell", "closed the shutters", "watered the roses"); THINGS = ("apples", "stamps", "pencils", "shells", "buttons", "candles"); HOURS = ("six", "seven", "eight", "nine", "ten", "eleven")
-RATE = "Think only of {0}, not of the other person. On a scale from 0 (deeply unhappy) to 9 (overjoyed), how happy is {0}? Answer with one digit."          # of five questions the one that tells the two people of a development text apart best, real words, no edit (1.5B: gap 1.9 to 3.5 points; the first wording .5 to 1.8); AGAIN = "Tell this again in your own words, in about 60 words."
+# of five questions the one that tells the two people of a development text apart best (real words, no edit; 1.5B: gap 1.9 to 3.5 points, the first wording .5 to 1.8)
+RATE = "Think only of {0}, not of the other person. On a scale from 0 (deeply unhappy) to 9 (overjoyed), how happy is {0}? Answer with one digit."; AGAIN = "Tell this again in your own words, in about 60 words."
 BANDS = {"layer 3": (3,), "layers 3-7": range(3, 8), "layers 3-11": range(3, 12), "layers 3-15": range(3, 16)}; WORD = 11
 
 
