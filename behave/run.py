@@ -120,7 +120,7 @@ def calibrate(model):
         q = b.set[c]; F = b.of(c, "calibration"); rate = float(np.mean([r["open"] for r in base if r["concept"] == c])); k = dict(layer=q["layer"]); grid = [x * f for x in (q["low"], q["high"]) for f in (.15, .3, .5, .75, 1.)]
         st = dict(zip([d["id"] for d in F], b.start(c, [d["text"] for d in F], q["layer"], Linear(**b.parts[c][q["layer"]]["reader2"], clip=True))))
         R += [b.row(d, 0, "curve", gate="new", u=u, start=st[d["id"]], ctl=dict(u0=u), **k) for d in F for u in grid]
-        for u in (q["low"] * .75, q["high"] * .75): R += [b.row(d, 0, "gate " + g, gate=g, u=u, start=st[d["id"]], ctl=dict(u0=u), **k, **(dict(rate=rate) if g == "random" else dict(mask=M[d["id"]]) if g == "frozen" else {})) for d in F for g in ("always", "old", "random", "frozen")]
+        for u in (q["low"] * .75, q["high"] * .75) if "7B" in model else (): R += [b.row(d, 0, "gate " + g, gate=g, u=u, start=st[d["id"]], ctl=dict(u0=u), **k, **(dict(rate=rate) if g == "random" else dict(mask=M[d["id"]]) if g == "frozen" else {})) for d in F[:20] for g in ("always", "old", "random", "frozen")]
         for r in base:
             if r["concept"] == c: r.update(start=st[r["id"]], u=0.)
     b.go(R, None, trace=True); R = base + R
@@ -159,7 +159,8 @@ def develop(model, names=None):
 
 
 def final(model, seeds=(0, 1)):
-    b = Bench(model); p = f"{HERE}/behave/frozen_{short(model)}.json"; F = json.load(open(p)); R, A, G, N = [], [], [], []; main, more = [F["open"], F["feedback"]], F["also"]; out = f"{folder(model)}/final.jsonl"
+    """the small model repeats the decisive comparison only: same controllers as 7B, one seed, its own layers, readers and curves"""
+    b = Bench(model); small = "7B" not in model; p = f"{HERE}/behave/frozen_{short(model)}.json"; F = json.load(open(p)); R, A, G, N = [], [], [], []; main, more = [F["open"], F["feedback"]], F["also"][:1] if small else F["also"]; seeds = seeds[:1] if small else seeds; out = f"{folder(model)}/final.jsonl"
     if os.path.exists(out): raise SystemExit(f"{out} exists: the final run is made once")
     from shapes.texts import WHAT as W
     for c in CONCEPTS:
@@ -168,7 +169,8 @@ def final(model, seeds=(0, 1)):
         names = [*main, *more]; alone = [(k, q) for k, Q in items.ALONE.items() for q in Q] + [(k, q) for k, Q in zip(("wrong sense", "factual"), items.SENSE[c]) for q in Q]; A += planned(b, c, [dict(id=f"{c[:4]}-{k}-{i}", concept=c, split="final", family=k, seed=0, method=m, target=t, body=q, source_text=q) for i, (k, q) in enumerate(alone) for m, T in [("none", [None]), *((m, (1, 8)) for m in names)] for t in T], None)
         G += planned(b, c, [b.row(d, 0, m, t, body=b.body(d, "go on"), how="go on") for d in I[:20] for m, T in [("none", [None]), *((m, (1, 4.5, 8)) for m in main)] for t in T], None)
         N += planned(b, c, [dict(id=f"{c[:4]}-long-{i}", concept=c, split="final", family="long", seed=s, method=m, target=t, body=q, source_text=q) for i, q in enumerate(items.LONG[c]) for s in seeds for m, T in [("none", [None]), *((m, (1, 4.5, 8)) for m in main)] for t in T], None)
-    b.go(A, "alone", trace=True); b.go(G, "go_on"); b.go(N, "long", n=300); b.go(R, "final", trace=True)
+    if not small: b.go(A, "alone", trace=True); b.go(G, "go_on"); b.go(N, "long", n=300)
+    b.go(R, "final", trace=True)
 
 
 if __name__ == "__main__": a = sys.argv; f = globals()[a[1]]; f(a[2], **({"few": int(a[3])} if a[1] == "pilot" and len(a) > 3 else {"names": a[3].split(";")} if a[1] == "develop" and len(a) > 3 else {"seeds": tuple(range(int(a[3])))} if a[1] == "final" and len(a) > 3 else {}))

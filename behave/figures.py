@@ -69,7 +69,7 @@ def leak(model, O):
         for i in range(4):
             for j in range(4):
                 if i != j: a.annotate(f"{Z[i, j]:.1f}", (j, i), ha="center", va="center", fontsize=9, color="white" if Z[i, j] > .6 * v else INK)
-    A[0].set_ylabel("steered", fontsize=8.5); save(f, "leak", model, f"Final split. Another seed without steering changes a trait by {np.mean([0]) if False else O['another seed, nothing done']['damage']:.1f} on the damage scale.")
+    A[0].set_ylabel("steered", fontsize=8.5); save(f, "leak", model, f"Final split, change against the unsteered text of the same seed. Another seed alone, without steering: {np.mean(list(O['another seed, nothing done']['traits'].values())):.1f} points on average.")
 
 
 def main(model):
