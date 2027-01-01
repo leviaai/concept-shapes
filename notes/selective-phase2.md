@@ -53,7 +53,7 @@ E = exploratory (looked at while the method was being built), C = confirmation (
 | P8, 7B, trace | 7B knows these facts (98 % right) and keeps feeling and fact further apart: states of the full stop, layers 10 to 18 | (none written) | feeling .53 of the way with .23 of the facts turned; 1.5B .54 with .46 | E |
 | P14 | **Solving the edit for each text works on what is solved for; half of it carries over to other words** | 3 points or more, other under .2, facts 97 %; 60 % in other words; random directions carry over by less than half of that | 1.5B, 4 points asked for: 3.5 reached, other person .06 (uniform at 3.5 points: about .9), facts 97.5 % (84 %). In words not solved for: 1.9 points, other person .42 (uniform at 1.8: .47). Random directions: 1.8 points at 1.7 times the size, 1.0 in other words: the same share carries over (57 against 55 %), so **the direction buys reach, not honesty**. Written texts not read yet | E |
 | P8, 7B | Below the prediction | 3 points, 95 % | 1.65 points with 94 % of the facts, other person .23; the other outcome turns 92 % of the facts; a sentence added 6.7 points, 98 % | E |
-| P11, 7B | Same picture as 1.5B: drift gone, scatter stays. More layers do help here | see above | at 2.3 points: one layer 81 % of facts kept, five layers 94 %; other person .36 either way. The sentence in the text: 4.6 points, 99 %, other person .91 | E |
+| P11, 7B | Same picture as 1.5B: drift gone, scatter stays. More layers do help here | see above | at 2.3 points: one layer 81 % of facts kept and the other person .81 (.70 with the counterweight), five layers 94 % and .36 (.35). The sentence in the text: 4.6 points, 99 %, other person .91 | E |
 
 ### What these change
 
