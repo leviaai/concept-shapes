@@ -1,0 +1,53 @@
+{
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "n": {
+  "fit": 240,
+  "validation": 60,
+  "test": 240
+ },
+ "slopes_on_verdict_and_evidence": {
+  "V": [
+   2.09,
+   6.11
+  ],
+  "E": [
+   0.2,
+   6.69
+  ]
+ },
+ "dial -> V": {
+  "layer": 11,
+  "share_of_state": 0.4706356687329255,
+  "own": 0.8525456026034007,
+  "other": 0.20091416276991367,
+  "ear": 0.7320029767138277,
+  "verdict_still_counts": 0.3802896354332429,
+  "random_own": 0.009019548848063278,
+  "random_other": -0.13060855989368367
+ },
+ "verdict, split -> V": {
+  "layer": 11,
+  "share_of_state": 0.653965002421564,
+  "own": 0.8642990403377281,
+  "other": 0.012854997348040343,
+  "ear": 0.7884699410253572,
+  "verdict_still_counts": 0.5109836272784163,
+  "random_own": -0.14593116821591193,
+  "random_other": -0.2322196750003968
+ },
+ "evidence -> E": {
+  "layer": 15,
+  "share_of_state": 0.5590771037686675,
+  "own": 2.526303561932097,
+  "other": 2.1092669409587983,
+  "ear": 0.6470321109179663,
+  "verdict_still_counts": 0.8516360596212124,
+  "random_own": -0.39340944493681795,
+  "random_other": -0.2949831658357432
+ },
+ "not_reached": [
+  "dial -> E",
+  "verdict -> V",
+  "evidence, split -> E"
+ ]
+}

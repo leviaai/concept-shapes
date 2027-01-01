@@ -14,11 +14,11 @@ Status of each part: **planned** (no code), **written** (code and CPU tests, not
 | | Question | Code | Status | Prediction |
 |---|---|---|---|---|
 | E1 | Does J++ do better at or below the exact swap, centred, or set to the value's place? | `causal/swaps.py` | written | Parts up to 1 at one layer do little (clean < .2 on most concepts); "set" beats "exchange" on scales; a band of layers needs smaller parts |
-| E2 | Does a fitted affine step land on the values between its ends? | `causal/halfway.py` | written | Flow beats the scaled step on rings (months, weekdays) and ties on scales; maps fitted on steps of one value beat both |
+| E2 | Does a fitted affine step land on the values between its ends? | `causal/halfway.py` | run on 1.5B | Flow beats the scaled step on rings (months, weekdays) and ties on scales; maps fitted on steps of one value beat both |
 | E4 | How much control of one trait is left when four others must not move? | `causal/levers.py` | written | 7B keeps a larger part than 1.5B; at full size the mixture leaks less than the plain vector on 7B, and its advantage shrinks from the first-order forecast |
 | E5 | Does the Fisher metric choose better mixtures than plain length? | same | written | Lower KL at the same movement, little change in leak |
 | E6 | Phrase gradients, effects by distance, clusters weighted by what they do | same | written | "ask" is the most efficient to first order but transfers worst to full size; "say" beats the single-word J++ contrast on tone and style |
-| E3 | Evidence apart from judgement: can the verdict move while the facts and the sensitivity to them stay? | `causal/verdict.py` | run on 1.5B | The benchmark's quality vector moves both answers. The split verdict direction moves the other answer less than half as much on 7B, and the ear for facts stays above .8. As a writer it is no better than the dial |
+| E3 | Evidence apart from judgement: can the verdict move while the facts and the sensitivity to them stay? | `causal/verdict.py` | run | The benchmark's quality vector moves both answers. The split verdict direction moves the other answer less than half as much on 7B, and the ear for facts stays above .8. As a writer it is no better than the dial |
 | E7 | Does a forecast of the final degree, given the push, beat a reading of the present one? | `causal/forecast.py`, method `forecast` in `options.py` | forecast run, method not yet | After 4 to 8 tokens state + push beats state alone by .1 to .3 points; the product adds nothing measurable. The planner ties with the open-loop controller |
 | E8 | How often does plain sampling already reach the target (best of N)? | `best of 16` in `options.py` | written | Targets on the source's own side only. The reader's pick beats every edit in damage and loses in error at the far targets |
 | E9 | How far are the edits from the least KL that could do the same? | `causal/cost.py` | run on 1.5B | Ten times or more above the bound everywhere |
@@ -94,4 +94,17 @@ On 1.5B there are no development ratings; held-out calibration sources, after 8 
 
 **E3, 1.5B** (constructed reviews: facts crossed with verdicts; each direction pushed until its own question has moved by half of the gap the texts make). The two cannot be parted in this model. The verdict direction moves the verdict by 2.0 points and the judgement of the facts alone by 2.0 as well, and making it blind to the facts (`split`) changes nothing. The benchmark's quality vector parts them best (+2.1 and +1.0). The ear for the facts stays: the answers follow the number of good facts as much as before (1.0 to 1.1). Random pushes of the same size move either answer by 0.1 to 1.5 points.
 
-**Not run yet:** E10 stopped for want of graphics memory (it shared the card with the 7B model); it is queued again, alone. E1, E2, E4 to E6, E8, N2 to N7 and N9 to N11 are running or queued.
+**E3, 7B.** Here they can be parted. The verdict direction made blind to the facts moves the verdict by 0.86 points and the judgement of the facts by 0.01; the benchmark's quality vector 0.85 and 0.20; random pushes of that size up to 0.2. The price: the verdict then hears less of everything, the answers follow the number of good facts at .79 and the verdict words at .51 of the former slope. So part of what looks like moving a verdict is deafness to it. Some directions never moved their own question by half of its gap within the strengths tried (`not_reached` in the file). Predicted: both, the vector moving both answers and the split direction less than half as much. Right for 7B, wrong for 1.5B, where nothing parts them.
+
+**E2, 1.5B** (test sentences; cyclic: share of exact hits, scales: share of the distance covered; maps fitted on steps of three values, asked for parts of them).
+
+| edit | months +1, +2, +3, -3 | weekdays | happiness | temperature | quality |
+|---|---|---|---|---|---|
+| a part of the fitted step, straight | .00 .07 .72 .00 | .00 .00 1.00 .00 | .12 .60 .62 .03 | .16 .33 .84 .05 | .25 .59 .93 .01 |
+| the same map along its flow | .00 .43 .72 .68 | .00 .00 1.00 1.00 | .06 -.21 .69 .83 | -.18 .11 .92 .92 | .00 .49 .56 .63 |
+| **fitted on steps of one value, repeated** | 1.00 .99 .94 1.00 | 1.00 1.00 1.00 1.00 | .53 .70 .65 .79 | .88 .92 .96 .94 | .91 .97 .98 .96 |
+| fitted on exactly that step | 1.00 1.00 1.00 1.00 | 1.00 1.00 1.00 1.00 | .53 .70 .68 .75 | .88 .92 .96 .95 | .92 .96 .98 .97 |
+
+The flow knows the way back, which the straight version does not. But in between neither lands on the values between the ends: a map taught January -> April has no reason to pass through February, as the advice warned. What works is to teach neighbouring steps and repeat them: as good as a map of its own for every distance, forwards and backwards. Predicted: flow ahead on rings (only months at two thirds), level on scales (no, behind at two thirds), steps of one value ahead of both (yes, by far).
+
+**Not run yet:** E10 stopped for want of graphics memory (it shared the card with the 7B model); it is queued again, alone. E1, E4 to E6, E8, N2 to N7, N9 to N11 and N13 to N15 are running or queued, and E2 on 7B.
