@@ -30,8 +30,8 @@ Taken over from the brief and found in `results/selective/.../story.json`: three
 | P18 | In P13b even the written word misses the goal by 1.6 points on 7B: the same word lands elsewhere in every text. Close the loop for each text, along the natural curve alone; the word gets as many tries (13) | `phase2/loop.py` (240 new texts, frozen) | 7B: distance from the goal by own answer: dial 1.5 -> .5, word 1.6 -> .7. WRITTEN text: the correlation with the goal rises by .05 or more for the dial, and the tried dial is at least level with the tried word. 1.5B: own answers the same way, no gain in the writing |
 | P19 | Brief E: does the spread of the futures, sqrt(Var_p[V]), say WHEN a push of eight tokens pays? | `phase2/letters.py E` (quick test, 1.5B) | It correlates with the measured gain with r = .3 or more; the moment it chooses brings 1.3 times an arbitrary one; pushing every token still brings most |
 | P20 | Brief F: what the model makes of a strong push by itself, in texts where the fact recovered: a better edit than the original pairs? | `phase2/letters.py F` | At equal written movement the facts are kept 10 points better than with pairs; the natural direction (same event, other mood stated before) is better still |
-| P21 | Brief G: what foretells the WRITTEN effect of a direction: gradient, the model's answer, or what is left of it twelve layers later? | `phase2/letters.py G` | What is left, r = .7 or more; answer and gradient under .5 |
-| P22 | Brief H: where to write a named feeling: word, verb, name, next token, later mention, last full stop? | `phase2/letters.py H` | The word up to layer 9; from layer 13 on the tokens after it; name and verb before the word nothing at all |
+| P21 | **Not run** (dropped to save time, 2027-01-01). Brief G: what foretells the WRITTEN effect of a direction: gradient, the model's answer, or what is left of it twelve layers later? | `phase2/letters.py G` | What is left, r = .7 or more; answer and gradient under .5 |
+| P22 | **Not run** (dropped to save time, 2027-01-01). Brief H: where to write a named feeling: word, verb, name, next token, later mention, last full stop? | `phase2/letters.py H` | The word up to layer 9; from layer 13 on the tokens after it; name and verb before the word nothing at all |
 
 ## Results
 
@@ -76,6 +76,10 @@ E = exploratory (looked at while the method was being built), C = confirmation (
 - **The other person's movement in written texts was mostly noise.** Two retellings that share their first 32 tokens and differ in nothing but the random numbers differ by .55 (telling again) and .44 (continuing) points for the other person; the edits gave .5 to .75. The .43 that the brief found in phase 1 and its goal of .2 cannot be told apart from noise with one text per source. The model's own answers have no such noise; they are used for the other person from P11 on.
 - **After a single write the sentence decides where the answer switches.** Each sentence tips at another point of the line, so one curve cannot serve them all. Held over nine blocks the word is the same in every sentence, and they tip together. What in the single write differs between sentences (the part of the state off the line) has not been isolated.
 - 1.5B gets facts of the implied texts wrong without any edit (right in 84 % of its retellings). For P8 and after, 7B decides.
+
+## Not run
+
+Dropped by the user on 2027-01-01 to save time: the per-text solver (P14) and the dial test (P10) on 7B, so both stand on 1.5B alone; experiments G and H of the brief (code in `phase2/letters.py`, never run).
 
 ## Commands
 
