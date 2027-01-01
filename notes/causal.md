@@ -39,7 +39,7 @@ Status of each part: **planned** (no code), **written** (code and CPU tests, not
 | N14 | Ask eight times and keep what the reader likes best? | `asked, best of 8` | written | .3 points less error than asking once at the same damage; the best method on quality and temperature, no help for low politeness |
 | N15 | Show the model its own answer with the reader's number and ask again? | `asked again` | written | Less than N14: the reader is off by 1.5 to 2 points, and the model overcorrects |
 | N16 | Do the mixtures of E4 change what is written, or only the answers to the questions they were made from? | `causal/written.py` | run on 1.5B | Half of it survives: the mixture still leaks less than the plain vector in written letters (by a third, not by five sixths), and moves the trait less than it moves the answers; without the questions' own gradients the result is the same within the intervals |
-| N17 | Do single steps show in what the model writes? | `causal/steps_written.py` | running on 1.5B and 7B (prediction written after two example texts of 1.5B) | The state of the word itself is exchanged, early, so the text should follow: months and weekdays .8 or more, scales .6 or more when the sentence is said again, less (.4) in the next two sentences of the story |
+| N17 | Do single steps show in what the model writes? | `causal/steps_written.py` | run on 1.5B and 7B (prediction written after two example texts of 1.5B) | The state of the word itself is exchanged, early, so the text should follow: months and weekdays .8 or more, scales .6 or more when the sentence is said again, less (.4) in the next two sentences of the story |
 
 N4 to N11 come from a second look at the literature (12:54 UTC), also written down before they were run, except N8; N10 and N11 from a third search, added at 12:56 UTC. The second second half of the predictions (E3, E7 to E10, N1, N3) was added at 12:44 UTC, before any of these parts was run.
 
@@ -167,5 +167,24 @@ The prediction (half of the gain survives) was wrong for the mixtures of all dir
 | mixture without the questions' gradients | .28 / .21 / -0.1 | .41 / .24 / -0.5 | .48 / .59 / -1.4 |
 
 Weakness is not the reason. The mixtures of all directions stay put at any strength, and the mixture of vectors pays for movement about what the plain vector pays. Doubling any push that works costs facts (1 to 4 points of 9 on tone and hurry). **This line is closed**: minimum-disturbance mixtures separate traits in 1.5B's answers, not in its writing. Not tried on 7B.
+
+**N17: single steps show in the writing.** 8 test sentences for every value; score 1 = the text names the wanted value (months, weekdays) or reads like the model's own text about it (scales, read by OLMo-2-7B), 0 = as without the edit. Layer and rank as chosen on the model's answers.
+
+| written text, +1 +3 -3 | months | weekdays | happiness | temperature | quality |
+|---|---|---|---|---|---|
+| 1.5B, said again, **single steps** | 1.00 0.98 0.99 | 1.00 1.00 1.00 | 0.65 0.83 0.86 | 0.45 0.79 0.78 | 0.74 0.91 0.96 |
+| 1.5B, said again, part of a step of three | 0.00 0.70 0.00 | 0.00 1.00 0.00 | -0.11 0.80 -0.04 | -0.08 0.64 -0.23 | 0.19 0.82 -0.17 |
+| 1.5B, said again, mean vector | 0.00 0.00 0.00 | 0.00 0.00 0.00 | 0.01 -0.07 0.02 | -0.01 -0.20 0.25 | -0.58 0.55 0.22 |
+| 1.5B, next two sentences, **single steps** |  |  | 0.51 0.71 0.76 | 0.57 0.81 0.47 | 0.47 0.84 0.70 |
+| 1.5B, next two sentences, part of a step of three |  |  | 0.16 0.68 0.02 | 0.23 0.73 -0.11 | -0.07 0.62 0.06 |
+| 1.5B, next two sentences, mean vector |  |  | 0.02 0.19 0.04 | 0.01 0.63 0.00 | -0.27 0.23 0.04 |
+| 7B, said again, **single steps** | 1.00 0.96 1.00 | 1.00 1.00 1.00 | 0.78 0.91 0.84 | 0.75 0.90 0.67 | 0.83 0.97 0.95 |
+| 7B, said again, part of a step of three | 0.00 0.72 0.00 | 0.00 1.00 0.00 | 0.07 0.89 0.25 | 0.16 0.79 0.09 | -0.18 0.61 0.07 |
+| 7B, said again, mean vector | 0.00 0.00 0.00 | 0.00 0.00 0.00 | -0.00 -0.14 0.14 | -0.03 0.02 0.07 | 0.09 0.51 0.07 |
+| 7B, next two sentences, **single steps** |  |  | 0.49 0.76 0.72 | 0.65 0.72 0.72 | 0.75 0.79 0.75 |
+| 7B, next two sentences, part of a step of three |  |  | -0.10 0.68 0.15 | 0.02 0.55 -0.10 | -0.25 0.14 0.10 |
+| 7B, next two sentences, mean vector |  |  | -0.04 -0.01 0.17 | 0.00 0.39 -0.19 | -0.15 0.14 -0.17 |
+
+Said again, 7B: "became sad" is "felt sad" without an edit, "grew melancholy" one step up (gloomy) and "felt satisfied" three steps up (content). "visited us in January": one step "In February", three "In April". Name and city stay in .99 to 1.00 of 7B's sentences; on 1.5B in .63 (months) to .98, where the unedited months keep more. In the next two sentences of the story the change is smaller (.47 to .84) but there. Predictions: months and weekdays .8 or more (yes), scales .6 or more said again (yes but for temperature +1 on 1.5B, .45), about .4 in the story (too low). Limits: the edit exchanges the state of a word that stands in the prompt, so this changes an idea that is NAMED, by a chosen number of steps; it is not a dial for a text that only hints at it. One judge, 8 sentences on two openings, every value was among the fitting examples; one-step distances on the scales are small in the judge's points, so their scores are the least sure. The mean vector had its strength chosen on answers and cannot turn a ring.
 
 **Cut on 2027-01-01, 15:22 UTC, at the user's wish.** Too many branches, and Nano, which is here to be experimented on, spent two hours reading texts. Dropped, unrun: everything built on prompting (N3, N9, N11, N13 to N15, the confirmation in `confirm.py`), best of sixteen (E8), the gentler ways of pushing (N4 to N7, N10), the older reruns. E10 was trained, its texts were never rated. What goes on: the mixtures in written text (N16, 1.5B) and single steps (E2, 7B), then inside Nano what has worked. Written text is read by the small judge (OLMo-2-7B) from here on.
