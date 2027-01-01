@@ -1,0 +1,102 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "without": {
+  "facts_right": 0.933,
+  "feeling_good": 5.19,
+  "feeling_bad": 1.28
+ },
+ "full stop": {
+  "layer": 15,
+  "strength": 2,
+  "moved": 2.044,
+  "of_what_is_possible": 0.317,
+  "right_way": 0.992,
+  "fact_kept": 0.817,
+  "other_feeling": 0.839,
+  "other_fact_kept": 0.967,
+  "up": 1.341,
+  "down": 2.747,
+  "random_moved": 0.08
+ },
+ "name after": {
+  "layer": 15,
+  "strength": 4,
+  "moved": 0.184,
+  "of_what_is_possible": 0.028,
+  "right_way": 0.875,
+  "fact_kept": 1.0,
+  "other_feeling": 0.056,
+  "other_fact_kept": 1.0,
+  "up": 0.106,
+  "down": 0.262,
+  "random_moved": 0.004
+ },
+ "sentence after": {
+  "layer": 15,
+  "strength": 4,
+  "moved": 0.455,
+  "of_what_is_possible": 0.07,
+  "right_way": 0.908,
+  "fact_kept": 1.0,
+  "other_feeling": 0.145,
+  "other_fact_kept": 0.992,
+  "up": 0.173,
+  "down": 0.737,
+  "random_moved": 0.035
+ },
+ "stop and sentence": {
+  "layer": 15,
+  "strength": 4,
+  "moved": 2.026,
+  "of_what_is_possible": 0.314,
+  "right_way": 0.992,
+  "fact_kept": 0.958,
+  "other_feeling": 0.749,
+  "other_fact_kept": 0.967,
+  "up": 1.251,
+  "down": 2.801,
+  "random_moved": -0.184
+ },
+ "outcome": {
+  "layer": 11,
+  "strength": 4,
+  "moved": 1.881,
+  "of_what_is_possible": 0.291,
+  "right_way": 0.992,
+  "fact_kept": 0.808,
+  "other_feeling": 0.508,
+  "other_fact_kept": 0.958,
+  "up": 2.479,
+  "down": 1.282,
+  "random_moved": 0.057
+ },
+ "outcome and all after": {
+  "layer": 15,
+  "strength": 4,
+  "moved": 3.591,
+  "of_what_is_possible": 0.556,
+  "right_way": 1.0,
+  "fact_kept": 0.742,
+  "other_feeling": 1.095,
+  "other_fact_kept": 0.942,
+  "up": 3.862,
+  "down": 3.319,
+  "random_moved": -0.255
+ },
+ "other outcome": {
+  "moved": 3.849,
+  "fact_kept": 0.158,
+  "other_feeling": 1.224,
+  "other_fact_kept": 0.925
+ },
+ "a sentence added": {
+  "moved": 6.341,
+  "fact_kept": 0.958,
+  "other_feeling": 4.759,
+  "other_fact_kept": 0.858
+ },
+ "written": [
+  "stop and sentence",
+  "outcome and all after"
+ ]
+}

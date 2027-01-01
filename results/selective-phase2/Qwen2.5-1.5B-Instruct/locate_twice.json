@@ -1,0 +1,563 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "read_twice": true,
+ "word_detector_layer": 11,
+ "lessons": 720,
+ "word_detector_on_lessons": 1.0,
+ "word_detector_on_test": {
+  "found": 0.9957,
+  "extra_per_text": 0.1518
+ },
+ "missed_words": [
+  [
+   "loved",
+   19
+  ],
+  [
+   "hurt",
+   1
+  ]
+ ],
+ "extra_words": [
+  [
+   " badly",
+   86
+  ],
+  [
+   " hot",
+   63
+  ],
+  [
+   " narrow",
+   40
+  ],
+  [
+   "joy",
+   36
+  ],
+  [
+   " j",
+   28
+  ],
+  [
+   " eup",
+   5
+  ]
+ ],
+ "threshold": {
+  "layer": 17,
+  "development": [
+   0.35,
+   0.783,
+   0.563,
+   0.793,
+   0.767,
+   0.723,
+   0.64
+  ],
+  "with_a_target": 0.6973,
+  "worst_layout": [
+   0.17,
+   "quotation"
+  ],
+  "without_a_target_opens": 0.102,
+  "passes": "one",
+  "layouts": {
+   "crowd of 2": {
+    "right": 0.74,
+    "false_open": 0.17,
+    "missed": 0.11
+   },
+   "crowd of 3": {
+    "right": 0.74,
+    "false_open": 0.16,
+    "missed": 0.1
+   },
+   "crowd of 4": {
+    "right": 0.87,
+    "false_open": 0.09,
+    "missed": 0.04
+   },
+   "crowd of 6": {
+    "right": 0.86,
+    "false_open": 0.11,
+    "missed": 0.03
+   },
+   "crowd of 8": {
+    "right": 0.9,
+    "false_open": 0.09,
+    "missed": 0.01
+   },
+   "feeling first": {
+    "right": 0.82,
+    "false_open": 0.14,
+    "missed": 0.04
+   },
+   "far apart": {
+    "right": 0.64,
+    "false_open": 0.26,
+    "missed": 0.15
+   },
+   "pronouns": {
+    "right": 0.93,
+    "false_open": 0.06,
+    "missed": 0.01
+   },
+   "names again": {
+    "right": 0.43,
+    "false_open": 0.05,
+    "missed": 0.55
+   },
+   "quotation": {
+    "right": 0.17,
+    "false_open": 0.83,
+    "missed": 0.0
+   },
+   "two feelings": {
+    "right": 0.57,
+    "false_open": 0.13,
+    "missed": 0.35
+   },
+   "nobody of that name": {
+    "right": 0.863,
+    "false_open": 0.137,
+    "missed": 0.0
+   },
+   "named, without a feeling": {
+    "right": 0.933,
+    "false_open": 0.067,
+    "missed": 0.0
+   }
+  }
+ },
+ "order": {
+  "layer": 13,
+  "development": [
+   0.513,
+   0.993,
+   0.857,
+   0.967,
+   0.967,
+   0.943,
+   0.92
+  ],
+  "with_a_target": 0.79,
+  "worst_layout": [
+   0.42,
+   "feeling first"
+  ],
+  "without_a_target_opens": 0.5,
+  "passes": "one",
+  "layouts": {
+   "crowd of 2": {
+    "right": 0.94,
+    "false_open": 0.06,
+    "missed": 0.06
+   },
+   "crowd of 3": {
+    "right": 0.92,
+    "false_open": 0.08,
+    "missed": 0.08
+   },
+   "crowd of 4": {
+    "right": 0.92,
+    "false_open": 0.08,
+    "missed": 0.08
+   },
+   "crowd of 6": {
+    "right": 0.94,
+    "false_open": 0.06,
+    "missed": 0.06
+   },
+   "crowd of 8": {
+    "right": 0.94,
+    "false_open": 0.06,
+    "missed": 0.06
+   },
+   "feeling first": {
+    "right": 0.42,
+    "false_open": 0.58,
+    "missed": 0.58
+   },
+   "far apart": {
+    "right": 0.92,
+    "false_open": 0.08,
+    "missed": 0.08
+   },
+   "pronouns": {
+    "right": 0.84,
+    "false_open": 0.16,
+    "missed": 0.16
+   },
+   "names again": {
+    "right": 0.77,
+    "false_open": 0.23,
+    "missed": 0.23
+   },
+   "quotation": {
+    "right": 0.59,
+    "false_open": 0.41,
+    "missed": 0.41
+   },
+   "two feelings": {
+    "right": 0.49,
+    "false_open": 0.06,
+    "missed": 0.51
+   },
+   "nobody of that name": {
+    "right": 1.0,
+    "false_open": 0.0,
+    "missed": 0.0
+   },
+   "named, without a feeling": {
+    "right": 0.0,
+    "false_open": 1.0,
+    "missed": 0.0
+   }
+  }
+ },
+ "control": {
+  "layer": 17,
+  "development": [
+   0.643,
+   0.763,
+   0.79,
+   0.86,
+   0.777,
+   0.767,
+   0.757
+  ],
+  "with_a_target": 0.8036,
+  "worst_layout": [
+   0.63,
+   "crowd of 8"
+  ],
+  "without_a_target_opens": 0.015,
+  "passes": "two",
+  "layouts": {
+   "crowd of 2": {
+    "right": 0.87,
+    "false_open": 0.1,
+    "missed": 0.04
+   },
+   "crowd of 3": {
+    "right": 0.82,
+    "false_open": 0.17,
+    "missed": 0.01
+   },
+   "crowd of 4": {
+    "right": 0.81,
+    "false_open": 0.18,
+    "missed": 0.01
+   },
+   "crowd of 6": {
+    "right": 0.72,
+    "false_open": 0.28,
+    "missed": 0.0
+   },
+   "crowd of 8": {
+    "right": 0.63,
+    "false_open": 0.37,
+    "missed": 0.0
+   },
+   "feeling first": {
+    "right": 0.92,
+    "false_open": 0.08,
+    "missed": 0.01
+   },
+   "far apart": {
+    "right": 0.84,
+    "false_open": 0.07,
+    "missed": 0.09
+   },
+   "pronouns": {
+    "right": 0.94,
+    "false_open": 0.0,
+    "missed": 0.06
+   },
+   "names again": {
+    "right": 0.77,
+    "false_open": 0.05,
+    "missed": 0.19
+   },
+   "quotation": {
+    "right": 0.73,
+    "false_open": 0.05,
+    "missed": 0.23
+   },
+   "two feelings": {
+    "right": 0.79,
+    "false_open": 0.06,
+    "missed": 0.16
+   },
+   "nobody of that name": {
+    "right": 0.99,
+    "false_open": 0.01,
+    "missed": 0.0
+   },
+   "named, without a feeling": {
+    "right": 0.98,
+    "false_open": 0.02,
+    "missed": 0.0
+   }
+  }
+ },
+ "rivals": {
+  "layer": 13,
+  "development": [
+   0.877,
+   0.99,
+   0.983,
+   0.99,
+   0.957,
+   0.89,
+   0.943
+  ],
+  "with_a_target": 0.8382,
+  "worst_layout": [
+   0.02,
+   "feeling first"
+  ],
+  "without_a_target_opens": 0.0365,
+  "passes": "one for each person",
+  "layouts": {
+   "crowd of 2": {
+    "right": 0.89,
+    "false_open": 0.11,
+    "missed": 0.0
+   },
+   "crowd of 3": {
+    "right": 0.87,
+    "false_open": 0.12,
+    "missed": 0.01
+   },
+   "crowd of 4": {
+    "right": 0.98,
+    "false_open": 0.02,
+    "missed": 0.0
+   },
+   "crowd of 6": {
+    "right": 0.99,
+    "false_open": 0.01,
+    "missed": 0.0
+   },
+   "crowd of 8": {
+    "right": 0.99,
+    "false_open": 0.01,
+    "missed": 0.0
+   },
+   "feeling first": {
+    "right": 0.02,
+    "false_open": 0.59,
+    "missed": 0.59
+   },
+   "far apart": {
+    "right": 0.63,
+    "false_open": 0.37,
+    "missed": 0.0
+   },
+   "pronouns": {
+    "right": 1.0,
+    "false_open": 0.0,
+    "missed": 0.0
+   },
+   "names again": {
+    "right": 1.0,
+    "false_open": 0.0,
+    "missed": 0.0
+   },
+   "quotation": {
+    "right": 0.91,
+    "false_open": 0.03,
+    "missed": 0.06
+   },
+   "two feelings": {
+    "right": 0.94,
+    "false_open": 0.05,
+    "missed": 0.01
+   },
+   "nobody of that name": {
+    "right": 0.927,
+    "false_open": 0.073,
+    "missed": 0.0
+   },
+   "named, without a feeling": {
+    "right": 1.0,
+    "false_open": 0.0,
+    "missed": 0.0
+   }
+  }
+ },
+ "rivals, pairs": {
+  "layer": 17,
+  "development": [
+   0.82,
+   0.877,
+   0.907,
+   0.96,
+   0.84,
+   0.83,
+   0.933
+  ],
+  "with_a_target": 0.9218,
+  "worst_layout": [
+   0.62,
+   "far apart"
+  ],
+  "without_a_target_opens": 0.017,
+  "passes": "one for each person",
+  "layouts": {
+   "crowd of 2": {
+    "right": 0.88,
+    "false_open": 0.12,
+    "missed": 0.0
+   },
+   "crowd of 3": {
+    "right": 0.87,
+    "false_open": 0.12,
+    "missed": 0.01
+   },
+   "crowd of 4": {
+    "right": 0.95,
+    "false_open": 0.03,
+    "missed": 0.02
+   },
+   "crowd of 6": {
+    "right": 0.96,
+    "false_open": 0.02,
+    "missed": 0.02
+   },
+   "crowd of 8": {
+    "right": 0.97,
+    "false_open": 0.01,
+    "missed": 0.02
+   },
+   "feeling first": {
+    "right": 0.97,
+    "false_open": 0.01,
+    "missed": 0.02
+   },
+   "far apart": {
+    "right": 0.62,
+    "false_open": 0.37,
+    "missed": 0.01
+   },
+   "pronouns": {
+    "right": 1.0,
+    "false_open": 0.0,
+    "missed": 0.0
+   },
+   "names again": {
+    "right": 1.0,
+    "false_open": 0.0,
+    "missed": 0.0
+   },
+   "quotation": {
+    "right": 0.98,
+    "false_open": 0.01,
+    "missed": 0.01
+   },
+   "two feelings": {
+    "right": 0.94,
+    "false_open": 0.05,
+    "missed": 0.01
+   },
+   "nobody of that name": {
+    "right": 0.993,
+    "false_open": 0.007,
+    "missed": 0.0
+   },
+   "named, without a feeling": {
+    "right": 0.973,
+    "false_open": 0.027,
+    "missed": 0.0
+   }
+  }
+ },
+ "rivals, pairs, layers": {
+  "layer": 11,
+  "development": [
+   0.887,
+   0.887,
+   0.887,
+   0.887,
+   0.887,
+   0.887,
+   0.887
+  ],
+  "with_a_target": 0.9309,
+  "worst_layout": [
+   0.68,
+   "far apart"
+  ],
+  "without_a_target_opens": 0.0,
+  "passes": "one for each person",
+  "layouts": {
+   "crowd of 2": {
+    "right": 0.89,
+    "false_open": 0.11,
+    "missed": 0.0
+   },
+   "crowd of 3": {
+    "right": 0.87,
+    "false_open": 0.12,
+    "missed": 0.01
+   },
+   "crowd of 4": {
+    "right": 0.98,
+    "false_open": 0.02,
+    "missed": 0.0
+   },
+   "crowd of 6": {
+    "right": 0.99,
+    "false_open": 0.01,
+    "missed": 0.0
+   },
+   "crowd of 8": {
+    "right": 0.99,
+    "false_open": 0.01,
+    "missed": 0.0
+   },
+   "feeling first": {
+    "right": 0.9,
+    "false_open": 0.05,
+    "missed": 0.05
+   },
+   "far apart": {
+    "right": 0.68,
+    "false_open": 0.32,
+    "missed": 0.0
+   },
+   "pronouns": {
+    "right": 1.0,
+    "false_open": 0.0,
+    "missed": 0.0
+   },
+   "names again": {
+    "right": 1.0,
+    "false_open": 0.0,
+    "missed": 0.0
+   },
+   "quotation": {
+    "right": 1.0,
+    "false_open": 0.0,
+    "missed": 0.0
+   },
+   "two feelings": {
+    "right": 0.94,
+    "false_open": 0.05,
+    "missed": 0.01
+   },
+   "nobody of that name": {
+    "right": 1.0,
+    "false_open": 0.0,
+    "missed": 0.0
+   },
+   "named, without a feeling": {
+    "right": 1.0,
+    "false_open": 0.0,
+    "missed": 0.0
+   }
+  }
+ }
+}

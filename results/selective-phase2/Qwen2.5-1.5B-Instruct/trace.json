@@ -1,0 +1,213 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "fact_right": 0.896,
+ "feeling_gap": 3.87,
+ "full stop": {
+  "layer 3": {
+   "feeling": -0.007,
+   "fact_turned": 0.0,
+   "other_person": 0.09
+  },
+  "layer 7": {
+   "feeling": -0.004,
+   "fact_turned": 0.013,
+   "other_person": 0.15
+  },
+  "layer 11": {
+   "feeling": 0.166,
+   "fact_turned": 0.105,
+   "other_person": 0.39
+  },
+  "layer 15": {
+   "feeling": 0.324,
+   "fact_turned": 0.118,
+   "other_person": 0.55
+  },
+  "layer 19": {
+   "feeling": 0.186,
+   "fact_turned": 0.026,
+   "other_person": 0.38
+  },
+  "layer 23": {
+   "feeling": 0.001,
+   "fact_turned": 0.0,
+   "other_person": 0.08
+  },
+  "layers 0-9": {
+   "feeling": 0.085,
+   "fact_turned": 0.105,
+   "other_person": 0.26
+  },
+  "layers 10-18": {
+   "feeling": 0.539,
+   "fact_turned": 0.461,
+   "other_person": 0.82
+  },
+  "layers 10-27": {
+   "feeling": 0.542,
+   "fact_turned": 0.474,
+   "other_person": 0.82
+  },
+  "all layers": {
+   "feeling": 0.57,
+   "fact_turned": 0.487,
+   "other_person": 0.8
+  }
+ },
+ "name after": {
+  "layer 3": {
+   "feeling": -0.003,
+   "fact_turned": 0.0,
+   "other_person": 0.08
+  },
+  "layer 7": {
+   "feeling": 0.002,
+   "fact_turned": 0.0,
+   "other_person": 0.09
+  },
+  "layer 11": {
+   "feeling": 0.005,
+   "fact_turned": 0.0,
+   "other_person": 0.08
+  },
+  "layer 15": {
+   "feeling": 0.019,
+   "fact_turned": 0.0,
+   "other_person": 0.09
+  },
+  "layer 19": {
+   "feeling": -0.0,
+   "fact_turned": 0.0,
+   "other_person": 0.08
+  },
+  "layer 23": {
+   "feeling": 0.001,
+   "fact_turned": 0.0,
+   "other_person": 0.08
+  },
+  "layers 0-9": {
+   "feeling": 0.005,
+   "fact_turned": 0.0,
+   "other_person": 0.1
+  },
+  "layers 10-18": {
+   "feeling": 0.022,
+   "fact_turned": 0.0,
+   "other_person": 0.1
+  },
+  "layers 10-27": {
+   "feeling": 0.023,
+   "fact_turned": 0.0,
+   "other_person": 0.11
+  },
+  "all layers": {
+   "feeling": 0.023,
+   "fact_turned": 0.0,
+   "other_person": 0.1
+  }
+ },
+ "sentence after": {
+  "layer 3": {
+   "feeling": -0.002,
+   "fact_turned": 0.0,
+   "other_person": 0.09
+  },
+  "layer 7": {
+   "feeling": 0.017,
+   "fact_turned": 0.0,
+   "other_person": 0.1
+  },
+  "layer 11": {
+   "feeling": 0.028,
+   "fact_turned": 0.0,
+   "other_person": 0.12
+  },
+  "layer 15": {
+   "feeling": 0.045,
+   "fact_turned": 0.0,
+   "other_person": 0.11
+  },
+  "layer 19": {
+   "feeling": 0.007,
+   "fact_turned": 0.0,
+   "other_person": 0.08
+  },
+  "layer 23": {
+   "feeling": -0.0,
+   "fact_turned": 0.0,
+   "other_person": 0.08
+  },
+  "layers 0-9": {
+   "feeling": 0.021,
+   "fact_turned": 0.0,
+   "other_person": 0.13
+  },
+  "layers 10-18": {
+   "feeling": 0.072,
+   "fact_turned": 0.0,
+   "other_person": 0.15
+  },
+  "layers 10-27": {
+   "feeling": 0.071,
+   "fact_turned": 0.0,
+   "other_person": 0.15
+  },
+  "all layers": {
+   "feeling": 0.07,
+   "fact_turned": 0.0,
+   "other_person": 0.15
+  }
+ },
+ "stop and sentence": {
+  "layer 3": {
+   "feeling": -0.009,
+   "fact_turned": 0.0,
+   "other_person": 0.1
+  },
+  "layer 7": {
+   "feeling": 0.011,
+   "fact_turned": 0.013,
+   "other_person": 0.16
+  },
+  "layer 11": {
+   "feeling": 0.19,
+   "fact_turned": 0.105,
+   "other_person": 0.36
+  },
+  "layer 15": {
+   "feeling": 0.364,
+   "fact_turned": 0.118,
+   "other_person": 0.56
+  },
+  "layer 19": {
+   "feeling": 0.194,
+   "fact_turned": 0.026,
+   "other_person": 0.39
+  },
+  "layer 23": {
+   "feeling": -0.001,
+   "fact_turned": 0.0,
+   "other_person": 0.08
+  },
+  "layers 0-9": {
+   "feeling": 0.102,
+   "fact_turned": 0.079,
+   "other_person": 0.28
+  },
+  "layers 10-18": {
+   "feeling": 0.583,
+   "fact_turned": 0.487,
+   "other_person": 0.8
+  },
+  "layers 10-27": {
+   "feeling": 0.584,
+   "fact_turned": 0.487,
+   "other_person": 0.8
+  },
+  "all layers": {
+   "feeling": 0.607,
+   "fact_turned": 0.487,
+   "other_person": 0.77
+  }
+ }
+}
