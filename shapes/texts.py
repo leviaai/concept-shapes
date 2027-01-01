@@ -95,7 +95,7 @@ def main(only=()):
                 if not os.path.exists(f"{OUT}/{o}.jsonl"): continue
                 D = [json.loads(l) for l in open(f"{OUT}/{o}.jsonl")]
                 for c in WHAT:
-                    if c == o or (c, o) in pairs: continue
+                    if c == o or (c, o) in pairs or not os.path.exists(f"{OUT}/{c}.jsonl"): continue
                     r = random.Random(c + o)
                     for split, n, m in (("fit", 50, 20), ("test", 35, 15)):
                         for k in ("real", "synonym", "idea", "neutral"): P = [d for d in D if d["split"] == split and d["kind"] == k]; J += [dict(d, concept=c, of=o) for d in r.sample(P, min(len(P), m if k == "neutral" else n))]

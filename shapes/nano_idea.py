@@ -18,8 +18,13 @@ class Asker:
     def __init__(self, lab): self.n = lab.n
 
     def states(self, X, every=4):
-        u = list({tuple(x[0]): x for x in X}.values()); at = {tuple(x[0]): i for i, x in enumerate(u)}; _, S = self.n.run([x[0][:x[2]] for x in u], grab=BLOCKS, places=[list(range(a, b)) for _, a, b in u], logits=False); M, T = [], []; c = 0
-        for _, a, b in u: M.append(S[c:c + b - a].mean(0)); T.append(S[c:c + b - a:every]); c += b - a
+        u = list({tuple(x[0]): x for x in X}.values()); at = {tuple(x[0]): i for i, x in enumerate(u)}; M, T = [], []; i = 0
+        while i < len(u):
+            j = i; size = 0
+            while j < len(u) and (j == i or size + u[j][2] < 150_000): size += u[j][2]; j += 1
+            _, S = self.n.run([x[0][:x[2]] for x in u[i:j]], grab=BLOCKS, places=[list(range(a, b)) for _, a, b in u[i:j]], logits=False); c = 0
+            for _, a, b in u[i:j]: z = S[c:c + b - a].float(); M.append(z.mean(0)); T.append(z[::every]); c += b - a
+            i = j
         return torch.stack(M)[[at[tuple(x[0])] for x in X]].cuda(), torch.cat(T)
 
     def logits(self, X, J=(), room=200_000):

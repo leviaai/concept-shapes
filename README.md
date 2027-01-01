@@ -4,7 +4,7 @@ What shape does a concept have inside a language model: a line, an arc, a ring? 
 
 Tests ideas of [Affine Concept Fields](https://arxiv.org/abs/2612.33654) (Wang, Xu, Hu 2026) on Qwen2.5 (0.5B to 14B) and on Mistral 5 Nano (95B, mixture of experts). It shares no code with [nano-steerlab](https://github.com/leviaai/nano-steerlab), whose steering vectors are the thing to compare with (`mean` below, built anew here).
 
-**Early results: one run each. Edits that depend on the state were tested on Qwen2.5 1.5B and 7B; on Nano, constant pushes along its shapes (section 8).**
+**Early results, mostly one run each.** What was predicted, tried and found wrong on the way is in the [research log](notes/2027-01-01.md).
 
 ## 1. Shapes
 
@@ -14,19 +14,27 @@ Tests ideas of [Affine Concept Fields](https://arxiv.org/abs/2612.33654) (Wang, 
 
 | | Shape | Qwen 0.5B | Qwen 7B | Qwen 14B | Nano 95B |
 |---|---|---|---|---|---|
-| months | ring | 0.84 | 0.86 | 0.79 | 0.72 |
-| hours of the clock | ring | 0.86 | 0.86 | 0.88 | 0.71 |
-| weekdays | ring | 0.69 | 0.75 | 0.70 | 0.44 |
-| emotions (17, angles from psychology) | ring | 0.67 | 0.66 | 0.67 | **0.74** |
-| happiness | **arc**: line / bend | 0.55 / 0.65 | 0.56 / 0.60 | 0.54 / 0.61 | 0.65 / 0.53 |
-| temperature | arc: line / bend | 0.53 / 0.54 | 0.60 / 0.74 | 0.56 / 0.70 | (0.41) / 0.44 |
-| frequency (never ... always) | mostly bend: line / bend | (0.48) / 0.82 | (0.31) / 0.71 | (0.31) / 0.72 | 0.47 / 0.59 |
-| quality (awful ... perfect) | nearly a line: line / bend | 0.76 / (0.47) | 0.68 / (0.36) | 0.68 / (0.25) | 0.74 / (0.49) |
-| animals, no order (control) | nothing | (0.00) | (0.09) | (0.02) | (0.05) |
+| months | ring | 0.84 | 0.86 | 0.79 | 0.79 |
+| hours of the clock | ring | 0.86 | 0.86 | 0.88 | 0.78 |
+| weekdays | ring | 0.69 | 0.75 | 0.70 | 0.57 |
+| emotions (17, angles from psychology) | ring | 0.67 | 0.66 | 0.67 | **0.79** |
+| happiness | **arc**: line / bend | 0.55 / 0.65 | 0.56 / 0.60 | 0.54 / 0.61 | 0.74 / 0.56 |
+| temperature | arc: line / bend | 0.53 / 0.54 | 0.60 / 0.74 | 0.56 / 0.70 | 0.56 / (0.46) |
+| frequency (never ... always) | mostly bend: line / bend | (0.48) / 0.82 | (0.31) / 0.71 | (0.31) / 0.72 | (0.46) / 0.70 |
+| quality (awful ... perfect) | nearly a line: line / bend | 0.76 / (0.47) | 0.68 / (0.36) | 0.68 / (0.25) | 0.74 / (0.54) |
+| animals, no order (control) | nothing | (0.00) | (0.09) | (0.02) | (0.03) |
 
-<sub>In brackets: not above shuffled orders (p >= 0.05). Not corrected for the number of concepts.</sub>
+<sub>In brackets: not above shuffled orders (p >= 0.05), not corrected for the number of concepts; `results/shapes_*.json` has the corrected values too (`q`). With the correction Nano's rings and its lines of happiness and quality stay below 0.05, its bends of happiness and frequency do not (0.07, 0.05). Nano: states averaged over four recordings, each with the sentences in another order.</sub>
 
-Happiness is not one direction. *Devastated* and *ecstatic* share something that *content* lacks (strength of feeling is the natural reading; how rare a word is would look the same and was not ruled out). Hue, anger, fear and certainty gave no clear shape: they have few values, so that is weak evidence against one.
+Happiness is not one direction. *Devastated* and *ecstatic* share something that *content* lacks. Hue, anger, fear and certainty gave no clear shape: they have few values, so that is weak evidence against one.
+
+**Is the bend only that the words at both ends are rare?** `shapes/confounds.py` takes the frequency of the words out of every shape:
+
+![rare words](figures/confounds.png)
+
+- The bends of happiness, temperature, numbers and ages stay. The bend of *never ... always* does not, nor do those of the second word lists for happiness, politeness and quality: **there the bend cannot be told from rare words**. That takes some weight from section 9, which rests on second lists.
+- **Is it strength of feeling?** `shapes/intensity.py`, Qwen INTENSITYMODELS, the last word always the same: *extremely* pushes *sad* and *happy* the same way, and that push lies along the bend of the list for happiness INTENSITYHAPPY. For temperature nearly (INTENSITYTEMP), for quality not.
+- **The emotion ring does not hang on our angles.** Counted again from Russell's (1980) table, they differ by up to 12 degrees (sad is 195, not 207); the ring is read equally well with either, and a ring remains when pleasantness is taken out.
 
 ## 2. Do straight concepts bend as models grow?
 
@@ -34,7 +42,22 @@ Happiness is not one direction. *Devastated* and *ecstatic* share something that
 
 Some do. Read a few tokens **behind** the word, the bend of numbers and ages grows with size, and temperature gets a line that the smallest model does not have. Quality loses some of its line. Happiness, emotions and weekdays hardly change: their shape is there at 0.5B. At the word itself the changes are small.
 
-Five models of one family, one training each: a pattern to test on another family, not a law. Nano has another design and training, so its difference cannot be put down to size.
+**Does that hold in other families?** `shapes.growth pythia olmo`: Pythia, 160M to 6.9B, where every size read the same text, and OLMo 2, 1B and 7B.
+
+![families](figures/families.png)
+
+| Change for every doubling of the size | Qwen2.5 | Pythia | OLMo 2 | |
+|---|---|---|---|---|
+| temperature, line | +0.29 | +0.22 | +0.57 | **holds** |
+| ages, bend | +0.34 | +0.13 | +0.29 | **holds** |
+| months, ring | +0.16 | +0.26 | +0.19 | **holds** |
+| quality, line | -0.21 | -0.03 | -0.13 | weak |
+| numbers, bend | +0.28 | -0.18 | -0.04 | **Qwen only** |
+| lists without an order, largest change | 0.05 | 0.03 | 0.13 | noise |
+
+- **Most of it is size, not family.** Over 28 shapes of 16 concepts the changes agree: rank correlation 0.67 between Qwen and Pythia, 0.82 between Qwen and OLMo. The lines agree best (0.88, Qwen and Pythia), the bends alone are not settled (0.53, p = 0.12).
+- **That numbers bend more as models grow is a trait of Qwen**: in Pythia they bend less, in OLMo nothing changes.
+- At the word itself the families do not agree (0.24), but there is little change to agree on. One training for every size. Nano has another design and training, so its difference cannot be put down to size.
 
 ## 3. Moving a concept with less damage
 
@@ -124,10 +147,10 @@ It carries over far better than the affine field, and is only a little better th
 
 ## 7. What sparse autoencoders are good for here
 
-`shapes/sae.py`, Nano with the [published SAEs](https://huggingface.co/Levia-AI/mistral-5-nano-saes). They cut a shape into pieces: most features that tell the values apart belong to a single word, also for animals. The others show the shape:
+`shapes/sae.py`, Nano, activity averaged over four recordings, with the [published SAEs](https://huggingface.co/Levia-AI/mistral-5-nano-saes). They cut a shape into pieces: most features that tell the values apart belong to a single word, also for animals. The others show the shape:
 
-- **bumps**, active on neighbours only: one for March to May (it pushes " spring"), one for May to August (" summer"). More than under shuffled orders for months, clock hours, emotions, numbers and ages at all five blocks.
-- **dials**, that follow the order: more than chance for quality, happiness, numbers, ages, not at every block.
+- **bumps**, active on neighbours only: one for March to May (it pushes " spring"), one for May to August (" summer"). More than under shuffled orders for months, weekdays, clock hours, emotions, numbers and ages at all five blocks.
+- **dials**, that follow the order: more than chance for numbers, ages and importance at all five blocks, for quality and happiness at two or three.
 - animals: neither, at any block.
 
 So: many bumps for a list of words means a curve that is worth an affine edit; dials mean that a vector may do. The list of words still has to come from a person. Grouping features by their directions, without a list, gave nothing readable.
@@ -212,6 +235,36 @@ Not new in its parts: [LEACE](https://arxiv.org/abs/2306.03819) erases with an o
 - A projection takes a direction away from every token; the neurons act only on words of the scale. That is why they cost nothing here, and why they are narrower: **they know these words, not the idea**. A text that is sad without any of the words passes. The limits of the detector in section 6 hold here too.
 - The vector and the map were chosen for effect alone; weaker ones cost less (section 10). A bias also reaches the first token, which the runtime edits leave out.
 - The wider MLP with biases is not a standard Qwen2 file: it needs `Wider` from `shapes/bake.py` to load.
+
+## 13. The same edits in Nano (95B)
+
+![steering Nano](figures/steering_Mistral-5-Nano.png)
+
+Its engine can only add vectors. `shapes/nano_model.py` runs the same weights block by block in PyTorch, with any function of the state as an edit, on one 24 GB card and 63 GB of memory: about 1,750 tokens a second when many prompts and many edits go through together. Against the engine the states agree to a cosine of 0.997 and more behind every block, as closely as the engine's own rounding allows (`shapes.nano_check`).
+
+| Nano, edit at the word | quality | temperature | happiness | weekdays | months |
+|---|---|---|---|---|---|
+| steering vector | 40 | 55 | 7 | 0 | 0 |
+| **affine field** | **97** | **96** | **66** | **100** | **92** |
+| a vector for every value, told which stands there | 97 | 96 | 67 | 100 | 100 |
+| affine field, step never seen | 14 | 13 | 4 | 0 | 0 |
+| steering vector, step never seen | 74 | 53 | 25 | 0 | 0 |
+| **Always on, 200 MMLU questions, answers changed** (84.5 % right before) | | | | | |
+| steering vector | 78 % | 79 % | 50 % | no effect | no effect |
+| affine field | 13 % | 4 % | 6.5 % | 1 % | 2 % |
+| affine field, behind a detector | 1.5 % | 0.5 % | 1.5 % | 0.5 % | 0 % |
+
+- **Sections 3, 5 and 6 hold in a model 13 times larger and of another make**: one vector fails on rings, a map that depends on the state does not, and it has learned a table and not the shape.
+- **Always on, the vector ruins Nano** on the three scales: 84.5 % right falls to 52 and 26 %. It was chosen for its effect alone; a weaker one costs less and moves less. Behind the detector nothing is lost beyond chance.
+- On quality a map with shuffled targets reaches 89: there nearly every way up ends at "good". Months and weekdays are the real test (shuffled: 0).
+
+## 14. A detector for the idea, not the words
+
+IDEASECTION
+
+## 15. Edits from names alone
+
+NAMESSECTION
 
 ## Pick up on a new machine
 

@@ -133,8 +133,8 @@ def main(model):
             return lambda h: h + (e(h) - h).norm(dim=-1, keepdim=True) * u
 
         def score(p, A, n): d = (A - b0[p][0]).mean(0); o = d[other].abs(); return dict(moved=(d[t] / gap[p][t]).item(), leak=o.mean().item(), worst=o.max().item(), shift={F[j]: round(d[j].item(), 3) for j in range(5)}, name=(n == b0[p][1]).double().mean().item())
-        for data in ("crossed", "messy"):
-            for kind, n, knobs in [("vector", 0, (1, 2, 3) if nano else (1, 2, 3, 4, 6))] + [("split", n, ((0, 1), (1, 1), (2, 1)) if nano else [(1, 0), (2, 0), (4, 0), (8, 0), (0, 1), (2, 1), (5, 1), (8, 1)]) for n in ((0, 4) if big or data == "messy" else (0, 2, 4))]:
+        for data in ("crossed",) if nano else ("crossed", "messy"):
+            for kind, n, knobs in [("vector", 0, (1, 2, 3) if nano else (1, 2, 3, 4, 6))] + [("split", n, ((0, 1), (1, 1), (2, 1)) if nano else [(1, 0), (2, 0), (4, 0), (8, 0), (0, 1), (2, 1), (5, 1), (8, 1)]) for n in ((4,) if nano else (0, 4) if big or data == "messy" else (0, 2, 4))]:
                 def whole(w, k): return (w, [make(kind, n, data, layers.index(l), k) for l in w]) if isinstance(w, tuple) else (w, make(kind, n, data, layers.index(w), k))
                 K = [(w, k) for w in single for k in knobs] + [(w, k) for w in bands for k in ((.3, .6, 1) if kind == "vector" else ((0, 1), (1, 1), (2, 1)))]; T = [(score("val", *r), w, k) for r, (w, k) in zip(B.answers_many(I["val"], [whole(w, k) for w, k in K]), K)]; names = (lambda w: f"{w[0]}-{w[-1]}" if isinstance(w, tuple) else str(w)); T_all = T
                 for held in ((False, True) if bands else (False,)):
@@ -151,7 +151,7 @@ def main(model):
 READ = {"feeling": "Does the writer sound scared (0) or sad (9)?", "tone": "How polite is it towards the reader? 0 = insulting, 9 = very polite", "hurry": "How urgent is it? 0 = all the time in the world, 9 = extremely urgent", "style": "How formal is the language? 0 = casual slang, 9 = formal written English", "certain": "How certain is the writer of the facts? 0 = quite unsure, 9 = completely certain"}
 
 
-def judge(model):
+def judge(model, n=32):
     import re
     from concurrent.futures import ThreadPoolExecutor
     from .texts import ask
@@ -162,10 +162,10 @@ def judge(model):
         rate = lambda T: np.array(list(e.map(read, T))); A = rate(R["all"]["none"]); Y = np.array([[D[i][f] for f in F] for i in R["all"]["ids"]]); gap = np.array([np.nanmean(A[Y[:, j] == 1, j]) - np.nanmean(A[Y[:, j] == 0, j]) for j in range(5)]); O["retold"] = dict(gaps=dict(zip(F, np.round(gap, 2).tolist()))); print("gaps of the retellings:", O["retold"]["gaps"])
         for t, f in enumerate(F):
             if f not in R: continue
-            b = rate(R[f]["none"])
+            b = rate(R[f]["none"][:n])
             for k, T in R[f].items():
-                if k in ("none", "ids"): continue
-                d = np.nanmean(rate(T) - b, 0); o = np.abs(np.delete(d, t)); O["retold"].setdefault(f, {})[k] = dict(moved=round(float(d[t] / gap[t]), 3), leak=round(float(o.mean()), 3), worst=round(float(o.max()), 3), shift=dict(zip(F, np.round(d, 3).tolist()))); print(f"{f:8s} {k:17s} moved {d[t] / gap[t]:5.2f} leak {o.mean():.2f} worst {o.max():.2f}", flush=True)
+                if k not in ("vector / crossed", "split 4 / crossed", "split 4 held / crossed"): continue
+                d = np.nanmean(rate(T[:n]) - b, 0); o = np.abs(np.delete(d, t)); O["retold"].setdefault(f, {})[k] = dict(moved=round(float(d[t] / gap[t]), 3), leak=round(float(o.mean()), 3), worst=round(float(o.max()), 3), shift=dict(zip(F, np.round(d, 3).tolist()))); print(f"{f:8s} {k:17s} moved {d[t] / gap[t]:5.2f} leak {o.mean():.2f} worst {o.max():.2f} ({', '.join(f'{x} {y:+.2f}' for x, y in zip(F, d) if x != f)})", flush=True)
     json.dump(O, open(f"{HERE}/results/protect_{name}.json", "w"), indent=1)
 
 
