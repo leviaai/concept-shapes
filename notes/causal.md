@@ -14,7 +14,7 @@ Status of each part: **planned** (no code), **written** (code and CPU tests, not
 | | Question | Code | Status | Prediction |
 |---|---|---|---|---|
 | E1 | Does J++ do better at or below the exact swap, centred, or set to the value's place? | `causal/swaps.py` | run on 1.5B | Parts up to 1 at one layer do little (clean < .2 on most concepts); "set" beats "exchange" on scales; a band of layers needs smaller parts |
-| E2 | Does a fitted affine step land on the values between its ends? | `causal/halfway.py` | run on 1.5B | Flow beats the scaled step on rings (months, weekdays) and ties on scales; maps fitted on steps of one value beat both |
+| E2 | Does a fitted affine step land on the values between its ends? | `causal/halfway.py` | run | Flow beats the scaled step on rings (months, weekdays) and ties on scales; maps fitted on steps of one value beat both |
 | E4 | How much control of one trait is left when four others must not move? | `causal/levers.py` | run on 1.5B | 7B keeps a larger part than 1.5B; at full size the mixture leaks less than the plain vector on 7B, and its advantage shrinks from the first-order forecast |
 | E5 | Does the Fisher metric choose better mixtures than plain length? | same | written | Lower KL at the same movement, little change in leak |
 | E6 | Phrase gradients, effects by distance, clusters weighted by what they do | same | written | "ask" is the most efficient to first order but transfers worst to full size; "say" beats the single-word J++ contrast on tone and style |
@@ -39,6 +39,7 @@ Status of each part: **planned** (no code), **written** (code and CPU tests, not
 | N14 | Ask eight times and keep what the reader likes best? | `asked, best of 8` | written | .3 points less error than asking once at the same damage; the best method on quality and temperature, no help for low politeness |
 | N15 | Show the model its own answer with the reader's number and ask again? | `asked again` | written | Less than N14: the reader is off by 1.5 to 2 points, and the model overcorrects |
 | N16 | Do the mixtures of E4 change what is written, or only the answers to the questions they were made from? | `causal/written.py` | run on 1.5B | Half of it survives: the mixture still leaks less than the plain vector in written letters (by a third, not by five sixths), and moves the trait less than it moves the answers; without the questions' own gradients the result is the same within the intervals |
+| N17 | Do single steps show in what the model writes? | `causal/steps_written.py` | running on 1.5B and 7B | The state of the word itself is exchanged, early, so the text should follow: months and weekdays .8 or more, scales .6 or more when the sentence is said again, less (.4) in the next two sentences of the story |
 
 N4 to N11 come from a second look at the literature (12:54 UTC), also written down before they were run, except N8; N10 and N11 from a third search, added at 12:56 UTC. The second second half of the predictions (E3, E7 to E10, N1, N3) was added at 12:44 UTC, before any of these parts was run.
 
@@ -133,6 +134,17 @@ The algebra of the advice holds, its guess does not: with J++ directions every p
 This model was thought to mix its traits (README, section 11). In its answers it does not have to: 52 to 99 % of the best efficiency is left when the other four are held, and the full-size edits keep the promise. Caution: the mixtures contain the gradients of the questions that they are then judged by, and their KL on ordinary text is close to zero (.001 to .05), which fits an edit that reaches the answer more than the letter. N16 asks what the model writes. Predicted: 7B keeps more than 1.5B (open), the advantage shrinks at full size (hardly), Fisher gives less KL with little change in leak (yes for the vectors: half the KL, the same leak or more).
 
 **E9 and N1, 7B.** Where a push moves the share of high or low texts by 30 points or more it spends 41 to 484 nats, 170 to 1,280 times the bound (15 cases, median 480; 1.5B: 90 to 190, median 130). The safe limit: typical error a factor 1.17 from the KL at full size, 1.20 from a share of the state's length, 1.30 from one strength for all; r = .63. Better than on 1.5B and here as predicted, still a first guess and no replacement for a pilot.
+
+**E2, 7B: single steps hold** (the model's answers about test sentences; 1 = the asked-for value, or the whole way on a scale; +3 is what `scaled` and `flow` were fitted on).
+
+| | months +1, +2, +3, -3 | weekdays | happiness | temperature | quality |
+|---|---|---|---|---|---|
+| fitted on +3, a part of it in a straight line | .00 .04 .73 .00 | .00 .00 1.00 .00 | .05 .60 .89 -.04 | .06 .65 .89 .01 | .16 .53 .66 .06 |
+| fitted on +3, along the flow | .00 .12 .73 .68 | .00 .00 1.00 1.00 | .06 .75 .89 .81 | .12 .46 .95 .89 | .05 .39 .61 .41 |
+| **fitted on +1, run one, two, three times, or back** | .93 .96 .96 .98 | 1.00 1.00 1.00 1.00 | .84 .93 .94 .95 | .92 .95 .97 .95 | .98 .99 .99 .99 |
+| fitted on the asked-for step itself | .93 .97 .97 .98 | 1.00 1.00 1.00 1.00 | .85 .93 .93 .96 | .92 .95 .96 .95 | .98 .99 .99 .99 |
+
+One edit, fitted on neighbours, gives every distance and the way back as well as an edit made for each. The same on 1.5B except happiness (.53 to .79). Two limits: every value was among the examples, so this is no claim about values never seen; and it is the model's answer to a question, which N16 shows can part from what it writes. N17 (`causal/steps_written.py`) asks for the writing.
 
 **N16, 1.5B: in written letters the best mixtures do almost nothing** (32 test letters a trait, said again while the edit acts on the letter; judge OLMo-2-7B; at the strengths chosen on the model's own answers). moved: 1 = the distance between retellings of the two kinds of letters; leak: points of 9.
 

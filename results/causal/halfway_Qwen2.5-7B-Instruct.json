@@ -1,0 +1,671 @@
+{
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "fitted_on": "steps of three values",
+ "chosen_on": "validation sentences, steps +1 and +2",
+ "numbers": "test sentences",
+ "month": {
+  "vector": {
+   "layer": 3,
+   "knob": 0.5,
+   "+1": 0.0,
+   "+2": 0.0,
+   "+3": 0.0,
+   "-3": 0.0
+  },
+  "scaled": {
+   "layer": 3,
+   "knob": 4,
+   "+1": 0.0,
+   "+2": 0.042,
+   "+3": 0.729,
+   "-3": 0.0
+  },
+  "flow": {
+   "layer": 3,
+   "knob": 4,
+   "+1": 0.0,
+   "+2": 0.125,
+   "+3": 0.729,
+   "-3": 0.677
+  },
+  "steps": {
+   "layer": 7,
+   "knob": 11,
+   "+1": 0.927,
+   "+2": 0.964,
+   "+3": 0.958,
+   "-3": 0.984
+  },
+  "target": {
+   "layer": 3,
+   "knob": [
+    3,
+    1
+   ],
+   "+1": 0.0,
+   "+2": 0.964,
+   "+3": 0.964,
+   "-3": 0.932
+  },
+  "own": {
+   "layer": 7,
+   "knob": 11,
+   "+1": 0.927,
+   "+2": 0.969,
+   "+3": 0.969,
+   "-3": 0.979
+  },
+  "maps": {
+   "flow L3 rank 4": {
+    "rotation_kept": 1.0,
+    "error": 6.23259366847321e-16,
+    "angles": [
+     1.92,
+     3.13,
+     3.13
+    ]
+   },
+   "flow L3 rank 11": {
+    "rotation_kept": 1.0,
+    "error": 5.110506817835413e-15,
+    "angles": [
+     3.13,
+     3.14,
+     3.14
+    ]
+   },
+   "flow L7 rank 4": {
+    "rotation_kept": 1.0,
+    "error": 1.7752309611677321e-15,
+    "angles": [
+     1.57,
+     3.13,
+     3.13
+    ]
+   },
+   "flow L7 rank 11": {
+    "rotation_kept": 1.0,
+    "error": 1.9773211615452456e-14,
+    "angles": [
+     3.12,
+     3.14,
+     3.14
+    ]
+   },
+   "flow L11 rank 4": {
+    "rotation_kept": 1.0,
+    "error": 1.2358455911332267e-15,
+    "angles": [
+     1.58,
+     3.13,
+     3.13
+    ]
+   },
+   "flow L11 rank 11": {
+    "rotation_kept": 1.0,
+    "error": 1.723601758208446e-14,
+    "angles": [
+     3.13,
+     3.14,
+     3.14
+    ]
+   },
+   "steps L3 rank 4": {
+    "rotation_kept": 1.0,
+    "error": 1.1592445412487728e-15
+   },
+   "steps L3 rank 11": {
+    "rotation_kept": 1.0,
+    "error": 2.2209521036179007e-15
+   },
+   "steps L7 rank 4": {
+    "rotation_kept": 1.0,
+    "error": 1.4509819328665174e-15
+   },
+   "steps L7 rank 11": {
+    "rotation_kept": 1.0,
+    "error": 1.2177694774533481e-15
+   },
+   "steps L11 rank 4": {
+    "rotation_kept": 1.0,
+    "error": 2.161450707827927e-15
+   },
+   "steps L11 rank 11": {
+    "rotation_kept": 1.0,
+    "error": 1.0417681714225443e-15
+   }
+  }
+ },
+ "weekday": {
+  "vector": {
+   "layer": 3,
+   "knob": 0.5,
+   "+1": 0.0,
+   "+2": 0.0,
+   "+3": 0.0,
+   "-3": 0.0
+  },
+  "scaled": {
+   "layer": 3,
+   "knob": 4,
+   "+1": 0.0,
+   "+2": 0.0,
+   "+3": 1.0,
+   "-3": 0.0
+  },
+  "flow": {
+   "layer": 3,
+   "knob": 4,
+   "+1": 0.0,
+   "+2": 0.0,
+   "+3": 1.0,
+   "-3": 1.0
+  },
+  "steps": {
+   "layer": 3,
+   "knob": 11,
+   "+1": 1.0,
+   "+2": 1.0,
+   "+3": 1.0,
+   "-3": 1.0
+  },
+  "target": {
+   "layer": 3,
+   "knob": [
+    3,
+    1
+   ],
+   "+1": 1.0,
+   "+2": 1.0,
+   "+3": 1.0,
+   "-3": 1.0
+  },
+  "own": {
+   "layer": 3,
+   "knob": 4,
+   "+1": 1.0,
+   "+2": 1.0,
+   "+3": 1.0,
+   "-3": 1.0
+  },
+  "maps": {
+   "flow L3 rank 4": {
+    "rotation_kept": 1.0,
+    "error": 2.1134136520815975e-15,
+    "angles": [
+     1.76,
+     2.69,
+     2.69
+    ]
+   },
+   "flow L3 rank 11": {
+    "rotation_kept": 1.0,
+    "error": 3.600814693558265e-15,
+    "angles": [
+     2.69,
+     2.97,
+     2.97
+    ]
+   },
+   "flow L7 rank 4": {
+    "rotation_kept": 1.0,
+    "error": 2.9338731922253982e-15,
+    "angles": [
+     1.67,
+     2.7,
+     2.7
+    ]
+   },
+   "flow L7 rank 11": {
+    "rotation_kept": 1.0,
+    "error": 2.145273901726012e-15,
+    "angles": [
+     2.69,
+     2.73,
+     2.73
+    ]
+   },
+   "flow L11 rank 4": {
+    "rotation_kept": 1.0,
+    "error": 2.117198921954085e-15,
+    "angles": [
+     1.58,
+     2.7,
+     2.7
+    ]
+   },
+   "flow L11 rank 11": {
+    "rotation_kept": 1.0,
+    "error": 5.583193919560102e-16,
+    "angles": [
+     2.81,
+     3.12,
+     3.12
+    ]
+   },
+   "steps L3 rank 4": {
+    "rotation_kept": 1.0,
+    "error": 1.154868050780277e-15
+   },
+   "steps L3 rank 11": {
+    "rotation_kept": 1.0,
+    "error": 2.8653799782184945e-15
+   },
+   "steps L7 rank 4": {
+    "rotation_kept": 1.0,
+    "error": 1.1294246021175741e-15
+   },
+   "steps L7 rank 11": {
+    "rotation_kept": 1.0,
+    "error": 2.0467496474066924e-15
+   },
+   "steps L11 rank 4": {
+    "rotation_kept": 1.0,
+    "error": 1.083092004424356e-15
+   },
+   "steps L11 rank 11": {
+    "rotation_kept": 1.0,
+    "error": 1.8833391865793e-15
+   }
+  }
+ },
+ "happiness": {
+  "vector": {
+   "layer": 3,
+   "knob": 2,
+   "+1": -0.05,
+   "+2": -0.095,
+   "+3": -0.14,
+   "-3": 0.111
+  },
+  "scaled": {
+   "layer": 7,
+   "knob": 11,
+   "+1": 0.046,
+   "+2": 0.602,
+   "+3": 0.89,
+   "-3": -0.04
+  },
+  "flow": {
+   "layer": 7,
+   "knob": 11,
+   "+1": 0.058,
+   "+2": 0.749,
+   "+3": 0.89,
+   "-3": 0.81
+  },
+  "steps": {
+   "layer": 3,
+   "knob": 11,
+   "+1": 0.845,
+   "+2": 0.932,
+   "+3": 0.936,
+   "-3": 0.954
+  },
+  "target": {
+   "layer": 7,
+   "knob": [
+    2,
+    4
+   ],
+   "+1": -0.191,
+   "+2": 0.477,
+   "+3": 0.624,
+   "-3": 0.245
+  },
+  "own": {
+   "layer": 3,
+   "knob": 11,
+   "+1": 0.849,
+   "+2": 0.933,
+   "+3": 0.934,
+   "-3": 0.959
+  },
+  "maps": {
+   "flow L3 rank 4": {
+    "rotation_kept": 0.985,
+    "error": 1.3175945207106281e-15,
+    "angles": [
+     2.2,
+     3.11,
+     3.11
+    ]
+   },
+   "flow L3 rank 11": {
+    "rotation_kept": 0.99,
+    "error": 3.6924014726008006e-15,
+    "angles": [
+     2.17,
+     3.04,
+     3.04
+    ]
+   },
+   "flow L7 rank 4": {
+    "rotation_kept": 1.0,
+    "error": 5.767834072740146e-16,
+    "angles": [
+     2.14,
+     3.06,
+     3.06
+    ]
+   },
+   "flow L7 rank 11": {
+    "rotation_kept": 1.0,
+    "error": 1.9822036779487225e-15,
+    "angles": [
+     2.59,
+     2.96,
+     2.96
+    ]
+   },
+   "flow L11 rank 4": {
+    "rotation_kept": 1.0,
+    "error": 1.7942233634719204e-15,
+    "angles": [
+     2.05,
+     3.04,
+     3.04
+    ]
+   },
+   "flow L11 rank 11": {
+    "rotation_kept": 0.975,
+    "error": 2.1987840038025796e-15,
+    "angles": [
+     2.4,
+     3.07,
+     3.07
+    ]
+   },
+   "steps L3 rank 4": {
+    "rotation_kept": 1.0,
+    "error": 1.5634170631497011e-15
+   },
+   "steps L3 rank 11": {
+    "rotation_kept": 0.98,
+    "error": 3.1902472609636893e-15
+   },
+   "steps L7 rank 4": {
+    "rotation_kept": 1.0,
+    "error": 2.078101671251893e-15
+   },
+   "steps L7 rank 11": {
+    "rotation_kept": 1.0,
+    "error": 1.0058143467424919e-15
+   },
+   "steps L11 rank 4": {
+    "rotation_kept": 1.0,
+    "error": 1.2528941188599725e-15
+   },
+   "steps L11 rank 11": {
+    "rotation_kept": 1.0,
+    "error": 1.2274781094144979e-15
+   }
+  }
+ },
+ "temperature": {
+  "vector": {
+   "layer": 11,
+   "knob": 1,
+   "+1": 0.125,
+   "+2": 0.183,
+   "+3": 0.379,
+   "-3": 0.314
+  },
+  "scaled": {
+   "layer": 11,
+   "knob": 11,
+   "+1": 0.055,
+   "+2": 0.651,
+   "+3": 0.886,
+   "-3": 0.008
+  },
+  "flow": {
+   "layer": 7,
+   "knob": 11,
+   "+1": 0.115,
+   "+2": 0.461,
+   "+3": 0.953,
+   "-3": 0.892
+  },
+  "steps": {
+   "layer": 3,
+   "knob": 11,
+   "+1": 0.919,
+   "+2": 0.951,
+   "+3": 0.966,
+   "-3": 0.953
+  },
+  "target": {
+   "layer": 11,
+   "knob": [
+    2,
+    1
+   ],
+   "+1": 0.439,
+   "+2": 0.499,
+   "+3": 0.645,
+   "-3": 0.585
+  },
+  "own": {
+   "layer": 3,
+   "knob": 11,
+   "+1": 0.919,
+   "+2": 0.953,
+   "+3": 0.965,
+   "-3": 0.951
+  },
+  "maps": {
+   "flow L3 rank 4": {
+    "rotation_kept": 0.9049999999999999,
+    "error": 2.079231067604876e-15,
+    "angles": [
+     1.64,
+     3.08,
+     3.08
+    ]
+   },
+   "flow L3 rank 11": {
+    "rotation_kept": 0.97,
+    "error": 6.32495023214356e-15,
+    "angles": [
+     2.31,
+     3.04,
+     3.04
+    ]
+   },
+   "flow L7 rank 4": {
+    "rotation_kept": 0.8999999999999999,
+    "error": 2.434526776170462e-14,
+    "angles": [
+     1.47,
+     3.1,
+     3.1
+    ]
+   },
+   "flow L7 rank 11": {
+    "rotation_kept": 0.94,
+    "error": 2.2283979536775363e-15,
+    "angles": [
+     2.59,
+     3.1,
+     3.1
+    ]
+   },
+   "flow L11 rank 4": {
+    "rotation_kept": 0.9299999999999999,
+    "error": 1.4241883142878587e-15,
+    "angles": [
+     1.39,
+     2.97,
+     2.97
+    ]
+   },
+   "flow L11 rank 11": {
+    "rotation_kept": 0.96,
+    "error": 4.5112517498556183e-14,
+    "angles": [
+     2.76,
+     3.1,
+     3.1
+    ]
+   },
+   "steps L3 rank 4": {
+    "rotation_kept": 1.0,
+    "error": 1.7377794771291692e-15
+   },
+   "steps L3 rank 11": {
+    "rotation_kept": 1.0,
+    "error": 8.645844046301517e-16
+   },
+   "steps L7 rank 4": {
+    "rotation_kept": 1.0,
+    "error": 1.554963334216837e-15
+   },
+   "steps L7 rank 11": {
+    "rotation_kept": 1.0,
+    "error": 2.9116289933642884e-15
+   },
+   "steps L11 rank 4": {
+    "rotation_kept": 1.0,
+    "error": 2.5556787621841334e-15
+   },
+   "steps L11 rank 11": {
+    "rotation_kept": 1.0,
+    "error": 2.6837680941142916e-15
+   }
+  }
+ },
+ "quality": {
+  "vector": {
+   "layer": 11,
+   "knob": 2,
+   "+1": 0.112,
+   "+2": 0.249,
+   "+3": 0.401,
+   "-3": -0.138
+  },
+  "scaled": {
+   "layer": 11,
+   "knob": 11,
+   "+1": 0.157,
+   "+2": 0.526,
+   "+3": 0.655,
+   "-3": 0.059
+  },
+  "flow": {
+   "layer": 11,
+   "knob": 4,
+   "+1": 0.048,
+   "+2": 0.387,
+   "+3": 0.615,
+   "-3": 0.414
+  },
+  "steps": {
+   "layer": 3,
+   "knob": 11,
+   "+1": 0.981,
+   "+2": 0.992,
+   "+3": 0.994,
+   "-3": 0.993
+  },
+  "target": {
+   "layer": 11,
+   "knob": [
+    2,
+    4
+   ],
+   "+1": 0.086,
+   "+2": 0.481,
+   "+3": 0.337,
+   "-3": 0.22
+  },
+  "own": {
+   "layer": 3,
+   "knob": 11,
+   "+1": 0.981,
+   "+2": 0.992,
+   "+3": 0.995,
+   "-3": 0.993
+  },
+  "maps": {
+   "flow L3 rank 4": {
+    "rotation_kept": 1.0,
+    "error": 5.241228101310251e-16,
+    "angles": [
+     2.01,
+     2.22,
+     2.22
+    ]
+   },
+   "flow L3 rank 11": {
+    "rotation_kept": 1.0,
+    "error": 3.024132650770953e-15,
+    "angles": [
+     2.75,
+     3.11,
+     3.11
+    ]
+   },
+   "flow L7 rank 4": {
+    "rotation_kept": 1.0,
+    "error": 9.891746619357355e-16,
+    "angles": [
+     1.82,
+     2.34,
+     2.34
+    ]
+   },
+   "flow L7 rank 11": {
+    "rotation_kept": 0.9099999999999999,
+    "error": 1.3762971765813137e-14,
+    "angles": [
+     2.61,
+     3.06,
+     3.06
+    ]
+   },
+   "flow L11 rank 4": {
+    "rotation_kept": 1.0,
+    "error": 5.77644257024417e-16,
+    "angles": [
+     1.72,
+     2.3,
+     2.3
+    ]
+   },
+   "flow L11 rank 11": {
+    "rotation_kept": 0.98,
+    "error": 2.7025303039033272e-15,
+    "angles": [
+     3.06,
+     3.09,
+     3.09
+    ]
+   },
+   "steps L3 rank 4": {
+    "rotation_kept": 1.0,
+    "error": 1.847447507926971e-15
+   },
+   "steps L3 rank 11": {
+    "rotation_kept": 1.0,
+    "error": 1.2449330928573423e-15
+   },
+   "steps L7 rank 4": {
+    "rotation_kept": 0.99,
+    "error": 1.0199031967805936e-14
+   },
+   "steps L7 rank 11": {
+    "rotation_kept": 0.995,
+    "error": 2.1576929732062767e-15
+   },
+   "steps L11 rank 4": {
+    "rotation_kept": 0.9249999999999999,
+    "error": 4.0727208394965e-15
+   },
+   "steps L11 rank 11": {
+    "rotation_kept": 0.985,
+    "error": 4.509084000788751e-15
+   }
+  }
+ }
+}
