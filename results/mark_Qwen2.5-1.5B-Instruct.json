@@ -87,6 +87,16 @@
    "clean": 0.0625,
    "layer": 17,
    "knob": 3
+  },
+  "nothing": {
+   "kept": 1.0,
+   "kl": 0.0,
+   "n": 192,
+   "reach": 0.0,
+   "known": 1.0,
+   "clean": 0.0,
+   "layer": 3,
+   "knob": 0
   }
  },
  "weekday": {
@@ -177,6 +187,16 @@
    "clean": 0.2143,
    "layer": 17,
    "knob": 3
+  },
+  "nothing": {
+   "kept": 1.0,
+   "kl": 0.0,
+   "n": 112,
+   "reach": 0.0,
+   "known": 1.0,
+   "clean": 0.0,
+   "layer": 3,
+   "knob": 0
   }
  },
  "happiness": {
@@ -274,6 +294,17 @@
    "clean": 0.0781,
    "layer": 11,
    "knob": 3
+  },
+  "nothing": {
+   "kept": 1.0,
+   "kl": 0.0012,
+   "n": 112,
+   "reach": -0.0007,
+   "moved": -0.002,
+   "wanted": 3.634,
+   "clean": -0.0007,
+   "layer": 3,
+   "knob": 0
   }
  },
  "temperature": {
@@ -371,6 +402,17 @@
    "clean": 0.5318,
    "layer": 11,
    "knob": 5
+  },
+  "nothing": {
+   "kept": 1.0,
+   "kl": 0.0001,
+   "n": 80,
+   "reach": -0.0013,
+   "moved": -0.01,
+   "wanted": 3.729,
+   "clean": -0.0013,
+   "layer": 3,
+   "knob": 0
   }
  },
  "quality": {
@@ -466,6 +508,17 @@
    "clean": 0.6275,
    "layer": 7,
    "knob": 5
+  },
+  "nothing": {
+   "kept": 1.0,
+   "kl": 0.0,
+   "n": 80,
+   "reach": 0.0006,
+   "moved": 0.003,
+   "wanted": 4.544,
+   "clean": 0.0006,
+   "layer": 3,
+   "knob": 0
   }
  }
 }

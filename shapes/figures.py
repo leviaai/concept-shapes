@@ -40,13 +40,14 @@ def growth():
 
 
 def steering(model):
-    R = json.load(open(f"{HERE}/results/steer_{model}.json")); C = [c for c in ("quality", "temperature", "happiness", "weekday", "month") if c in R]; fig, ax = plt.subplots(1, 3, figsize=(12, 3.7), sharey=True); x = np.arange(len(C))
+    R = json.load(open(f"{HERE}/results/steer_{model}.json")); C = [c for c in ("quality", "temperature", "happiness", "weekday", "month") if c in R]; fig, ax = plt.subplots(1, 3, figsize=(12, 3.7), sharey=True); x = np.arange(len(C)); third, label = ("swap-J++", "J++ swap (told the word)") if "swap-J++" in R[C[0]] else ("lookup", "table of vectors (told the word)")
     for a, (w, t) in zip(ax, (("seen", "Aimed at the word, step seen in training"), ("unseen", "Aimed at the word, step never seen"), ("wide", "Applied to the whole sentence"))):
-        for j, (k, col, lab) in enumerate((("mean", BLUE, "steering vector"), ("affine", ORANGE, "affine field"), ("swap-J++", AQUA, "J++ swap (told the word)"))):
+        for j, (k, col, lab) in enumerate((("mean", BLUE, "steering vector"), ("affine", ORANGE, "affine field"), (third, AQUA, label))):
+            if t.endswith("never seen") and k == "lookup": continue
             y = [R[c][k].get(w, R[c][k]["seen"] if w == "unseen" else {})["clean"] for c in C]; b = a.bar(x + (j - 1) * .27, y, .25, color=col, label=lab)
             for p, v in zip(b, y): a.annotate(f"{100 * v:.0f}", (p.get_x() + p.get_width() / 2, max(v, 0)), xytext=(0, 2), textcoords="offset points", ha="center", fontsize=7, color=SOFT)
         a.set_xticks(x, C, fontsize=7.5); a.axhline(0, color=BASE, lw=1); a.set_title(t, loc="left", fontsize=9.5); a.set_yticks([0, .5, 1], ["0", "50", "100 %"]); a.set_ylim(-.2, 1.12); a.grid(axis="y", color=GRID, lw=.6); a.set_axisbelow(True)
-    ax[0].set_ylabel("reached, name and city intact"); fig.legend(*ax[0].get_legend_handles_labels(), loc="upper right", ncol=3, frameon=False, fontsize=8.5); fig.text(.01, .01, model + ". From nearly straight concepts (left) to rings (right). The J++ swap never sees a step, so its bar is the same in the first two panels.", fontsize=8, color=SOFT)
+    ax[0].set_ylabel("reached, name and city intact"); fig.legend(*ax[0].get_legend_handles_labels(), loc="upper right", ncol=3, frameon=False, fontsize=8.5); fig.text(.01, .01, model + ". From nearly straight concepts (left) to rings (right). " + ("The J++ swap never sees a step, so its bar is the same in the first two panels." if third == "swap-J++" else "A table has no entry for a step it was not shown."), fontsize=8, color=SOFT)
     fig.tight_layout(rect=(0, .04, 1, .94)); fig.savefig(f"{HERE}/figures/steering_{model}.png"); plt.close(fig)
 
 
@@ -101,6 +102,38 @@ def leak(goal=.6):
     A[0][0].set_ylabel("politeness changed by (points of 9)"); A[0][-1].legend(frameon=False, fontsize=8.5, loc="upper right"); fig.text(.01, .01, "Scared turned towards sad by at least 60 %, name still known. Lower is better.", fontsize=8, color=SOFT); fig.tight_layout(rect=(0, .05, 1, 1)); fig.savefig(f"{HERE}/figures/leak.png"); plt.close(fig)
 
 
+def confounds():
+    """the bend of every scale before and after the frequency of its words is taken out, the median of the recordings"""
+    O = json.load(open(f"{HERE}/results/confounds.json")); M = [m for m in O if m != "angles" and not (m == "Mistral-5-Nano" and "Mistral-5-Nano-mean" in O)]; N = [n for n in O[M[0]] if "bend against frequency" in O[M[0]][n]]; f = lambda n, k: np.median([O[m][n][k]["bend"]["read"] for m in M if n in O[m]]); V = sorted(((f(n, "plain"), f(n, "frequency taken out"), n) for n in N if f(n, "plain") > .3)); fig, a = plt.subplots(figsize=(7.2, .3 * len(V) + 1.3))
+    for i, (b, c, n) in enumerate(V): a.plot([b, c], [i, i], color=BASE, lw=2, zorder=1, solid_capstyle="round"); a.scatter(b, i, s=52, color="white", edgecolor=BLUE, lw=2, zorder=3, label="as it is" if not i else None); a.scatter(c, i, s=60, color=BLUE, edgecolor="white", lw=1, zorder=4, label="word frequency taken out" if not i else None)
+    a.axvline(0, color=BASE, lw=1); a.set_yticks(range(len(V)), [n for *_, n in V], fontsize=8.5); a.set_xlabel("bend, read without the word itself (1 = exactly where it belongs, 0 = not at all)"); a.grid(axis="x", color=GRID, lw=.6); a.set_axisbelow(True); a.spines["left"].set_visible(False); a.tick_params(axis="y", length=0); a.legend(frameon=False, fontsize=8.5, loc="upper left"); a.set_title(f"Which bends are only rare words? Median of {len(M)} models, at the word", loc="left", fontsize=10); fig.tight_layout(); fig.savefig(f"{HERE}/figures/confounds.png"); plt.close(fig)
+
+
+def families():
+    """section 2 on other families: the same strengths, one line a family"""
+    from .growth import FAMILY
+    G = {f: json.load(open(p)) for f in ("qwen", "pythia", "olmo") if os.path.exists(p := f"{HERE}/results/growth{'' if f == 'qwen' else '_' + f}.json")}
+    if len(G) < 2: return
+    look = {"qwen": (BLUE, "o", "Qwen2.5"), "pythia": (ORANGE, "s", "Pythia"), "olmo": (AQUA, "D", "OLMo 2")}; fig, ax = plt.subplots(1, 4, figsize=(12, 3.3), sharex=True)
+    for a, (n, k, t) in zip(ax, (("number", "bend", "Numbers: bend"), ("age", "bend", "Ages: bend"), ("temperature", "line", "Temperature: line"), ("quality", "line", "Quality: line"))):
+        for f, O in G.items():
+            col, mark, name = look[f]; q = O[n][k]["sizes"]; x = [FAMILY[f][s][0] for s in q]; v = list(q.values()); a.fill_between(x, [r["lo"] for r in v], [r["hi"] for r in v], color=col, alpha=.15, lw=0); a.plot(x, [r["mid"] for r in v], color=col, lw=2, marker=mark, ms=5.5, mec="white", label=name)
+        a.axhline(1, color=BASE, lw=1); a.set_xscale("log"); a.set_xticks([.16, .5, 1.5, 7, 15], ["160M", "0.5B", "1.5B", "7B", "15B"], fontsize=7.5); a.minorticks_off(); a.set_ylim(0); a.grid(axis="y", color=GRID, lw=.6); a.set_axisbelow(True); a.set_title(t, loc="left", fontsize=9.5)
+    ax[0].set_ylabel("strength (1 = a random order)"); fig.legend(*ax[0].get_legend_handles_labels(), loc="upper right", ncol=3, frameon=False, fontsize=8.5); fig.text(.01, .01, "State behind the word. Bands: 90 % over draws of the sentences, not over trainings. Pythia: the same training text for every size.", fontsize=8, color=SOFT); fig.tight_layout(rect=(0, .05, 1, .93)); fig.savefig(f"{HERE}/figures/families.png"); plt.close(fig)
+
+
+def names():
+    """edits from names alone: how deep in the model a word can still be swapped. 300 ordinary words at once, and the concepts"""
+    M = [(m, t) for m, t in (("Qwen2.5-1.5B-Instruct", "Qwen2.5 1.5B"), ("Qwen2.5-7B-Instruct", "Qwen2.5 7B"), ("Mistral-5-Nano", "Mistral 5 Nano 95B")) if os.path.exists(f"{HERE}/results/names_{m}.json") and os.path.exists(f"{HERE}/results/swaps_{m}.json")]
+    if not M: return
+    deep = {"Qwen2.5-1.5B-Instruct": 28, "Qwen2.5-7B-Instruct": 28, "Mistral-5-Nano": 40}; fig, A = plt.subplots(1, len(M), figsize=(4.1 * len(M), 3.6), sharey=True, squeeze=False)
+    for a, (m, t) in zip(A[0], M):
+        N = json.load(open(f"{HERE}/results/names_{m}.json")); W = json.load(open(f"{HERE}/results/swaps_{m}.json"))["by_layer"]; L = sorted(map(int, W)); x = [100 * l / deep[m] for l in L]; f = lambda C: [100 * np.mean([N[c]["by_layer"][str(l)]["clean"] for c in C if c in N]) for l in L]
+        for y, col, mark, lab in ((f(("month", "weekday")), BLUE, "o", "months, weekdays"), (f(("quality", "temperature", "happiness")), ORANGE, "s", "scales, mean of 3"), ([100 * W[str(l)]["clean"] for l in L], AQUA, "D", "300 random words at once")): a.plot(x, y, color=col, marker=mark, ms=6.5, mec="white", lw=2, label=lab, clip_on=False, zorder=3)
+        a.set_title(t, loc="left", fontsize=9.5); a.set_ylim(0, 104); a.set_xlim(0, 65); a.set_yticks([0, 50, 100], ["0", "50", "100 %"]); a.set_xlabel("depth of the edit, % of the blocks"); a.grid(axis="y", color=GRID, lw=.6); a.set_axisbelow(True)
+    A[0][0].set_ylabel("reached, name and city intact"); fig.legend(*A[0][0].get_legend_handles_labels(), loc="upper right", ncol=3, frameon=False, fontsize=8.5); fig.tight_layout(rect=(0, 0, 1, .92)); fig.savefig(f"{HERE}/figures/names.png"); plt.close(fig)
+
+
 if __name__ == "__main__":
     os.makedirs(HERE + "/figures", exist_ok=True); shapes(); growth(); [steering(f[6:-5]) for f in sorted(os.listdir(HERE + "/results")) if f.startswith("steer_")]
-    nano_ring(); cost(); sizes(); leak()
+    nano_ring(); cost(); sizes(); leak(); confounds(); families(); names()
