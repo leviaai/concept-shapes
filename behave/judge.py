@@ -49,6 +49,7 @@ def wanted(path, R):
         few = {i for v in ids.values() for i in v[:10]}; return [dict(r, _full=r["id"] in few and (r["method"] == "none" or r["method"].startswith(("gate", "hold")) or r["u"] in us[r["concept"]])) for r in R]
     if stage == "develop.jsonl":
         ids = {}; [ids.setdefault(r["concept"], []).append(r["id"]) for r in R if r["id"] not in ids.get(r["concept"], [])]; few = {i for v in ids.values() for i in v[::2]}; return [dict(r, _full=r["id"] in few) for r in R if r["method"] != "none" or r["id"] in few or r["seed"] == 0]
+    if stage == "stretch.jsonl": few = {r["id"] for r in R if r.get("copy")}; return [dict(r, _full=r["id"] in few) for r in R]
     if stage in ("alone.jsonl", "go_on.jsonl", "long.jsonl"): return [dict(r, _full=False) for r in R]
     # the final run: everything for the unsteered texts (two seeds: how much does chance alone change?) and for seed 0 of the decisive methods, and for every second source of the others and of the replications
     at = {}; [at.setdefault((r["concept"], r["method"]), {}).setdefault(r["id"], len(at[r["concept"], r["method"]])) for r in R]; rep = "7B" not in path

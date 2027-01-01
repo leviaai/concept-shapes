@@ -6,7 +6,7 @@ import json, sys
 import numpy as np
 from .control import Curve, StartCurve
 from .items import CONCEPTS, HERE
-from .run import folder, rated, short
+from .run import calibration, folder, rated, short
 
 MID = 4.5
 
@@ -60,11 +60,21 @@ def layers(model):
     json.dump(O, open(settings(model), "w"), indent=1); json.dump(dict(split="fit", **T), open(f"{folder(model, 'results')}/layers.json", "w"), indent=1)
 
 
+def stretch(model):
+    """the limits once more, for pushes behind the gate: the rule of `safe` on ten calibration sources at 1, 1.5 and 2 times the old limits. The old ones stay for the controller without a gate (`always`)"""
+    S = json.load(open(settings(model))); R = [r for r in rated(model, "stretch") if r["others"] and r["y"] is not None]; T = json.load(open(f"{folder(model, 'results')}/layers.json")); B = bases(R); O = {}
+    for c in CONCEPTS:
+        q = S[c]; q.setdefault("always", [q["low"], q["high"]]); d0 = T[c]["damage_of_another_seed"]; K = [r for r in R if r["concept"] == c and r["method"] == "curve" and (r["id"], 0) in B]; P = {}
+        for u in sorted({r["u"] for r in K}): Q = [r for r in K if r["u"] == u]; d = [v for r in Q if (v := damage(r, B[r["id"], 0])) is not None]; P[u] = dict(y=float(np.mean([level(r["y"]) for r in Q])), damage=float(np.mean(d)), english=float(np.mean([r["english"] for r in Q if r["english"] is not None])), n=len(Q))
+        q.update(low=safe(P, d0, -1), high=safe(P, d0, 1)); O[c] = dict(damage_of_another_seed=d0, response={str(k): v for k, v in P.items()}, always=q["always"], low=q["low"], high=q["high"]); print(c, "limits", q["always"], "->", [q["low"], q["high"]], {round(k, 1): tuple(round(x, 2) for x in v.values()) for k, v in P.items()}, flush=True)
+    json.dump(S, open(settings(model), "w"), indent=1); json.dump(dict(split="calibration", **O), open(f"{folder(model, 'results')}/stretch.json", "w"), indent=1)
+
+
 def curves(model):
     R = rated(model, "calibrate"); S = json.load(open(settings(model))); B = bases(R); O = {}
     few = {r["id"] for r in R if r["method"] == "gate always"}
     for c in CONCEPTS:
-        K = [r for r in R if r["concept"] == c and r["y"] is not None]; P = [r for r in K if r["method"] in ("curve", "none")]; u, y, s = (np.array([f(r) for r in P], float) for f in (lambda r: r["u"], lambda r: level(r["y"]), lambda r: r["start"])); g = np.array([r["id"] for r in P]); G = sorted(set(g)); e = dict(line=[], curve=[], start=[])
+        K = [r for r in R if r["concept"] == c and r["y"] is not None]; P = calibration(model, c, S[c]); u, y, s = (np.array([f(r) for r in P], float) for f in (lambda r: r["u"], lambda r: level(r["y"]), lambda r: r["start"])); g = np.array([r["id"] for r in P]); G = sorted(set(g)); e = dict(line=[], curve=[], start=[])
         for f in range(4):          # which form predicts sources it has not seen
             t = np.isin(g, G[f::4]); a, b = np.polyfit(u[~t], y[~t], 1); e["line"].append(np.abs(a * u[t] + b - y[t])); C = Curve(u[~t], y[~t]); e["curve"].append(np.abs(C(u[t]) - y[t])); D = StartCurve(u[~t], y[~t], s[~t]); e["start"].append(np.abs(np.array([np.atleast_1d(D.predict(np.array([v]), w))[0] for v, w in zip(u[t], s[t])]) - y[t]))
         C, D = Curve(u, y), StartCurve(u, y, s); S[c].update(slope=C.slope(), reach=[float(C.y.min()), float(C.y.max())]); m = lambda q: {h: float(np.mean([h_(r) for r in q])) for h, h_ in dict(y=lambda r: level(r["y"]), open=lambda r: r["open"]).items()} | ({"damage": float(np.mean(v))} if (v := [x for r in q if (x := damage(r, B[r["id"], 0])) is not None]) else {}); rd = [(r["read_end"], level(r["y"])) for r in K if r["read_end"] is not None and r["y"] >= 0]

@@ -27,6 +27,11 @@ def pav(x, y, w=None):
     return u, np.concatenate([[b[0]] * b[2] for b in B]), m
 
 
+def usable(U, low, high):
+    """the strengths a curve is fitted on: those inside the safe range and the first one tried beyond it on each side, so that the line reaches the limit"""
+    U = sorted(set(U)); e = 1e-6; hi = min([u for u in U if u >= high - e] or [max(U)]); lo = max([u for u in U if u <= low + e] or [min(U)]); return [u for u in U if lo <= u <= hi]
+
+
 class Curve:
     """degree as a monotone function of strength. inverse(target): the smallest strength predicted to get closest to it; supported: is the target inside the range that was seen?"""
     def __init__(self, u, y):

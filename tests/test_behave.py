@@ -1,5 +1,5 @@
 """behave/: the controller and the loop that writes, with known writers, mock readers and a tiny random model. CPU only."""
-import math
+import json, math
 import numpy as np, pytest, torch
 from behave.control import Controller, Curve, Resets, StartCurve, correction, pav
 
@@ -140,6 +140,19 @@ def test_reading_plan_looks_at_the_design_only():
     assert sum(r["method"] == "none" for r in W) == 18 and {r["layer"] for r in W if r["method"] == "push"} == {2, 3, 4} and {r["id"] for r in W if r["_full"]} == {f"x{i}" for i in range(6)} and all(not r["_full"] for r in wanted("a/calibrate.jsonl", R)) and sum(r["_full"] for r in wanted("a/final.jsonl", R) if r["method"] == "none") == 10
     F = [dict(id=f"x{i}", concept="happiness", method=m, seed=s) for i in range(8) for m in ("none", "curve", "fixed") for s in (0, 1) if m != "fixed" or (i % 2 == 0 and s == 0)]; W = wanted("Qwen2.5-7B/final.jsonl", F); n = lambda m: sum(r["_full"] for r in W if r["method"] == m); assert (n("none"), n("curve"), n("fixed")) == (16, 8, 2) and {r["id"] for r in W if r["_full"] and r["method"] == "fixed"} == {"x0", "x4"}
     G = [dict(id=f"x{i}", concept="happiness", method=m, u=u, seed=0) for i in range(12) for m, u in [("none", 0), ("curve", 3), ("curve", 4), ("gate always", 3)]]; assert sum(r["_full"] for r in wanted("a/calibrate.jsonl", G)) == 30 and not any(r["_full"] for r in wanted("a/calibrate.jsonl", G) if r["u"] == 4)
+
+
+def test_usable_strengths_reach_the_limit():
+    from behave.control import usable
+    U = [-8, -6, -4, -2, 0, 2, 4, 6, 8]; assert usable(U, -4, 4) == [-4, -2, 0, 2, 4] and usable(U, -5, 4.1) == [-6, -4, -2, 0, 2, 4, 6] and usable(U, -20, 20) == U
+
+
+def test_limits_behind_the_gate(tmp_path, monkeypatch):
+    from behave import fit
+    q = lambda i, u, y, kept: dict(id=i, concept=c, seed=0, method="none" if u == 0 else "curve", u=u, y=y, others=dict(a=5), english=9, kept=kept, wrong=0, copy=True); R = []; (tmp_path / "s.json").write_text(json.dumps({c: dict(low=-4., high=4.) for c in fit.CONCEPTS}))
+    for c in fit.CONCEPTS: R += [r for i in "ab" for r in (q(i, 0, 5, 9), q(i, 4., 6, 9), q(i, 8., 8, 0), q(i, -4., 4, 9), q(i, -8., 2, 9))]
+    (tmp_path / "layers.json").write_text(json.dumps({c: dict(damage_of_another_seed=.5) for c in fit.CONCEPTS})); monkeypatch.setattr(fit, "rated", lambda m, s: R); monkeypatch.setattr(fit, "folder", lambda m, k="data": str(tmp_path)); monkeypatch.setattr(fit, "settings", lambda m: str(tmp_path / "s.json")); fit.stretch("x")
+    s = json.loads((tmp_path / "s.json").read_text())["happiness"]; assert s["always"] == [-4, 4] and s["low"] == -8 and s["high"] == pytest.approx(4 + 4 * 1.75 / 3, abs=.01)          # damage 0 -> 3 points between 4 and 8, limit 1.75
 
 
 def test_damage_and_joint_success():

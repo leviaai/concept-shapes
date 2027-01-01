@@ -4,6 +4,8 @@
       python -m behave.fit layers MODEL     -> which layer writes, how far is safe (from the rated pilot)
     python -m behave.run calibrate MODEL    reader fitted again with rated answers; `calibration` sources: strength curve behind the gate, and the four gates compared
       python -m behave.fit curves MODEL     -> curves, sensitivities
+    python -m behave.run stretch MODEL      1.5 and 2 times the limits, behind the gate;  python -m behave.fit stretch MODEL -> limits for gated pushes, then `fit curves` again
+    python -m behave.run readers MODEL      reader fitted once more, with the rated calibration answers as well
     python -m behave.run develop MODEL      `development` sources, targets 1, 4.5, 8: every controller
       python -m behave.fit freeze MODEL     -> behave/frozen_<model>.json: the two controllers that meet in the final run
     python -m behave.run final MODEL        `final` sources, all five targets, once;   also: leave alone, go on, long"""
@@ -11,7 +13,7 @@ import hashlib, json, os, sys, time
 import numpy as np, torch
 from shapes.steer import Lab
 from . import items
-from .control import Controller, Curve, StartCurve
+from .control import Controller, Curve, StartCurve, usable
 from .items import CONCEPTS, CONTRACT, HERE, NOT, TARGETS
 from .write import BINS, Gate, noise, write
 
@@ -33,6 +35,11 @@ def text_sha(t): return hashlib.sha256(t.encode()).hexdigest()[:16]
 
 
 def rated(model, stage): return [json.loads(l) for l in open(f"{folder(model, 'results')}/{stage}.jsonl")]
+
+
+def calibration(model, c, q):
+    """rated rows of one concept for the curves, with the stretched strengths, as far as the limits go"""
+    R = rated(model, "calibrate"); p = f"{folder(model, 'results')}/stretch.jsonl"; R += [r for l in open(p) if not (r := json.loads(l)).get("copy")] if os.path.exists(p) else []; R = [r for r in R if r["concept"] == c and r["method"] in ("curve", "none") and r["y"] is not None]; U = set(usable([r["u"] for r in R], q["low"], q["high"])); return [r for r in R if r["u"] in U]
 
 
 class Bench:
@@ -100,11 +107,11 @@ def pilot(model, few=None):
     b.go(R, "pilot")
 
 
-def refit(b):
-    """the reader once more, now also with rated answers of the fit sources (edited ones too), read without any edit: teacher forced"""
+def refit(b, stages=("pilot",)):
+    """the reader once more, now also with rated answers (edited ones too; fit sources, later calibration sources as well), read without any edit: teacher forced"""
     from shapes.idea import run
     from .parts import prefixes, reader
-    V = rated(b.model, "pilot"); T = {text_sha(t): t for l in open(f"{folder(b.model)}/pilot.jsonl") for t in [json.loads(l)["text"]]}; T = [T[v["text_sha"]] for v in V]; src = {d["id"]: d for d in b.items}; info = {}
+    V = [v for s in stages for v in rated(b.model, s) if not v.get("copy")]; T = {text_sha(t): t for s in stages for l in open(f"{folder(b.model)}/{s}.jsonl") for t in [json.loads(l)["text"]]}; T = [T[v["text_sha"]] for v in V]; src = {d["id"]: d for d in b.items}; info = {}
     for c in CONCEPTS:
         l = b.set[c]["layer"]; K = [i for i, v in enumerate(V) if v["concept"] == c and v["y"] is not None and v["y"] >= 0 and (v["english"] is None or v["english"] >= 6) and T[i]]; X = []
         for i in K: h = b.ids(b.body(src[V[i]["id"]])); e = b.lab.enc(T[i]); X.append((h + e, len(h), len(h) + len(e)))
@@ -112,7 +119,7 @@ def refit(b):
         o = b.parts[c][l]; P, Y, G = [o["P"].cuda().float()], [o["Y"].cuda()], [o["G"].cuda()]; ids = sorted({V[i]["id"] for i in K}); old = Linear(**o["reader"], clip=True); e0 = []
         for i, t in zip(K, tok): p, n = prefixes(t[0], (10, 20, 40)); P.append(p); Y.append(torch.full((len(p),), float(V[i]["y"]), device=0).double()); G.append(torch.full((len(p),), 10 + ids.index(V[i]["id"]) % 5, device=0)); e0.append(abs(float(old(p[-1:])[0]) - V[i]["y"]))
         P, Y, G = torch.cat(P), torch.cat(Y), torch.cat(G); w = torch.where(G >= 10, .5 / (G >= 10).sum(), .5 / (G < 10).sum()).double(); f, e = reader(P, Y, G, w); o["reader2"] = linear(f, P.shape[1]); info[c] = dict(layer=l, answers=len(K), first_reader_error_on_answers=float(np.mean(e0)), **e); print("reader", c, info[c], flush=True)
-    json.dump(info, open(f"{folder(b.model, 'results')}/reader.json", "w"), indent=1); torch.save(b.parts, f"{folder(b.model)}/parts.pt")
+    json.dump(dict(stages=list(stages), **info), open(f"{folder(b.model, 'results')}/reader.json", "w"), indent=1); torch.save(b.parts, f"{folder(b.model)}/parts.pt")
 
 
 def calibrate(model):
@@ -131,12 +138,27 @@ def calibrate(model):
         for r in R: f.write(json.dumps({k: v for k, v in r.items() if k != "body"}, ensure_ascii=False) + "\n")
 
 
+def stretch(model):
+    """the limits came from pushes that were always on; behind the gate about half the tokens are pushed. So: 1.5 and 2 times the limits behind the gate. Ten sources bring their unsteered text and the one at the old limit along (`copy`), to be rated in full"""
+    b = Bench(model); R = []; old = [json.loads(l) for l in open(f"{folder(model)}/calibrate.jsonl")]
+    for c in CONCEPTS:
+        q = b.set[c]; F = b.of(c, "calibration"); few = {d["id"] for d in F[:10]}; st = {r["id"]: r["start"] for r in old}
+        R += [b.row(d, 0, "curve", gate="new", u=u, start=st[d["id"]], ctl=dict(u0=u), layer=q["layer"]) for d in F for u in (2 * q["low"], 1.5 * q["low"], 1.5 * q["high"], 2 * q["high"])]
+        old_c = [dict(r, copy=True) for r in old if r["concept"] == c and r["id"] in few and (r["method"] == "none" or (r["method"] == "curve" and r["u"] in (q["low"], q["high"])))]; assert len(old_c) == 30, len(old_c); q["_"] = old_c
+    b.go(R, None, trace=True)
+    with open(f"{folder(model)}/stretch.jsonl", "w") as f:
+        for r in R + [r for c in CONCEPTS for r in b.set[c]["_"]]: f.write(json.dumps({k: v for k, v in r.items() if k != "body"}, ensure_ascii=False) + "\n")
+
+
+def readers(model): refit(Bench(model), ("pilot", "calibrate", "stretch"))
+
+
 def controllers(q, curve, curve2, legacy):
     """name -> settings(target, start). q: layer, low, high, slope, bias of the reader. Open loop: the strength is fixed before the first token. fb: it is corrected by the reader while writing"""
-    near = lambda u: float(np.clip(u, q["low"], q["high"])); cap = dict(cap=q["high"], low=q["low"]); g = max(q["slope"], .05); plan = lambda t, s: near(curve.inverse(t)[0]); plan2 = lambda t, s: near(curve2.inverse(t, s)[0]); adj = lambda r, **k: dict(slope=g, ridge=r * g * g, **cap, **k); sign = lambda t: float(np.sign(t - 4.5))
+    near = lambda u: float(np.clip(u, q["low"], q["high"])); cap = dict(cap=q["high"], low=q["low"]); g = max(q["slope"], .05); plan = lambda t, s: near(curve.inverse(t)[0]); wide = q.get("always", [q["low"], q["high"]]); on = lambda t, s: float(np.clip(curve.inverse(t)[0], *wide)); plan2 = lambda t, s: near(curve2.inverse(t, s)[0]); adj = lambda r, **k: dict(slope=g, ridge=r * g * g, **cap, **k); sign = lambda t: float(np.sign(t - 4.5))
     return {
         "fixed, old gate": lambda t, s: ("old", dict(u0=legacy * sign(t))), "fixed x2, old gate": lambda t, s: ("old", dict(u0=2 * legacy * sign(t))),
-        "curve, always open": lambda t, s: ("always", dict(u0=plan(t, s))), "curve": lambda t, s: ("new", dict(u0=plan(t, s))), "curve+start": lambda t, s: ("new", dict(u0=plan2(t, s))), "curve+start, soft gate": lambda t, s: ("new", dict(u0=plan2(t, s), soft=1.)),
+        "curve, always open": lambda t, s: ("always", dict(u0=on(t, s))), "curve": lambda t, s: ("new", dict(u0=plan(t, s))), "curve+start": lambda t, s: ("new", dict(u0=plan2(t, s))), "curve+start, soft gate": lambda t, s: ("new", dict(u0=plan2(t, s), soft=1.)),
         "fb proportional": lambda t, s: ("new", dict(u0=plan2(t, s), kp=1., **cap)), "fb adjusted": lambda t, s: ("new", dict(u0=plan2(t, s), **adj(1.))), "fb adjusted strong": lambda t, s: ("new", dict(u0=plan2(t, s), **adj(.25))), "fb adjusted, stops": lambda t, s: ("new", dict(u0=plan2(t, s), stop=1., **adj(1.))), "fb adjusted, no start": lambda t, s: ("new", dict(u0=plan(t, s), **adj(1.))), "fb alone": lambda t, s: ("new", dict(ff=0., **adj(.25))),
     }
 
@@ -147,7 +169,7 @@ def legacy(model, c):
 
 def planned(b, c, rows, names, bodies=None):
     """fills in gate and settings for rows with `method` and `target`; the destination is the row's target and never changes"""
-    q = b.set[c]; K = [json.loads(l) for l in open(f"{folder(b.model, 'results')}/calibrate.jsonl")]; K = [r for r in K if r["concept"] == c and r["method"] in ("curve", "none") and r["y"] is not None]; y = [4.5 if r["y"] < 0 else r["y"] for r in K]; u = [r["u"] for r in K]; C = controllers(q, Curve(u, y), StartCurve(u, y, [r["start"] for r in K]), legacy(b.model, c)); reader = Linear(**b.parts[c][q["layer"]]["reader2"], clip=True); st = b.start(c, [r["source_text"] for r in rows], q["layer"], reader)
+    q = b.set[c]; K = calibration(b.model, c, q); y = [4.5 if r["y"] < 0 else r["y"] for r in K]; u = [r["u"] for r in K]; reader = Linear(**b.parts[c][q["layer"]]["reader2"], clip=True); src = {d["id"]: d["text"] for d in b.of(c, "calibration")}; C = controllers(q, Curve(u, y), StartCurve(u, y, b.start(c, [src[r["id"]] for r in K], q["layer"], reader)), legacy(b.model, c)); st = b.start(c, [r["source_text"] for r in rows], q["layer"], reader)
     for r, s in zip(rows, st):
         r.update(layer=q["layer"], start=s)
         if r["method"] in C: r["gate"], r["ctl"] = C[r["method"]](r["target"], s); r["supported"] = Curve(u, y).inverse(r["target"])[1]
