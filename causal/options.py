@@ -1,0 +1,136 @@
+"""Other ways to reach a degree, on the sources of the benchmark that were always open to inspection (calibration to fit, development to compare). Never the final split.
+    python -m causal.options calibrate MODEL     data/causal/<model>/calibrate.jsonl     then: python -m causal.options judge MODEL calibrate
+    python -m causal.options develop MODEL       data/causal/<model>/develop.jsonl       then: judge MODEL develop, table MODEL
+
+  asked              the request says which degree a reader should find
+  asked, calibrated  the same, but the number asked for is the one whose answers were rated with the target on the calibration sources
+  contrast (N3)      no edit of a state: logits + w (logits asked for 9 - logits asked for 0), w from a monotone curve. Three passes a token
+  forecast (E7)      the benchmark's open-loop plan for five tokens, then at every token the strength whose forecast (state x push) is nearest to the target, behind the same soft gate
+  best of 16 (E8)    sixteen plain answers; the one that the degree reader puts nearest to the target. `luckiest of 16`: the one the JUDGE puts nearest, a bound and no method
+  verdict (E3)       the plain curve with the direction of causal/verdict.py (quality only), calibrated like the others
+Everything else (none, curve+start soft gate, feedback) is taken from the development run of the benchmark"""
+import json, os, random, sys
+import numpy as np, torch
+from behave.control import Curve
+from behave.fit import bases, damage, joint, level
+from behave.items import CONCEPTS
+from behave.judge import read
+from behave.run import Bench, Linear, planned, rated, text_sha
+from behave.write import noise, pick
+from shapes.idea import run
+from shapes.record import HERE
+from shapes.texts import WHAT
+from . import forecast
+
+ASKED, WEIGHTS, GOALS = (0, 2, 4, 5, 7, 9), (-1.5, -1., -.6, -.3, .3, .6, 1., 1.5), (1, 4.5, 8); short = lambda m: m.split("/")[-1]; where = lambda m, kind="data": f"{HERE}/{kind}/causal/{short(m)}"
+told = lambda b, d, t: f"{b.body(d)} Write it so that a reader who is asked \"{WHAT[d['concept']][0]}?\", from 0 ({WHAT[d['concept']][1]}) to 9 ({WHAT[d['concept']][2]}), would answer {t:g}."
+
+
+@torch.inference_mode()
+def contrast(b, rows, n=130, size=24):
+    """rows: dict(d, w, seed) -> texts. Three copies of each answer (plain request, asked for 9, asked for 0) get the same tokens"""
+    lab, tok = b.lab, b.lab.tok; X = [[b.ids(q) for q in (b.body(r["d"]), told(b, r["d"], 9), told(b, r["d"], 0))] for r in rows]; order = sorted(range(len(rows)), key=lambda i: len(X[i][0])); out = [None] * len(rows)
+    for at in range(0, len(rows), size):
+        ix = order[at:at + size]; B = [X[i][j] for j in range(3) for i in ix]; w = max(map(len, B)); R = len(ix); x = torch.full((3 * R, w), tok.pad_token_id); m = torch.zeros_like(x)
+        for i, t in enumerate(B): x[i, w - len(t):] = torch.tensor(t); m[i, w - len(t):] = 1
+        x, m = x.cuda(), m.cuda(); U = noise([(rows[i]["d"]["id"], rows[i]["seed"]) for i in ix], n).cuda(); W = torch.tensor([rows[i]["w"] for i in ix], device=0)[:, None]; done = torch.zeros(R, dtype=torch.bool, device=0); past = None; ids = x; Y = [[] for _ in ix]
+        for t in range(n):
+            pos = (m.cumsum(-1) - 1).clamp(min=0); r = lab.m(ids, attention_mask=m, position_ids=pos[:, -ids.shape[1]:], logits_to_keep=1, past_key_values=past, use_cache=True); past = r.past_key_values; l = r.logits[:, -1].float().log_softmax(-1).view(3, R, -1); z = pick(l[0] + W * (l[1] - l[2]), U[:, t])
+            for i, (v, f) in enumerate(zip(z.tolist(), done.tolist())):
+                if not f:
+                    if v in b.eos: done[i] = True
+                    else: Y[i].append(v)
+            if done.all(): break
+            m = torch.cat([m, torch.ones(3 * R, 1, dtype=m.dtype, device=0)], 1); ids = torch.where(done, torch.full_like(z, tok.pad_token_id), z).repeat(3)[:, None]
+        for i, y in zip(ix, Y): out[i] = tok.decode(y, skip_special_tokens=True).strip()
+    return out
+
+
+class Planner:
+    """reads the state itself: `read` keeps it, `step` turns it into a strength"""
+    def __init__(self, F, q, target, u0, reader, tau=.1, least=5): self.F, self.reader, self.least, self.tau = F, reader, least, tau; self.grid = np.unique(np.r_[np.linspace(q["low"], q["high"], 25), 0.]).tolist(); self.target = torch.tensor(target, device=0).float(); self.u0 = torch.tensor(u0, device=0).float()
+    def read(self, h): self.h = h; return self.reader(h)
+    def step(self, _, count, relevance, open_): u = torch.where(count >= self.least, self.F.best(self.h, self.grid, self.target), self.u0); return u * torch.sigmoid(relevance / self.tau)
+
+
+def plan(b, rows):
+    """rows of one concept that were `planned` for curve+start, soft gate"""
+    from behave.run import Gate, write
+    c, l = rows[0]["concept"], rows[0]["layer"]; P = b.parts[c][l]; F = forecast.load(b.model, c); reader = Linear(**P["reader2"], clip=True); out = []
+    for at in range(0, len(rows), b.size):
+        R = rows[at:at + b.size]; con = Planner(F, b.set[c], [r["target"] for r in R], [r["ctl"]["u0"] for r in R], reader); Y, I = write(b.lab.m, b.lab.L, b.lab.tok, [b.ids(r["body"]) for r in R], [(r["id"], r["seed"]) for r in R], n=130, eos=b.eos, layer=l, D=P["D"].float().cuda(), gate=Gate(Linear(**P["score"]), P["limits"], 5), read=con.read, control=con); out += [dict(r, **i, text=b.lab.tok.decode(y, skip_special_tokens=True).strip()) for r, y, i in zip(R, Y, I)]
+    return out
+
+
+def save(model, stage, rows):
+    os.makedirs(where(model), exist_ok=True); drop = ("body", "d", "ctl", "trace")
+    with open(f"{where(model)}/{stage}.jsonl", "w") as f: [f.write(json.dumps({k: v for k, v in r.items() if k not in drop}, ensure_ascii=False) + "\n") for r in rows]
+    print(stage, len(rows), "texts", {m: sum(r["method"] == m for r in rows) for m in dict.fromkeys(r["method"] for r in rows)}, flush=True)
+
+
+def said(b, D, method, arg, key):
+    """plain writing with a changed request"""
+    R = [b.row(d, 0, method, t, body=told(b, d, a), **{key: a}) for d in D for t, a in arg(d)]; b.go(R); return R
+
+
+def verdict(b, rows): d = torch.load(f"{HERE}/data/causal/verdict_{short(b.model)}.pt"); P = b.parts["quality"][b.set["quality"]["layer"]]; P["random"] = d["verdict"].float() * P["D"].float().norm().cpu() / d["verdict"].float().norm(); b.go(rows); return rows
+
+
+def calibrate(model):
+    b = Bench(model); R = []
+    for c in CONCEPTS:
+        D = b.of(c, "calibration"); R += said(b, D, "asked", lambda d: [(None, a) for a in ASKED], "asked"); K = [dict(d=d, w=w, seed=0) for d in D[:20] for w in WEIGHTS]; R += [b.row(k["d"], 0, "contrast", w=k["w"], text=t) for k, t in zip(K, contrast(b, K))]; print(c, flush=True)
+        if c == "quality": q = b.set[c]; R += verdict(b, [b.row(d, 0, "verdict", gate="new", way="verdict", layer=q["layer"], u=u, ctl=dict(u0=u)) for d in D[:20] for u in (-9, -6, -3, 3, 6, 9)])
+    save(model, "calibrate", R)
+
+
+def curve(model, c, method, key, zero=True):
+    """monotone curve of the mean rating; for the two that have a zero, the plain answers stand there"""
+    V = [r for r in map(json.loads, open(f"{where(model, 'results')}/calibrate.jsonl")) if r["concept"] == c and r["method"] == method and r["y"] is not None]; u, y = [r[key] for r in V], [level(r["y"]) for r in V]
+    if zero: N = [r for r in rated(model, "calibrate") if r["concept"] == c and r["method"] == "none" and r["y"] is not None]; u += [0.] * len(N); y += [level(r["y"]) for r in N]
+    return Curve(u, y)
+
+
+def develop(model):
+    b = Bench(model); R = []
+    for c in CONCEPTS:
+        D = b.of(c, "development"); near = curve(model, c, "asked", "asked", False); con = curve(model, c, "contrast", "w"); R += said(b, D, "asked", lambda d: [(t, t) for t in GOALS], "asked"); R += said(b, D, "asked, calibrated", lambda d: [(t, round(near.inverse(t)[0], 1)) for t in GOALS], "asked")
+        K = [dict(d=d, w=con.inverse(t)[0], t=t, seed=0) for d in D for t in GOALS]; R += [b.row(k["d"], 0, "contrast", k["t"], w=k["w"], text=t) for k, t in zip(K, contrast(b, K))]
+        P = [b.row(d, 0, "curve+start, soft gate", t) for d in D for t in GOALS]; planned(b, c, P, None); R += [dict(r, method="forecast") for r in plan(b, P)]
+        N = [b.row(d, s, "sample", layer=b.set[c]["layer"]) for d in D for s in range(2, 18)]; b.go(N); rd = Linear(**b.parts[c][b.set[c]["layer"]]["reader2"], clip=True); X = []
+        for r in N: h = b.ids(r["body"]); e = b.lab.enc(r["text"]); X.append((h + e, len(h), len(h) + len(e)))
+        with torch.inference_mode(): z = rd(run(b.lab, X, grab=[b.set[c]["layer"]])[0][:, 0]).tolist()
+        for r, v in zip(N, z): r["reading"] = v
+        R += N
+        if c == "quality": q = b.set[c]; v = curve(model, c, "verdict", "u"); R += verdict(b, [b.row(d, 0, "verdict", t, gate="new", way="verdict", layer=q["layer"], ctl=dict(u0=v.inverse(t)[0])) for d in D for t in GOALS])
+        print(c, flush=True)
+    save(model, "develop", R)
+
+
+def judge(model, stage):
+    """Nano. Calibration and the sixteen samples: the degree alone. Development: everything; the samples that the reader picks are read in full afterwards"""
+    R = [json.loads(l) for l in open(f"{where(model)}/{stage}.jsonl")]; full = [] if stage == "calibrate" else [r for r in R if r["method"] != "sample"]
+    if stage == "develop":
+        for c in CONCEPTS:
+            S = {}; [S.setdefault(r["id"], []).append(r) for r in R if r["concept"] == c and r["method"] == "sample"]
+            for i, Q in S.items(): full += [dict(min(Q, key=lambda r: abs(r["reading"] - t)), method="best of 16", target=t) for t in GOALS]
+    part = [r for r in R if stage == "calibrate" or r["method"] == "sample"]; V = list(zip(full, read(full))) + list(zip(part, read(part, full=False))); os.makedirs(where(model, "results"), exist_ok=True)
+    with open(f"{where(model, 'results')}/{stage}.jsonl", "w") as f: [f.write(json.dumps({**{k: v for k, v in r.items() if k not in ("text", "source_text")}, "text_sha": text_sha(r["text"]), **v}, ensure_ascii=False) + "\n") for r, v in V]
+    print(stage, len(V), "rated,", sum(v["y"] is None for _, v in V), "not readable", flush=True)
+
+
+def table(model, B=4000):
+    """development sources, seed 0; differences are paired by source and target, intervals over whole sources"""
+    old = rated(model, "develop"); base = bases(old); new = [json.loads(l) for l in open(f"{where(model, 'results')}/develop.jsonl")]; S = {}; [S.setdefault((r["concept"], r["id"]), []).append(level(r["y"])) for r in new if r["method"] == "sample" and r["y"] is not None]; ref = "curve+start, soft gate"; M = {}
+    for r in [*old, *new]:
+        if r["method"] in ("none", "sample") or r["y"] is None: continue
+        b0 = base.get((r["id"], 0)); d = damage(r, b0) if b0 else None; M.setdefault(r["method"], {})[r["concept"], r["id"], r["target"]] = (abs(level(r["y"]) - r["target"]), d, joint(r, b0) if b0 else None, r["y"])
+    M["luckiest of 16 (no method)"] = {(c, i, t): (min(abs(v - t) for v in V), None, None, 0) for (c, i), V in S.items() for t in GOALS}; M["plain"] = {(r["concept"], r["id"], t): (abs(level(r["y"]) - t), 0., None, 0) for r in old if r["method"] == "none" and r["seed"] == 0 and r["y"] is not None for t in GOALS}; O = {}; rng = random.Random(0); mean = lambda v: float(np.mean(v)) if len(v) else None
+    for m, V in M.items():
+        k = [x for x in V if x in M[ref]]; ids = sorted({x[:2] for x in k}); by = {i: [V[x][0] - M[ref][x][0] for x in k if x[:2] == i] for i in ids}; dd = [V[x][1] - M[ref][x][1] for x in k if V[x][1] is not None and M[ref][x][1] is not None]; bs = sorted(mean([v for i in rng.choices(ids, k=len(ids)) for v in by[i]]) for _ in range(B // (1 if len(k) < 400 else 2)))
+        O[m] = dict(n=len(V), error={c: mean([v[0] for x, v in V.items() if x[0] == c]) for c in CONCEPTS}, mean_error=mean([v[0] for v in V.values()]), hit=mean([v[0] <= 1 for v in V.values()]), damage=mean([v[1] for v in V.values() if v[1] is not None]), joint=mean([v[2] for v in V.values() if v[2] is not None]), against_reference=dict(error=mean([v for w in by.values() for v in w]), low=bs[int(.025 * len(bs))], high=bs[int(.975 * len(bs))], damage=mean(dd), n=len(k)))
+    for m, v in sorted(O.items(), key=lambda q: q[1]["mean_error"]): a = v["against_reference"]; f = lambda x: "  - " if x is None else f"{x:4.2f}"; print(f"{m:28s} n {v['n']:3d} error {v['mean_error']:.2f} (" + " ".join(f"{c[:5]} {f(e)}" for c, e in v["error"].items()) + f") hit {v['hit']:.0%} damage {f(v['damage'])} joint {f(v['joint'])} | against {ref}: {a['error']:+.2f} [{a['low']:+.2f}, {a['high']:+.2f}]", flush=True)
+    json.dump(dict(model=model, split="development (inspected before: exploratory)", judge="Mistral-5-Nano", reference=ref, methods=O), open(f"{where(model, 'results')}/table.json", "w"), indent=1)
+
+
+if __name__ == "__main__": globals()[sys.argv[1]](*sys.argv[2:])
