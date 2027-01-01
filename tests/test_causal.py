@@ -149,3 +149,14 @@ def test_written_letters_are_scored_in_gaps():
     assert abs(r["moved"]["mean"] - .5) < 1e-9 and abs(r["leak"]["mean"] - .25) < 1e-9 and abs(r["worst"]["mean"] - 1) < 1e-9 and r["leak"]["lo"] <= .25 <= r["leak"]["hi"] + 1e-9
     from causal.written import auc
     assert auc(np.array([1., 2., 3., 4.]), np.array([0, 0, 1, 1])) == 1 and auc(np.ones(4), np.array([0, 1, 0, 1])) == .5
+
+
+def test_edits_for_a_part_of_a_step():
+    """on a ring of states that really turns, single steps repeated land where the edit for the whole step lands; the mean displacement goes nowhere"""
+    from types import SimpleNamespace
+    from causal.halfway import maker
+    g = torch.Generator().manual_seed(0); V = 12; Q = torch.linalg.qr(torch.randn(32, 32, generator=g))[0]; a = torch.arange(V) * 2 * np.pi / V
+    ring = (torch.stack([a.cos(), a.sin()], 1) * 5) @ Q[:2]; H = ring[None, :, None] + .01 * torch.randn(20, V, 2, 32, generator=g); make = maker(H, V, SimpleNamespace(cyclic=True), {})
+    far = lambda e, s: float((e(H[:, :, 1].flatten(0, 1), s) - ring.roll(-s, 0).repeat(20, 1)).norm(dim=1).mean())
+    for s in (1, 2, 3, -3): assert far(make("steps", 1, 4), s) < .5 and far(make("own", 1, 4), s) < .5
+    assert far(make("vector", 1, 1), 1) > 2 and far(make("scaled", 1, 4), 1) > .3

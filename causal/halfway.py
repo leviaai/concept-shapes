@@ -17,7 +17,7 @@ from shapes.record import HERE
 from shapes.steer import TASK, Bench, Lab
 from .maths import Flow
 
-short = lambda m: m.split("/")[-1]; SPAN = 3; KINDS = ("vector", "scaled", "flow", "steps", "target", "own")
+short = lambda m: m.split("/")[-1]; SPAN = 3; STEPS = (1, 2, 3, -3); KINDS = ("vector", "scaled", "flow", "steps", "target", "own")
 
 
 class Parts(Bench):
@@ -31,25 +31,30 @@ class Parts(Bench):
         src = [v for v in range(self.V) if self.ring or 0 <= v + s < self.V]; P = [p for p in self.D[part][0] if p[3] in src]; return self.score_step(part, self.lab.run(P, l, lambda h, v: e(h)), src, s)
 
 
-def go(lab, name):
-    B = Parts(lab, name); H, V, c = B.H, B.V, B.c; R = {}; wrap = lambda v, s: (v + s) % V if c.cyclic else v + s; src = lambda s: [v for v in range(V) if c.cyclic or 0 <= v + s < V]; steps = (1, 2, 3, -3); info = {}
+def maker(H, V, c, info):
+    """H [sentences, values, layers, d]: the states to fit on -> f(kind, layer, knob) -> e(h, s): the edit for a step of s values"""
+    wrap = lambda v, s: (v + s) % V if c.cyclic else v + s; src = lambda s: [v for v in range(V) if c.cyclic or 0 <= v + s < V]
 
     def clouds(l, s): a = src(s); return H[:, a, l].flatten(0, 1), H[:, [wrap(v, s) for v in a], l].flatten(0, 1)
 
-    def maker(kind, l, k):
-        """-> e(h, s): the edit for a step of s values"""
+    def make(kind, l, k):
         if kind == "vector": a, b = clouds(l, SPAN); d = (b - a).mean(0); return lambda h, s: h + k * s / SPAN * d.to(h)
         if kind == "scaled": f = fit(*clouds(l, SPAN), "affine", k); return lambda h, s: h + s / SPAN * (f(h) - h)
         if kind == "flow": F = Flow(fit(*clouds(l, SPAN), "affine", k)); info[f"flow L{l} rank {k}"] = dict(rotation_kept=F.part, error=F.error, angles=sorted(round(float(x), 2) for x in np.abs(np.angle(F.eig)))[-3:]); return lambda h, s: F(h, s / SPAN)
         if kind == "steps": F = Flow(fit(*clouds(l, 1), "affine", k)); info[f"steps L{l} rank {k}"] = dict(rotation_kept=F.part, error=F.error); return lambda h, s: F(h, float(s))
-        if kind == "target": E = {s: along(c, H[:, :, l], range(V), s, *k) for s in steps}; return lambda h, s: E[s](h)
-        E = {s: fit(*clouds(l, s), "affine", k) for s in steps}; return lambda h, s: E[s](h)
+        if kind == "target": E = {s: along(c, H[:, :, l], range(V), s, *k) for s in STEPS}; return lambda h, s: E[s](h)
+        E = {s: fit(*clouds(l, s), "affine", k) for s in STEPS}; return lambda h, s: E[s](h)
+    return make
+
+
+def go(lab, name):
+    B = Parts(lab, name); c = B.c; R = {}; steps = STEPS; info = {}; make = maker(B.H, B.V, c, info)
     knobs = dict(vector=(.5, 1, 2, 4, 8), scaled=(4, 11), flow=(4, 11), steps=(4, 11), target=[(o, g) for o in ((1, 3) if c.cyclic else (1, 2)) for g in (1, 2, 4)], own=(4, 11))
     for kind in KINDS:
         T = []
         for l in B.layers[:3]:
             for k in knobs[kind]:
-                try: e = maker(kind, l, k)
+                try: e = make(kind, l, k)
                 except ValueError as x: info[f"{kind} L{l} {k}"] = str(x); continue
                 T.append((np.mean([B.try_step("val", l, lambda h: e(h, s), s) for s in (1, 2)]), l, k, e))
         if not T: R[kind] = dict(failed=True); print(name, kind, "no map", flush=True); continue
