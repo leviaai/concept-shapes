@@ -19,7 +19,7 @@ PARTS = (.125, .25, .5, .75, 1, 1.25, 1.5, 2, 4, 8, 16); short = lambda m: m.spl
 
 def edit_of(kind, V, H, nxt, a):
     """V [values, width]: directions; H [sentences, values, width]: states for fitting"""
-    V, H = V.double(), H.double(); mu = H.mean((0, 1)); C = H.mean(0) - mu; Q = torch.linalg.qr((V - V.mean(0)).T)[0][:, :len(V) - 1] if kind == "set span" else None
+    V, H = V.double().cuda(), H.double().cuda(); mu = H.mean((0, 1)); C = H.mean(0) - mu; Q = torch.linalg.qr((V - V.mean(0)).T)[0][:, :len(V) - 1] if kind == "set span" else None
 
     def edit(h, v):
         h = h.double(); out = h.clone()
