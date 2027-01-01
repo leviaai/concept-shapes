@@ -32,6 +32,7 @@ Taken over from the brief and found in `results/selective/.../story.json`: three
 | P20 | Brief F: what the model makes of a strong push by itself, in texts where the fact recovered: a better edit than the original pairs? | `phase2/letters.py F` | At equal written movement the facts are kept 10 points better than with pairs; the natural direction (same event, other mood stated before) is better still |
 | P21 | **Not run** (dropped to save time, 2027-01-01). Brief G: what foretells the WRITTEN effect of a direction: gradient, the model's answer, or what is left of it twelve layers later? | `phase2/letters.py G` | What is left, r = .7 or more; answer and gradient under .5 |
 | P22 | **Not run** (dropped to save time, 2027-01-01). Brief H: where to write a named feeling: word, verb, name, next token, later mention, last full stop? | `phase2/letters.py H` | The word up to layer 9; from layer 13 on the tokens after it; name and verb before the word nothing at all |
+| P18b | Written 2027-01-01 20:50 UTC, before any text of P18 on 7B was written or read: does the surprise of P13b on 7B (in the writing the dial follows the goal better than another word) come again on the 240 new texts? | `phase2.read MODEL paired_loop`, fixed settings `dial` minus `word`, place told | 7B: correlation with the goal higher by .10 or more, interval above 0. 1.5B: lower, as in P13b |
 
 ## Results
 

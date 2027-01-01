@@ -1,0 +1,140 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "dial": {
+  "target_error": 1.28,
+  "within_one": 0.417,
+  "other": {
+   "mean": 0.56,
+   "median": 0.35,
+   "p95": 1.69
+  },
+  "both": 0.192,
+  "other_wording_follows_the_goal": 0.48,
+  "facts": {
+   "number": 0.958,
+   "other's number": 0.967,
+   "who did it": 0.992,
+   "who came first": 0.508,
+   "sum": 0.621
+  }
+ },
+ "goals": [
+  2.74,
+  3.43,
+  4.12,
+  4.81,
+  5.51,
+  6.2,
+  6.89,
+  7.58
+ ],
+ "words_tried": [
+  "miserable",
+  "resentful",
+  "embarrassed",
+  "terrified",
+  "fatigued",
+  "weary",
+  "sleepy",
+  "tranquil",
+  "surprised",
+  "confident",
+  "thankful",
+  "happy",
+  "ecstatic"
+ ],
+ "reachable": {
+  "words": 0.938,
+  "dial": 0.721
+ },
+ "none": {
+  "target_error": 2.51,
+  "within_one": 0.0,
+  "other": {
+   "mean": 0.0,
+   "median": 0.0,
+   "p95": 0.0
+  },
+  "both": 0.0,
+  "other_wording_follows_the_goal": -0.2,
+  "facts": {
+   "number": 0.963,
+   "other's number": 0.963,
+   "who did it": 0.979,
+   "who came first": 0.512,
+   "sum": 0.6
+  }
+ },
+ "word": {
+  "target_error": 0.98,
+  "within_one": 0.567,
+  "other": {
+   "mean": 0.67,
+   "median": 0.5,
+   "p95": 1.96
+  },
+  "both": 0.237,
+  "other_wording_follows_the_goal": 0.64,
+  "facts": {
+   "number": 0.963,
+   "other's number": 0.954,
+   "who did it": 0.979,
+   "who came first": 0.492,
+   "sum": 0.617
+  }
+ },
+ "word, tried": {
+  "target_error": 0.41,
+  "within_one": 0.929,
+  "other": {
+   "mean": 0.74,
+   "median": 0.53,
+   "p95": 2.19
+  },
+  "both": 0.425,
+  "other_wording_follows_the_goal": 0.71,
+  "facts": {
+   "number": 0.967,
+   "other's number": 0.958,
+   "who did it": 0.996,
+   "who came first": 0.496,
+   "sum": 0.621
+  }
+ },
+ "dial, tried": {
+  "target_error": 0.73,
+  "within_one": 0.713,
+  "other": {
+   "mean": 0.64,
+   "median": 0.48,
+   "p95": 1.58
+  },
+  "both": 0.308,
+  "other_wording_follows_the_goal": 0.52,
+  "facts": {
+   "number": 0.967,
+   "other's number": 0.963,
+   "who did it": 0.979,
+   "who came first": 0.517,
+   "sum": 0.6
+  }
+ },
+ "dial, tried for both": {
+  "target_error": 0.79,
+  "within_one": 0.683,
+  "other": {
+   "mean": 0.54,
+   "median": 0.41,
+   "p95": 1.54
+  },
+  "both": 0.346,
+  "other_wording_follows_the_goal": 0.49,
+  "facts": {
+   "number": 0.967,
+   "other's number": 0.967,
+   "who did it": 0.979,
+   "who came first": 0.512,
+   "sum": 0.608
+  }
+ }
+}
