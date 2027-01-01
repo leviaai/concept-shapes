@@ -1,5 +1,5 @@
 """The small judge (OLMo-2-7B) reads what was written in phase 2. It never sees the method, the source word or the goal. "No evidence" is kept as an answer, not renormalised away.
-    python -m phase2.read MODEL [degree] [implied] [persist] [balance] [appraisal] [whole] [whole_confirm] [loop] [solve]       -> results/selective-phase2/<model>/written_<part>.json"""
+    python -m phase2.read MODEL [degree] [implied] [persist] [balance] [appraisal] [whole] [whole_confirm] [loop] [solve] [letter_E] [letter_F] [letter_G]       -> results/selective-phase2/<model>/written_<part>.json"""
 import json, sys
 import numpy as np, torch
 from behave.olmo import Judge
@@ -59,6 +59,12 @@ def whole(J, model, D, file="whole"):
     return O
 
 
+def timing(J, model, D):
+    """E: what a push of eight tokens brings at each moment, on fresh samples; does the spread of the futures foretell it?"""
+    T = json.load(open(f"{D}/letter_E_texts.json")); R = json.load(open(f"{folder(model)}/letter_E.json"))["rows"]; d, _ = J.feel([(t["text"], t["name"]) for t in T]); f = lambda j, k: np.nanmean([v for t, v in zip(T, d) if t["row"] == j and t["kind"] == k]); gain = np.array([f(j, "push") - f(j, "no push") for j in range(len(R))]); sp, en = (np.array([r[k] for r in R]) for k in ("spread", "entropy")); st = np.array([r["story"] for r in R]); mo = np.array([r["moment"] for r in R]); by = lambda s, i: np.nonzero(st == i)[0][np.argmax(s[st == i])]; N = sorted(set(st.tolist())); allp = lambda k: [np.nanmean([v for t, v in zip(T, d) if t["kind"] == k and t["story"] == i]) for i in N]
+    O = dict(gain_by_moment={int(t): boot(gain[mo == t]) for t in sorted(set(mo.tolist()))}, correlation_with_the_gain=dict(spread=round(float(np.corrcoef(sp, gain)[0, 1]), 2), entropy=round(float(np.corrcoef(en, gain)[0, 1]), 2), earliness=round(float(np.corrcoef(-mo, gain)[0, 1]), 2)), chosen=dict(widest_spread=boot([gain[by(sp, i)] for i in N]), highest_entropy=boot([gain[by(en, i)] for i in N]), first_moment=boot([gain[(st == i) & (mo == 0)][0] for i in N]), any_moment=boot([gain[st == i].mean() for i in N]), every_token=boot(np.array(allp("push always")) - np.array(allp("nothing")))), rows=[dict(r, gain=round(float(g), 2)) for r, g in zip(R, gain)]); [print(k, v, flush=True) for k, v in O.items() if k != "rows"]; return O
+
+
 if __name__ == "__main__":
     J = Reader(); model = sys.argv[1]; D = f"{HERE}/data/phase2/{short(model)}"
-    for part in sys.argv[2:]: print("==", part); json.dump(dict(degree=degree, implied=implied, persist=persist, balance=lambda *a: implied(*a, "balance"), appraisal=lambda *a: implied(*a, "appraisal"), whole=whole, whole_confirm=lambda *a: whole(*a, "whole_confirm"), loop=lambda *a: whole(*a, "loop"), solve=lambda *a: implied(*a, "solve"))[part](J, model, D), open(f"{folder(model)}/written_{part}.json", "w"), indent=1)
+    for part in sys.argv[2:]: print("==", part); json.dump(dict(degree=degree, implied=implied, persist=persist, balance=lambda *a: implied(*a, "balance"), appraisal=lambda *a: implied(*a, "appraisal"), whole=whole, whole_confirm=lambda *a: whole(*a, "whole_confirm"), loop=lambda *a: whole(*a, "loop"), solve=lambda *a: implied(*a, "solve"), letter_E=timing, letter_F=lambda *a: implied(*a, "letter_F"), letter_G=lambda *a: implied(*a, "letter_G"))[part](J, model, D), open(f"{folder(model)}/written_{part}.json", "w"), indent=1)
