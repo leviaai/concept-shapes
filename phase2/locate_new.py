@@ -1,8 +1,9 @@
 """The confirmation set for P4 and P7: other names, other layouts, written and frozen before the result of the second reading was seen. To be run ONCE for each model, with the rule and layer chosen on the development layouts.
-    python -m phase2.locate_new          -> data/phase2/locate_confirm.json, entry in phase2/manifest.json"""
-import hashlib, json, random
+    python -m phase2.locate_new            -> data/phase2/locate_confirm.json, entry in phase2/manifest.json
+    python -m phase2.locate_new ask MODEL  -> results/selective-phase2/<model>/owner_asked.json: after the confirmation run, exploratory. Does the model itself know whose feeling it is? "Who was sad? Answer with the name only." A ceiling for every rule that reads its states"""
+import hashlib, json, random, sys
 from shapes.record import HERE
-from .emotion import words
+from .emotion import folder, words
 
 SHE, HE = ("Alma", "Greta", "Ida", "Olga", "Tessa", "Vera"), ("Bruno", "Hugo", "Ivan", "Karl", "Noah", "Theo"); ALL = SHE + HE
 
@@ -27,5 +28,20 @@ def texts(n=80, seed=2027):
     return R
 
 
-if __name__ == "__main__":
+def asked(model):
+    from shapes.steer import Lab
+    from .whole import go
+    lab = Lab(model); E = lambda s: lab.tok.encode(s, add_special_tokens=False); O = dict(model=model)
+    for which in ("locate_test", "locate_confirm"):
+        R = json.load(open(f"{HERE}/data/phase2/{which}.json")); X, K = [], []
+        for r in R:
+            t = "".join(p if isinstance(p, str) else " " + p[0] for p in r["pieces"]).strip()
+            for p in r["pieces"]:
+                if not isinstance(p, str): X.append(E(f"{lab.head}{t}\n\nIn this text, who is described as \"{p[0]}\"? Answer with the name only.{lab.end}")); K.append((r["layout"], p[1]))
+        A = go(lab, X, n=6, size=192); T = {}; [T.setdefault(l, []).append((a.split() or [""])[0].strip(".,!*\"") == o) for a, (l, o) in zip(A, K)]; O[which] = {l: round(sum(v) / len(v), 3) for l, v in T.items()}; print(which, O[which], flush=True)
+    json.dump(O, open(f"{folder(model)}/owner_asked.json", "w"), indent=1)
+
+
+if __name__ == "__main__" and len(sys.argv) > 2: asked(sys.argv[2])
+elif __name__ == "__main__":
     R = texts(); s = json.dumps(R, ensure_ascii=False); open(f"{HERE}/data/phase2/locate_confirm.json", "w").write(s); p = f"{HERE}/phase2/manifest.json"; M = json.load(open(p)); M["locate_confirm"] = dict(sha256=hashlib.sha256(s.encode()).hexdigest(), items=len(R), layouts=sorted({r["layout"] for r in R}), made_by="phase2.locate_new.texts(80, 2027)"); json.dump(M, open(p, "w"), indent=1); print(M["locate_confirm"]); [print(r["layout"], "|", r["who"], "|", "".join(q if isinstance(q, str) else f" [{q[0]}:{q[1]}]" for q in r["pieces"])) for r in R[:14]]

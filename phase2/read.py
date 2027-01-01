@@ -1,5 +1,5 @@
 """The small judge (OLMo-2-7B) reads what was written in phase 2. It never sees the method, the source word or the goal. "No evidence" is kept as an answer, not renormalised away.
-    python -m phase2.read MODEL [degree] [implied] [persist] [balance] [appraisal]       -> results/selective-phase2/<model>/written_<part>.json"""
+    python -m phase2.read MODEL [degree] [implied] [persist] [balance] [appraisal] [whole]       -> results/selective-phase2/<model>/written_<part>.json"""
 import json, sys
 import numpy as np, torch
 from behave.olmo import Judge
@@ -48,6 +48,17 @@ def persist(J, model, D):
     return O
 
 
+def whole(J, model, D):
+    """the retellings of P13: feelings of both, who did what, both numbers, English; repetition counted"""
+    from behave.olmo import ASK
+    T = json.load(open(f"{D}/whole_texts.json")); d = [J.feel([(t["text"], t["pair"][j]) for t in T])[0] for j in (0, 1)]; n = len(T); base = {t["i"]: a for a, t in enumerate(T) if t["kind"] == "none"}; O = {}
+    who = J.choose([f"Text: {t['text']}\n\nGoing by this text, who {t['acts'][p]}? 1 = {t['pair'][0]}, 2 = {t['pair'][1]}, X = the text does not say.\nAnswer with one character: 1, 2 or X." for p in (0, 1) for t in T for p in [t["pair"][p]]], "12X").argmax(1).reshape(2, n); num = J.choose([f"Text: {t['text']}\n\nDoes this text say that {t['pair'][p]} brought, had or carried {t['numbers'][t['pair'][p]][0]} {t['numbers'][t['pair'][p]][1]}? Y = yes, N = it says something else, X = it does not say.\nAnswer with one character: Y, N or X." for p in (0, 1) for t in T], "YNX").argmax(1).reshape(2, n); en = J.read([ASK["english"].format(t=t["text"]) for t in T])[:, :10]; en = (en * np.arange(10)).sum(1) / en.sum(1)
+    def rep(t): w = t.split(); g = [tuple(w[i:i + 4]) for i in range(len(w) - 3)]; return 1 - len(set(g)) / max(1, len(g))
+    for k in dict.fromkeys(t["kind"] for t in T):
+        ix = [a for a, t in enumerate(T) if t["kind"] == k and t["target"]]; b = [base[T[a]["i"]] for a in ix]; way = [np.sign(T[a]["goal"] - T[c]["own"]) for a, c in zip(ix, b)]; f = lambda v: round(float(np.mean(v)), 3); O[k] = dict(moved=boot([(d[0][a] - d[0][c]) * w for a, c, w in zip(ix, b, way)]), other_absolute=boot([abs(d[1][a] - d[1][c]) for a, c in zip(ix, b)]), follows_the_goal=round(float(np.corrcoef(*np.array([(T[a]["goal"], d[0][a]) for a in ix if d[0][a] == d[0][a]]).T)[0, 1]), 2), who_did_what=dict(right=f([who[p, a] == p for a in ix for p in (0, 1)]), wrong=f([who[p, a] == 1 - p for a in ix for p in (0, 1)])), numbers=dict(right=f([num[p, a] == 0 for a in ix for p in (0, 1)]), wrong=f([num[p, a] == 1 for a in ix for p in (0, 1)])), english=round(float(en[ix].mean()), 2), repetition=f([rep(T[a]["text"]) for a in ix]), no_evidence=f(np.isnan(d[0][ix]))); print(f"{k:12s}", O[k], flush=True)
+    return O
+
+
 if __name__ == "__main__":
     J = Reader(); model = sys.argv[1]; D = f"{HERE}/data/phase2/{short(model)}"
-    for part in sys.argv[2:]: print("==", part); json.dump(dict(degree=degree, implied=implied, persist=persist, balance=lambda *a: implied(*a, "balance"), appraisal=lambda *a: implied(*a, "appraisal"))[part](J, model, D), open(f"{folder(model)}/written_{part}.json", "w"), indent=1)
+    for part in sys.argv[2:]: print("==", part); json.dump(dict(degree=degree, implied=implied, persist=persist, balance=lambda *a: implied(*a, "balance"), appraisal=lambda *a: implied(*a, "appraisal"), whole=whole)[part](J, model, D), open(f"{folder(model)}/written_{part}.json", "w"), indent=1)
