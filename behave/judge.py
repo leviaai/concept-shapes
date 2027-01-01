@@ -42,7 +42,11 @@ def wanted(path, R):
     stage = os.path.basename(path)
     if stage == "pilot.jsonl":
         ids = {}; [ids.setdefault(r["concept"], []).append(r["id"]) for r in R if r["method"] == "push" and r["id"] not in ids.get(r["concept"], [])]; few = {i for v in ids.values() for i in v[:6]}; L = sorted({r["layer"] for r in R if r["method"] == "push"}); return [dict(r, _full=r["method"] != "none" or r["id"] in few) for r in R if r["method"] == "none" or (r["id"] in few and r["layer"] in L[1:4])]
-    if stage == "calibrate.jsonl": return [dict(r, _full=False) for r in R]
+    if stage == "calibrate.jsonl":          # the degree alone, but everything for ten sources of the comparison of gates
+        ids, us = {}, {}
+        for r in R:
+            if r["method"].startswith("gate"): ids.setdefault(r["concept"], []).append(r["id"]) if r["id"] not in ids.get(r["concept"], []) else None; us.setdefault(r["concept"], set()).add(r["u"])
+        few = {i for v in ids.values() for i in v[:10]}; return [dict(r, _full=r["id"] in few and (r["method"] == "none" or r["method"].startswith("gate") or r["u"] in us[r["concept"]])) for r in R]
     if stage == "develop.jsonl":
         ids = {}; [ids.setdefault(r["concept"], []).append(r["id"]) for r in R if r["id"] not in ids.get(r["concept"], [])]; few = {i for v in ids.values() for i in v[::2]}; return [dict(r, _full=r["id"] in few) for r in R if r["method"] != "none" or r["id"] in few or r["seed"] == 0]
     return [dict(r, _full=r["seed"] == 0) for r in R]

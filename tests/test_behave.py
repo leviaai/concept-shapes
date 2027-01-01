@@ -138,6 +138,7 @@ def test_reading_plan_looks_at_the_design_only():
     from behave.judge import wanted
     R = [dict(id=f"x{i}", concept="happiness", method=m, layer=l, u=u, seed=s, text="") for i in range(9) for m, l, u, s in [("none", 5, None, 0), ("none", 5, None, 1)] + [("push", l, u, 0) for l in (1, 2, 3, 4, 5, 6) for u in (-4, 4)]]; W = wanted("a/pilot.jsonl", R)
     assert sum(r["method"] == "none" for r in W) == 18 and {r["layer"] for r in W if r["method"] == "push"} == {2, 3, 4} and {r["id"] for r in W if r["_full"]} == {f"x{i}" for i in range(6)} and all(not r["_full"] for r in wanted("a/calibrate.jsonl", R)) and all(r["_full"] == (r["seed"] == 0) for r in wanted("a/final.jsonl", R))
+    G = [dict(id=f"x{i}", concept="happiness", method=m, u=u, seed=0) for i in range(12) for m, u in [("none", 0), ("curve", 3), ("curve", 4), ("gate always", 3)]]; assert sum(r["_full"] for r in wanted("a/calibrate.jsonl", G)) == 30 and not any(r["_full"] for r in wanted("a/calibrate.jsonl", G) if r["u"] == 4)
 
 
 def test_damage_and_joint_success():
