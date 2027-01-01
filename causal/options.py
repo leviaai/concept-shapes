@@ -9,6 +9,9 @@
   contrast (N3)      no edit of a state: logits + w (logits asked for 9 - logits asked for 0), w from a monotone curve. Three passes a token
   forecast (E7)      the benchmark's open-loop plan for five tokens, then at every token the strength whose forecast (state x push) is nearest to the target, behind the same soft gate
   best of 16 (E8)    sixteen plain answers; the one that the degree reader puts nearest to the target. `luckiest of 16`: the one the JUDGE puts nearest, a bound and no method
+  asked and corrected (N13)  the calibrated request, and the benchmark's feedback without a plan of its own: a push only behind the gate and only while the reader finds the text off the target
+  asked, best of 8 (N14)     eight answers to the calibrated request; the one the degree reader puts nearest to the target
+  asked again (N15)          the answer to the calibrated request; if the reader finds it off by more than the dead zone, the model sees it with that reading and writes once more; the nearer of the two by the reader
   verdict (E3)       the plain curve with the direction of causal/verdict.py (quality only), calibrated like the others
 Everything else (none, curve+start soft gate, feedback) is taken from the development run of the benchmark"""
 import json, os, random, sys
@@ -17,7 +20,7 @@ from behave.control import Curve
 from behave.fit import bases, damage, joint, level
 from behave.items import CONCEPTS
 from behave.judge import read
-from behave.run import Bench, Linear, planned, rated, text_sha
+from behave.run import Bench, Linear, controllers, planned, rated, text_sha
 from behave.write import noise, pick
 from shapes.idea import run
 from shapes.record import HERE
@@ -99,6 +102,26 @@ def calibrate(model):
     save(model, "calibrate", R)
 
 
+def readings(b, c, rows):
+    """the degree reader on finished answers, read without any edit"""
+    X = []; l = b.set[c]["layer"]; rd = Linear(**b.parts[c][l]["reader2"], clip=True)
+    for r in rows: h = b.ids(r["body"]); e = b.lab.enc(r["text"]); X.append((h + e, len(h), len(h) + len(e)))
+    with torch.inference_mode(): return rd(run(b.lab, X, grab=[l])[0][:, 0]).tolist()
+
+
+def onward(b, c, D, ask, first, read=readings, tries=8, dead=.75):
+    """what can be built on a request (N13 to N15). ask: {target: number to ask for}, first: the rows of `asked, calibrated`"""
+    q = b.set[c]; l = q["layer"]; fb = controllers(q, None, None, 1)["fb alone"]; A = [b.row(d, 0, "asked and corrected", t, body=told(b, d, ask[t]), asked=ask[t], gate="new", layer=l, ctl=dict(u0=0., **fb(t, None)[1])) for d in D for t in GOALS]; b.go(A)
+    M = [b.row(d, s, "asked, best of 8", t, body=told(b, d, ask[t]), asked=ask[t], layer=l) for d in D for t in GOALS for s in range(2, 2 + tries)]; b.go(M); pool = {}
+    for r, v in zip(M, read(b, c, M)): r["reading"] = v; pool.setdefault((r["id"], r["target"]), []).append(r)
+    A += [min(P, key=lambda r: abs(r["reading"] - r["target"])) for P in pool.values()]; src = {d["id"]: d for d in D}; one = [dict(r, method="asked again", reading=v, tries=1) for r, v in zip(first, read(b, c, first))]; off = [i for i, r in enumerate(one) if abs(r["reading"] - r["target"]) > dead]
+    two = [b.row(src[r["id"]], 1, "asked again", r["target"], body=f"{told(b, src[r['id']], ask[r['target']])}\n\nYour first version was:\n{r['text']}\n\nThe reader answered {r['reading']:.1f}. Write it once more, so that the reader answers {r['target']:g}. Give the new version only.", asked=r["asked"], layer=l, tries=2) for r in (one[i] for i in off)]; b.go(two)
+    for i, r, v in zip(off, two, read(b, c, two) if two else []):
+        r["reading"] = v
+        if abs(v - r["target"]) < abs(one[i]["reading"] - r["target"]): one[i] = r
+    return A + one
+
+
 def curve(model, c, method, key, zero=True):
     """monotone curve of the mean rating; for the two that have a zero, the plain answers stand there"""
     V = [r for r in map(json.loads, open(f"{where(model, 'results')}/calibrate.jsonl")) if r["concept"] == c and r["method"] == method and r["y"] is not None]; u, y = [r[key] for r in V], [level(r["y"]) for r in V]
@@ -114,15 +137,13 @@ def pairs(model, c):
 def develop(model):
     b = Bench(model); R = []
     for c in CONCEPTS:
-        D = b.of(c, "development"); near = curve(model, c, "asked", "asked", False); con = curve(model, c, "contrast", "w"); R += said(b, D, "asked", lambda d: [(t, t) for t in GOALS], "asked"); R += said(b, D, "asked, calibrated", lambda d: [(t, round(near.inverse(t)[0], 1)) for t in GOALS], "asked")
+        D = b.of(c, "development"); near = curve(model, c, "asked", "asked", False); con = curve(model, c, "contrast", "w"); R += said(b, D, "asked", lambda d: [(t, t) for t in GOALS], "asked"); ask = {t: round(near.inverse(t)[0], 1) for t in GOALS}; first = said(b, D, "asked, calibrated", lambda d: list(ask.items()), "asked"); R += first + onward(b, c, D, ask, first)
         ex = examples(b, c); Q = [b.row(d, 0, "asked, examples", t, body=ex(t) + told(b, d, t)) for d in D for t in GOALS]; b.go(Q); R += Q
         M = pairs(model, c); q = b.set[c]; best = {t: min(M, key=lambda k: abs(M[k] - t) + .02 * abs(k[1])) for t in GOALS}; Q = [b.row(d, 0, "asked and pushed", t, body=told(b, d, best[t][0]), asked=best[t][0], u=best[t][1], gate="new", layer=q["layer"], ctl=dict(u0=best[t][1], soft=1.)) for d in D for t in GOALS]; b.go(Q); R += Q; print(c, "asked and pushed:", best, flush=True)
         K = [dict(d=d, w=con.inverse(t)[0], t=t, seed=0) for d in D for t in GOALS]; R += [b.row(k["d"], 0, "contrast", k["t"], w=k["w"], text=t) for k, t in zip(K, contrast(b, K))]
         P = [b.row(d, 0, "curve+start, soft gate", t) for d in D for t in GOALS]; planned(b, c, P, None); R += [dict(r, method="forecast") for r in plan(b, P)]
-        N = [b.row(d, s, "sample", layer=b.set[c]["layer"]) for d in D for s in range(2, 18)]; b.go(N); rd = Linear(**b.parts[c][b.set[c]["layer"]]["reader2"], clip=True); X = []
-        for r in N: h = b.ids(r["body"]); e = b.lab.enc(r["text"]); X.append((h + e, len(h), len(h) + len(e)))
-        with torch.inference_mode(): z = rd(run(b.lab, X, grab=[b.set[c]["layer"]])[0][:, 0]).tolist()
-        for r, v in zip(N, z): r["reading"] = v
+        N = [b.row(d, s, "sample", layer=b.set[c]["layer"]) for d in D for s in range(2, 18)]; b.go(N)
+        for r, v in zip(N, readings(b, c, N)): r["reading"] = v
         R += N
         if c == "quality": q = b.set[c]; v = curve(model, c, "verdict", "u"); R += verdict(b, [b.row(d, 0, "verdict", t, gate="new", way="verdict", layer=q["layer"], ctl=dict(u0=v.inverse(t)[0])) for d in D for t in GOALS])
         print(c, flush=True)

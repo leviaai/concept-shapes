@@ -113,3 +113,22 @@ def test_clean_memory_leaves_only_the_newest_push():
         return y
     for c in (True, False): assert got[c] == [slow(x, i, c) for i, x in enumerate(Xs)]
     assert got[True] != got[False] and got[False] == old(m, m.model.layers, Tok(), Xs, [(str(i), 0) for i in range(3)], layer=1, D=D, control=Controller([6.] * 3, 6.), n=16, eos={1})[0]
+
+
+def test_building_on_a_request():
+    """a stand-in for the model: the answer says its own degree, the reader believes it"""
+    from causal import options as o
+
+    class Bench:
+        set = {c: dict(layer=3, low=-4., high=5., slope=.5) for c in ("happiness",)}; pushed = []
+        def body(self, d): return d["text"]
+        def row(self, d, seed=0, method="none", target=None, body=None, **k): return dict(id=d["id"], concept=d["concept"], seed=seed, method=method, target=target, body=body, source_text=d["text"], **k)
+        def go(self, rows):
+            for r in rows:
+                r["text"] = str({"asked, best of 8": r["seed"], "asked again": 8 if r["target"] == 8 else 0}.get(r["method"], 4))
+                if r.get("ctl"): self.pushed.append(r)
+    b = Bench(); D = [dict(id=i, concept="happiness", text=f"source {i}") for i in range(3)]; ask = {1: 0., 4.5: 4., 8: 9.}; first = o.said(b, D, "asked, calibrated", lambda d: list(ask.items()), "asked"); R = o.onward(b, "happiness", D, ask, first, read=lambda b, c, rows: [float(r["text"]) for r in rows]); by = lambda m: {(r["id"], r["target"]): r for r in R if r["method"] == m}
+    assert len(R) == 27 and all(len(by(m)) == 9 for m in ("asked and corrected", "asked, best of 8", "asked again"))
+    assert all(r["method"] == "asked and corrected" and r["ctl"]["ff"] == 0 and r["ctl"]["u0"] == 0 and r["ctl"]["slope"] == .5 and (r["ctl"]["low"], r["ctl"]["cap"]) == (-4., 5.) for r in b.pushed) and len(b.pushed) == 9
+    assert [by("asked, best of 8")[0, t]["text"] for t in (1, 4.5, 8)] == ["2", "4", "8"]
+    A = by("asked again"); assert A[0, 4.5]["tries"] == 1 and A[0, 8]["tries"] == 2 and A[0, 8]["text"] == "8" and "The reader answered 4.0" in A[0, 8]["body"] and A[0, 1]["text"] == "0" and all(r["method"] == "asked, calibrated" for r in first)

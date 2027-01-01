@@ -35,8 +35,13 @@ Status of each part: **planned** (no code), **written** (code and CPU tests, not
 | N10 | Is pushing the first 16 tokens enough? | `early` in `ways.py` | written | Most of the movement at a third of the push; less damage at equal movement |
 | N11 | Do a request and a push add up? | `asked and pushed` in `options.py` | written | The smallest error of all methods at the far targets on 7B, with more damage than asking alone |
 | N12 | Can it be told before writing how far a source can be moved? | `causal/reach.py` (calibration split) | run | Yes in part: the reader's start explains most of it (r about .5 over sources held out), by ceiling and floor; the share of tokens on which the gate opens adds something for politeness only |
+| N13 | Ask first, and push only where the text drifts off? | `asked and corrected` in `options.py` | written | Smallest error of all on politeness (the request fails at low degrees, the push does not), no gain on quality; damage between asking and pushing |
+| N14 | Ask eight times and keep what the reader likes best? | `asked, best of 8` | written | .3 points less error than asking once at the same damage; the best method on quality and temperature, no help for low politeness |
+| N15 | Show the model its own answer with the reader's number and ask again? | `asked again` | written | Less than N14: the reader is off by 1.5 to 2 points, and the model overcorrects |
 
 N4 to N11 come from a second look at the literature (12:54 UTC), also written down before they were run, except N8; N10 and N11 from a third search, added at 12:56 UTC. The second second half of the predictions (E3, E7 to E10, N1, N3) was added at 12:44 UTC, before any of these parts was run.
+
+N13 to N15 were added at 14:27 UTC, after the benchmark's final result was known: there asking won on quality and failed on low politeness, and pushing the other way round. They are tried on the development sources, not on the final ones, so a gain here would still need a test on new sources.
 
 ## Rules
 
