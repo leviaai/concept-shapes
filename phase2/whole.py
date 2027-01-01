@@ -39,7 +39,7 @@ def texts(n, seed, names, W, target=.75):
 
 @torch.inference_mode()
 def go(lab, X, P=None, put=None, every=None, first=0, n=0, size=128):
-    """X: token lists. put {layer: [texts, width]}: written over the states at the places P[i], in the prompt alone. every (layer, [texts, width]): added to every token from `first` on, the written ones too. n = 0: the logits at the end, else n tokens, greedy"""
+    """X: token lists. put {layer: [texts, width]}: written over the states at the places P[i], in the prompt alone; (values, U): only inside the span of the columns of U. every (layer, [texts, width]): added to every token from `first` on, the written ones too. n = 0: the logits at the end, else n tokens, greedy"""
     out = [None] * len(X); order = sorted(range(len(X)), key=lambda i: len(X[i]))
     for at in range(0, len(X), size):
         ix = order[at:at + size]; w = max(len(X[i]) for i in ix); x = torch.full((len(ix), w), lab.tok.pad_token_id); m = torch.zeros_like(x); H = []
@@ -48,9 +48,10 @@ def go(lab, X, P=None, put=None, every=None, first=0, n=0, size=128):
         if row:
             r, c, who = torch.tensor(row, device=0), torch.tensor([w - len(X[i]) + p for i in ix for p in P[i]], device=0), torch.tensor([i for i in ix for _ in P[i]], device=0)
             for l, v in put.items():
-                def f(_, __, o, v=v[who]):
+                v, U = v if isinstance(v, tuple) else (v, None)
+                def f(_, __, o, v=v[who], U=U):
                     h = o[0] if isinstance(o, tuple) else o
-                    if h.shape[1] == w: h[r, c] = v.to(h.dtype)
+                    if h.shape[1] == w: z = h[r, c].float(); h[r, c] = (v if U is None else z + ((v - z) @ U) @ U.T).to(h.dtype)
                     return o
                 H.append(lab.L[l].register_forward_hook(f))
         if every:

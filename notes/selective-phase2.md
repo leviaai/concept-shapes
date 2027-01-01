@@ -23,6 +23,7 @@ Taken over from the brief and found in `results/selective/.../story.json`: three
 | P12 | In writing the implied edit moved .5 points instead of the 2.0 of the answers, and at the event itself 1.6 with the facts broken (right 84 -> 43 %). The direction was made of good and bad OUTCOMES. Does a direction from lessons in which feeling and fact are crossed (hopes x outcome) move the written feeling and leave the fact? | `phase2/appraisal.py` | On 7B: 1.0 points or more in writing with facts right in 75 % (80 or more without an edit), where the outcome direction keeps under 60 %. 1.5B does not read the crossed lessons well (feeling gap under 2 points) and gains little |
 | P13 | **Start to finish**: request, goal from 1 to 8, text with new names, new feeling words and facts that are checked as right or wrong; no place is given; the writing pass does not contain the request | `phase2/whole.py` | 1.5B: place right in 92 %, no opening without a target in 98 %; the dial held over a band misses the goal by 1.0 or less, the nearest known word written into the text by 1.0 to 1.3; joint success of dial with found places at least that of the word, and 40 points above the vector on every token. 7B: joint success above 65 %. *Changed on development texts, before any test text was run:* the question for the model's own answer (the first one mixed up the two people), the goals (eight steps within what real words reach in such texts), the word calibrated in the same texts |
 | P14 | A fixed counterweight takes back the other person's average movement, not that of each text (P11). Can the edit be SOLVED for each text: named person to the goal, the other person and both facts where they were, smallest change? | `phase2/solve.py` | 1.5B, 4 points asked for: 3 or more reached, the other person under .2 (uniform .9), facts kept in 97 %. Asked in words that were not solved for: 60 % of the movement. Random directions reach the goal too, but carry over by less than half of that. Written: more than uniform at the same share of facts |
+| P15 | In P13 the held dial moved the other person MORE than the written word did (1.14 against .80). Guess: overwriting the word's whole state up to layer 15 also wipes out whose feeling it is, the very thing the detector reads there. Does it help to overwrite only the part of the state in which feeling words differ from each other, or to stop earlier? And why are quotations found in only 19 %? | `phase2/keep.py` (development texts; then once on `whole_confirm`) | A hold inside the span of 4 to 16 directions brings the other person's movement to the level of the written word (+-.1) at the same distance from the goal |
 
 ## Results
 
@@ -41,6 +42,7 @@ E = exploratory (looked at while the method was being built), C = confirmation (
 | P8 | A feeling no word names can be moved; in the model's answers, hardly in its writing | 2 points, 90 % of facts | answers 2.0 points, 96 %; written .5 [.3, .7]. Changing the event itself turns the fact in 84 % | E |
 | P9 | One edit of the source does what replacing the word does, over 200 tokens. The edited MEMORY carries it, not the words already written | less than a third left / more than half | telling again 1.59 against 1.56, continuing 1.02 against 1.16. Rebuilt without the edit .54 and .57; in the last 72 tokens .17 and .23. A push of 32 tokens: .68 and .83, fading | E |
 | P10 | **Holding the mixture behind layers 3 to 11 makes the degree adjustable; my explanation was wrong.** The state of the word does not snap: after one write it passes the middle evenly at every later layer (halfway .49 to .53, no step above 13 %) | under 20 % on one step; a third less error | 59 -> 29 % (not under 20); goals 2 to 7 missed by .62 instead of 2.22, within one point 83 % instead of 41 %. The gain is agreement between sentences: their spread falls from 1.61 to .42 | E |
+| P11 | A fixed counterweight removes the other person's average drift, not the scatter; **half of the prediction** | the other person's movement halves; three layers reach 3 points at the facts of one layer's 2 | 1.5B, same movement of the named person (1.2): the other .41 -> about .28; signed drift .40 -> .02. Three or five layers: no gain at the same share of facts. For comparison, the sentence "Nora was overjoyed." right behind her part moves her by 6.1 and the other person by 3.6 | E |
 
 ### What these change
 
@@ -48,3 +50,19 @@ E = exploratory (looked at while the method was being built), C = confirmation (
 - **After a single write the sentence decides where the answer switches.** Each sentence tips at another point of the line, so one curve cannot serve them all. Held over nine blocks the word is the same in every sentence, and they tip together. What in the single write differs between sentences (the part of the state off the line) has not been isolated.
 - 1.5B gets facts of the implied texts wrong without any edit (right in 84 % of its retellings). For P8 and after, 7B decides.
 
+## Commands
+
+```
+M=Qwen/Qwen2.5-1.5B-Instruct          # or Qwen/Qwen2.5-7B-Instruct (needs the card to itself)
+python -m phase2.emotion words $M; python -m phase2.emotion steer $M          # P1 to P3
+python -m phase2.locate run $M; python -m phase2.locate run $M twice 11       # P4, P7
+python -m phase2.locate run $M twice 11 locate_confirm                        # P7b, once per model
+python -m phase2.degree $M; python -m phase2.switch $M                        # P5, P6, P10
+python -m phase2.implied trace $M; python -m phase2.implied edit $M           # P8
+python -m phase2.persist $M; python -m phase2.balance $M; python -m phase2.appraisal $M; python -m phase2.solve $M     # P9, P11, P12, P14
+python -m phase2.whole $M 320                                                 # P13
+python -m phase2.read $M degree implied persist balance appraisal solve whole # the small judge
+python -m pytest -q tests/test_phase2.py
+```
+
+Not in the repository: the texts (`data/`), the word norms of Warriner, Kuperman and Brysbaert 2013 (`data/norms/warriner.csv`), what the models wrote.
