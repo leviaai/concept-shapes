@@ -18,5 +18,22 @@
    "two feelings"
   ],
   "made_by": "phase2.locate.texts(100, 77)"
+ },
+ "locate_confirm": {
+  "sha256": "774f03ce742e25a54ad86b7dace6eaccaf4be744e61a6fddcba9d9975b9016ec",
+  "items": 1120,
+  "layouts": [
+   "greeting",
+   "group of five",
+   "in brackets",
+   "name at the end",
+   "named, without a feeling",
+   "nobody of that name",
+   "not he but she",
+   "play",
+   "seen by the other",
+   "told by the other"
+  ],
+  "made_by": "phase2.locate_new.texts(80, 2027)"
  }
 }
