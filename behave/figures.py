@@ -55,9 +55,12 @@ def false(model):
     A[0].legend(frameon=False, fontsize=8); save(f, "gate", model, "Sentences of the fit part, settings left out in turn.")
 
 
+PUT = {"curve, always open": (-7, 4, "right"), "curve+start, soft gate": (7, 5, "left"), "curve": (7, -10, "left"), "fb adjusted, stops": (-7, -11, "right"), "asked in words": (-7, -3, "right"), "fixed x2, old gate": (-7, 7, "right")}  # where a name goes, so that none lies on another
+
+
 def cost(model, O):
     f, a = plt.subplots(figsize=(6.6, 4)); T = O["table"]
-    for m, t in T.items(): col = ORANGE if m == O["feedback"] else BLUE if m == O["open"] else GRAY; a.plot(t["mean"]["damage"], t["mean"]["error"], "o", ms=9, color=col, mec="white"); a.annotate(m, (t["mean"]["damage"], t["mean"]["error"]), xytext=(7, 3), textcoords="offset points", fontsize=8, color=INK)
+    for m, t in T.items(): col = ORANGE if m == O["feedback"] else BLUE if m == O["open"] else GRAY; a.plot(t["mean"]["damage"], t["mean"]["error"], "o", ms=9, color=col, mec="white"); a.annotate(m, (t["mean"]["damage"], t["mean"]["error"]), xytext=PUT.get(m, (7, 3, "left"))[:2], ha=PUT.get(m, (7, 3, "left"))[2], textcoords="offset points", fontsize=8, color=INK)
     a.set_xlabel("damage (facts, English, other traits; points of 9)", fontsize=8.5); a.set_ylabel("distance from the requested degree (points of 9)", fontsize=8.5); a.margins(x=.25, y=.15); clean(a); save(f, "cost", model, "Final split, mean of four concepts. Left and low is better. Orange and blue: the two that were compared.")
 
 

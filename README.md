@@ -228,6 +228,8 @@ This moves the mood of a text. It does not turn *sad* into *happy* and leave the
 - **Said again in the model's own words and read by Nano** (7B, 32 letters for each target) the order is the same, the gap smaller: split 0.70 of the way with a leak of 0.49, the vector 0.58 with 0.65. On 1.5B 1.04 with 0.76 against 0.91 with 0.78: no difference in the leak. (The split here is the one told to protect the others, the only one whose letters were written out on both models.)
 - **In Nano the picture is mixed** (three targets, even letters, only the split told to protect the others; blocks 10 and 16, three strengths): vector 0.87 of the gap with a leak of 0.72, split 0.86 with 0.55. Less leak for politeness (0.43 against 0.99) and a little less for feeling (0.74 against 0.88), more for urgency (0.50 against 0.30). Urgency goes along with every change of feeling and politeness, by 1.1 to 2.6 points.
 
+**Corrected on 2027-01-01.** The formula behind the separate edit divided by each label's own variance and so mixed labels that go together; it now takes their covariance into account (`shapes/surgical.py`, `tests/test_axes.py`). The numbers of this section come from the old formula. On 1.5B the finding stands with the new one; what was rerun and what is open: [`notes/paper-b-audit.md`](notes/paper-b-audit.md).
+
 Not new in its parts: [LEACE](https://arxiv.org/abs/2306.03819) erases with an oblique projection, SPLINCE (Holstege et al. 2025) does so while preserving chosen features, [MidSteer](https://arxiv.org/abs/2605.05220) (ICML 2026) switches a concept with the least change overall, [AlphaSteer](https://arxiv.org/abs/2506.07022) steers in the null space of harmless prompts. Moving a concept while protecting **named** others, with edits that can be swapped, was not found in a short search.
 
 ## 12. Edits in the weights
@@ -378,6 +380,27 @@ Section 5 left rings unsolved: a step that nobody showed is not reached, because
 - **Where the prompt can still be changed, changing the word there is the better tool.** 300 random swaps of unseen words at once (`--swaps`), reached and the rest of the sentence intact: 86, 81 and 71 % at the first block tried (1.5B, 7B, Nano), against 92, 94 and 83 % for the same swaps in the prompt. The edit shows its worth further up, where the prompt is out of reach: 78 and 76 % at 40 % of the depth of the two Qwen models, 63 and 58 % at 60 %.
 - **Scales fade with depth**: a name tells which word it is, but how good or how warm that is has by then been worked out elsewhere. Examples are worth their price there.
 - **In Nano this ends early.** Behind blocks 1 and 4 of 40 months and weekdays move completely, from block 10 on not at all: by then the map reads 28 % of the words right, at block 16 only 9 %. The word's own mark is no longer a linear image of its embedding. Scales still move a little there, since part of them is a common direction.
+
+## 16. Writing at a requested degree
+
+![Error against damage](figures/behave_cost_Qwen2.5-7B-Instruct.png)
+
+`behave/`, in full with limits and commands: [`notes/paper-b.md`](notes/paper-b.md). "Write this story at 3 of 9 for happiness": a detector, a degree reader, a writer and a controller, each fitted by itself; sources, targets and controllers were fixed before the final test, which was run once. Nano rates every text blind.
+
+| Qwen 7B, final test, 176 new sources | misses the degree by (points of 9) | damage | all conditions met |
+|---|---|---|---|
+| nothing done | 3.68 | 0.46 | 23 % |
+| old fixed strength, doubled | 2.41 | 2.54 | 8 % |
+| calibrated strength that knows the start (chosen before the test) | 2.62 | 1.46 | 19 % |
+| **the same, corrected while writing** | **2.45** | 1.24 | 22 % |
+| calibrated strength, one curve per concept | 2.42 | 1.42 | 20 % |
+| *asked in words, no push* | 2.52 | 0.87 | 32 % |
+
+- **Correcting while writing helps a little**: 0.17 points less error (95 %: 0.06 to 0.27) and less damage than the baseline chosen beforehand. On 1.5B (0.10, -0.06 to 0.27) and in Nano (0.08, -0.14 to 0.30) the gain in error is not certain, and in Nano the damage rises.
+- **It does not beat everything.** A simpler calibrated curve has the same error, and so has plain asking, with less damage.
+- **No method is precise.** Fewer than half of the texts land within one point, except when asked in words (52 %).
+- **Asking and pushing fail in different places**: asked, 7B hits a degree of quality within 1.1 points (pushed: about 3), but will not write a rude request (7.4 points off, pushed 3.2).
+- No person has rated these texts yet. A blind sheet is ready.
 
 ## Pick up on a new machine
 

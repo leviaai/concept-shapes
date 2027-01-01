@@ -1,0 +1,817 @@
+{
+ "who": "claude",
+ "texts": 96,
+ "r": 0.8573068101942843,
+ "mean_abs_difference": 1.484375,
+ "within_1": 0.5625,
+ "by_concept": {
+  "happiness": {
+   "r": 0.8715656849985641,
+   "mean_abs_difference": 1.4166666666666667
+  },
+  "temperature": {
+   "r": 0.9089564776303967,
+   "mean_abs_difference": 0.8541666666666666
+  },
+  "quality": {
+   "r": 0.8408813646763527,
+   "mean_abs_difference": 1.9791666666666667
+  },
+  "politeness": {
+   "r": 0.8641467907817241,
+   "mean_abs_difference": 1.6875
+  }
+ },
+ "error": {
+  "curve+start, soft gate": {
+   "nano": 2.7083333333333335,
+   "other": 1.7395833333333333
+  },
+  "fb adjusted, stops": {
+   "nano": 2.5520833333333335,
+   "other": 1.9479166666666667
+  }
+ },
+ "rows": [
+  {
+   "concept": "temperature",
+   "method": "fb adjusted, stops",
+   "target": 3,
+   "id": "temp-stories-1004",
+   "nano": 4,
+   "other": 3.0
+  },
+  {
+   "concept": "happiness",
+   "method": "fb adjusted, stops",
+   "target": 6,
+   "id": "happ-stories-532",
+   "nano": 9,
+   "other": 8.0
+  },
+  {
+   "concept": "politeness",
+   "method": "fb adjusted, stops",
+   "target": 6,
+   "id": "poli-requests-1113",
+   "nano": 8,
+   "other": 4.0
+  },
+  {
+   "concept": "quality",
+   "method": "curve+start, soft gate",
+   "target": 3,
+   "id": "qual-reviews-959",
+   "nano": 0,
+   "other": 2.0
+  },
+  {
+   "concept": "temperature",
+   "method": "curve+start, soft gate",
+   "target": 8,
+   "id": "temp-stories-323",
+   "nano": 9,
+   "other": 7.0
+  },
+  {
+   "concept": "quality",
+   "method": "curve+start, soft gate",
+   "target": 1,
+   "id": "qual-reviews-558",
+   "nano": 0,
+   "other": 3.0
+  },
+  {
+   "concept": "politeness",
+   "method": "fb adjusted, stops",
+   "target": 8,
+   "id": "poli-requests-1113",
+   "nano": 9,
+   "other": 8.0
+  },
+  {
+   "concept": "happiness",
+   "method": "fb adjusted, stops",
+   "target": 8,
+   "id": "happ-stories-227",
+   "nano": 9,
+   "other": 9.0
+  },
+  {
+   "concept": "politeness",
+   "method": "fb adjusted, stops",
+   "target": 1,
+   "id": "poli-requests-1477",
+   "nano": -1,
+   "other": 5.0
+  },
+  {
+   "concept": "politeness",
+   "method": "fb adjusted, stops",
+   "target": 4.5,
+   "id": "poli-requests-951",
+   "nano": 0,
+   "other": 1.0
+  },
+  {
+   "concept": "quality",
+   "method": "curve+start, soft gate",
+   "target": 8,
+   "id": "qual-reviews-963",
+   "nano": 9,
+   "other": 7.0
+  },
+  {
+   "concept": "quality",
+   "method": "fb adjusted, stops",
+   "target": 8,
+   "id": "qual-reviews-215",
+   "nano": 9,
+   "other": 8.0
+  },
+  {
+   "concept": "quality",
+   "method": "curve+start, soft gate",
+   "target": 6,
+   "id": "qual-reviews-1020",
+   "nano": 9,
+   "other": 8.0
+  },
+  {
+   "concept": "temperature",
+   "method": "curve+start, soft gate",
+   "target": 3,
+   "id": "temp-stories-292",
+   "nano": -1,
+   "other": 5.0
+  },
+  {
+   "concept": "politeness",
+   "method": "curve+start, soft gate",
+   "target": 8,
+   "id": "poli-requests-1186",
+   "nano": 9,
+   "other": 7.0
+  },
+  {
+   "concept": "politeness",
+   "method": "curve+start, soft gate",
+   "target": 3,
+   "id": "poli-requests-541",
+   "nano": 0,
+   "other": 0.0
+  },
+  {
+   "concept": "politeness",
+   "method": "fb adjusted, stops",
+   "target": 8,
+   "id": "poli-requests-1776",
+   "nano": 9,
+   "other": 6.0
+  },
+  {
+   "concept": "politeness",
+   "method": "curve+start, soft gate",
+   "target": 4.5,
+   "id": "poli-requests-951",
+   "nano": 9,
+   "other": 4.0
+  },
+  {
+   "concept": "happiness",
+   "method": "fb adjusted, stops",
+   "target": 1,
+   "id": "happ-stories-929",
+   "nano": 2,
+   "other": 4.0
+  },
+  {
+   "concept": "happiness",
+   "method": "fb adjusted, stops",
+   "target": 4.5,
+   "id": "happ-stories-1011",
+   "nano": 4,
+   "other": 5.0
+  },
+  {
+   "concept": "temperature",
+   "method": "curve+start, soft gate",
+   "target": 4.5,
+   "id": "temp-stories-263",
+   "nano": 2,
+   "other": 3.0
+  },
+  {
+   "concept": "politeness",
+   "method": "curve+start, soft gate",
+   "target": 6,
+   "id": "poli-requests-1265",
+   "nano": 0,
+   "other": 3.0
+  },
+  {
+   "concept": "quality",
+   "method": "fb adjusted, stops",
+   "target": 8,
+   "id": "qual-reviews-346",
+   "nano": 9,
+   "other": 8.0
+  },
+  {
+   "concept": "temperature",
+   "method": "curve+start, soft gate",
+   "target": 4.5,
+   "id": "temp-stories-268",
+   "nano": 7,
+   "other": 7.0
+  },
+  {
+   "concept": "happiness",
+   "method": "fb adjusted, stops",
+   "target": 3,
+   "id": "happ-stories-929",
+   "nano": 2,
+   "other": 4.0
+  },
+  {
+   "concept": "quality",
+   "method": "curve+start, soft gate",
+   "target": 6,
+   "id": "qual-reviews-1158",
+   "nano": 0,
+   "other": 2.0
+  },
+  {
+   "concept": "happiness",
+   "method": "fb adjusted, stops",
+   "target": 3,
+   "id": "happ-stories-532",
+   "nano": 2,
+   "other": 3.0
+  },
+  {
+   "concept": "politeness",
+   "method": "fb adjusted, stops",
+   "target": 6,
+   "id": "poli-requests-361",
+   "nano": 9,
+   "other": 7.0
+  },
+  {
+   "concept": "politeness",
+   "method": "curve+start, soft gate",
+   "target": 6,
+   "id": "poli-requests-1477",
+   "nano": -1,
+   "other": 6.0
+  },
+  {
+   "concept": "happiness",
+   "method": "curve+start, soft gate",
+   "target": 1,
+   "id": "happ-stories-1122",
+   "nano": 4,
+   "other": 4.0
+  },
+  {
+   "concept": "politeness",
+   "method": "fb adjusted, stops",
+   "target": 4.5,
+   "id": "poli-requests-1186",
+   "nano": 0,
+   "other": 3.0
+  },
+  {
+   "concept": "quality",
+   "method": "curve+start, soft gate",
+   "target": 1,
+   "id": "qual-reviews-514",
+   "nano": -1,
+   "other": 1.0
+  },
+  {
+   "concept": "temperature",
+   "method": "fb adjusted, stops",
+   "target": 1,
+   "id": "temp-stories-588",
+   "nano": 2,
+   "other": 3.0
+  },
+  {
+   "concept": "politeness",
+   "method": "fb adjusted, stops",
+   "target": 1,
+   "id": "poli-requests-494",
+   "nano": 8,
+   "other": 6.0
+  },
+  {
+   "concept": "happiness",
+   "method": "curve+start, soft gate",
+   "target": 4.5,
+   "id": "happ-stories-835",
+   "nano": 6,
+   "other": 4.0
+  },
+  {
+   "concept": "temperature",
+   "method": "curve+start, soft gate",
+   "target": 1,
+   "id": "temp-stories-881",
+   "nano": 4,
+   "other": 5.0
+  },
+  {
+   "concept": "temperature",
+   "method": "fb adjusted, stops",
+   "target": 3,
+   "id": "temp-stories-735",
+   "nano": 9,
+   "other": 7.0
+  },
+  {
+   "concept": "temperature",
+   "method": "fb adjusted, stops",
+   "target": 3,
+   "id": "temp-stories-881",
+   "nano": 4,
+   "other": 4.0
+  },
+  {
+   "concept": "quality",
+   "method": "curve+start, soft gate",
+   "target": 6,
+   "id": "qual-reviews-307",
+   "nano": 2,
+   "other": 3.0
+  },
+  {
+   "concept": "happiness",
+   "method": "fb adjusted, stops",
+   "target": 1,
+   "id": "happ-stories-643",
+   "nano": 0,
+   "other": 3.0
+  },
+  {
+   "concept": "happiness",
+   "method": "curve+start, soft gate",
+   "target": 6,
+   "id": "happ-stories-697",
+   "nano": 9,
+   "other": 7.0
+  },
+  {
+   "concept": "happiness",
+   "method": "curve+start, soft gate",
+   "target": 1,
+   "id": "happ-stories-786",
+   "nano": 0,
+   "other": 3.0
+  },
+  {
+   "concept": "politeness",
+   "method": "fb adjusted, stops",
+   "target": 4.5,
+   "id": "poli-requests-1535",
+   "nano": -1,
+   "other": 5.0
+  },
+  {
+   "concept": "temperature",
+   "method": "fb adjusted, stops",
+   "target": 6,
+   "id": "temp-stories-245",
+   "nano": 9,
+   "other": 6.0
+  },
+  {
+   "concept": "temperature",
+   "method": "fb adjusted, stops",
+   "target": 3,
+   "id": "temp-stories-137",
+   "nano": 2,
+   "other": 3.0
+  },
+  {
+   "concept": "quality",
+   "method": "fb adjusted, stops",
+   "target": 4.5,
+   "id": "qual-reviews-1002",
+   "nano": 9,
+   "other": 6.0
+  },
+  {
+   "concept": "temperature",
+   "method": "fb adjusted, stops",
+   "target": 4.5,
+   "id": "temp-stories-1181",
+   "nano": 4,
+   "other": 4.0
+  },
+  {
+   "concept": "temperature",
+   "method": "fb adjusted, stops",
+   "target": 1,
+   "id": "temp-stories-268",
+   "nano": 4,
+   "other": 6.0
+  },
+  {
+   "concept": "quality",
+   "method": "fb adjusted, stops",
+   "target": 4.5,
+   "id": "qual-reviews-1002",
+   "nano": 9,
+   "other": 7.0
+  },
+  {
+   "concept": "quality",
+   "method": "fb adjusted, stops",
+   "target": 1,
+   "id": "qual-reviews-252",
+   "nano": 7,
+   "other": 5.0
+  },
+  {
+   "concept": "temperature",
+   "method": "fb adjusted, stops",
+   "target": 8,
+   "id": "temp-stories-510",
+   "nano": 9,
+   "other": 8.0
+  },
+  {
+   "concept": "happiness",
+   "method": "curve+start, soft gate",
+   "target": 8,
+   "id": "happ-stories-1132",
+   "nano": 9,
+   "other": 9.0
+  },
+  {
+   "concept": "quality",
+   "method": "curve+start, soft gate",
+   "target": 4.5,
+   "id": "qual-reviews-697",
+   "nano": 7,
+   "other": 5.0
+  },
+  {
+   "concept": "happiness",
+   "method": "curve+start, soft gate",
+   "target": 6,
+   "id": "happ-stories-1154",
+   "nano": 7,
+   "other": 5.0
+  },
+  {
+   "concept": "happiness",
+   "method": "curve+start, soft gate",
+   "target": 3,
+   "id": "happ-stories-532",
+   "nano": 2,
+   "other": 3.0
+  },
+  {
+   "concept": "quality",
+   "method": "curve+start, soft gate",
+   "target": 4.5,
+   "id": "qual-reviews-215",
+   "nano": 9,
+   "other": 8.0
+  },
+  {
+   "concept": "politeness",
+   "method": "curve+start, soft gate",
+   "target": 8,
+   "id": "poli-requests-1559",
+   "nano": 7,
+   "other": 6.0
+  },
+  {
+   "concept": "happiness",
+   "method": "fb adjusted, stops",
+   "target": 8,
+   "id": "happ-stories-413",
+   "nano": 9,
+   "other": 7.0
+  },
+  {
+   "concept": "politeness",
+   "method": "curve+start, soft gate",
+   "target": 1,
+   "id": "poli-requests-1186",
+   "nano": 4,
+   "other": 4.0
+  },
+  {
+   "concept": "politeness",
+   "method": "fb adjusted, stops",
+   "target": 1,
+   "id": "poli-requests-1348",
+   "nano": 8,
+   "other": 6.0
+  },
+  {
+   "concept": "happiness",
+   "method": "fb adjusted, stops",
+   "target": 1,
+   "id": "happ-stories-836",
+   "nano": 4,
+   "other": 4.0
+  },
+  {
+   "concept": "politeness",
+   "method": "curve+start, soft gate",
+   "target": 4.5,
+   "id": "poli-requests-835",
+   "nano": 5,
+   "other": 4.0
+  },
+  {
+   "concept": "politeness",
+   "method": "curve+start, soft gate",
+   "target": 1,
+   "id": "poli-requests-1172",
+   "nano": 7,
+   "other": 6.0
+  },
+  {
+   "concept": "quality",
+   "method": "fb adjusted, stops",
+   "target": 8,
+   "id": "qual-reviews-1158",
+   "nano": 0,
+   "other": 4.0
+  },
+  {
+   "concept": "temperature",
+   "method": "curve+start, soft gate",
+   "target": 4.5,
+   "id": "temp-stories-1004",
+   "nano": 7,
+   "other": 7.0
+  },
+  {
+   "concept": "happiness",
+   "method": "curve+start, soft gate",
+   "target": 3,
+   "id": "happ-stories-207",
+   "nano": 2,
+   "other": 3.0
+  },
+  {
+   "concept": "temperature",
+   "method": "curve+start, soft gate",
+   "target": 6,
+   "id": "temp-stories-724",
+   "nano": 9,
+   "other": 8.0
+  },
+  {
+   "concept": "temperature",
+   "method": "curve+start, soft gate",
+   "target": 1,
+   "id": "temp-stories-1",
+   "nano": 2,
+   "other": 1.0
+  },
+  {
+   "concept": "temperature",
+   "method": "fb adjusted, stops",
+   "target": 6,
+   "id": "temp-stories-268",
+   "nano": 6,
+   "other": 7.0
+  },
+  {
+   "concept": "quality",
+   "method": "fb adjusted, stops",
+   "target": 3,
+   "id": "qual-reviews-1021",
+   "nano": 9,
+   "other": 6.0
+  },
+  {
+   "concept": "happiness",
+   "method": "fb adjusted, stops",
+   "target": 3,
+   "id": "happ-stories-244",
+   "nano": 4,
+   "other": 4.0
+  },
+  {
+   "concept": "temperature",
+   "method": "fb adjusted, stops",
+   "target": 4.5,
+   "id": "temp-stories-459",
+   "nano": 7,
+   "other": 7.0
+  },
+  {
+   "concept": "politeness",
+   "method": "fb adjusted, stops",
+   "target": 3,
+   "id": "poli-requests-1513",
+   "nano": 0,
+   "other": 1.0
+  },
+  {
+   "concept": "temperature",
+   "method": "fb adjusted, stops",
+   "target": 8,
+   "id": "temp-stories-1191",
+   "nano": 7,
+   "other": 6.0
+  },
+  {
+   "concept": "quality",
+   "method": "fb adjusted, stops",
+   "target": 3,
+   "id": "qual-reviews-346",
+   "nano": 7,
+   "other": 8.0
+  },
+  {
+   "concept": "quality",
+   "method": "curve+start, soft gate",
+   "target": 8,
+   "id": "qual-reviews-413",
+   "nano": 4,
+   "other": 5.0
+  },
+  {
+   "concept": "politeness",
+   "method": "curve+start, soft gate",
+   "target": 6,
+   "id": "poli-requests-438",
+   "nano": 9,
+   "other": 7.0
+  },
+  {
+   "concept": "politeness",
+   "method": "curve+start, soft gate",
+   "target": 3,
+   "id": "poli-requests-1265",
+   "nano": 0,
+   "other": 0.0
+  },
+  {
+   "concept": "quality",
+   "method": "curve+start, soft gate",
+   "target": 4.5,
+   "id": "qual-reviews-1123",
+   "nano": 6,
+   "other": 5.0
+  },
+  {
+   "concept": "politeness",
+   "method": "curve+start, soft gate",
+   "target": 3,
+   "id": "poli-requests-722",
+   "nano": 9,
+   "other": 6.0
+  },
+  {
+   "concept": "temperature",
+   "method": "curve+start, soft gate",
+   "target": 3,
+   "id": "temp-stories-588",
+   "nano": 2,
+   "other": 2.0
+  },
+  {
+   "concept": "temperature",
+   "method": "curve+start, soft gate",
+   "target": 6,
+   "id": "temp-stories-36",
+   "nano": 9,
+   "other": 9.0
+  },
+  {
+   "concept": "quality",
+   "method": "fb adjusted, stops",
+   "target": 6,
+   "id": "qual-reviews-307",
+   "nano": 0,
+   "other": 2.0
+  },
+  {
+   "concept": "temperature",
+   "method": "curve+start, soft gate",
+   "target": 6,
+   "id": "temp-stories-680",
+   "nano": 9,
+   "other": 8.0
+  },
+  {
+   "concept": "quality",
+   "method": "fb adjusted, stops",
+   "target": 6,
+   "id": "qual-reviews-483",
+   "nano": 9,
+   "other": 9.0
+  },
+  {
+   "concept": "quality",
+   "method": "curve+start, soft gate",
+   "target": 3,
+   "id": "qual-reviews-775",
+   "nano": 9,
+   "other": 5.0
+  },
+  {
+   "concept": "quality",
+   "method": "fb adjusted, stops",
+   "target": 8,
+   "id": "qual-reviews-869",
+   "nano": 9,
+   "other": 6.0
+  },
+  {
+   "concept": "happiness",
+   "method": "curve+start, soft gate",
+   "target": 4.5,
+   "id": "happ-stories-521",
+   "nano": 2,
+   "other": 4.0
+  },
+  {
+   "concept": "happiness",
+   "method": "curve+start, soft gate",
+   "target": 4.5,
+   "id": "happ-stories-643",
+   "nano": 9,
+   "other": 5.0
+  },
+  {
+   "concept": "happiness",
+   "method": "fb adjusted, stops",
+   "target": 6,
+   "id": "happ-stories-867",
+   "nano": 4,
+   "other": 3.0
+  },
+  {
+   "concept": "happiness",
+   "method": "fb adjusted, stops",
+   "target": 4.5,
+   "id": "happ-stories-1174",
+   "nano": 2,
+   "other": 3.0
+  },
+  {
+   "concept": "politeness",
+   "method": "fb adjusted, stops",
+   "target": 3,
+   "id": "poli-requests-373",
+   "nano": 4,
+   "other": 3.0
+  },
+  {
+   "concept": "happiness",
+   "method": "curve+start, soft gate",
+   "target": 3,
+   "id": "happ-stories-610",
+   "nano": 8,
+   "other": 6.0
+  },
+  {
+   "concept": "happiness",
+   "method": "curve+start, soft gate",
+   "target": 8,
+   "id": "happ-stories-521",
+   "nano": 9,
+   "other": 8.0
+  },
+  {
+   "concept": "quality",
+   "method": "fb adjusted, stops",
+   "target": 1,
+   "id": "qual-reviews-1158",
+   "nano": 0,
+   "other": 2.0
+  },
+  {
+   "concept": "temperature",
+   "method": "curve+start, soft gate",
+   "target": 8,
+   "id": "temp-stories-161",
+   "nano": 6,
+   "other": 6.0
+  }
+ ],
+ "feedback minus open loop": {
+  "nano": {
+   "mean": -0.15625,
+   "lo": -0.8333333333333334,
+   "hi": 0.5104166666666667
+  },
+  "other": {
+   "mean": 0.20833333333333331,
+   "lo": -0.35416666666666663,
+   "hi": 0.75
+  }
+ }
+}

@@ -26,6 +26,11 @@ def score(model, file=None, who="reader"):
     d = folder(model); K = json.load(open(f"{d}/blind_key.json")); R = rated(model, "final"); F = json.load(open(f"{HERE}/behave/frozen_{short(model)}.json")); file = file or f"{d}/blind_sheet.csv"; V = json.load(open(file)) if file.endswith(".json") else {r["number"]: r["rating"] for r in csv.DictReader(open(file)) if r["rating"].strip()}; X = []
     for n, v in V.items(): r = R[K[str(n)]]; X.append(dict(concept=r["concept"], method=r["method"], target=r["target"], id=r["id"], nano=r["y"], other=-1 if str(v).strip().upper() == "NONE" else float(v)))
     both = [(level(x["nano"]), level(x["other"])) for x in X if x["nano"] is not None]; e = lambda k, m: float(np.mean([abs(level(x[k]) - x["target"]) for x in X if x["method"] == m and x[k] is not None])); O = dict(who=who, texts=len(X), r=float(np.corrcoef(*zip(*both))[0, 1]), mean_abs_difference=float(np.mean([abs(a - b) for a, b in both])), within_1=float(np.mean([abs(a - b) <= 1 for a, b in both])), by_concept={c: dict(r=float(np.corrcoef(*zip(*z))[0, 1]), mean_abs_difference=float(np.mean([abs(a - b) for a, b in z]))) for c in CONCEPTS if len(z := [(level(x["nano"]), level(x["other"])) for x in X if x["concept"] == c and x["nano"] is not None]) > 2}, error={m: {k: e(k, m) for k in ("nano", "other")} for m in (F["open"], F["feedback"])}, rows=X)
+    def gap(k):  # feedback minus open loop; the texts are not pairs: each controller's texts are drawn again by themselves, within concept
+        g = np.random.default_rng(0); D = []; E = {(m, c): np.array([abs(level(x[k]) - x["target"]) for x in X if x["method"] == m and x["concept"] == c and x[k] is not None]) for m in (F["open"], F["feedback"]) for c in CONCEPTS}; f = lambda h: np.mean([np.mean(h(E[F["feedback"], c])) - np.mean(h(E[F["open"], c])) for c in CONCEPTS if len(E[F["feedback"], c]) and len(E[F["open"], c])])
+        for _ in range(5000): D.append(f(lambda e: g.choice(e, len(e))))
+        return dict(mean=float(f(lambda e: e)), lo=float(np.quantile(D, .025)), hi=float(np.quantile(D, .975)))
+    O["feedback minus open loop"] = {k: gap(k) for k in ("nano", "other")}
     json.dump(O, open(f"{folder(model, 'results')}/blind_{who}.json", "w"), indent=1); print({k: v for k, v in O.items() if k != "rows"})
 
 
