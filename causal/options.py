@@ -35,7 +35,7 @@ ONWARD = ("asked and corrected", "asked, best of 8", "asked again")
 
 
 @torch.inference_mode()
-def contrast(b, rows, n=130, size=24):
+def contrast(b, rows, n=130, size=12):
     """rows: dict(d, w, seed) -> texts. Three copies of each answer (plain request, asked for 9, asked for 0) get the same tokens"""
     lab, tok = b.lab, b.lab.tok; X = [[b.ids(q) for q in (b.body(r["d"]), told(b, r["d"], 9), told(b, r["d"], 0))] for r in rows]; order = sorted(range(len(rows)), key=lambda i: len(X[i][0])); out = [None] * len(rows)
     for at in range(0, len(rows), size):

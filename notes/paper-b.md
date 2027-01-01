@@ -59,6 +59,8 @@ Error by concept:
 
 **A second reader.** Claude rated 96 of the texts without method or target (`blind_claude.json`; a language model, not a person). Its ratings follow Nano's (r = .86, mean distance 1.5), but on these texts they order the two controllers the other way: feedback minus baseline +0.21 (-0.35 to +0.75), Nano on the same texts -0.16 (-0.83 to +0.51). The sample is far too small to settle a gain of 0.17; it does not confirm it either.
 
+**A second judge** (OLMo-2-7B, put on Nano's scale with fit-split texts; degree only, no damage; `python -m behave.second`, `second_judge.json`). The same order, a smaller gain: 7B -0.10 (-0.18 to -0.02), 1.5B -0.07 (-0.19 to +0.05). Here too the simpler `curve` is level with feedback (+0.04, -0.11 to +0.20). The two judges part over asking in words: OLMo puts feedback ahead of it on 7B (-0.37, -0.55 to -0.19; Nano -0.13, -0.36 to +0.11), and it sees the lead of asking on quality as .3 points where Nano sees 2.1. So how well 7B hits a degree of quality when asked depends on who reads it. On steered temperature texts OLMo agrees with Nano poorly (r = .40).
+
 ## Replications
 
 | Model, final split | compared | error | damage |

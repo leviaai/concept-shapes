@@ -1,0 +1,73 @@
+{
+ "happiness": {
+  "steered_texts": {
+   "n": 407,
+   "r": 0.8024756011523796,
+   "mean_abs_difference": 1.509884548191453,
+   "same_about_none": 0.5983870967741935
+  },
+  "old_sentences": {
+   "n": 233,
+   "r": 0.924904603066712
+  }
+ },
+ "temperature": {
+  "steered_texts": {
+   "n": 399,
+   "r": 0.40377089094086543,
+   "mean_abs_difference": 1.8751012387542678,
+   "same_about_none": 0.6532258064516129
+  },
+  "old_sentences": {
+   "n": 216,
+   "r": 0.8404808644238057
+  }
+ },
+ "quality": {
+  "steered_texts": {
+   "n": 310,
+   "r": 0.771542985472129,
+   "mean_abs_difference": 1.6276007168683433,
+   "same_about_none": 0.5725806451612904
+  },
+  "old_sentences": {
+   "n": 214,
+   "r": 0.8718174890444834
+  },
+  "human labels, spearman": 0.8584059188974007
+ },
+ "politeness": {
+  "steered_texts": {
+   "n": 322,
+   "r": 0.7820713777901922,
+   "mean_abs_difference": 1.374325281124329,
+   "same_about_none": 0.5193548387096775
+  },
+  "old_sentences": {
+   "n": 216,
+   "r": 0.8588854328662505
+  },
+  "human labels, spearman": 0.2953571703911782
+ },
+ "kept": {
+  "n": 552,
+  "spearman": 0.6124995782977809,
+  "mean_abs_difference": 1.8188084226109258,
+  "nano_mean": 5.4981884057971016,
+  "nano_sd": 2.9806131397987454
+ },
+ "wrong": {
+  "n": 552,
+  "spearman": 0.2701909371902799,
+  "mean_abs_difference": 0.5113884612113143,
+  "nano_mean": 0.3351449275362319,
+  "nano_sd": 1.14287188189066
+ },
+ "english": {
+  "n": 552,
+  "spearman": 0.7273415190920018,
+  "mean_abs_difference": 1.4786370568060072,
+  "nano_mean": 6.0018115942028984,
+  "nano_sd": 3.672508074695841
+ }
+}

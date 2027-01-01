@@ -1,0 +1,93 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "split": "final",
+ "judge": "OLMo-2-7B on Nano's scale",
+ "contrasts": {
+  "fb adjusted, stops minus curve+start, soft gate": {
+   "nano": {
+    "mean": -0.10340909090909091,
+    "lo": -0.27386363636363636,
+    "hi": 0.06251420454545434,
+    "by_concept": {
+     "happiness": -0.15681818181818183,
+     "temperature": 0.09318181818181817,
+     "quality": -0.28863636363636364,
+     "politeness": -0.061363636363636356
+    }
+   },
+   "olmo": {
+    "mean": -0.070389826847683,
+    "lo": -0.1906173854672316,
+    "hi": 0.0461115644578118,
+    "by_concept": {
+     "happiness": -0.17177236576371546,
+     "temperature": 0.09795994092794111,
+     "quality": -0.1678289851964313,
+     "politeness": -0.03991789735852634
+    }
+   }
+  },
+  "fb adjusted, stops minus curve, always open": {
+   "nano": {
+    "mean": -0.2749999999999999,
+    "lo": -0.4715909090909091,
+    "hi": -0.07272727272727278,
+    "by_concept": {
+     "happiness": 0.4090909090909091,
+     "temperature": -0.31363636363636366,
+     "quality": -1.0136363636363634,
+     "politeness": -0.18181818181818177
+    }
+   },
+   "olmo": {
+    "mean": 0.01556975188686974,
+    "lo": -0.15995011025400138,
+    "hi": 0.19223228277036658,
+    "by_concept": {
+     "happiness": 0.41447258804639886,
+     "temperature": 0.1403443995726602,
+     "quality": -0.48608290391288694,
+     "politeness": -0.006455076158693159
+    }
+   }
+  },
+  "fb adjusted, stops minus asked in words": {
+   "nano": {
+    "mean": -0.9545454545454546,
+    "lo": -1.175,
+    "hi": -0.7249715909090912,
+    "by_concept": {
+     "happiness": -0.7181818181818183,
+     "temperature": -0.959090909090909,
+     "quality": -0.2954545454545455,
+     "politeness": -1.8454545454545455
+    }
+   },
+   "olmo": {
+    "mean": -0.8914863798804729,
+    "lo": -1.0635755644473919,
+    "hi": -0.7134708927667625,
+    "by_concept": {
+     "happiness": -1.0184783882452608,
+     "temperature": -0.31642411317870645,
+     "quality": -0.8005961155273295,
+     "politeness": -1.4304469025705944
+    }
+   }
+  }
+ },
+ "error": {
+  "nano": {
+   "fb adjusted, stops": 2.4767045454545453,
+   "curve+start, soft gate": 2.5801136363636363,
+   "curve, always open": 2.6556818181818183,
+   "asked in words": 3.335227272727273
+  },
+  "olmo": {
+   "fb adjusted, stops": 1.9789369939233825,
+   "curve+start, soft gate": 2.0493268207710655,
+   "curve, always open": 1.9214363320994612,
+   "asked in words": 2.8284924638668034
+  }
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "split": "final",
+ "judge": "OLMo-2-7B on Nano's scale",
+ "contrasts": {
+  "fb adjusted, stops minus curve+start, soft gate": {
+   "nano": {
+    "mean": -0.1653409090909091,
+    "lo": -0.2701704545454546,
+    "hi": -0.06448863636363639,
+    "by_concept": {
+     "happiness": -0.2818181818181818,
+     "temperature": 0.02954545454545454,
+     "quality": -0.1784090909090909,
+     "politeness": -0.23068181818181815
+    }
+   },
+   "olmo": {
+    "mean": -0.10106717256972289,
+    "lo": -0.17834318336676303,
+    "hi": -0.024806240885752746,
+    "by_concept": {
+     "happiness": -0.014688593601964922,
+     "temperature": -0.10002314114562148,
+     "quality": -0.14773153243524542,
+     "politeness": -0.14182542309605972
+    }
+   }
+  },
+  "fb adjusted, stops minus curve, always open": {
+   "nano": {
+    "mean": -0.20795454545454545,
+    "lo": -0.4340909090909091,
+    "hi": 0.027272727272727275,
+    "by_concept": {
+     "happiness": 0.02272727272727274,
+     "temperature": -0.1318181818181818,
+     "quality": 0.07272727272727274,
+     "politeness": -0.7954545454545454
+    }
+   },
+   "olmo": {
+    "mean": -0.0077035858600433965,
+    "lo": -0.17157989058984344,
+    "hi": 0.16131295500732185,
+    "by_concept": {
+     "happiness": 0.12946719876301993,
+     "temperature": -0.010134957457778619,
+     "quality": 0.0626133398444786,
+     "politeness": -0.2127599245898935
+    }
+   }
+  },
+  "fb adjusted, stops minus fixed x2, old gate": {
+   "nano": {
+    "mean": -0.018181818181818188,
+    "lo": -0.2238636363636364,
+    "hi": 0.18522727272727277,
+    "by_concept": {
+     "happiness": -0.4136363636363637,
+     "temperature": -0.07727272727272727,
+     "quality": 0.6090909090909091,
+     "politeness": -0.19090909090909092
+    }
+   },
+   "olmo": {
+    "mean": 0.0919682135230975,
+    "lo": -0.05740685370194971,
+    "hi": 0.240186014445261,
+    "by_concept": {
+     "happiness": 0.1350486387433759,
+     "temperature": 0.040997887802100556,
+     "quality": 0.274588939319337,
+     "politeness": -0.0827626117724234
+    }
+   }
+  },
+  "fb adjusted, stops minus curve": {
+   "nano": {
+    "mean": -0.028409090909090925,
+    "lo": -0.19434659090909095,
+    "hi": 0.13409090909090904,
+    "by_concept": {
+     "happiness": -0.07272727272727274,
+     "temperature": -0.12727272727272726,
+     "quality": 0.26818181818181813,
+     "politeness": -0.18181818181818182
+    }
+   },
+   "olmo": {
+    "mean": 0.04377084432673336,
+    "lo": -0.11394269705710819,
+    "hi": 0.20025110469233803,
+    "by_concept": {
+     "happiness": 0.1748229546943846,
+     "temperature": -0.029953744912473955,
+     "quality": 0.15934100847183083,
+     "politeness": -0.12912684094680807
+    }
+   }
+  },
+  "fb adjusted, stops minus asked in words": {
+   "nano": {
+    "mean": -0.12954545454545452,
+    "lo": -0.3613636363636363,
+    "hi": 0.11136363636363639,
+    "by_concept": {
+     "happiness": -0.9590909090909091,
+     "temperature": -0.2590909090909091,
+     "quality": 2.0681818181818183,
+     "politeness": -1.3681818181818182
+    }
+   },
+   "olmo": {
+    "mean": -0.3722702310104981,
+    "lo": -0.5514805358806933,
+    "hi": -0.19109851287220797,
+    "by_concept": {
+     "happiness": -0.7233377772043269,
+     "temperature": -0.2080049093676009,
+     "quality": 0.2784839675234726,
+     "politeness": -0.8362222049935372
+    }
+   }
+  }
+ },
+ "error": {
+  "nano": {
+   "fb adjusted, stops": 2.450568181818182,
+   "curve+start, soft gate": 2.6159090909090907,
+   "curve, always open": 2.6011363636363636,
+   "fixed x2, old gate": 2.411363636363636,
+   "curve": 2.421590909090909,
+   "asked in words": 2.522727272727273
+  },
+  "olmo": {
+   "fb adjusted, stops": 2.057249416744178,
+   "curve+start, soft gate": 2.158316589313901,
+   "curve, always open": 2.0941605295244385,
+   "fixed x2, old gate": 1.9944887301412977,
+   "curve": 2.042686099337662,
+   "asked in words": 2.4587271746748938
+  }
+ }
+}

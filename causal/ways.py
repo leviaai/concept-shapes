@@ -67,7 +67,7 @@ def prompted(b, c, l):
     return e, O, dict(cos_up=up[1][0], cos_down=up[-1][0], spread_over_tokens=[up[1][1], up[-1][1]], r_of_strength_on_fit=[up[1][2], up[-1][2]])
 
 
-def learned(b, c, l, epochs=2, size=8, lr=.02):
+def learned(b, c, l, epochs=2, size=8, lr=.02, part=2):
     """v (length in units of D) and m from the rated answers of fit and calibration sources that are not among those compared here"""
     test = {d["id"] for d in b.of(c, "calibration")[:N]}; src = {d["id"]: d for d in b.items}; E = {}; lab = b.lab; [p.requires_grad_(False) for p in lab.m.parameters()]
     for s in ("pilot", "calibrate", "stretch"):
@@ -81,7 +81,11 @@ def learned(b, c, l, epochs=2, size=8, lr=.02):
             for j, (q, a, d) in enumerate(B): e = len(q) + len(a); x[j, :e] = torch.tensor(q + a); k[j, :e] = 1; y[j, len(q):e] = torch.tensor(a); s[j, len(q):e] = 1
             s, deg = s.cuda(), torch.tensor([e[2] for e in B], device=0); hook = lab.L[l].register_forward_hook(lambda _, __, o: (lambda h: (h, *o[1:]) if isinstance(o, tuple) else h)((lambda h: h + ((deg - m)[:, None, None] * s[..., None] * v).to(h.dtype))(o[0] if isinstance(o, tuple) else o)))
             try:
-                with torch.enable_grad(): lo = lab.m.model(x.cuda(), attention_mask=k.cuda(), use_cache=False).last_hidden_state[:, :-1]; g = y[:, 1:].cuda(); loss = torch.nn.functional.cross_entropy(lab.m.lm_head(lo[g >= 0]).float(), g[g >= 0]); opt.zero_grad(); loss.backward(); opt.step()
+                opt.zero_grad(); loss, every, whole = 0., int((y >= 0).sum()), (deg, s)
+                for j in range(0, size, part):          # the batch in parts: the same gradient (sum over all tokens / their number), a quarter of the memory
+                    deg, s = whole[0][j:j + part], whole[1][j:j + part]
+                    with torch.enable_grad(): lo = lab.m.model(x[j:j + part].cuda(), attention_mask=k[j:j + part].cuda(), use_cache=False).last_hidden_state[:, :-1]; g = y[j:j + part, 1:].cuda(); z = torch.nn.functional.cross_entropy(lab.m.lm_head(lo[g >= 0]).float(), g[g >= 0], reduction="sum") / every; z.backward(); loss += float(z)
+                opt.step()
             finally: hook.remove()
             L.append(float(loss))
     q = max(1, len(L) // 6); return v.detach(), float(m), dict(answers=len(E), steps=len(L), loss_first=float(np.mean(L[:q])), loss_last=float(np.mean(L[-q:])), cos_with_vector=float(torch.cosine_similarity(v.detach(), D, dim=0)), length=float(v.detach().norm() * 4.5 / D.norm()), middle=float(m))

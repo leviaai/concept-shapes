@@ -1,0 +1,1470 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "layers": [
+  3,
+  7,
+  11,
+  15
+ ],
+ "directions": 180,
+ "gaps": {
+  "val": [
+   5.499637126922607,
+   3.6222753524780273,
+   5.907902717590332,
+   0.890223503112793,
+   4.2807464599609375
+  ],
+  "test": [
+   6.124185562133789,
+   2.328333854675293,
+   5.689182281494141,
+   0.6933202743530273,
+   5.060210704803467
+  ]
+ },
+ "fisher_against_measured_kl": {
+  "r_of_logs": 0.9971105641343154
+ },
+ "chosen_on": "validation letters",
+ "numbers": "test letters, new topics",
+ "efficiency": {
+  "mean": {
+   "feeling": {
+    "layer": 15,
+    "points_per_root_nat": 5.275337969520384,
+    "leak_per_point": 0.6232571665643059,
+    "cos_with_mean": 1.0
+   },
+   "tone": {
+    "layer": 11,
+    "points_per_root_nat": 2.7358340577124736,
+    "leak_per_point": 0.39137749552343115,
+    "cos_with_mean": 1.0
+   },
+   "hurry": {
+    "layer": 11,
+    "points_per_root_nat": 5.619012783624427,
+    "leak_per_point": 0.27629321625196696,
+    "cos_with_mean": 1.0000001192092896
+   },
+   "style": {
+    "layer": 7,
+    "points_per_root_nat": 2.457087180825017,
+    "leak_per_point": 0.07873264898697634,
+    "cos_with_mean": 0.9999998807907104
+   },
+   "certain": {
+    "layer": 15,
+    "points_per_root_nat": 1.7450039086785842,
+    "leak_per_point": 0.9795784878160058,
+    "cos_with_mean": 1.0
+   }
+  },
+  "split": {
+   "feeling": {
+    "layer": 11,
+    "points_per_root_nat": 4.6656711544984955,
+    "leak_per_point": 0.5325714949895664,
+    "cos_with_mean": 0.5845773220062256
+   },
+   "tone": {
+    "layer": 7,
+    "points_per_root_nat": 2.0961426739230364,
+    "leak_per_point": 0.3110205739645015,
+    "cos_with_mean": 0.527398407459259
+   },
+   "hurry": {
+    "layer": 11,
+    "points_per_root_nat": 3.7625982637490654,
+    "leak_per_point": 0.47752448746835763,
+    "cos_with_mean": 0.7227675914764404
+   },
+   "style": {
+    "layer": 7,
+    "points_per_root_nat": 2.9686516246557875,
+    "leak_per_point": 0.10186430476675523,
+    "cos_with_mean": 0.9294735789299011
+   },
+   "certain": {
+    "layer": 7,
+    "points_per_root_nat": -0.8847401535885665,
+    "leak_per_point": 0.7292609469960941,
+    "cos_with_mean": 0.7236719131469727
+   }
+  },
+  "say": {
+   "feeling": {
+    "layer": 11,
+    "points_per_root_nat": 9.686350282627588,
+    "leak_per_point": 0.306809265973602,
+    "cos_with_mean": 0.3775290250778198
+   },
+   "tone": {
+    "layer": 11,
+    "points_per_root_nat": 29.904489957362983,
+    "leak_per_point": 0.2285809271705524,
+    "cos_with_mean": 0.12876123189926147
+   },
+   "hurry": {
+    "layer": 11,
+    "points_per_root_nat": 10.231722947386482,
+    "leak_per_point": 0.33578474027084465,
+    "cos_with_mean": 0.19992069900035858
+   },
+   "style": {
+    "layer": 7,
+    "points_per_root_nat": 11.847618423830781,
+    "leak_per_point": 0.22333246406652937,
+    "cos_with_mean": 0.22488480806350708
+   },
+   "certain": {
+    "layer": 15,
+    "points_per_root_nat": 9.360045285036456,
+    "leak_per_point": 0.8362613486803989,
+    "cos_with_mean": 0.22129616141319275
+   }
+  },
+  "ask": {
+   "feeling": {
+    "layer": 11,
+    "points_per_root_nat": 17.58819818539345,
+    "leak_per_point": 0.12457276135084093,
+    "cos_with_mean": 0.2474789023399353
+   },
+   "tone": {
+    "layer": 11,
+    "points_per_root_nat": 68.42513510906889,
+    "leak_per_point": 0.26806451708040835,
+    "cos_with_mean": 0.041930243372917175
+   },
+   "hurry": {
+    "layer": 11,
+    "points_per_root_nat": 27.843410222154727,
+    "leak_per_point": 0.4365322012419432,
+    "cos_with_mean": 0.16604724526405334
+   },
+   "style": {
+    "layer": 11,
+    "points_per_root_nat": 51.760067690110226,
+    "leak_per_point": 0.447235917451835,
+    "cos_with_mean": 0.016787823289632797
+   },
+   "certain": {
+    "layer": 11,
+    "points_per_root_nat": 36.26403031119968,
+    "leak_per_point": 0.6587021493318899,
+    "cos_with_mean": 0.009983912110328674
+   }
+  },
+  "J": {
+   "feeling": {
+    "layer": 11,
+    "points_per_root_nat": 2.8619074287629616,
+    "leak_per_point": 0.33736277120483615,
+    "cos_with_mean": 0.21447543799877167
+   },
+   "tone": {
+    "layer": 15,
+    "points_per_root_nat": 1.723375153390676,
+    "leak_per_point": 0.33460430458085794,
+    "cos_with_mean": 0.0645691305398941
+   },
+   "hurry": {
+    "layer": 7,
+    "points_per_root_nat": 0.7013446273022735,
+    "leak_per_point": 0.5819401508130738,
+    "cos_with_mean": 0.10017642378807068
+   },
+   "style": {
+    "layer": 11,
+    "points_per_root_nat": 1.2999624508007668,
+    "leak_per_point": 0.3743569711309908,
+    "cos_with_mean": 0.15955445170402527
+   },
+   "certain": {
+    "layer": 15,
+    "points_per_root_nat": 1.5198995878497117,
+    "leak_per_point": 0.8756953746335258,
+    "cos_with_mean": 0.08891722559928894
+   }
+  },
+  "J++": {
+   "feeling": {
+    "layer": 15,
+    "points_per_root_nat": 3.4129791123308992,
+    "leak_per_point": 0.5094197600417544,
+    "cos_with_mean": 0.2588811218738556
+   },
+   "tone": {
+    "layer": 15,
+    "points_per_root_nat": 2.0092615943342373,
+    "leak_per_point": 0.4494699205386335,
+    "cos_with_mean": 0.10642939060926437
+   },
+   "hurry": {
+    "layer": 7,
+    "points_per_root_nat": 2.568701512665465,
+    "leak_per_point": 0.2719498852188717,
+    "cos_with_mean": 0.10482025146484375
+   },
+   "style": {
+    "layer": 3,
+    "points_per_root_nat": -0.7074587183007287,
+    "leak_per_point": 0.6615870298905767,
+    "cos_with_mean": 0.13480094075202942
+   },
+   "certain": {
+    "layer": 15,
+    "points_per_root_nat": 2.5982558222392864,
+    "leak_per_point": 0.63825000087009,
+    "cos_with_mean": 0.11396854370832443
+   }
+  },
+  "cluster": {
+   "feeling": {
+    "layer": 7,
+    "points_per_root_nat": 3.1689298412183273,
+    "leak_per_point": 0.34957305838385117,
+    "cos_with_mean": 0.20892450213432312
+   },
+   "tone": {
+    "layer": 7,
+    "points_per_root_nat": 1.3053307812407626,
+    "leak_per_point": 0.1944353164369235,
+    "cos_with_mean": 0.07677092403173447
+   },
+   "hurry": {
+    "layer": 7,
+    "points_per_root_nat": 1.9984563430771793,
+    "leak_per_point": 0.33130969483847267,
+    "cos_with_mean": 0.10234901309013367
+   },
+   "style": {
+    "layer": 7,
+    "points_per_root_nat": 2.0353251986361167,
+    "leak_per_point": 0.31099973147013577,
+    "cos_with_mean": 0.09661364555358887
+   },
+   "certain": {
+    "layer": 7,
+    "points_per_root_nat": 0.2598728081004103,
+    "leak_per_point": 2.5892035609120603,
+    "cos_with_mean": -0.01714051514863968
+   }
+  },
+  "next": {
+   "feeling": {
+    "layer": 7,
+    "points_per_root_nat": 1.7129481702964087,
+    "leak_per_point": 0.33701061733491294,
+    "cos_with_mean": 0.09004006534814835
+   },
+   "tone": {
+    "layer": 7,
+    "points_per_root_nat": 0.14080374087340078,
+    "leak_per_point": 2.1535612271683267,
+    "cos_with_mean": 0.06220167130231857
+   },
+   "hurry": {
+    "layer": 7,
+    "points_per_root_nat": 0.5689626635195647,
+    "leak_per_point": 1.275641839036718,
+    "cos_with_mean": 0.055941566824913025
+   },
+   "style": {
+    "layer": 7,
+    "points_per_root_nat": 0.7749257100868452,
+    "leak_per_point": 0.5084754706847804,
+    "cos_with_mean": 0.11523216962814331
+   },
+   "certain": {
+    "layer": 7,
+    "points_per_root_nat": 0.053176578043837984,
+    "leak_per_point": 2.354697245962611,
+    "cos_with_mean": 0.03975515812635422
+   }
+  },
+  "near": {
+   "feeling": {
+    "layer": 7,
+    "points_per_root_nat": 2.6520511936234605,
+    "leak_per_point": 0.5001099437502123,
+    "cos_with_mean": 0.19884517788887024
+   },
+   "tone": {
+    "layer": 7,
+    "points_per_root_nat": 1.648237278494949,
+    "leak_per_point": 0.4052208016877393,
+    "cos_with_mean": 0.07772216200828552
+   },
+   "hurry": {
+    "layer": 7,
+    "points_per_root_nat": 1.8354800840205632,
+    "leak_per_point": 0.3853685969610668,
+    "cos_with_mean": 0.09784966707229614
+   },
+   "style": {
+    "layer": 7,
+    "points_per_root_nat": 2.2114760569745253,
+    "leak_per_point": 0.21000794713970966,
+    "cos_with_mean": 0.11643737554550171
+   },
+   "certain": {
+    "layer": 7,
+    "points_per_root_nat": 0.14295630053045727,
+    "leak_per_point": 5.942885327202871,
+    "cos_with_mean": 0.0006445525214076042
+   }
+  },
+  "far": {
+   "feeling": {
+    "layer": 7,
+    "points_per_root_nat": 2.610171758141314,
+    "leak_per_point": 0.6454090786362029,
+    "cos_with_mean": 0.20015409588813782
+   },
+   "tone": {
+    "layer": 7,
+    "points_per_root_nat": 3.1756009320443384,
+    "leak_per_point": 0.2818138345991906,
+    "cos_with_mean": 0.07994978129863739
+   },
+   "hurry": {
+    "layer": 7,
+    "points_per_root_nat": 1.4020105529100357,
+    "leak_per_point": 0.6820007310295164,
+    "cos_with_mean": 0.0972461923956871
+   },
+   "style": {
+    "layer": 7,
+    "points_per_root_nat": 2.2273332820037055,
+    "leak_per_point": 0.16147780882127882,
+    "cos_with_mean": 0.08144164830446243
+   },
+   "certain": {
+    "layer": 7,
+    "points_per_root_nat": -0.22756058827283882,
+    "leak_per_point": 3.9474034446620427,
+    "cos_with_mean": -0.015308568254113197
+   }
+  },
+  "late": {
+   "feeling": {
+    "layer": 7,
+    "points_per_root_nat": 2.2023810654107,
+    "leak_per_point": 0.7505646894876093,
+    "cos_with_mean": 0.19158178567886353
+   },
+   "tone": {
+    "layer": 7,
+    "points_per_root_nat": 3.273780922536332,
+    "leak_per_point": 0.2913490987209363,
+    "cos_with_mean": 0.07995542138814926
+   },
+   "hurry": {
+    "layer": 7,
+    "points_per_root_nat": 0.3985348613674388,
+    "leak_per_point": 1.1762768843546307,
+    "cos_with_mean": 0.08169307559728622
+   },
+   "style": {
+    "layer": 7,
+    "points_per_root_nat": 1.5836404921789828,
+    "leak_per_point": 0.2600170040682804,
+    "cos_with_mean": 0.05324101448059082
+   },
+   "certain": {
+    "layer": 7,
+    "points_per_root_nat": -0.3497966617011149,
+    "leak_per_point": 3.027775317462292,
+    "cos_with_mean": -0.026049429550766945
+   }
+  }
+ },
+ "retained": {
+  "vectors": {
+   "feeling": {
+    "free": 6.098254666444202,
+    "held": 4.160131781167558,
+    "part": 0.6821840032458445
+   },
+   "tone": {
+    "free": 8.94117450251878,
+    "held": 6.050780022625025,
+    "part": 0.6767321251722003
+   },
+   "hurry": {
+    "free": 6.516506623103063,
+    "held": 4.1318444348683006,
+    "part": 0.6340581961843811
+   },
+   "style": {
+    "free": 8.462258670686461,
+    "held": 5.881329825398886,
+    "part": 0.6950070961281299
+   },
+   "certain": {
+    "free": 5.8543854315897645,
+    "held": 3.546092054142543,
+    "part": 0.605715509438127
+   }
+  },
+  "all": {
+   "feeling": {
+    "free": 28.3760776590039,
+    "held": 28.097379391738194,
+    "part": 0.9901784076497523
+   },
+   "tone": {
+    "free": 98.02006929856488,
+    "held": 58.52724541399144,
+    "part": 0.5970945116935185
+   },
+   "hurry": {
+    "free": 41.27690204296544,
+    "held": 35.6840246889148,
+    "part": 0.8645034613249568
+   },
+   "style": {
+    "free": 76.05892191872573,
+    "held": 39.27483321290459,
+    "part": 0.516373782616489
+   },
+   "certain": {
+    "free": 56.316791679131335,
+    "held": 37.26423919766765,
+    "part": 0.6616896681540939
+   }
+  },
+  "clusters": {
+   "feeling": {
+    "free": 4.587016875153613,
+    "held": 3.9176491578801103,
+    "part": 0.854073412962736
+   },
+   "tone": {
+    "free": 8.312264949410539,
+    "held": 5.825528057681991,
+    "part": 0.7008352227866733
+   },
+   "hurry": {
+    "free": 5.784540399565433,
+    "held": 5.130401298645129,
+    "part": 0.8869159767698318
+   },
+   "style": {
+    "free": 7.044173093518352,
+    "held": 5.727687928443189,
+    "part": 0.8131100488875668
+   },
+   "certain": {
+    "free": 3.694527644907809,
+    "held": 2.6274004007822453,
+    "part": 0.711160032705022
+   }
+  }
+ },
+ "edits": {
+  "feeling": {
+   "mean": {
+    "moved": 0.3173667022025721,
+    "leak": 0.8808841705322266,
+    "worst": 1.570981502532959,
+    "shift": {
+     "feeling": 1.94,
+     "tone": -1.57,
+     "hurry": -0.87,
+     "style": -0.48,
+     "certain": -0.6
+    },
+    "name": 0.9886363636363636,
+    "edit": "mean L7",
+    "strength": 0.21873058490656208,
+    "reached": true,
+    "kl": 0.13132020831108093,
+    "predicted_kl": null
+   },
+   "split": {
+    "moved": 0.2067885453232288,
+    "leak": 1.2663140296936035,
+    "worst": 2.2124786376953125,
+    "shift": {
+     "feeling": 1.27,
+     "tone": -2.21,
+     "hurry": -1.29,
+     "style": -0.59,
+     "certain": -0.97
+    },
+    "name": 0.9772727272727273,
+    "edit": "split L7",
+    "strength": 0.22585288355869843,
+    "reached": true,
+    "kl": 0.11873161792755127,
+    "predicted_kl": null
+   },
+   "say": {
+    "moved": 0.630577634429901,
+    "leak": 0.9898053407669067,
+    "worst": 1.8398096561431885,
+    "shift": {
+     "feeling": 3.86,
+     "tone": 0.36,
+     "hurry": -1.84,
+     "style": -0.92,
+     "certain": -0.84
+    },
+    "name": 0.9431818181818182,
+    "edit": "say L11",
+    "strength": 0.841022419666664,
+    "reached": true,
+    "kl": 0.1510573774576187,
+    "predicted_kl": null
+   },
+   "ask": {
+    "moved": 0.574034434012066,
+    "leak": 0.685695230960846,
+    "worst": 1.2981066703796387,
+    "shift": {
+     "feeling": 3.52,
+     "tone": -0.09,
+     "hurry": -1.08,
+     "style": -1.3,
+     "certain": -0.28
+    },
+    "name": 0.9659090909090909,
+    "edit": "ask L7",
+    "strength": 1.1625219091693553,
+    "reached": true,
+    "kl": 0.08936353027820587,
+    "predicted_kl": null
+   },
+   "J++": {
+    "moved": 0.3067760057580002,
+    "leak": 1.094292163848877,
+    "worst": 1.4083634614944458,
+    "shift": {
+     "feeling": 1.88,
+     "tone": 1.41,
+     "hurry": -1.17,
+     "style": 1.22,
+     "certain": 0.58
+    },
+    "name": 0.9659090909090909,
+    "edit": "J++ L7",
+    "strength": 0.2710157756073994,
+    "reached": true,
+    "kl": 0.18701592087745667,
+    "predicted_kl": null
+   },
+   "mixture of vectors, length": {
+    "moved": 0.7028651719162324,
+    "leak": 0.4365248680114746,
+    "worst": 0.634053111076355,
+    "shift": {
+     "feeling": 4.3,
+     "tone": -0.33,
+     "hurry": 0.55,
+     "style": 0.23,
+     "certain": 0.63
+    },
+    "name": 0.9318181818181819,
+    "edit": "mixture of vectors, length",
+    "strength": 0.6078358577543301,
+    "reached": true,
+    "kl": 0.6162535548210144,
+    "predicted_kl": null
+   },
+   "mixture of vectors, Fisher": {
+    "moved": 0.7552350057010057,
+    "leak": 1.0522183179855347,
+    "worst": 1.6328693628311157,
+    "shift": {
+     "feeling": 4.63,
+     "tone": -1.63,
+     "hurry": 1.2,
+     "style": -0.93,
+     "certain": 0.45
+    },
+    "name": 0.9431818181818182,
+    "edit": "mixture of vectors, Fisher",
+    "strength": 0.6634728356970958,
+    "reached": true,
+    "kl": 0.5991452932357788,
+    "predicted_kl": null
+   },
+   "mixture of all, Fisher": {
+    "moved": 0.588773503606692,
+    "leak": 0.22480803728103638,
+    "worst": 0.592420220375061,
+    "shift": {
+     "feeling": 3.61,
+     "tone": -0.59,
+     "hurry": 0.07,
+     "style": -0.16,
+     "certain": 0.07
+    },
+    "name": 0.9772727272727273,
+    "edit": "mixture of all, Fisher",
+    "strength": 1.4757332358506658,
+    "reached": true,
+    "kl": 0.04729926213622093,
+    "predicted_kl": null
+   },
+   "mixture of all, Fisher, letter by letter": {
+    "moved": 0.573949098007778,
+    "leak": 0.1464967429637909,
+    "worst": 0.2874371111392975,
+    "shift": {
+     "feeling": 3.51,
+     "tone": -0.29,
+     "hurry": 0.09,
+     "style": -0.2,
+     "certain": -0.01
+    },
+    "name": 0.9886363636363636,
+    "edit": "mixture of all, Fisher, letter by letter",
+    "strength": 0.9797872914736911,
+    "reached": true,
+    "kl": 0.035277657210826874,
+    "predicted_kl": null
+   },
+   "mixture of all, Fisher, nothing held": {
+    "moved": 0.5749117753408224,
+    "leak": 0.6931102275848389,
+    "worst": 1.3364752531051636,
+    "shift": {
+     "feeling": 3.52,
+     "tone": -0.18,
+     "hurry": -0.63,
+     "style": -1.34,
+     "certain": -0.63
+    },
+    "name": 0.9772727272727273,
+    "edit": "mixture of all, Fisher, nothing held",
+    "strength": 1.491575053253748,
+    "reached": true,
+    "kl": 0.04772753641009331,
+    "predicted_kl": null
+   },
+   "mixture of clusters, Fisher": {
+    "moved": 0.5804629758533367,
+    "leak": 0.4795989990234375,
+    "worst": 0.9081103801727295,
+    "shift": {
+     "feeling": 3.55,
+     "tone": -0.91,
+     "hurry": -0.52,
+     "style": -0.4,
+     "certain": -0.09
+    },
+    "name": 0.9659090909090909,
+    "edit": "mixture of clusters, Fisher",
+    "strength": 0.48306624039656715,
+    "reached": true,
+    "kl": 0.28011181950569153,
+    "predicted_kl": null
+   }
+  },
+  "tone": {
+   "mean": {
+    "moved": 1.0131407348547063,
+    "leak": 0.46633079648017883,
+    "worst": 0.7830393314361572,
+    "shift": {
+     "feeling": 0.17,
+     "tone": 2.36,
+     "hurry": -0.78,
+     "style": 0.44,
+     "certain": -0.48
+    },
+    "name": 0.9615384615384615,
+    "edit": "mean L11",
+    "strength": 0.5514595315962171,
+    "reached": true,
+    "kl": 0.44035235047340393,
+    "predicted_kl": null
+   },
+   "split": {
+    "moved": 0.7002333156524749,
+    "leak": 0.9575884342193604,
+    "worst": 1.3367254734039307,
+    "shift": {
+     "feeling": 0.33,
+     "tone": 1.63,
+     "hurry": -1.34,
+     "style": -1.02,
+     "certain": -1.14
+    },
+    "name": 0.9358974358974359,
+    "edit": "split L11",
+    "strength": 0.2744698767345336,
+    "reached": true,
+    "kl": 0.369352251291275,
+    "predicted_kl": null
+   },
+   "say": {
+    "moved": 0.7953181735331885,
+    "leak": 0.42503243684768677,
+    "worst": 0.6551676392555237,
+    "shift": {
+     "feeling": 0.66,
+     "tone": 1.85,
+     "hurry": -0.57,
+     "style": 0.25,
+     "certain": 0.22
+    },
+    "name": 0.9871794871794871,
+    "edit": "say L7",
+    "strength": 0.8533436235340444,
+    "reached": true,
+    "kl": 0.007241006474941969,
+    "predicted_kl": null
+   },
+   "ask": {
+    "moved": 0.8825109003516375,
+    "leak": 0.5317569971084595,
+    "worst": 0.9754678606987,
+    "shift": {
+     "feeling": 0.21,
+     "tone": 2.05,
+     "hurry": 0.31,
+     "style": 0.98,
+     "certain": 0.64
+    },
+    "name": 0.9871794871794871,
+    "edit": "ask L7",
+    "strength": 0.7764636091787329,
+    "reached": true,
+    "kl": 0.002509324112907052,
+    "predicted_kl": null
+   },
+   "J++": {
+    "moved": 0.37080100944731276,
+    "leak": 1.5180165767669678,
+    "worst": 3.579406499862671,
+    "shift": {
+     "feeling": 3.58,
+     "tone": 0.86,
+     "hurry": -1.4,
+     "style": 0.39,
+     "certain": 0.7
+    },
+    "name": 0.0,
+    "edit": "J++ L11",
+    "strength": 1.3720189799841442,
+    "reached": true,
+    "kl": 6.189419746398926,
+    "predicted_kl": null
+   },
+   "mixture of vectors, length": {
+    "moved": 0.922039394864086,
+    "leak": 0.16252556443214417,
+    "worst": 0.27638667821884155,
+    "shift": {
+     "feeling": -0.28,
+     "tone": 2.15,
+     "hurry": -0.14,
+     "style": -0.06,
+     "certain": 0.17
+    },
+    "name": 0.9743589743589743,
+    "edit": "mixture of vectors, length",
+    "strength": 0.6770893799953216,
+    "reached": true,
+    "kl": 0.2024577260017395,
+    "predicted_kl": null
+   },
+   "mixture of vectors, Fisher": {
+    "moved": 0.954228865400881,
+    "leak": 0.1615474373102188,
+    "worst": 0.3764502704143524,
+    "shift": {
+     "feeling": -0.38,
+     "tone": 2.22,
+     "hurry": 0.02,
+     "style": 0.01,
+     "certain": 0.24
+    },
+    "name": 1.0,
+    "edit": "mixture of vectors, Fisher",
+    "strength": 0.7044073017107768,
+    "reached": true,
+    "kl": 0.11029130220413208,
+    "predicted_kl": null
+   },
+   "mixture of all, Fisher": {
+    "moved": 0.8725617311130545,
+    "leak": 0.07183898240327835,
+    "worst": 0.10460088402032852,
+    "shift": {
+     "feeling": -0.08,
+     "tone": 2.03,
+     "hurry": -0.03,
+     "style": -0.1,
+     "certain": 0.08
+    },
+    "name": 1.0,
+    "edit": "mixture of all, Fisher",
+    "strength": 0.7124065547341314,
+    "reached": true,
+    "kl": 0.0014637961285188794,
+    "predicted_kl": null
+   },
+   "mixture of all, Fisher, letter by letter": {
+    "moved": 0.8519725079717462,
+    "leak": 0.04291296377778053,
+    "worst": 0.10655185580253601,
+    "shift": {
+     "feeling": -0.01,
+     "tone": 1.98,
+     "hurry": -0.02,
+     "style": -0.04,
+     "certain": 0.11
+    },
+    "name": 1.0,
+    "edit": "mixture of all, Fisher, letter by letter",
+    "strength": 0.6722432619336229,
+    "reached": true,
+    "kl": 0.002320352476090193,
+    "predicted_kl": null
+   },
+   "mixture of all, Fisher, nothing held": {
+    "moved": 0.882996270635917,
+    "leak": 0.6467170715332031,
+    "worst": 1.3291956186294556,
+    "shift": {
+     "feeling": -0.0,
+     "tone": 2.06,
+     "hurry": 0.3,
+     "style": 1.33,
+     "certain": 0.95
+    },
+    "name": 1.0,
+    "edit": "mixture of all, Fisher, nothing held",
+    "strength": 0.709620914638174,
+    "reached": true,
+    "kl": 0.0008220002055168152,
+    "predicted_kl": null
+   },
+   "mixture of clusters, Fisher": {
+    "moved": 0.7026829508055713,
+    "leak": 0.8077665567398071,
+    "worst": 1.3194552659988403,
+    "shift": {
+     "feeling": -0.11,
+     "tone": 1.64,
+     "hurry": -0.84,
+     "style": -0.96,
+     "certain": 1.32
+    },
+    "name": 0.9487179487179487,
+    "edit": "mixture of clusters, Fisher",
+    "strength": 1.3787666973096693,
+    "reached": true,
+    "kl": 0.3558434247970581,
+    "predicted_kl": null
+   }
+  },
+  "hurry": {
+   "mean": {
+    "moved": 0.8873146437707232,
+    "leak": 0.9179261922836304,
+    "worst": 1.234217882156372,
+    "shift": {
+     "feeling": -1.13,
+     "tone": -0.42,
+     "hurry": 5.05,
+     "style": 0.89,
+     "certain": 1.23
+    },
+    "name": 1.0,
+    "edit": "mean L11",
+    "strength": 0.35392382836713987,
+    "reached": true,
+    "kl": 0.09022413939237595,
+    "predicted_kl": null
+   },
+   "split": {
+    "moved": 0.8299852150853066,
+    "leak": 1.0157549381256104,
+    "worst": 1.5209814310073853,
+    "shift": {
+     "feeling": -0.92,
+     "tone": -1.52,
+     "hurry": 4.72,
+     "style": 0.55,
+     "certain": 1.07
+    },
+    "name": 0.9787234042553191,
+    "edit": "split L11",
+    "strength": 0.3940955636548173,
+    "reached": true,
+    "kl": 0.22293871641159058,
+    "predicted_kl": null
+   },
+   "say": {
+    "moved": 0.8388735973608424,
+    "leak": 0.8370063900947571,
+    "worst": 1.2785018682479858,
+    "shift": {
+     "feeling": -1.28,
+     "tone": -1.28,
+     "hurry": 4.77,
+     "style": 0.48,
+     "certain": 0.31
+    },
+    "name": 1.0,
+    "edit": "say L11",
+    "strength": 0.3892141999536327,
+    "reached": true,
+    "kl": 0.029645949602127075,
+    "predicted_kl": null
+   },
+   "ask": {
+    "moved": 0.7327817766706786,
+    "leak": 0.7841384410858154,
+    "worst": 1.1862810850143433,
+    "shift": {
+     "feeling": -0.25,
+     "tone": 0.81,
+     "hurry": 4.17,
+     "style": 0.89,
+     "certain": 1.19
+    },
+    "name": 0.9680851063829787,
+    "edit": "ask L7",
+    "strength": 0.4056265416479977,
+    "reached": true,
+    "kl": 0.008259357884526253,
+    "predicted_kl": null
+   },
+   "J++": {
+    "moved": 0.753205912624842,
+    "leak": 1.1681488752365112,
+    "worst": 3.0378782749176025,
+    "shift": {
+     "feeling": 0.38,
+     "tone": -0.64,
+     "hurry": 4.29,
+     "style": 0.62,
+     "certain": 3.04
+    },
+    "name": 0.4361702127659574,
+    "edit": "J++ L11",
+    "strength": 0.4524389326520696,
+    "reached": true,
+    "kl": 3.814671516418457,
+    "predicted_kl": null
+   },
+   "mixture of vectors, length": {
+    "moved": 0.87223956255427,
+    "leak": 0.5817897319793701,
+    "worst": 0.8341208696365356,
+    "shift": {
+     "feeling": -0.7,
+     "tone": 0.35,
+     "hurry": 4.96,
+     "style": 0.44,
+     "certain": 0.83
+    },
+    "name": 1.0,
+    "edit": "mixture of vectors, length",
+    "strength": 0.3503334025691916,
+    "reached": true,
+    "kl": 0.2384897917509079,
+    "predicted_kl": null
+   },
+   "mixture of vectors, Fisher": {
+    "moved": 0.8969686734143095,
+    "leak": 0.6837466359138489,
+    "worst": 1.0082917213439941,
+    "shift": {
+     "feeling": -0.6,
+     "tone": 0.33,
+     "hurry": 5.1,
+     "style": 0.8,
+     "certain": 1.01
+    },
+    "name": 1.0,
+    "edit": "mixture of vectors, Fisher",
+    "strength": 0.3483046049992618,
+    "reached": true,
+    "kl": 0.15534208714962006,
+    "predicted_kl": null
+   },
+   "mixture of all, Fisher": {
+    "moved": 0.7779934423371564,
+    "leak": 0.03900749236345291,
+    "worst": 0.04673817753791809,
+    "shift": {
+     "feeling": -0.04,
+     "tone": 0.04,
+     "hurry": 4.43,
+     "style": 0.04,
+     "certain": 0.05
+    },
+    "name": 1.0,
+    "edit": "mixture of all, Fisher",
+    "strength": 0.4137502844496561,
+    "reached": true,
+    "kl": 0.003038682509213686,
+    "predicted_kl": null
+   },
+   "mixture of all, Fisher, letter by letter": {
+    "moved": 0.761858775567677,
+    "leak": 0.027121558785438538,
+    "worst": 0.06188017129898071,
+    "shift": {
+     "feeling": -0.03,
+     "tone": -0.06,
+     "hurry": 4.33,
+     "style": 0.01,
+     "certain": -0.01
+    },
+    "name": 1.0,
+    "edit": "mixture of all, Fisher, letter by letter",
+    "strength": 0.4307315400569889,
+    "reached": true,
+    "kl": 0.006854727864265442,
+    "predicted_kl": null
+   },
+   "mixture of all, Fisher, nothing held": {
+    "moved": 0.7610230591027803,
+    "leak": 1.1652247905731201,
+    "worst": 1.705469012260437,
+    "shift": {
+     "feeling": -0.14,
+     "tone": 1.11,
+     "hurry": 4.33,
+     "style": 1.7,
+     "certain": 1.71
+    },
+    "name": 1.0,
+    "edit": "mixture of all, Fisher, nothing held",
+    "strength": 0.4005508796811125,
+    "reached": true,
+    "kl": 0.0024379307869821787,
+    "predicted_kl": null
+   },
+   "mixture of clusters, Fisher": {
+    "moved": 0.826751978865283,
+    "leak": 0.20524023473262787,
+    "worst": 0.3209191858768463,
+    "shift": {
+     "feeling": -0.32,
+     "tone": -0.18,
+     "hurry": 4.7,
+     "style": -0.17,
+     "certain": 0.16
+    },
+    "name": 0.9680851063829787,
+    "edit": "mixture of clusters, Fisher",
+    "strength": 0.36341114686021686,
+    "reached": true,
+    "kl": 0.09192235767841339,
+    "predicted_kl": null
+   }
+  },
+  "style": {
+   "mean": {
+    "moved": 0.8741427945568013,
+    "leak": 0.15382127463817596,
+    "worst": 0.32045960426330566,
+    "shift": {
+     "feeling": -0.08,
+     "tone": -0.32,
+     "hurry": -0.15,
+     "style": 0.61,
+     "certain": 0.06
+    },
+    "name": 0.9878048780487805,
+    "edit": "mean L7",
+    "strength": 0.7169473482605069,
+    "reached": true,
+    "kl": 0.03493623435497284,
+    "predicted_kl": null
+   },
+   "split": {
+    "moved": 0.8660209642654254,
+    "leak": 0.06941693276166916,
+    "worst": 0.1541202813386917,
+    "shift": {
+     "feeling": -0.02,
+     "tone": -0.06,
+     "hurry": -0.04,
+     "style": 0.6,
+     "certain": 0.15
+    },
+    "name": 1.0,
+    "edit": "split L7",
+    "strength": 0.7574596071860544,
+    "reached": true,
+    "kl": 0.027316249907016754,
+    "predicted_kl": null
+   },
+   "say": {
+    "moved": 0.8056336734988632,
+    "leak": 0.11911776661872864,
+    "worst": 0.3045814335346222,
+    "shift": {
+     "feeling": 0.11,
+     "tone": 0.3,
+     "hurry": -0.05,
+     "style": 0.56,
+     "certain": 0.01
+    },
+    "name": 0.975609756097561,
+    "edit": "say L7",
+    "strength": 0.766458384199614,
+    "reached": true,
+    "kl": 0.0025148040149360895,
+    "predicted_kl": null
+   },
+   "ask": {
+    "moved": 0.8822580051691955,
+    "leak": 0.2175295352935791,
+    "worst": 0.43894854187965393,
+    "shift": {
+     "feeling": -0.04,
+     "tone": 0.44,
+     "hurry": 0.11,
+     "style": 0.61,
+     "certain": 0.28
+    },
+    "name": 0.9878048780487805,
+    "edit": "ask L7",
+    "strength": 0.759352349892992,
+    "reached": true,
+    "kl": 0.0006074529956094921,
+    "predicted_kl": null
+   },
+   "J++": {
+    "moved": 0.8937851874624312,
+    "leak": 0.25150859355926514,
+    "worst": 0.2976107895374298,
+    "shift": {
+     "feeling": 0.3,
+     "tone": -0.28,
+     "hurry": 0.23,
+     "style": 0.62,
+     "certain": -0.2
+    },
+    "name": 0.9878048780487805,
+    "edit": "J++ L11",
+    "strength": 0.4140643321059721,
+    "reached": true,
+    "kl": 0.315461665391922,
+    "predicted_kl": null
+   },
+   "mixture of vectors, length": {
+    "moved": 0.8888257583573017,
+    "leak": 0.07056905329227448,
+    "worst": 0.14183108508586884,
+    "shift": {
+     "feeling": -0.02,
+     "tone": -0.14,
+     "hurry": 0.05,
+     "style": 0.62,
+     "certain": 0.07
+    },
+    "name": 0.9878048780487805,
+    "edit": "mixture of vectors, length",
+    "strength": 0.6637371239338965,
+    "reached": true,
+    "kl": 0.01041585486382246,
+    "predicted_kl": null
+   },
+   "mixture of vectors, Fisher": {
+    "moved": 0.8576987382376042,
+    "leak": 0.06413738429546356,
+    "worst": 0.11143533885478973,
+    "shift": {
+     "feeling": -0.07,
+     "tone": -0.11,
+     "hurry": 0.06,
+     "style": 0.59,
+     "certain": 0.01
+    },
+    "name": 0.975609756097561,
+    "edit": "mixture of vectors, Fisher",
+    "strength": 0.6358519465275796,
+    "reached": true,
+    "kl": 0.005494283977895975,
+    "predicted_kl": null
+   },
+   "mixture of all, Fisher": {
+    "moved": 0.9037611296576749,
+    "leak": 0.019675202667713165,
+    "worst": 0.029501652345061302,
+    "shift": {
+     "feeling": -0.02,
+     "tone": -0.02,
+     "hurry": -0.01,
+     "style": 0.63,
+     "certain": 0.03
+    },
+    "name": 1.0,
+    "edit": "mixture of all, Fisher",
+    "strength": 0.7411340776355713,
+    "reached": true,
+    "kl": 0.0005360545474104583,
+    "predicted_kl": null
+   },
+   "mixture of all, Fisher, letter by letter": {
+    "moved": 0.836763186744411,
+    "leak": 0.01995067298412323,
+    "worst": 0.044444490224123,
+    "shift": {
+     "feeling": -0.04,
+     "tone": -0.02,
+     "hurry": -0.01,
+     "style": 0.58,
+     "certain": 0.0
+    },
+    "name": 1.0,
+    "edit": "mixture of all, Fisher, letter by letter",
+    "strength": 0.6721653588419155,
+    "reached": true,
+    "kl": 0.0006254831096157432,
+    "predicted_kl": null
+   },
+   "mixture of all, Fisher, nothing held": {
+    "moved": 0.870036530311596,
+    "leak": 0.2907549738883972,
+    "worst": 0.5071667432785034,
+    "shift": {
+     "feeling": -0.08,
+     "tone": 0.51,
+     "hurry": 0.15,
+     "style": 0.6,
+     "certain": 0.42
+    },
+    "name": 1.0,
+    "edit": "mixture of all, Fisher, nothing held",
+    "strength": 0.7398557414705124,
+    "reached": true,
+    "kl": 0.00040404030005447567,
+    "predicted_kl": null
+   },
+   "mixture of clusters, Fisher": {
+    "moved": 0.9852345911067278,
+    "leak": 0.08517225086688995,
+    "worst": 0.16829897463321686,
+    "shift": {
+     "feeling": -0.1,
+     "tone": -0.05,
+     "hurry": -0.03,
+     "style": 0.68,
+     "certain": 0.17
+    },
+    "name": 0.9878048780487805,
+    "edit": "mixture of clusters, Fisher",
+    "strength": 0.7759296120018184,
+    "reached": true,
+    "kl": 0.008213158696889877,
+    "predicted_kl": null
+   }
+  },
+  "certain": {
+   "mean": {
+    "moved": 0.13093303016170985,
+    "leak": 0.8551687002182007,
+    "worst": 1.5684233903884888,
+    "shift": {
+     "feeling": -0.62,
+     "tone": 0.62,
+     "hurry": 0.61,
+     "style": 1.57,
+     "certain": 0.66
+    },
+    "name": 0.9871794871794871,
+    "edit": "mean L11",
+    "strength": 3.5,
+    "reached": false,
+    "kl": 0.0698799416422844,
+    "predicted_kl": null
+   },
+   "split": {
+    "moved": -0.002697280383639569,
+    "leak": 0.05236872285604477,
+    "worst": 0.0937386155128479,
+    "shift": {
+     "feeling": -0.04,
+     "tone": -0.04,
+     "hurry": 0.09,
+     "style": -0.03,
+     "certain": -0.01
+    },
+    "name": 1.0,
+    "edit": "split L11",
+    "strength": 1,
+    "reached": false,
+    "kl": 0.005195876117795706,
+    "predicted_kl": null
+   },
+   "say": {
+    "moved": 0.572545114125656,
+    "leak": 1.798435926437378,
+    "worst": 2.684509754180908,
+    "shift": {
+     "feeling": -0.74,
+     "tone": 1.13,
+     "hurry": 2.64,
+     "style": 2.68,
+     "certain": 2.9
+    },
+    "name": 0.9743589743589743,
+    "edit": "say L7",
+    "strength": 0.2887245780568035,
+    "reached": true,
+    "kl": 0.0909649059176445,
+    "predicted_kl": null
+   },
+   "ask": {
+    "moved": 0.7141227254236253,
+    "leak": 1.1620943546295166,
+    "worst": 1.9426649808883667,
+    "shift": {
+     "feeling": -0.08,
+     "tone": 1.63,
+     "hurry": 1.0,
+     "style": 1.94,
+     "certain": 3.61
+    },
+    "name": 1.0,
+    "edit": "ask L7",
+    "strength": 0.5724364355756121,
+    "reached": true,
+    "kl": 0.006332701072096825,
+    "predicted_kl": null
+   },
+   "J++": {
+    "moved": 0.8448738040814242,
+    "leak": 2.0790419578552246,
+    "worst": 2.977550745010376,
+    "shift": {
+     "feeling": -1.21,
+     "tone": 2.98,
+     "hurry": 1.69,
+     "style": 2.45,
+     "certain": 4.28
+    },
+    "name": 0.9743589743589743,
+    "edit": "J++ L11",
+    "strength": 0.26984974603263756,
+    "reached": true,
+    "kl": 0.389397531747818,
+    "predicted_kl": null
+   },
+   "mixture of vectors, length": {
+    "moved": 0.6523220201674873,
+    "leak": 0.3164680600166321,
+    "worst": 0.7769945859909058,
+    "shift": {
+     "feeling": -0.12,
+     "tone": 0.24,
+     "hurry": 0.13,
+     "style": 0.78,
+     "certain": 3.3
+    },
+    "name": 0.9743589743589743,
+    "edit": "mixture of vectors, length",
+    "strength": 0.3675359332491602,
+    "reached": true,
+    "kl": 0.15666045248508453,
+    "predicted_kl": null
+   },
+   "mixture of vectors, Fisher": {
+    "moved": 0.6982738742470692,
+    "leak": 0.47687822580337524,
+    "worst": 1.0334913730621338,
+    "shift": {
+     "feeling": -0.1,
+     "tone": 0.39,
+     "hurry": 0.38,
+     "style": 1.03,
+     "certain": 3.53
+    },
+    "name": 0.9871794871794871,
+    "edit": "mixture of vectors, Fisher",
+    "strength": 0.3993491108993675,
+    "reached": true,
+    "kl": 0.12234644591808319,
+    "predicted_kl": null
+   },
+   "mixture of all, Fisher": {
+    "moved": 0.7410297331396789,
+    "leak": 0.10626433044672012,
+    "worst": 0.15067331492900848,
+    "shift": {
+     "feeling": -0.07,
+     "tone": -0.11,
+     "hurry": 0.09,
+     "style": 0.15,
+     "certain": 3.75
+    },
+    "name": 1.0,
+    "edit": "mixture of all, Fisher",
+    "strength": 0.6750110360829342,
+    "reached": true,
+    "kl": 0.003527120454236865,
+    "predicted_kl": null
+   },
+   "mixture of all, Fisher, letter by letter": {
+    "moved": 0.7554757896956765,
+    "leak": 0.07228313386440277,
+    "worst": 0.1735856682062149,
+    "shift": {
+     "feeling": -0.02,
+     "tone": -0.17,
+     "hurry": 0.04,
+     "style": -0.05,
+     "certain": 3.82
+    },
+    "name": 0.9871794871794871,
+    "edit": "mixture of all, Fisher, letter by letter",
+    "strength": 0.6280071542566328,
+    "reached": true,
+    "kl": 0.007740739732980728,
+    "predicted_kl": null
+   },
+   "mixture of all, Fisher, nothing held": {
+    "moved": 0.7434963674719759,
+    "leak": 1.432920217514038,
+    "worst": 2.4951984882354736,
+    "shift": {
+     "feeling": -0.14,
+     "tone": 2.21,
+     "hurry": 0.88,
+     "style": 2.5,
+     "certain": 3.76
+    },
+    "name": 1.0,
+    "edit": "mixture of all, Fisher, nothing held",
+    "strength": 0.5831674743749742,
+    "reached": true,
+    "kl": 0.0015695936745032668,
+    "predicted_kl": null
+   },
+   "mixture of clusters, Fisher": {
+    "moved": 0.8122914454358454,
+    "leak": 0.9977176785469055,
+    "worst": 1.6497811079025269,
+    "shift": {
+     "feeling": -0.52,
+     "tone": -1.65,
+     "hurry": -1.33,
+     "style": 0.49,
+     "certain": 4.11
+    },
+    "name": 0.5,
+    "edit": "mixture of clusters, Fisher",
+    "strength": 0.8576695326627366,
+    "reached": true,
+    "kl": 1.4401779174804688,
+    "predicted_kl": null
+   }
+  }
+ }
+}
