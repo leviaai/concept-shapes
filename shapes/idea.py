@@ -100,7 +100,7 @@ def folds(S, ix): s = S.setting[ix.cpu().numpy()]; u = sorted(set(s)); return [t
 
 def teach(S, M, kinds, lam, without=None):
     """a readout on the mean states [n, width]: every kind of sentence counts as much as the others of its side"""
-    pos, neg = (S.at("fit", *k) for k in kinds); neg = neg[torch.tensor([S.of[i] != without for i in neg.tolist()], device=0)] if without else neg; neg = torch.cat([neg, S.at("fit", "wiki")]); ix = torch.cat([pos, neg]); y = torch.cat([torch.ones(len(pos)), -torch.ones(len(neg))]).cuda(); k = S.kind[ix.cpu().numpy()]; w = torch.tensor([1 / ((k == a).sum() * len(set(k[:len(pos)] if i < len(pos) else k[len(pos):]))) for i, a in enumerate(k)], device=0)
+    pos, neg = (S.at("fit", *k) for k in kinds); neg = neg[torch.tensor([S.of[i] not in (without if isinstance(without, set) else {without}) for i in neg.tolist()], device=0)] if without else neg; neg = torch.cat([neg, S.at("fit", "wiki")]); ix = torch.cat([pos, neg]); y = torch.cat([torch.ones(len(pos)), -torch.ones(len(neg))]).cuda(); k = S.kind[ix.cpu().numpy()]; w = torch.tensor([1 / ((k == a).sum() * len(set(k[:len(pos)] if i < len(pos) else k[len(pos):]))) for i, a in enumerate(k)], device=0)
     return ix, y, w, (lambda keep: ridge(M[ix[keep]], y[keep], lam, w[keep]))
 
 
@@ -190,6 +190,8 @@ def main(model, concepts, detect=False):
             if l in B.layers: a_, b_ = B.H[:, B.src, l].flatten(0, 1), B.H[:, [B.nxt(v) for v in B.src], l].flatten(0, 1); g_ = fit(a_, b_, "affine", 11); E["template", l] = [(k, (lambda h, w, g_=g_, k=k: h + k * (g_(h) - h))) for k in (1, 2, 3, 4)]
         here = {}
         for i, l in enumerate(L): lam = max(LAMS, key=lambda v: cv(S, M[:, i], TEACH["all"], v)); ix, y, w, g = teach(S, M[:, i], TEACH["all"], lam); held = out_of_fold(S, M[:, i], TEACH["all"], lam); here[l] = (i, g(torch.ones(len(ix), dtype=torch.bool, device=0)), held[y < 0].quantile(.98))
+        @torch.inference_mode()
+        def plain(x): return lab.m(x, use_cache=False).logits.float().log_softmax(-1)
         gi, gs, gt = gate["all"]; openf = lambda X: gs(run(lab, X, grab=L)[0][:, gi]) > gt
 
         def behind(g, l, e, X):
@@ -218,12 +220,12 @@ def main(model, concepts, detect=False):
                 if big and g == "word" and kind != "vector": continue
                 tried = [(judge("val", va, l, behind(g, l, e, [S.X[i] for i in va])), l, k, e) for (q, l), K in E.items() if q == kind and (g != "word" or l in word) for k, e in K]; v, l, k, e = max(tried, key=lambda t: t[0]["clean"] if t[0]["clean"] <= 1 else 2 - t[0]["clean"]); r = judge("test", te, l, behind(g, l, e, [S.X[i] for i in te])); N = ans(ne, l, behind(g, l, e, [S.X[i] for i in ne])); dv = (say(N[0]) - say(b["none"][0])).abs(); r["leak"] = float(dv.mean()); r["leak by"] = {q: float(dv[m].mean()) for q in ("other", "neutral", "foreign") if (m := torch.tensor([S.kind[i] == q for i in ne], device=0)).any()}
                 a = run(lab, Q, l, behind(g, l, e, Q))[:, G.abcd].argmax(1); r.update(layer=l, knob=k, mmlu=[float((base_q == right).double().mean()), float((a == right).double().mean())], changed=float((a != base_q).double().mean())); z = behind(g, l, e, T); kl = n = 0
-                for at in range(0, len(T), 8):
-                    x = torch.tensor([t[0] for t in T[at:at + 8]], device=0); p = lab.m(x, use_cache=False).logits.float().log_softmax(-1); who = torch.arange(at, at + len(x), device=0)[:, None].expand(-1, LEN - 1).reshape(-1)
+                for at in range(0, len(T), 4):
+                    x = torch.tensor([t[0] for t in T[at:at + 4]], device=0); p = plain(x); who = torch.arange(at, at + len(x), device=0)[:, None].expand(-1, LEN - 1).reshape(-1)
 
                     def hook(_, __, o): h = o[0] if isinstance(o, tuple) else o; h[:, 1:] = z(h[:, 1:].reshape(-1, h.shape[-1]).float(), who).view(len(x), LEN - 1, -1).to(h.dtype); return o
                     hk = lab.L[l].register_forward_hook(hook)
-                    with torch.inference_mode(): q = lab.m(x, use_cache=False).logits.float().log_softmax(-1)
+                    q = plain(x)
                     hk.remove(); kl += float((p.exp() * (p - q)).sum(-1)[:, 1:].sum()); n += len(x) * (LEN - 1)
                 r["text_kl"] = kl / n; R.setdefault("edit", {})[f"{kind} {g}".strip()] = r
                 print(f"  {kind:11s} {g or 'always on':9s} L{l:<2d} {str(k):7s} moved {r['moved']:5.2f} (" + ", ".join(f"{q} {v:.2f}" for q, v in r["by"].items()) + f") kept {r['kept']:.2f} clean {r['clean']:5.2f} | leak {r['leak']:.2f} ({', '.join(f'{q} {v:.2f}' for q, v in r['leak by'].items())}) | MMLU {100 * r['mmlu'][0]:.1f} -> {100 * r['mmlu'][1]:.1f}, changed {100 * r['changed']:.1f} % | text KL {r['text_kl']:.4f}", flush=True)

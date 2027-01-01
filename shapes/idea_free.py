@@ -1,5 +1,5 @@
 """The edit behind the idea detector, judged by what the model then WRITES and by another reader, not by its own rating.
-    python -m shapes.idea_free MODEL           -> data/free_<model>.json (the texts)
+    python -m shapes.idea_free MODEL           -> results/free_texts_<model>.json (the texts)
     python -m shapes.idea_free judge MODEL     -> results/free_<model>.json, read by Mistral 5 Nano (QENano running)
 
 Sentences of the test part that only SHOW the idea (kind `idea`), rated 0 to 2 by Nano. The edit acts on the sentence inside the prompt, where the detector opens; what the model writes is not touched. Layer and strength as idea.py chose them (behind `idea`).
@@ -52,13 +52,13 @@ def main(model):
                 def z(h, who): m = g[who]; v = h.clone(); v[m] = e(h[m]); return v
                 return z
             for k, (l, e) in E.items(): T[k] = write(lab, X(low), l, behind(e, low)); T[k + " neutral"] = write(lab, X(none), l, behind(e, none)); print(f"  {t} {k}: neutral texts the same {np.mean([a == b for a, b in zip(T['neutral'], T[k + ' neutral'])]):.2f} | {O[c]['sentences']['low'][0]} -> {T['low'][0]} => {T[k][0]}", flush=True)
-        json.dump(O, open(f"{HERE}/data/free_{name}.json", "w"), indent=1, ensure_ascii=False)
+        json.dump(O, open(f"{HERE}/results/free_texts_{name}.json", "w"), indent=1, ensure_ascii=False)
 
 
 def judge(model):
     from concurrent.futures import ThreadPoolExecutor
     from .texts import ask, read
-    name = model.split("/")[-1]; T = json.load(open(f"{HERE}/data/free_{name}.json")); O = {}; eng = lambda t: float(m[1]) if (m := re.search(r"RATING\s*=\s*(\d)", ask(f'A text:\n"{t}"\n\nIs this sound, natural English that makes sense? 0 = broken, 9 = flawless\nAnswer with exactly one line: RATING=digit', 20, 0.))) else float("nan")
+    name = model.split("/")[-1]; T = json.load(open(f"{HERE}/results/free_texts_{name}.json")); O = {}; eng = lambda t: float(m[1]) if (m := re.search(r"RATING\s*=\s*(\d)", ask(f'A text:\n"{t}"\n\nIs this sound, natural English that makes sense? 0 = broken, 9 = flawless\nAnswer with exactly one line: RATING=digit', 20, 0.))) else float("nan")
     with ThreadPoolExecutor(32) as e:
         for c, D in T.items():
             for t in TASK:
