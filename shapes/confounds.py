@@ -32,19 +32,19 @@ def one(a): K, kw = a; return analyse(K, shuffles=2000, **kw)
 
 def main(models):
     from wordfreq import zipf_frequency
-    O = {}; ring = BY_NAME["emotion wheel"]; X = rated(); A = {"from memory": ring.coord, "recounted": russell(), "rated by others": (np.degrees(np.arctan2(X[:, 1], X[:, 0])) % 360).tolist()}; O["angles"] = {k: dict(zip(ring.values, np.round(v, 1).tolist())) for k, v in A.items()}
+    f = f"{HERE}/results/confounds.json"; O = json.load(open(f)) if os.path.exists(f) else {}; ring = BY_NAME["emotion wheel"]; X = rated(); A = {"from memory": ring.coord, "recounted": russell(), "rated by others": (np.degrees(np.arctan2(X[:, 1], X[:, 0])) % 360).tolist()}; O["angles"] = {k: dict(zip(ring.values, np.round(v, 1).tolist())) for k, v in A.items()}
     for m in models:
         Z = np.load(f"{DATA}/{m}.npz"); L = Z["layers"]; mid = [i for i, d in enumerate(L) if MID[0] <= d <= MID[1]]; jobs, key = [], []
         for c in ALL:
             if c.name not in Z or c.cyclic and c.name != "emotion wheel": continue
-            f = [zipf_frequency(v, "en") for v in c.values]
+            fr = [zipf_frequency(v, "en") for v in c.values]
             for i in mid:
                 K = gram(Z[c.name][:, :, 0, i])
                 if c.name == "emotion wheel":
                     for k, v in A.items(): jobs.append((K, dict(coord=v, period=360, cyclic=True))); key.append((c.name, k))
                     jobs.append((K, dict(coord=A["recounted"], period=360, cyclic=True, beside=[X[:, 0]]))); key.append((c.name, "recounted, valence taken out")); jobs.append((K, dict(coord=X[:, 1].tolist()))); key.append((c.name, "arousal as a line")); jobs.append((K, dict(coord=X[:, 1].tolist(), beside=[X[:, 0]]))); key.append((c.name, "arousal as a line, valence taken out"))
                 elif c.kind == "graded" or c.kind == "control":
-                    jobs += [(K, dict(coord=c.coord)), (K, dict(coord=c.coord, beside=[f])), (K, dict(coord=f))]; key += [(c.name, "plain"), (c.name, "frequency taken out"), (c.name, "frequency as the order")]
+                    jobs += [(K, dict(coord=c.coord)), (K, dict(coord=c.coord, beside=[fr])), (K, dict(coord=fr))]; key += [(c.name, "plain"), (c.name, "frequency taken out"), (c.name, "frequency as the order")]
         with ProcessPoolExecutor(workers(), mp_context=mp.get_context("spawn")) as e: R = list(e.map(one, jobs, chunksize=4))
         by = {}; [by.setdefault(k, []).append(r) for r, k in zip(R, key)]; T = {}
         for (n, k), r in by.items(): T.setdefault(n, {})[k] = {q: {s: round(float(np.median([x[q][s] for x in r])), 4) for s in ("strength", "read", "p", "p_read")} for q in r[0]}
@@ -56,4 +56,4 @@ def main(models):
     json.dump(O, open(f"{HERE}/results/confounds.json", "w"), indent=1)
 
 
-if __name__ == "__main__": main(sys.argv[1:] or ["Qwen2.5-1.5B-Instruct-packed", "Qwen2.5-7B-Instruct-packed", "Qwen2.5-14B-Instruct-packed", "Mistral-5-Nano"])
+if __name__ == "__main__": main(sys.argv[1:] or ["Qwen2.5-1.5B-Instruct-packed", "Qwen2.5-7B-Instruct-packed", "Qwen2.5-14B-Instruct-packed", "Mistral-5-Nano-mean"])

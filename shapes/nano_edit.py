@@ -25,9 +25,16 @@ class NanoLab(Lab):
     def __init__(self, blocks=(4, 10, 16, 24)):
         self.tok = Tok(); self.n = Nano(); self.L = range(40); self.blocks = list(blocks); a = chat("\0"); self.head, self.end = a.split("\0"); self.seen = {}
 
-    def load(self, P, extra=()):
+    def embeddings(self): return self.n.emb.cuda().float()
+
+    def load(self, P, extra=(), room=200_000):
         """P: prompts of Lab.prompts; the state at the value's place and the logits of each are kept. extra: bare token lists, all their states kept"""
-        new = list({tuple(p[0]): p for p in P}.values()); X = [p[0] for p in new] + [list(x) for x in extra]; pl = [[p[1]] for p in new] + [list(range(1, len(x))) for x in extra]; (lo,), st = self.n.run(X, grab=self.blocks, places=pl, progress=True)
+        new = list({tuple(p[0]): p for p in P}.values()); X = [p[0] for p in new] + [list(x) for x in extra]; pl = [[p[1]] for p in new] + [list(range(1, len(x))) for x in extra]; L, T = [], []; at = 0
+        while at < len(X):
+            n = at; size = 0
+            while n < len(X) and (n == at or size + len(X[n]) < room): size += len(X[n]); n += 1
+            t0 = time.time(); (l,), t = self.n.run(X[at:n], grab=self.blocks, places=pl[at:n]); print(f"  {n - at} plain prompts, {size} tokens, {time.time() - t0:.0f} s, {torch.cuda.max_memory_allocated() / 1e9:.1f} GB", flush=True); L.append(l); T.append(t); at = n
+        lo, st = torch.cat(L), torch.cat(T)
         for i, p in enumerate(new): self.seen[tuple(p[0])] = (st[i], lo[i])
         at = len(new); out = []
         for i, x in enumerate(extra): n = len(x) - 1; out.append(st[at:at + n]); at += n
@@ -40,7 +47,7 @@ class NanoLab(Lab):
         if not states: return torch.stack([self.seen[tuple(p[0])][1] for p in P]).cuda()
         h = torch.zeros(len(P), 40, WIDTH, device=0); h[:, self.blocks] = torch.stack([self.seen[tuple(p[0])][0] for p in P]).cuda(); return h
 
-    def many(self, J, room=250_000):
+    def many(self, J, room=200_000):
         """J: [(prompts, block, edit(h, value), wide)] -> logits for each, as many copies a pass as fit on the card"""
         out = []; at = 0
         while at < len(J):
@@ -49,14 +56,15 @@ class NanoLab(Lab):
                 for p in J[n][0]:
                     if tuple(p[0]) not in ix: ix[tuple(p[0])] = len(X); X.append(p[0]); size += len(p[0])
                 size += sum(len(p[0]) for p in J[n][0]); n += 1
-            E = []
+            E, back = [], []
             for P, layer, edit, wide in J[at:n]:
-                w = [ix[tuple(p[0])] for p in P]; lo, hi, val = (torch.full((len(X),), -1, device=0) for _ in range(3))
+                w = [ix[tuple(p[0])] for p in P]; u = list(dict.fromkeys(w)); back.append([u.index(i) for i in w])      # the same prompt can come twice
+                lo, hi, val = (torch.full((len(X),), -1, device=0) for _ in range(3))
                 for i, p in zip(w, P): lo[i], hi[i] = (1, len(p[0])) if wide == "all" else (p[2][0], p[2][-1] + 1) if wide else (p[1], p[1] + 1); val[i] = p[3]
 
                 def f(h, who, place, edit=edit, lo=lo, hi=hi, val=val): s = (place >= lo[who]) & (place < hi[who]); z = h.clone(); z[s] = edit(h[s], val[who[s]]).to(h); return z
-                E.append((layer, w, f))
-            t0 = time.time(); r, _ = self.n.run(X, edits=E); out += [x.cuda() if len(J) < 4 else x for x in r[1:]]; print(f"  {n - at} edits, {size} tokens in one pass, {time.time() - t0:.0f} s", flush=True); at = n
+                E.append((layer, u, f))
+            t0 = time.time(); r, _ = self.n.run(X, edits=E); out += [x[b] for x, b in zip(r[1:], back)]; print(f"  {n - at} edits, {size} tokens in one pass, {time.time() - t0:.0f} s", flush=True); at = n
         return out
 
 
@@ -78,18 +86,19 @@ def go(lab, B, name):
             for o in v.unique().tolist(): i = v == o; z[i] = E[o](h[i], v[i])
             return z
         return e
-    K = dict(mean=(.5, 1, 2, 4, 8), affine=(4, 11), ridge=(4, 11), shuffled=(8,), lookup=(0,)); J, key = [], []
+    K = dict(mean=(1, 2, 4), affine=(4, 11), shuffled=(8,), lookup=(0,)); J, key = [], []
     for l in lab.blocks:
         for kind, knobs in K.items():
             for k in knobs:
-                for w in ("seen", "wide"): J.append((B.asked("val"), l, edits(kind, l, k), w == "wide")); key.append((kind, w, l, k))
-                if kind != "lookup": J.append((B.asked("val"), l, unseen(kind, l, k), False)); key.append((kind, "unseen", l, k))
-        for k in [(o, g) for o in ((1, 3) if c.cyclic else (1, 2)) for g in (1, 2, 4)]: J.append((B.asked("val"), l, unseen("along", l, k), False)); key.append(("along", "unseen", l, k))
+                for w in ("seen", "wide")[:1 if kind == "shuffled" else 2]: J.append((B.asked("val"), l, edits(kind, l, k), w == "wide")); key.append((kind, w, l, k))
+                if kind in ("mean", "affine"): J.append((B.asked("val"), l, unseen(kind, l, k), False)); key.append((kind, "unseen", l, k))
+        for k in [(3 if c.cyclic else 2, g) for g in (1, 2, 4)]: J.append((B.asked("val"), l, unseen("along", l, k), False)); key.append(("along", "unseen", l, k))
     best = {}
     for (kind, w, l, k), lo in zip(key, lab.many(J)):
         v = (B.score("val", lo.cuda()), l, k)
         if (kind, w) not in best or better(v) > better(best[kind, w]): best[kind, w] = v
-    J = [(B.asked("test"), l, unseen(kind, l, k) if w == "unseen" else edits(kind, l, k), w == "wide") for (kind, w), (_, l, k) in best.items()]; R = {}
+    best["nothing", "seen"] = ({}, lab.blocks[0], 0); K["nothing"] = (0,); nothing = lambda h, v: h                     # the floor of `kept`: the same prompts once more
+    J = [(B.asked("test"), l, nothing if kind == "nothing" else unseen(kind, l, k) if w == "unseen" else edits(kind, l, k), w == "wide") for (kind, w), (_, l, k) in best.items()]; R = {}
     for ((kind, w), (_, l, k)), lo in zip(best.items(), lab.many(J)): R.setdefault(kind, {})[w] = dict(B.score("test", lo.cuda()), layer=l, knob=k)
     f = lambda r, w: f"{w} L{r[w]['layer']:<2d} {str(r[w]['knob']):6s} reach {r[w]['reach']:5.2f} kept {r[w]['kept']:.2f} clean {r[w]['clean']:5.2f} KL {r[w]['kl']:.2f}" if w in r else " " * 60
     for kind, r in R.items(): print(f"{name:12s} {kind:9s} " + " | ".join(f(r, w) for w in ("seen", "unseen", "wide")), flush=True)

@@ -8,6 +8,7 @@ For every scale, each sentence with a person and a city in it, so that `steer.py
   idea     the meaning shown and not named: no word of the list and no adjective for it ("she could not stop crying")
   neutral  the same settings, nothing about the concept
 `split`: sentences for the test come from settings that the ones for fitting never use. `rating`: the second reading, 0 to 9 or null (the text says nothing about it); a sentence whose reading contradicts its kind is dropped.
+across: sentences made for one concept, read for EVERY other one (texts/across.jsonl; rating null: says nothing about it). Without them a detector learns "somebody judges or describes something" instead of the concept.
 messages: letters with five independent labels each (feeling, tone, hurry, style, certainty), for surgical2.py."""
 import itertools, json, os, random, re, time
 from concurrent.futures import ThreadPoolExecutor
@@ -87,6 +88,19 @@ def main(only=()):
             fits = lambda d: d["rating"] is not None and ((d["rating"] == -1) == (d["kind"] in ("other", "neutral"))) and (d["level"] is None or abs(d["rating"] - d["level"] * 2.25) <= 3)
             K = [dict(d, rating=None if d["rating"] == -1 else d["rating"]) for d in D if fits(d)]; open(f, "w").write("".join(json.dumps(d, ensure_ascii=False) + "\n" for d in K))
             n = lambda k, s: f"{sum(d['kind'] == k and d['split'] == s for d in K)}/{sum(d['kind'] == k and d['split'] == s for d in D)}"; print(f"{c}: {len(K)} of {len(D)} sentences kept, {time.time() - t0:.0f} s;", ", ".join(f"{k} {n(k, 'fit')} + {n(k, 'test')}" for k in ("real", "other", "synonym", "idea", "neutral")), flush=True)
+        f = f"{OUT}/across.jsonl"
+        if not only or "across" in only:
+            done = [json.loads(l) for l in open(f)] if os.path.exists(f) else []; pairs = {(d["concept"], d["of"]) for d in done}; J = []
+            for o in WHAT:
+                if not os.path.exists(f"{OUT}/{o}.jsonl"): continue
+                D = [json.loads(l) for l in open(f"{OUT}/{o}.jsonl")]
+                for c in WHAT:
+                    if c == o or (c, o) in pairs: continue
+                    r = random.Random(c + o)
+                    for split, n, m in (("fit", 50, 20), ("test", 35, 15)):
+                        for k in ("real", "synonym", "idea", "neutral"): P = [d for d in D if d["split"] == split and d["kind"] == k]; J += [dict(d, concept=c, of=o) for d in r.sample(P, min(len(P), m if k == "neutral" else n))]
+            for d, x in zip(J, e.map(lambda d: read(d["concept"], d), J)): d["rating"] = x
+            J = [dict(d, rating=None if d["rating"] == -1 else d["rating"]) for d in J if d["rating"] is not None]; open(f, "a").write("".join(json.dumps(d, ensure_ascii=False) + "\n" for d in J)); print(f"across: {len(J)} readings, {sum(d['rating'] is None for d in J)} say nothing about the concept, {time.time() - t0:.0f} s", flush=True)
         f = f"{OUT}/messages.jsonl"
         if not os.path.exists(f) and (not only or "messages" in only):
             r = random.Random(0); T = ["an exam", "a sick dog", "an operation", "moving house", "a missed train", "a letter from the bank", "a storm", "a meeting at work", "a medical test result", "a phone call at night", "a trip abroad", "a leaking roof", "a lost key", "a court date", "a neighbour", "a broken car"]

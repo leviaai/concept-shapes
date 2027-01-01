@@ -1,5 +1,5 @@
 """The open end of section 5: every word has a strong mark of its own beside its place on the shape, "which nobody can know for a word left out". Can its EMBEDDING tell?
-    python -m shapes.mark MODEL [--concepts ...]     -> results/mark_<model>.json
+    python -m shapes.mark MODEL [--concepts ...]     -> results/mark_<model>.json      (MODEL `nano`: Mistral 5 Nano through nano_model.py, the card free)
 
 About 1,500 ordinary words are put into the same sentences ("Anna from Paris got married in bridge"). A ridge map learns from them, and from the values that are not left out, how the state of a word in this place follows from its
 embedding. For every step (March -> April) both values are left out of everything that is fitted; only their NAMES are used, as with the J++ lens.
@@ -31,7 +31,7 @@ def pool(lab, avoid):
 
 
 def go(lab, name):
-    B = Bench(lab, name); c, H, src, nxt, V = B.c, B.H, B.src, B.nxt, B.V; W = pool(lab, {*c.values, *(v.lower() for v in c.values)}); ops = {**TASK, **TASK2}[name][0][:5]; E = lab.m.get_input_embeddings().weight; enc = B.enc; r = random.Random(0); head = enc("<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n"); P = []
+    B = Bench(lab, name); c, H, src, nxt, V = B.c, B.H, B.src, B.nxt, B.V; W = pool(lab, {*c.values, *(v.lower() for v in c.values)}); ops = {**TASK, **TASK2}[name][0][:5]; E = lab.embeddings(); enc = B.enc; r = random.Random(0); head = enc(lab.head); P = []
     for w, t in W:
         for j in range(SENT): a = head + enc(f"{r.choice(NAMES)} from {r.choice(CITIES)} {ops[r.randrange(5)]}") + [t]; P.append((a + enc(".")[:1], len(a) - 1, range(len(head), len(a)), 0, 0))
     S = lab.run(P, states=True); S = S.view(len(W), SENT, *S.shape[1:])[:, :, B.layers].mean(1); ew = E[[t for _, t in W]].double(); tv = [enc(" " + v) for v in c.values]; ev = torch.stack([E[t].double().mean(0) for t in tv]); many = [v for v, t in zip(c.values, tv) if len(t) > 1]; C = {l: H[:, :, l].double().mean(0) for l in B.layers}; M = {}; near = {}
@@ -65,7 +65,7 @@ def go(lab, name):
             for o in v.unique().tolist(): i = v == o; z[i] = X[o](h[i], v[i])
             return z
         return edit
-    R = dict(words=len(W), several_tokens=many, predicted={}, reader={})
+    del E; R = dict(words=len(W), several_tokens=many, predicted={}, reader={})
     for l in B.layers:
         cos = {k: [] for k in ("map", "ordinary", "shuffled", "curve", "table")}; hit = []
         for o in src:
@@ -74,11 +74,19 @@ def go(lab, name):
             cos["curve"].append(f(q[nxt(o)] - q[o])); cos["table"].append(f(torch.stack([C[l][nxt(v)] - C[l][v] for v in rest]).mean(0))); hit.append((place(l, out)(H[:, o, l]) == o).double().mean().item())
         R["predicted"][l] = {k: round(sum(v) / len(v), 3) for k, v in cos.items()}; R["reader"][l] = round(sum(hit) / len(hit), 3)
     print(f"\n{name}: {len(W)} ordinary words; the true step, predicted without both values, cosine by layer: " + " | ".join(f"L{l} " + " ".join(f"{k} {v:.2f}" for k, v in p.items()) + f" reads an unseen value right {R['reader'][l]:.2f}" for l, p in R["predicted"].items()), flush=True)
-    for kind in ("told+map", "read+map", "read+both", "ordinary", "shuffled"):
-        v, l, k = max([(B.judge("val", l, whole(kind, l, k)), l, k) for l in B.layers for k in (1, 1.5, 2, 3, 5)], key=better); r = B.judge("test", l, whole(kind, l, k)); R[kind] = dict(r, layer=l, knob=k); print(f"{name:12s} {kind:10s} L{l:<2d} {k:<4g} reach {r['reach']:5.2f} kept {r['kept']:.2f} clean {r['clean']:5.2f}", flush=True)
+    K = [(kind, l, k) for kind in ("told+map", "read+map", "read+both", "ordinary", "shuffled") for l in B.layers for k in ((1, 1.5, 2) if hasattr(lab, "many") else (1, 1.5, 2, 3, 5))]; best = {}
+    for s, (kind, l, k) in zip(B.judge_many("val", [(l, whole(kind, l, k), False) for kind, l, k in K]), K):
+        if kind not in best or better((s,)) > better(best[kind]): best[kind] = (s, l, k)
+    best["nothing"] = (None, B.layers[0], 0)
+    for (kind, (_, l, k)), r in zip(best.items(), B.judge_many("test", [(l, whole(kind, l, k) if k else lambda h, v: h, False) for kind, (_, l, k) in best.items()])):
+        R[kind] = dict(r, layer=l, knob=k); print(f"{name:12s} {kind:10s} L{l:<2d} {k:<4g} reach {r['reach']:5.2f} kept {r['kept']:.2f} clean {r['clean']:5.2f}", flush=True)
     return R
 
 
 if __name__ == "__main__":
-    p = argparse.ArgumentParser(); p.add_argument("model"); p.add_argument("--concepts", default=",".join(TASK)); a = p.parse_args(); lab = Lab(a.model); f = f"{HERE}/results/mark_{a.model.split('/')[-1]}.json"; O = json.load(open(f)) if os.path.exists(f) else {}; print(a.model)
+    p = argparse.ArgumentParser(); p.add_argument("model"); p.add_argument("--concepts", default=",".join(TASK)); a = p.parse_args(); nano = a.model == "nano"; a.model = "Mistral-5-Nano" if nano else a.model
+    if nano: from .nano_edit import NanoLab; lab = NanoLab((1, 2, 4, 7))      # the first blocks: further up a state of Nano is no longer a linear image of the word
+    else: lab = Lab(a.model)
+    f = f"{HERE}/results/mark_{a.model.split('/')[-1]}.json"; O = json.load(open(f)) if os.path.exists(f) else {}; print(a.model)
+    if nano: lab.load([p for n in a.concepts.split(",") for part, k in (("fit", 30), ("val", 3), ("test", 16)) for p in lab.prompts(n, part, k)])
     for n in a.concepts.split(","): O[n] = go(lab, n); json.dump(O, open(f, "w"), indent=1)

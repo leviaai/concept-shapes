@@ -136,3 +136,25 @@ def test_nano_layout():
     """40 mixers, 28 of them with experts, 4 with a dense part; and the 4-bit numbers"""
     from shapes.nano_model import FP4, blocks
     b = blocks(); assert len(b) == 40 and sum(x[1] for x in b) == 8 and sum(x[2] == "E" for x in b) == 28 and sum(x[2] == "-" for x in b) == 4 and [x[3] for x in b[:5]] == [1, 3, -1, 5, 7] and FP4.tolist()[:8] == [0, .5, 1, 1.5, 2, 3, 4, 6]
+
+
+def test_many_edits_in_one_pass_keep_their_prompts():
+    """the same prompt may come twice in a list, and an edit may take only some prompts: every answer has to come back to its own place"""
+    import types
+    from shapes.nano_edit import NanoLab
+
+    def run(X, edits=(), **k):                              # a model that answers with the sum of the edited tokens
+        out = [torch.tensor([[float(sum(x))] for x in X])]
+        for _, w, f in edits: out.append(torch.stack([f(torch.tensor(X[i], dtype=torch.float32, device=DEV)[:, None], torch.full((len(X[i]),), i, device=DEV), torch.arange(len(X[i]), device=DEV)).sum(0).cpu() for i in w]))
+        return out, None
+    DEV = "cuda" if torch.cuda.is_available() else None
+    if DEV is None: import pytest; pytest.skip("needs the card")
+    lab = NanoLab.__new__(NanoLab); lab.n = types.SimpleNamespace(run=run); P = [([1, 2, 3], 1, range(0, 2), 0, 0), ([4, 5, 6], 2, range(1, 3), 1, 0), ([1, 2, 3], 1, range(0, 2), 0, 0)]; a, b = lab.many([(P, 0, lambda h, v: h + 10 * (v[:, None] + 1), False), (P[1:], 0, lambda h, v: h * 0, True)]); assert a[:, 0].tolist() == [16, 35, 16] and b[:, 0].tolist() == [4, 3]
+
+
+def test_a_word_is_read_and_moved_by_its_name():
+    """states that are a linear image of the embedding plus noise: names.py's map, learned on other words, reads and moves words it never met"""
+    from shapes.follow import solve
+    g = torch.Generator().manual_seed(0); E = torch.randn(400, 24, generator=g).double(); A = torch.randn(24, 64, generator=g).double(); S = E @ A + .3 * torch.randn(400, 64, generator=g).double(); f, _ = solve(E[:300], S[:300], .01); P = f(E)
+    assert (torch.cdist(S[300:], P).argmin(1) == torch.arange(300, 400)).double().mean() > .95                          # read
+    h = S[300:399] + f(E[301:400]) - f(E[300:399]); assert (torch.cdist(h, S).argmin(1) == torch.arange(301, 400)).double().mean() > .95      # moved to the next word

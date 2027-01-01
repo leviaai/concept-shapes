@@ -9,7 +9,8 @@ Three residual streams s_i. A part reads x = norm(sum_i sigmoid(r_i) s_i) and wr
 Left out against the engine: rounding of the activations to FP8 (the engine does it as the model was trained) and the choice of 2,048 tokens in the attention, which does nothing in shorter texts.
 "state behind block b": what the mixer of block b + 1 reads, before its norm. That is what record.py stores and what the published SAEs are trained on. An edit changes it by exactly what it says:
 the difference is written into the streams as the block itself writes, divided by the gain of that path."""
-import json, math, os, sys
+import json, os, sys
+for k in ("PYTORCH_CUDA_ALLOC_CONF", "PYTORCH_ALLOC_CONF"): os.environ.setdefault(k, "expandable_segments:True")
 import torch
 from .record import HERE
 
@@ -70,7 +71,8 @@ class Nano:
 
     # the pieces of a block. x [prompts, time, H], the prompts filled up at their END: nothing looks ahead, so the filling changes nothing
     def mixer(self, x, m, mqa):
-        x = x.bfloat16(); B, T, _ = x.shape
+        x = x.bfloat16(); B, T, _ = x.shape; most = max(1, 1_000_000 // (T * T))                  # its matrices grow with the square of the length: a few prompts at a time
+        if B > most: return torch.cat([self.mixer(y, m, mqa) for y in x.split(most)])
         if mqa: return torch.nn.functional.scaled_dot_product_attention((x @ m["q"].T).view(B, T, 16, 256).transpose(1, 2).float(), (x @ m["k"].T).view(B, 1, T, 256).float().expand(B, 16, T, 256), (x @ m["v"].T).view(B, 1, T, 256).float().expand(B, 16, T, 256), is_causal=True).transpose(1, 2).reshape(B, T, 4096).bfloat16() @ m["o"].T
 
         def conv(y, w): y = torch.nn.functional.pad(y.float(), (0, 0, 3, 0)); w = w.float(); return torch.nn.functional.silu(sum(y[:, j:j + T] * w[:, j] for j in range(4)))
@@ -95,9 +97,10 @@ class Nano:
         return rms(out, f["norm"]).bfloat16() @ f["up"].T
 
     @torch.inference_mode()
-    def run(self, X, edits=(), grab=(), logits=True, places=None, batch=12288, routed=4, progress=False):
+    def run(self, X, edits=(), grab=(), logits=True, places=None, batch=12288, routed=8, progress=False):
         """X: lists of tokens. edits: [(block, which prompts, f)], f(h, prompt, place) -> h' on the states of ALL tokens of these prompts behind the block (n x H, float); every edit is a run of its own.
         places: for every prompt the places whose states are kept (grab: behind these blocks). -> logits of the last token: plain [prompts, vocab] and one [which, vocab] an edit; states [kept places, blocks, H]"""
+        assert all(len(set(torch.as_tensor(w).tolist())) == len(w) for _, w, _ in edits), "a prompt twice in one edit"
         order = sorted(range(len(X)), key=lambda i: len(X[i])); groups = []                # prompts of like length together, about `batch` tokens each
         for i in order:
             if groups and (len(groups[-1]) + 1) * len(X[i]) <= batch: groups[-1].append(i)
@@ -123,15 +126,16 @@ class Nano:
         for b, (w, (_, mqa, f, _)) in enumerate(zip(self.W, self.P)):
             torch.cuda.current_stream().wait_stream(stream); stream.synchronize(); M, N = nxt; nxt = fetch(b + 1) if b + 1 < last else None
             for r in R:
-                x = rms(mix(r.s, w["mix"][0]), N["mix"]); short = rms(mix(r.s, w["sc"][0]), N["sc"]) if f == "E" else None; write(r.s, w["wmix"], self.mixer(x, M["m"], mqa)); r.short = short
+                x = rms(mix(r.s, w["mix"][0]), N["mix"]); short = rms(mix(r.s, w["sc"][0]), N["sc"]).bfloat16() if f == "E" else None; write(r.s, w["wmix"], self.mixer(x, M["m"], mqa)); r.short = short
             if f:
-                read = [rms(mix(r.s, w["ffn"][0]), N["ffn"]).bfloat16() for r in R]; y = [act((x @ M["f"]["w1"].T).float()).bfloat16() @ M["f"]["w2"].T for x in read]; del read
-                if f == "E":                                # the experts take the tokens of all prompts together: an expert is unpacked once
-                    for a in range(0, len(R), routed * 8):
-                        Q = R[a:a + routed * 8]; z = self.routed(torch.cat([r.short[r.mask] for r in Q]), M["f"], M["e"]); c = 0
-                        for r, t in zip(Q, y[a:a + routed * 8]): n = int(r.mask.sum()); t[r.mask] += z[c:c + n]; c += n; r.short = None
-                for r, t in zip(R, y): write(r.s, w["wffn"], t)
-                del y
+                for a in range(0, len(R), routed):          # the experts take the tokens of many prompts together: unpacking them is the work
+                    Q = R[a:a + routed]; y = [act((rms(mix(r.s, w["ffn"][0]), N["ffn"]).bfloat16() @ M["f"]["w1"].T).float()).bfloat16() @ M["f"]["w2"].T for r in Q]
+                    if f == "E":
+                        z = self.routed(torch.cat([r.short[r.mask] for r in Q]), M["f"], M["e"]); c = 0
+                        for r, t in zip(Q, y): n = int(r.mask.sum()); t[r.mask] += z[c:c + n]; c += n; r.short = None
+                        del z
+                    for r, t in zip(Q, y): write(r.s, w["wffn"], t)
+                    del y, t
             torch.cuda.current_stream().synchronize(); del M, N                                  # the next copy may take this memory: first let all work on it end
             c = self.W[b + 1]["mix"][0] if b + 1 < last else self.out[0]
             if b in grab:
@@ -154,15 +158,18 @@ class Nano:
             R += new
             if progress and b % 8 == 7: print(f"  block {b + 1}, {sum(int(r.len.sum()) for r in R)} tokens", flush=True)
         if not logits: return None, keep
-        out = [torch.zeros(len(X), self.head.shape[0])] + [torch.zeros(len(w), self.head.shape[0]) for _, w, _ in edits]; pos = [torch.arange(len(X))] + [torch.full((len(X),), -1).scatter_(0, torch.as_tensor(w), torch.arange(len(w))) for _, w, _ in edits]; on = self.out[1].cuda()
-        for r in R: h = mix(r.s, self.out[0])[torch.arange(len(r.ix), device=0), r.len - 1]; n = 0 if r.edit is None else r.edit + 1; out[n][pos[n][r.ix]] = (rms(h, on).bfloat16() @ self.head.T).float().cpu()
+        out = [torch.zeros(len(X), self.head.shape[0])] + [torch.zeros(len(w), self.head.shape[0]) for _, w, _ in edits]; pos = [torch.arange(len(X))] + [torch.full((len(X),), -1).scatter_(0, torch.as_tensor(w), torch.arange(len(w))) for _, w, _ in edits]; on = self.out[1].cuda(); head = self.head.float()      # in bf16 near answers tie, and a tie falls differently every time
+        for r in R: h = mix(r.s, self.out[0])[torch.arange(len(r.ix), device=0), r.len - 1]; n = 0 if r.edit is None else r.edit + 1; out[n][pos[n][r.ix]] = (rms(h, on) @ head.T).cpu()
         return out, keep
 
 
 CLOSED = "[THINK]Considering the limited time, I have to stop thinking here and give the answer directly, based on my reasoning so far.[/THINK]"      # what the server writes when the budget for thinking is used up
 
 
-def chat(user, system=None, answer=CLOSED):
+EMPTY = "[THINK][/THINK]"                                     # shorter, and the answers are as clear (`check`)
+
+
+def chat(user, system=None, answer=EMPTY):
     """a question as the server puts it with the least thinking, and that closed: the next token is the first of the answer"""
     return '<s>[MODEL_SETTINGS]{"reasoning_effort": "low"}[/MODEL_SETTINGS]' + (f"[SYSTEM_PROMPT]{system}[/SYSTEM_PROMPT]" if system else "") + f"[INST]{user}[/INST]{answer}"
 

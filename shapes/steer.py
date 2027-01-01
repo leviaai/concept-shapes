@@ -54,6 +54,8 @@ class Lab:
     def __init__(self, model):
         self.tok = AutoTokenizer.from_pretrained(model); self.m = AutoModelForCausalLM.from_pretrained(model, device_map=0, **(dict(quantization_config=BitsAndBytesConfig(load_in_8bit=True), dtype=torch.float16) if "14B" in model else dict(dtype=torch.bfloat16))).eval(); self.tok.padding_side = "left"; self.L = self.m.model.layers
 
+    def embeddings(self): return self.m.get_input_embeddings().weight.detach()
+
     def prompts(self, name, part, n, seed=0):
         """[(ids, place of the value, places of the sentence, value, question)], question 0: the concept, 1: name, 2: city"""
         c = BY_NAME[name]; ops, tail, q, _ = {**TASK, **TASK2}[name]; ops = {"fit": ops[:5], "val": ops[5:6], "test": ops[6:]}[part]; r = random.Random(f"{seed}{part}"); out = []
@@ -104,6 +106,11 @@ class Bench:
 
     def judge(self, part, layer, edit, wide=False):
         return self.score(part, self.lab.run(self.asked(part), layer, edit, wide))
+
+    def judge_many(self, part, J):
+        """J: [(layer, edit, wide)]. A lab that can run many edits in one pass (nano_edit.py) gets them together"""
+        if not hasattr(self.lab, "many"): return [self.judge(part, *j) for j in J]
+        return [self.score(part, lo.cuda()) for lo in self.lab.many([(self.asked(part), *j) for j in J])]
 
     def asked(self, part): return [p for p in self.D[part][0] if p[3] in self.src]
 
