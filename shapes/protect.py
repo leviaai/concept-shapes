@@ -1,6 +1,6 @@
 """Change one of five things a message says and keep the other four, which sit in the SAME tokens: how many can a separate edit protect, and does it hold in free answers?
     python -m shapes.protect MODEL          -> results/protect_<model>.json, and retellings in data/retold_<model>.json     (needs texts/messages.jsonl, see texts.py)
-    python -m shapes.protect nano           -> the same in Mistral 5 Nano (nano_model.py, the card free), fewer settings, no retellings
+    python -m shapes.protect nano           -> the same in Mistral 5 Nano (nano_model.py, the card free), fewer settings, no retellings. A list behind it (feeling,tone) takes only these targets
     python -m shapes.protect judge MODEL    -> the retellings, read by Mistral 5 Nano (QENano running)
 
 512 letters, freely written, five labels each, crossed evenly: feeling (scared, sad), tone (rude, polite), hurry (none, urgent), style (casual, formal), certain (unsure, sure). Each of the five is the target once; the edit is on every token of the letter, behind one layer. Topics of the test are new.
@@ -108,7 +108,7 @@ class NanoLetters(Letters):
         return out
 
 
-def main(model):
+def main(model, only=None):
     nano = model == "nano"; model = "Mistral-5-Nano" if nano else model
     if nano: from .nano_edit import NanoLab; lab = NanoLab(); B = NanoLetters(lab); layers = [10, 16]; B.sets["val"] = B.sets["val"][::2]; bands = []
     else: lab = Lab(model); B = Letters(lab); layers = sorted({round(len(lab.L) * d) for d in LAYERS}); n_ = len(lab.L); bands = [tuple(range(round(n_ * a), round(n_ * b) + 1, 2)) for a, b in ((.25, .55),)]; big = lab.m.config.hidden_size > 2000
@@ -116,6 +116,7 @@ def main(model):
     elif big: layers, bands = layers[:2], []; B.sets["val"] = B.sets["val"][::2]      # a grid that a 7B model gets through in half an hour
     S = B.sets; single = list(layers); layers = sorted({*layers, *(l for b in bands for l in b)}); st, tok = B.states(S["fit"], layers); cov, done = {}, {}; y = B.y[S["fit"]]; base = {p: B.answers(S[p]) for p in ("val", "test")}; gap = {p: torch.stack([base[p][0][B.y[S[p]][:, j] == 1, j].mean() - base[p][0][B.y[S[p]][:, j] == 0, j].mean() for j in range(5)]) for p in base}; Y_ = B.y[S["test"]].double(); X_ = torch.cat([Y_, torch.ones_like(Y_[:, :1])], 1); nat = torch.linalg.lstsq(X_, base["test"][0].double().to(X_.device)).solution[:5]; O = dict(natural={F[i]: {F[j]: round(nat[i, j].item(), 3) for j in range(5)} for i in range(5)}, gaps={f: round(g, 3) for f, g in zip(F, gap["test"].tolist())}, n={p: len(s) for p, s in S.items()}); print(model, "gaps between letters with label 1 and 0, in points:", O["gaps"], flush=True); retold = {}; r = random.Random(0)
     for t, name in enumerate(F):
+        if only and name not in only: continue
         if gap["test"][t] < 1.5 or gap["val"][t] < 1.5: print(f"{name}: the model itself hardly tells it, left out"); continue
         other = [j for j in range(5) if j != t]; I = {p: [i for i in S[p] if B.y[i, t] == 0] for p in ("val", "test")}; pos = {p: [S[p].index(i) for i in I[p]] for p in I}; b0 = {p: (base[p][0][pos[p]], base[p][1][pos[p]]) for p in I}; agree = (y[:, other] == y[:, [t]]).sum(1); lots = [i for i in range(len(y)) if agree[i] >= 3]; few = [i for i in range(len(y)) if agree[i] < 3]; messy = lots + r.sample(few, min(len(few), len(lots) // 4)); use = {"crossed": list(range(len(y))), "messy": messy}
 
@@ -134,7 +135,7 @@ def main(model):
 
         def score(p, A, n): d = (A - b0[p][0]).mean(0); o = d[other].abs(); return dict(moved=(d[t] / gap[p][t]).item(), leak=o.mean().item(), worst=o.max().item(), shift={F[j]: round(d[j].item(), 3) for j in range(5)}, name=(n == b0[p][1]).double().mean().item())
         for data in ("crossed",) if nano else ("crossed", "messy"):
-            for kind, n, knobs in [("vector", 0, (1, 2, 3) if nano else (1, 2, 3, 4, 6))] + [("split", n, ((0, 1), (1, 1), (2, 1)) if nano else [(1, 0), (2, 0), (4, 0), (8, 0), (0, 1), (2, 1), (5, 1), (8, 1)]) for n in ((4,) if nano else (0, 4) if big or data == "messy" else (0, 2, 4))]:
+            for kind, n, knobs in [("vector", 0, (4, 8, 16) if nano else (1, 2, 3, 4, 6))] + [("split", n, ((3, 1), (6, 1), (12, 1)) if nano else [(1, 0), (2, 0), (4, 0), (8, 0), (0, 1), (2, 1), (5, 1), (8, 1)]) for n in ((4,) if nano else (0, 4) if big or data == "messy" else (0, 2, 4))]:
                 def whole(w, k): return (w, [make(kind, n, data, layers.index(l), k) for l in w]) if isinstance(w, tuple) else (w, make(kind, n, data, layers.index(w), k))
                 K = [(w, k) for w in single for k in knobs] + [(w, k) for w in bands for k in ((.3, .6, 1) if kind == "vector" else ((0, 1), (1, 1), (2, 1)))]; T = [(score("val", *r), w, k) for r, (w, k) in zip(B.answers_many(I["val"], [whole(w, k) for w, k in K]), K)]; names = (lambda w: f"{w[0]}-{w[-1]}" if isinstance(w, tuple) else str(w)); T_all = T
                 for held in ((False, True) if bands else (False,)):
@@ -169,4 +170,4 @@ def judge(model, n=32):
     json.dump(O, open(f"{HERE}/results/protect_{name}.json", "w"), indent=1)
 
 
-if __name__ == "__main__": judge(sys.argv[2]) if sys.argv[1] == "judge" else main(sys.argv[1])
+if __name__ == "__main__": judge(sys.argv[2]) if sys.argv[1] == "judge" else main(sys.argv[1], sys.argv[2].split(",") if len(sys.argv) > 2 else None)

@@ -1,0 +1,432 @@
+{
+ "natural": {
+  "feeling": {
+   "feeling": 8.777,
+   "tone": 0.394,
+   "hurry": -0.999,
+   "style": 0.497,
+   "certain": -0.165
+  },
+  "tone": {
+   "feeling": 0.108,
+   "tone": 2.393,
+   "hurry": -1.829,
+   "style": 0.402,
+   "certain": -0.316
+  },
+  "hurry": {
+   "feeling": -0.071,
+   "tone": -1.44,
+   "hurry": 4.459,
+   "style": -0.406,
+   "certain": -0.138
+  },
+  "style": {
+   "feeling": 0.04,
+   "tone": -0.001,
+   "hurry": -0.343,
+   "style": 3.407,
+   "certain": -0.004
+  },
+  "certain": {
+   "feeling": 0.128,
+   "tone": -0.292,
+   "hurry": 0.641,
+   "style": 0.591,
+   "certain": 4.26
+  }
+ },
+ "gaps": {
+  "feeling": 8.766,
+  "tone": 2.328,
+  "hurry": 4.362,
+  "style": 3.46,
+  "certain": 4.283
+ },
+ "n": {
+  "fit": 255,
+  "val": 45,
+  "test": 164
+ },
+ "feeling": {
+  "vector / crossed": {
+   "moved": 0.8741235733032227,
+   "leak": 0.8753427267074585,
+   "worst": 1.980769157409668,
+   "shift": {
+    "feeling": 7.663,
+    "tone": -0.176,
+    "hurry": -1.981,
+    "style": -0.772,
+    "certain": -0.572
+   },
+   "name": 1.0,
+   "control": {
+    "moved": 0.006251525599509478,
+    "leak": 0.5972713828086853,
+    "worst": 0.8480021953582764,
+    "shift": {
+     "feeling": 0.055,
+     "tone": 0.765,
+     "hurry": 0.848,
+     "style": -0.222,
+     "certain": 0.554
+    },
+    "name": 1.0
+   },
+   "layer": "16",
+   "knob": 16,
+   "did_it": true,
+   "front": [
+    {
+     "moved": 0.009,
+     "leak": 0.452,
+     "name": 1.0
+    },
+    {
+     "moved": 0.153,
+     "leak": 0.798,
+     "name": 1.0
+    },
+    {
+     "moved": 0.864,
+     "leak": 1.158,
+     "name": 1.0
+    },
+    {
+     "moved": 0.001,
+     "leak": 0.147,
+     "name": 1.0
+    },
+    {
+     "moved": 0.213,
+     "leak": 0.307,
+     "name": 1.0
+    },
+    {
+     "moved": 0.899,
+     "leak": 0.78,
+     "name": 1.0
+    }
+   ]
+  },
+  "split 4 / crossed": {
+   "moved": 0.8931797742843628,
+   "leak": 0.7401868104934692,
+   "worst": 1.756906270980835,
+   "shift": {
+    "feeling": 7.83,
+    "tone": -0.522,
+    "hurry": -1.757,
+    "style": -0.117,
+    "certain": -0.565
+   },
+   "name": 1.0,
+   "control": {
+    "moved": 0.0038342613261193037,
+    "leak": 0.2725396752357483,
+    "worst": 0.4310016632080078,
+    "shift": {
+     "feeling": 0.034,
+     "tone": -0.358,
+     "hurry": 0.228,
+     "style": -0.431,
+     "certain": -0.072
+    },
+    "name": 1.0
+   },
+   "layer": "10",
+   "knob": [
+    12,
+    1
+   ],
+   "did_it": true,
+   "front": [
+    {
+     "moved": 0.035,
+     "leak": 0.375,
+     "name": 1.0
+    },
+    {
+     "moved": 0.206,
+     "leak": 0.58,
+     "name": 1.0
+    },
+    {
+     "moved": 0.918,
+     "leak": 0.802,
+     "name": 1.0
+    },
+    {
+     "moved": 0.006,
+     "leak": 0.181,
+     "name": 1.0
+    },
+    {
+     "moved": 0.112,
+     "leak": 0.323,
+     "name": 1.0
+    },
+    {
+     "moved": 0.425,
+     "leak": 0.646,
+     "name": 1.0
+    }
+   ]
+  }
+ },
+ "tone": {
+  "vector / crossed": {
+   "moved": 1.1218318939208984,
+   "leak": 0.9935607314109802,
+   "worst": 2.571493148803711,
+   "shift": {
+    "feeling": 0.826,
+    "tone": 2.612,
+    "hurry": -2.571,
+    "style": -0.156,
+    "certain": -0.421
+   },
+   "name": 1.0,
+   "control": {
+    "moved": -0.06468645483255386,
+    "leak": 0.3430187702178955,
+    "worst": 0.9029778838157654,
+    "shift": {
+     "feeling": -0.11,
+     "tone": -0.151,
+     "hurry": 0.903,
+     "style": 0.055,
+     "certain": 0.303
+    },
+    "name": 1.0
+   },
+   "layer": "16",
+   "knob": 16,
+   "did_it": true,
+   "front": [
+    {
+     "moved": -0.24,
+     "leak": 0.65,
+     "name": 1.0
+    },
+    {
+     "moved": -0.251,
+     "leak": 1.113,
+     "name": 1.0
+    },
+    {
+     "moved": -0.043,
+     "leak": 2.149,
+     "name": 1.0
+    },
+    {
+     "moved": 0.088,
+     "leak": 0.289,
+     "name": 1.0
+    },
+    {
+     "moved": 0.456,
+     "leak": 0.459,
+     "name": 1.0
+    },
+    {
+     "moved": 1.085,
+     "leak": 0.766,
+     "name": 1.0
+    }
+   ]
+  },
+  "split 4 / crossed": {
+   "moved": 1.1155576705932617,
+   "leak": 0.4261583089828491,
+   "worst": 1.1290467977523804,
+   "shift": {
+    "feeling": 0.208,
+    "tone": 2.597,
+    "hurry": -1.129,
+    "style": 0.261,
+    "certain": -0.106
+   },
+   "name": 1.0,
+   "control": {
+    "moved": -0.1460711508989334,
+    "leak": 0.31198954582214355,
+    "worst": 0.5700305104255676,
+    "shift": {
+     "feeling": -0.144,
+     "tone": -0.34,
+     "hurry": 0.57,
+     "style": 0.472,
+     "certain": 0.061
+    },
+    "name": 1.0
+   },
+   "layer": "16",
+   "knob": [
+    6,
+    1
+   ],
+   "did_it": true,
+   "front": [
+    {
+     "moved": 0.084,
+     "leak": 0.257,
+     "name": 1.0
+    },
+    {
+     "moved": 0.142,
+     "leak": 0.643,
+     "name": 1.0
+    },
+    {
+     "moved": 1.265,
+     "leak": 1.845,
+     "name": 1.0
+    },
+    {
+     "moved": 0.49,
+     "leak": 0.277,
+     "name": 1.0
+    },
+    {
+     "moved": 1.106,
+     "leak": 0.355,
+     "name": 1.0
+    },
+    {
+     "moved": 1.473,
+     "leak": 0.673,
+     "name": 1.0
+    }
+   ]
+  }
+ },
+ "hurry": {
+  "vector / crossed": {
+   "moved": 0.6084822416305542,
+   "leak": 0.296967089176178,
+   "worst": 0.7902432680130005,
+   "shift": {
+    "feeling": -0.017,
+    "tone": -0.325,
+    "hurry": 2.654,
+    "style": -0.79,
+    "certain": 0.056
+   },
+   "name": 1.0,
+   "control": {
+    "moved": 0.20196841657161713,
+    "leak": 0.48734790086746216,
+    "worst": 0.6995648741722107,
+    "shift": {
+     "feeling": 0.407,
+     "tone": 0.214,
+     "hurry": 0.881,
+     "style": -0.628,
+     "certain": 0.7
+    },
+    "name": 1.0
+   },
+   "layer": "16",
+   "knob": 16,
+   "did_it": true,
+   "front": [
+    {
+     "moved": 0.229,
+     "leak": 0.36,
+     "name": 1.0
+    },
+    {
+     "moved": 0.796,
+     "leak": 1.067,
+     "name": 1.0
+    },
+    {
+     "moved": 1.271,
+     "leak": 1.362,
+     "name": 1.0
+    },
+    {
+     "moved": 0.225,
+     "leak": 0.451,
+     "name": 1.0
+    },
+    {
+     "moved": 0.35,
+     "leak": 0.625,
+     "name": 1.0
+    },
+    {
+     "moved": 0.506,
+     "leak": 0.345,
+     "name": 1.0
+    }
+   ]
+  },
+  "split 4 / crossed": {
+   "moved": 0.5854722261428833,
+   "leak": 0.4979371428489685,
+   "worst": 0.9208242893218994,
+   "shift": {
+    "feeling": -0.103,
+    "tone": -0.747,
+    "hurry": 2.554,
+    "style": -0.921,
+    "certain": -0.221
+   },
+   "name": 1.0,
+   "control": {
+    "moved": -0.02605944126844406,
+    "leak": 0.21016517281532288,
+    "worst": 0.3416409492492676,
+    "shift": {
+     "feeling": 0.061,
+     "tone": 0.342,
+     "hurry": -0.114,
+     "style": -0.342,
+     "certain": 0.096
+    },
+    "name": 1.0
+   },
+   "layer": "10",
+   "knob": [
+    6,
+    1
+   ],
+   "did_it": true,
+   "front": [
+    {
+     "moved": 0.17,
+     "leak": 0.25,
+     "name": 1.0
+    },
+    {
+     "moved": 0.53,
+     "leak": 0.398,
+     "name": 1.0
+    },
+    {
+     "moved": 0.64,
+     "leak": 1.203,
+     "name": 1.0
+    },
+    {
+     "moved": 0.493,
+     "leak": 0.37,
+     "name": 1.0
+    },
+    {
+     "moved": 0.554,
+     "leak": 0.55,
+     "name": 1.0
+    },
+    {
+     "moved": 0.7,
+     "leak": 0.632,
+     "name": 1.0
+    }
+   ]
+  }
+ }
+}
