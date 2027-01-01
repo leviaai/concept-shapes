@@ -1,0 +1,152 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "word written": {
+  "target_error": 1.05,
+  "other": 0.74,
+  "other_over_half": 0.53,
+  "both": 0.24
+ },
+ "layers 3, all of the state": {
+  "target_error": 0.96,
+  "other": 0.8,
+  "other_over_half": 0.49,
+  "both": 0.24
+ },
+ "layers 3, 1 directions": {
+  "target_error": 2.29,
+  "other": 0.09,
+  "other_over_half": 0.0,
+  "both": 0.021
+ },
+ "layers 3, 4 directions": {
+  "target_error": 1.67,
+  "other": 0.38,
+  "other_over_half": 0.2,
+  "both": 0.167
+ },
+ "layers 3, 16 directions": {
+  "target_error": 1.2,
+  "other": 0.66,
+  "other_over_half": 0.39,
+  "both": 0.281
+ },
+ "layers 3, 48 directions": {
+  "target_error": 1.03,
+  "other": 0.76,
+  "other_over_half": 0.51,
+  "both": 0.229
+ },
+ "layers 3-7, all of the state": {
+  "target_error": 1.02,
+  "other": 0.77,
+  "other_over_half": 0.48,
+  "both": 0.219
+ },
+ "layers 3-7, 1 directions": {
+  "target_error": 2.18,
+  "other": 0.12,
+  "other_over_half": 0.01,
+  "both": 0.052
+ },
+ "layers 3-7, 4 directions": {
+  "target_error": 1.14,
+  "other": 0.58,
+  "other_over_half": 0.39,
+  "both": 0.219
+ },
+ "layers 3-7, 16 directions": {
+  "target_error": 1.03,
+  "other": 0.75,
+  "other_over_half": 0.42,
+  "both": 0.302
+ },
+ "layers 3-7, 48 directions": {
+  "target_error": 0.97,
+  "other": 0.76,
+  "other_over_half": 0.54,
+  "both": 0.198
+ },
+ "layers 3-11, all of the state": {
+  "target_error": 0.94,
+  "other": 0.84,
+  "other_over_half": 0.56,
+  "both": 0.177
+ },
+ "layers 3-11, 1 directions": {
+  "target_error": 2.16,
+  "other": 0.12,
+  "other_over_half": 0.03,
+  "both": 0.073
+ },
+ "layers 3-11, 4 directions": {
+  "target_error": 1.11,
+  "other": 0.58,
+  "other_over_half": 0.36,
+  "both": 0.26
+ },
+ "layers 3-11, 16 directions": {
+  "target_error": 0.97,
+  "other": 0.72,
+  "other_over_half": 0.43,
+  "both": 0.281
+ },
+ "layers 3-11, 48 directions": {
+  "target_error": 0.95,
+  "other": 0.73,
+  "other_over_half": 0.49,
+  "both": 0.219
+ },
+ "layers 3-15, all of the state": {
+  "target_error": 1.01,
+  "other": 1.09,
+  "other_over_half": 0.65,
+  "both": 0.167
+ },
+ "layers 3-15, 1 directions": {
+  "target_error": 2.09,
+  "other": 0.14,
+  "other_over_half": 0.03,
+  "both": 0.094
+ },
+ "layers 3-15, 4 directions": {
+  "target_error": 1.1,
+  "other": 0.57,
+  "other_over_half": 0.35,
+  "both": 0.24
+ },
+ "layers 3-15, 16 directions": {
+  "target_error": 0.96,
+  "other": 0.73,
+  "other_over_half": 0.46,
+  "both": 0.271
+ },
+ "layers 3-15, 48 directions": {
+  "target_error": 0.94,
+  "other": 0.73,
+  "other_over_half": 0.5,
+  "both": 0.229
+ },
+ "misses": {
+  "plain": {
+   "right": 61,
+   "word not detected": 3
+  },
+  "feeling first": {
+   "word not detected": 10,
+   "right": 39,
+   "given to nobody": 8,
+   "both words": 7
+  },
+  "feelings, then facts": {
+   "right": 55,
+   "word not detected": 7,
+   "both words": 2
+  },
+  "quotation": {
+   "both words": 21,
+   "given to nobody": 18,
+   "right": 9
+  }
+ },
+ "who counts as a person": {}
+}

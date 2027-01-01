@@ -70,3 +70,20 @@ def test_confirmation_texts_are_the_frozen_ones_and_share_no_name_with_the_lesso
     assert not set(ALL) & (set(NAMES) | set(NEW))
     if not os.path.exists(f"{HERE}/data/norms/warriner.csv"): pytest.skip("the word norms are not in the repository")
     s = json.dumps(texts(), ensure_ascii=False); assert hashlib.sha256(s.encode()).hexdigest() == json.load(open(f"{HERE}/phase2/manifest.json"))["locate_confirm"]["sha256"]
+
+
+def test_exchanging_the_names_changes_who_feels_what_and_nothing_else():
+    from phase2.swap import exchange
+    r = dict(layout="x", who="Vera", pieces=["Vera met Hugo. Veras was", ["sad", "Vera"], ". Hugo was", ["glad", "Hugo"], "."])
+    z = exchange(r, "Vera", "Hugo")
+    assert z["pieces"] == ["Hugo met Vera. Veras was", ["sad", "Hugo"], ". Vera was", ["glad", "Vera"], "."] and z["who"] == "Vera"
+    assert exchange(z, "Vera", "Hugo") == r
+
+
+def test_a_bias_for_a_name_drops_out_of_the_difference():
+    import numpy as np
+    g = np.random.default_rng(0); sign = np.array([1, -1]); wrong = [0, 0]
+    for _ in range(500):
+        bias, s = g.normal(0, 3), 1 + g.normal(0, .3, 2); d, e = bias + sign * s, bias - sign * s          # the named person feels word 0; in the exchanged text word 1
+        wrong[0] += (d > 0).tolist() != [True, False]; wrong[1] += (d - e > 0).tolist() != [True, False]
+    assert wrong[0] > 300 and wrong[1] < 5
