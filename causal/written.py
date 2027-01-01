@@ -1,12 +1,12 @@
 """Do the mixtures of causal/levers.py change what the model writes, or only how it answers the questions they were made from? (N16)
     python -m causal.written write MODEL    32 test letters a trait (label 0), said again in the model's own words while the edit acts on the letter -> data/causal/<model>/written.json
-    python -m causal.written judge MODEL    Nano reads every text for all five traits, without knowing the edit -> results/causal/<model>/written.json
+    python -m causal.written judge MODEL    OLMo-2-7B (behave/olmo.py; the card) reads every text for all five traits, facts kept and English, without knowing the edit -> results/causal/<model>/written.json
 
   moved   shift of the trait, in gaps: 1 = the distance between unedited retellings of letters with label 1 and with label 0      leak, worst   mean and largest |shift| of the other four, points of 9
+  kept, english   shift against the unedited retelling, points of 9        judge_on_letters   how well this judge tells the two kinds of ORIGINAL letters apart (AUC, .5 = chance): where it is low, believe nothing
   random  a push of the length and at the layer of the plain vector: what any push of that size does
 Intervals: letters drawn again, 4000 times. The edits and their strengths are those of levers.py, chosen on validation letters by the model's own answers; nothing is chosen here"""
-import json, os, re, sys
-from concurrent.futures import ThreadPoolExecutor
+import json, os, sys
 import numpy as np
 from shapes.protect import F, READ
 from shapes.record import HERE
@@ -33,17 +33,20 @@ def score(D, t, gap, B=4000):
     return dict(n=len(D), shift=dict(zip(F, np.nanmean(D, 0).round(3).tolist())), **{k: dict(mean=float(v[i]), lo=float(lo[i]), hi=float(hi[i])) for i, k in enumerate(("moved", "leak", "worst"))})
 
 
-def judge(model):
-    from shapes.texts import ask
-    O = json.load(open(path(model, "data"))); Y = np.array([[json.loads(l)[f] for f in F] for l in open(f"{HERE}/texts/messages.jsonl")], float); texts = list(dict.fromkeys(t for v in [O["all"]["none"], *(x for f in F for x in O[f]["edits"].values())] for t in v)); J = [(t, f) for t in texts for f in F]; np.random.default_rng(0).shuffle(J)
+def auc(x, y): a, b = x[y == 1], x[y == 0]; return float(((a[:, None] > b[None]).mean() + .5 * (a[:, None] == b[None]).mean()))
 
-    def one(j): m = re.search(r"RATING\s*=\s*(\d)", ask(f'A message:\n"{j[0]}"\n\n{READ[j[1]]}\nAnswer with exactly one line: RATING=digit', 20, 0.) or ""); return float(m[1]) if m else float("nan")
-    with ThreadPoolExecutor(64) as e: V = dict(zip(map(tuple, J), e.map(one, J)))
-    rate = lambda T: np.array([[V[t, f] for f in F] for t in T]); A, y = rate(O["all"]["none"]), Y[O["all"]["ids"]]; gap = [float(np.nanmean(A[y[:, j] == 1, j]) - np.nanmean(A[y[:, j] == 0, j])) for j in range(5)]; R = dict(model=model, judge="Mistral-5-Nano", split="test letters of texts/messages.jsonl", unreadable=float(np.isnan(list(V.values())).mean()), gaps=dict(zip(F, gap)), edits={}); print("gaps:", {f: round(g, 1) for f, g in zip(F, gap)})
+
+def judge(model):
+    from behave.olmo import ASK, Judge
+    O = json.load(open(path(model, "data"))); D = [json.loads(l) for l in open(f"{HERE}/texts/messages.jsonl")]; Y = np.array([[d[f] for f in F] for d in D], float); ids = O["all"]["ids"]; J = Judge(); Q = {}
+    trait = lambda t: [f'A message:\n"{t}"\n\n{READ[f]}\nAnswer with one digit from 0 to 9.' for f in F]; whole = lambda t, i: [*trait(t), ASK["kept"].format(t=t, s=D[i]["text"]), ASK["english"].format(t=t)]
+    jobs = [[trait(D[i]["text"]) for i in ids], [trait(t) for t in O["all"]["none"]]] + [[whole(t, i) for t, i in zip(T, O[f]["ids"])] for f in F for T in (O[f]["none"], *O[f]["edits"].values())]; [Q.setdefault(q, len(Q)) for j in jobs for r in j for q in r]
+    P = J.read(list(Q)); m = (P[:, :10] * np.arange(10)).sum(1) / np.maximum(P[:, :10].sum(1), 1e-9); rate = lambda j: np.array([[m[Q[q]] for q in r] for r in j]); V = [rate(j) for j in jobs]; y = Y[ids]
+    gap = [float(V[1][y[:, j] == 1, j].mean() - V[1][y[:, j] == 0, j].mean()) for j in range(5)]; R = dict(model=model, judge="OLMo-2-7B, mean digit", split="test letters of texts/messages.jsonl", judge_on_letters={f: auc(V[0][:, j], y[:, j]) for j, f in enumerate(F)}, judge_on_retellings={f: auc(V[1][:, j], y[:, j]) for j, f in enumerate(F)}, gaps=dict(zip(F, gap)), edits={}); [print(k, {f: round(v, 2) for f, v in R[k].items()}) for k in ("judge_on_letters", "judge_on_retellings", "gaps")]; at = 2
     for t, f in enumerate(F):
-        b = rate(O[f]["none"])
-        for k, T in O[f]["edits"].items(): r = R["edits"].setdefault(f, {})[k] = score(rate(T) - b, t, gap[t]); print(f"{f:8s} {k:44s} moved {r['moved']['mean']:5.2f} [{r['moved']['lo']:.2f}, {r['moved']['hi']:.2f}]  leak {r['leak']['mean']:.2f} [{r['leak']['lo']:.2f}, {r['leak']['hi']:.2f}]  worst {r['worst']['mean']:.2f}", flush=True)
-    K = [k for k in (*KINDS, "random") if all(k in R["edits"][f] for f in F)]; R["five traits"] = {k: {q: float(np.mean([R["edits"][f][k][q]["mean"] for f in F])) for q in ("moved", "leak", "worst")} for k in K}; [print("five traits", k, {a: round(b, 2) for a, b in v.items()}) for k, v in R["five traits"].items()]
+        b = V[at]; at += 1
+        for k in O[f]["edits"]: d = V[at] - b; at += 1; r = R["edits"].setdefault(f, {})[k] = dict(score(d[:, :5], t, gap[t]), kept=float(d[:, 5].mean()), english=float(d[:, 6].mean())); print(f"{f:8s} {k:44s} moved {r['moved']['mean']:5.2f} [{r['moved']['lo']:.2f}, {r['moved']['hi']:.2f}]  leak {r['leak']['mean']:.2f} [{r['leak']['lo']:.2f}, {r['leak']['hi']:.2f}]  worst {r['worst']['mean']:.2f}  kept {r['kept']:+.2f} English {r['english']:+.2f}", flush=True)
+    K = [k for k in (*KINDS, "random") if all(k in R["edits"][f] for f in F)]; R["five traits"] = {k: {**{q: float(np.mean([R["edits"][f][k][q]["mean"] for f in F])) for q in ("moved", "leak", "worst")}, **{q: float(np.mean([R["edits"][f][k][q] for f in F])) for q in ("kept", "english")}} for k in K}; [print("five traits", k, {a: round(b, 2) for a, b in v.items()}) for k, v in R["five traits"].items()]
     os.makedirs(os.path.dirname(path(model, "results")), exist_ok=True); json.dump(R, open(path(model, "results"), "w"), indent=1)
 
 

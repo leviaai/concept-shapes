@@ -147,3 +147,5 @@ def test_written_letters_are_scored_in_gaps():
     from causal.written import score
     D = np.zeros((20, 5)); D[:, 1] = 3.; D[:, 3] = -1.; D[0, 0] = np.nan; r = score(D, 1, 6., B=50)
     assert abs(r["moved"]["mean"] - .5) < 1e-9 and abs(r["leak"]["mean"] - .25) < 1e-9 and abs(r["worst"]["mean"] - 1) < 1e-9 and r["leak"]["lo"] <= .25 <= r["leak"]["hi"] + 1e-9
+    from causal.written import auc
+    assert auc(np.array([1., 2., 3., 4.]), np.array([0, 0, 1, 1])) == 1 and auc(np.ones(4), np.array([0, 1, 0, 1])) == .5
