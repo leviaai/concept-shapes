@@ -7,7 +7,7 @@
     python -m behave.run develop MODEL      `development` sources, targets 1, 4.5, 8: every controller
       python -m behave.fit freeze MODEL     -> behave/frozen_<model>.json: the two controllers that meet in the final run
     python -m behave.run final MODEL        `final` sources, all five targets, once;   also: leave alone, go on, long"""
-import json, os, sys, time
+import hashlib, json, os, sys, time
 import numpy as np, torch
 from shapes.steer import Lab
 from . import items
@@ -27,6 +27,9 @@ def linear(f, width): return dict(W=f.W.float().cpu(), b=float(f(torch.zeros(1, 
 
 
 def folder(model, kind="data"): d = f"{HERE}/{kind}/behave/{short(model)}"; os.makedirs(d, exist_ok=True); return d
+
+
+def text_sha(t): return hashlib.sha256(t.encode()).hexdigest()[:16]
 
 
 def rated(model, stage): return [json.loads(l) for l in open(f"{folder(model, 'results')}/{stage}.jsonl")]
@@ -101,9 +104,9 @@ def refit(b):
     """the reader once more, now also with rated answers of the fit sources (edited ones too), read without any edit: teacher forced"""
     from shapes.idea import run
     from .parts import prefixes, reader
-    V = rated(b.model, "pilot"); T = [json.loads(l)["text"] for l in open(f"{folder(b.model)}/pilot.jsonl")]; src = {d["id"]: d for d in b.items}; info = {}
+    V = rated(b.model, "pilot"); T = {text_sha(t): t for l in open(f"{folder(b.model)}/pilot.jsonl") for t in [json.loads(l)["text"]]}; T = [T[v["text_sha"]] for v in V]; src = {d["id"]: d for d in b.items}; info = {}
     for c in CONCEPTS:
-        l = b.set[c]["layer"]; K = [i for i, v in enumerate(V) if v["concept"] == c and v["y"] is not None and v["y"] >= 0 and v["english"] is not None and v["english"] >= 6 and T[i]]; X = []
+        l = b.set[c]["layer"]; K = [i for i, v in enumerate(V) if v["concept"] == c and v["y"] is not None and v["y"] >= 0 and (v["english"] is None or v["english"] >= 6) and T[i]]; X = []
         for i in K: h = b.ids(b.body(src[V[i]["id"]])); e = b.lab.enc(T[i]); X.append((h + e, len(h), len(h) + len(e)))
         with torch.inference_mode(): _, tok = run(b.lab, X, grab=[l], tokens=True)
         o = b.parts[c][l]; P, Y, G = [o["P"].cuda().float()], [o["Y"].cuda()], [o["G"].cuda()]; ids = sorted({V[i]["id"] for i in K}); old = Linear(**o["reader"], clip=True); e0 = []
@@ -153,7 +156,7 @@ def planned(b, c, rows, names, bodies=None):
 
 
 def develop(model, names=None):
-    b = Bench(model); R = []; names = names or list(controllers(dict(slope=1, low=-1, high=1), None, None, 1))
+    b = Bench(model); R = []; names = names or [m for m in controllers(dict(slope=1, low=-1, high=1), None, None, 1) if m not in ("fixed, old gate", "fb adjusted, no start")]
     for c in CONCEPTS: F = b.of(c, "development"); R += planned(b, c, [b.row(d, s, "none") for d in F for s in (0, 1)] + [b.row(d, 0, m, t) for d in F for m in names for t in CONTRACT["used_in_development"]], names)
     b.go(R, "develop")
 
