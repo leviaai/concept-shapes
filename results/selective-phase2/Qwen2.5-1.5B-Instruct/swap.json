@@ -1,0 +1,107 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "whole, half-way": {
+  "words_found": 0.9297,
+  "extra_per_text": 0.0063,
+  "one reading of the names": {
+   "right_with_a_target": 0.6833,
+   "false_opens_without": 0.0,
+   "layouts": {
+    "plain": 0.953,
+    "feeling first": 0.609,
+    "feelings, then facts": 0.859,
+    "quotation": 0.188,
+    "no target: any": 1.0
+   }
+  },
+  "names exchanged": {
+   "right_with_a_target": 0.6708,
+   "false_opens_without": 0.0,
+   "layouts": {
+    "plain": 0.953,
+    "feeling first": 0.594,
+    "feelings, then facts": 0.859,
+    "quotation": 0.146,
+    "no target: any": 1.0
+   }
+  }
+ },
+ "locate_confirm, half-way": {
+  "words_found": 0.9277,
+  "extra_per_text": 0.0,
+  "one reading of the names": {
+   "right_with_a_target": 0.7531,
+   "false_opens_without": 0.0,
+   "layouts": {
+    "in brackets": 0.963,
+    "play": 0.975,
+    "not he but she": 0.825,
+    "name at the end": 0.25,
+    "no target: nobody of that name": 1.0
+   }
+  },
+  "names exchanged": {
+   "right_with_a_target": 0.7656,
+   "false_opens_without": 0.0,
+   "layouts": {
+    "in brackets": 0.963,
+    "play": 0.975,
+    "not he but she": 0.875,
+    "name at the end": 0.25,
+    "no target: nobody of that name": 1.0
+   }
+  }
+ },
+ "whole, low": {
+  "words_found": 0.9297,
+  "extra_per_text": 0.0063,
+  "one reading of the names": {
+   "right_with_a_target": 0.6833,
+   "false_opens_without": 0.0,
+   "layouts": {
+    "plain": 0.953,
+    "feeling first": 0.609,
+    "feelings, then facts": 0.859,
+    "quotation": 0.188,
+    "no target: any": 1.0
+   }
+  },
+  "names exchanged": {
+   "right_with_a_target": 0.6708,
+   "false_opens_without": 0.0,
+   "layouts": {
+    "plain": 0.953,
+    "feeling first": 0.594,
+    "feelings, then facts": 0.859,
+    "quotation": 0.146,
+    "no target: any": 1.0
+   }
+  }
+ },
+ "locate_confirm, low": {
+  "words_found": 0.9277,
+  "extra_per_text": 0.0,
+  "one reading of the names": {
+   "right_with_a_target": 0.7531,
+   "false_opens_without": 0.0,
+   "layouts": {
+    "in brackets": 0.963,
+    "play": 0.975,
+    "not he but she": 0.825,
+    "name at the end": 0.25,
+    "no target: nobody of that name": 1.0
+   }
+  },
+  "names exchanged": {
+   "right_with_a_target": 0.7656,
+   "false_opens_without": 0.0,
+   "layouts": {
+    "in brackets": 0.963,
+    "play": 0.975,
+    "not he but she": 0.875,
+    "name at the end": 0.25,
+    "no target: nobody of that name": 1.0
+   }
+  }
+ }
+}

@@ -30,15 +30,16 @@ def texts(n=80, seed=2027):
 
 def asked(model):
     from shapes.steer import Lab
-    from .whole import go
+    from .whole import go, texts as scenes
     lab = Lab(model); E = lambda s: lab.tok.encode(s, add_special_tokens=False); O = dict(model=model)
-    for which in ("locate_test", "locate_confirm"):
-        R = json.load(open(f"{HERE}/data/phase2/{which}.json")); X, K = [], []
-        for r in R:
+    W, c, out = words(); sets = {**{k: json.load(open(f"{HERE}/data/phase2/{k}.json")) for k in ("locate_test", "locate_confirm")}, "whole": scenes(320, 2, ALL, [w for w, v, o in zip(W, c, out) if o and abs(v[0]) > 1])}
+    for which, R in sets.items():
+        X, K = [], []
+        for i, r in enumerate(R):
             t = "".join(p if isinstance(p, str) else " " + p[0] for p in r["pieces"]).strip()
             for p in r["pieces"]:
-                if not isinstance(p, str): X.append(E(f"{lab.head}{t}\n\nIn this text, who is described as \"{p[0]}\"? Answer with the name only.{lab.end}")); K.append((r["layout"], p[1]))
-        A = go(lab, X, n=6, size=192); T = {}; [T.setdefault(l, []).append((a.split() or [""])[0].strip(".,!*\"") == o) for a, (l, o) in zip(A, K)]; O[which] = {l: round(sum(v) / len(v), 3) for l, v in T.items()}; print(which, O[which], flush=True)
+                if not isinstance(p, str): X.append(E(f"{lab.head}{t}\n\nIn this text, who is described as \"{p[0]}\"? Answer with the name only.{lab.end}")); K.append((r["layout"], p[1], i))
+        A = go(lab, X, n=6, size=192); T = {}; [T.setdefault(l, []).append((a.split() or [""])[0].strip(".,!*\"") == o) for a, (l, o, _) in zip(A, K)]; B = {}; [B.setdefault((l, i), []).append((a.split() or [""])[0].strip(".,!*\"") == o) for a, (l, o, i) in zip(A, K)]; O[which] = {l: dict(words=round(sum(v) / len(v), 3), all_of_a_text=round(sum(all(x) for (k, _), x in B.items() if k == l) / sum(k == l for k, _ in B), 3)) for l, v in T.items()}; print(which, O[which], flush=True)
     json.dump(O, open(f"{folder(model)}/owner_asked.json", "w"), indent=1)
 
 

@@ -94,7 +94,7 @@ def confirmation():
     W, c, out = words(); return texts(360, 2027, ALL, [w for w, v, o in zip(W, c, out) if o and abs(v[0]) > 1], more=True)
 
 
-def main(model, which="confirm", finder="blind"):
+def main(model, which="confirm", finder="plain"):
     n = 360 if which == "confirm" else 320
     lab = Lab(model); E = lambda s: lab.tok.encode(s, add_special_tokens=False); W, c, out = words(); old = [w for w, o in zip(W, out) if not o]; V = [w for w, v, o in zip(W, c, out) if not o and abs(v[0]) > 1]; N = [w for w, v, o in zip(W, c, out) if o and abs(v[0]) > 1]; head = E(lab.head); O = dict(model=model); dig = torch.tensor([E(str(i))[0] for i in range(10)], device=0); rate = lambda lo: (lo[:, dig].softmax(-1) * torch.arange(10., device=0)).sum(1); layers = tuple(range(3, 16)); g = np.random.default_rng(0)
     # states of the known words, and where the model itself places them
