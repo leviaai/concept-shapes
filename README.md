@@ -437,7 +437,7 @@ Tests of a set of proposals for selective steering, on Qwen 1.5B only. `selectiv
 
 One person's feeling in a text about two people, set to a requested degree, on Qwen 1.5B and 7B. `phase2/`, with every prediction, the failures and what was not run: [`notes/selective-phase2.md`](notes/selective-phase2.md).
 
-- **Start to finish the edit ties with writing another word.** 360 frozen texts, one run per model. Share of the 270 with something to edit where all holds: goal within one point, other person within half a point, no fact or sum lost:
+- **By the model's own answers the edit ties with writing another word, start to finish.** 360 frozen texts, one run per model. Share of the 270 with something to edit where all holds: goal within one point, other person within half a point, no fact or sum lost:
 
 | | 1.5B | 7B |
 |---|---|---|
@@ -446,12 +446,13 @@ One person's feeling in a text about two people, set to a requested degree, on Q
 | **Dial, finds the place itself** | 16.3 % | **17.0 %** |
 | Steering vector on every token | 5.6 % | 14.1 % |
 
-- These scores rest on the edited model's own answers; the reading of the written texts is still to come. Above 45 % was predicted for 7B. Even the written word misses the goal by 1.6 points there: the same word lands elsewhere in every text.
+- **In what the models write they differ**, read by OLMo-2-7B. 7B: the dial follows the requested degree better than another word (correlation .73 against .58, difference .14 [.05, .22]), by the degrees in the middle, for which the word list has nothing that fits. 1.5B: worse (.38 against .54). Both write far less than asked: goals spread by 2.1 points on 7B, its writing by .6. The vector hardly reaches the writing at all.
+- Above 45 % was predicted for 7B. Even the written word misses the goal by 1.6 points there: the same word lands elsewhere in every text.
 - **Finding the person holds**: 91 and 95 % right, no edit in 90 texts that had nothing to edit. The vector changes 99 to 100 % of those. Facts, sums and exam questions stay within 1.5 points under the dial.
 - **One edit of the source lasts.** 7B telling the text again: 2.39 points, by changing the word 2.32. The edited memory carries it, not the words already written.
 - **A model can say that someone is happier without writing them happier.** Random directions, solved for the answer, moved the answer of 1.5B by 1.8 points and its writing by .04. For the person to be changed only written text counts.
 - **Feelings that no word names** move by .75 points in the writing of 7B (a visible sentence: 2.1), with the facts right in 88 % (no edit 92 %).
-- Did not work: a direction blind to the facts (7B: .16 points), an edit solved for each text (1.5B: no better in writing than a plain push), more than one layer on 1.5B.
+- Did not work: a direction blind to the facts (7B: .16 points), an edit solved for each text (1.5B: no better in writing than a plain push), more than one layer on 1.5B, choosing the moment of a push by how far the futures differ (1.5B), an edit learned from what the model makes of a strong push (1.5B).
 
 No person has rated these texts.
 
