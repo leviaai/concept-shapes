@@ -1,0 +1,174 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "whole": {
+  "who": {
+   "right_with_a_target": 0.9,
+   "wrong_place": 0.0167,
+   "missed": 0.0833,
+   "false_opens_without": 0.0,
+   "layouts": {
+    "plain": 0.92,
+    "feeling first": 0.84,
+    "feelings, then facts": 0.86,
+    "quotation": 1.0,
+    "no target: quotation": 1.0,
+    "no target: plain": 1.0,
+    "no target: feeling first": 1.0,
+    "no target: feelings, then facts": 1.0
+   }
+  },
+  "word": {
+   "right_with_a_target": 0.625,
+   "wrong_place": 0.0917,
+   "missed": 0.375,
+   "false_opens_without": 0.35,
+   "layouts": {
+    "plain": 0.62,
+    "feeling first": 0.61,
+    "feelings, then facts": 0.67,
+    "quotation": 0.58,
+    "no target: quotation": 0.84,
+    "no target: plain": 0.19,
+    "no target: feeling first": 0.94,
+    "no target: feelings, then facts": 0.44
+   }
+  },
+  "both": {
+   "right_with_a_target": 0.8875,
+   "wrong_place": 0.0667,
+   "missed": 0.0583,
+   "false_opens_without": 0.0125,
+   "layouts": {
+    "plain": 0.94,
+    "feeling first": 0.84,
+    "feelings, then facts": 0.89,
+    "quotation": 0.88,
+    "no target: quotation": 0.97,
+    "no target: plain": 1.0,
+    "no target: feeling first": 1.0,
+    "no target: feelings, then facts": 1.0
+   }
+  }
+ },
+ "locate_confirm": {
+  "who": {
+   "right_with_a_target": 0.7617,
+   "wrong_place": 0.1121,
+   "missed": 0.1542,
+   "false_opens_without": 0.0187,
+   "layouts": {
+    "in brackets": 0.96,
+    "told by the other": 0.41,
+    "name at the end": 0.56,
+    "no target: named, without a feeling": 0.96,
+    "no target: nobody of that name": 1.0,
+    "seen by the other": 0.85,
+    "not he but she": 0.74,
+    "group of five": 0.7,
+    "play": 1.0,
+    "greeting": 0.88
+   }
+  },
+  "word": {
+   "right_with_a_target": 0.6636,
+   "wrong_place": 0.0794,
+   "missed": 0.3364,
+   "false_opens_without": 0.425,
+   "layouts": {
+    "in brackets": 1.0,
+    "told by the other": 0.22,
+    "name at the end": 0.15,
+    "no target: named, without a feeling": 0.64,
+    "no target: nobody of that name": 0.51,
+    "seen by the other": 0.63,
+    "not he but she": 0.56,
+    "group of five": 0.85,
+    "play": 0.96,
+    "greeting": 0.96
+   }
+  },
+  "both": {
+   "right_with_a_target": 0.757,
+   "wrong_place": 0.1262,
+   "missed": 0.1449,
+   "false_opens_without": 0.0437,
+   "layouts": {
+    "in brackets": 1.0,
+    "told by the other": 0.41,
+    "name at the end": 0.52,
+    "no target: named, without a feeling": 0.91,
+    "no target: nobody of that name": 1.0,
+    "seen by the other": 0.85,
+    "not he but she": 0.74,
+    "group of five": 0.7,
+    "play": 0.96,
+    "greeting": 0.88
+   }
+  }
+ },
+ "locate_test": {
+  "who": {
+   "right_with_a_target": 0.9019,
+   "wrong_place": 0.0245,
+   "missed": 0.0736,
+   "false_opens_without": 0.0,
+   "layouts": {
+    "crowd of 2": 0.97,
+    "crowd of 6": 0.85,
+    "far apart": 0.91,
+    "quotation": 0.97,
+    "no target: named, without a feeling": 1.0,
+    "no target: nobody of that name": 1.0,
+    "crowd of 3": 0.88,
+    "crowd of 8": 0.79,
+    "pronouns": 0.91,
+    "two feelings": 0.94,
+    "crowd of 4": 0.76,
+    "feeling first": 0.97,
+    "names again": 0.97
+   }
+  },
+  "word": {
+   "right_with_a_target": 0.7711,
+   "wrong_place": 0.0409,
+   "missed": 0.2289,
+   "false_opens_without": 0.31,
+   "layouts": {
+    "crowd of 2": 0.94,
+    "crowd of 6": 0.85,
+    "far apart": 0.74,
+    "quotation": 0.71,
+    "no target: named, without a feeling": 0.94,
+    "no target: nobody of that name": 0.44,
+    "crowd of 3": 0.85,
+    "crowd of 8": 0.97,
+    "pronouns": 0.73,
+    "two feelings": 0.33,
+    "crowd of 4": 0.91,
+    "feeling first": 0.58,
+    "names again": 0.88
+   }
+  },
+  "both": {
+   "right_with_a_target": 0.9074,
+   "wrong_place": 0.0327,
+   "missed": 0.0654,
+   "false_opens_without": 0.0,
+   "layouts": {
+    "crowd of 2": 0.97,
+    "crowd of 6": 0.85,
+    "far apart": 0.94,
+    "quotation": 0.97,
+    "no target: named, without a feeling": 1.0,
+    "no target: nobody of that name": 1.0,
+    "crowd of 3": 0.88,
+    "crowd of 8": 0.82,
+    "pronouns": 0.94,
+    "two feelings": 0.94,
+    "crowd of 4": 0.76,
+    "feeling first": 0.94,
+    "names again": 0.97
+   }
+  }
+ }
+}
