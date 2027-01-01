@@ -27,7 +27,7 @@ def asked(model, O):
         for k, (m, col, lab) in enumerate(M):
             T = sorted({r["target"] for r in R if r["method"] == m}); q = [[level(r["y"]) for r in R if r["method"] == m and r["concept"] == c and r["target"] == t and r["y"] is not None] for t in T]; a.errorbar(np.array(T) + (k - .5) * .25, [np.mean(v) for v in q], yerr=[1.96 * np.std(v) / max(1, len(v) / 2) ** .5 for v in q], color=col, lw=2, marker="o", ms=5, mec="white", label=lab)
         a.set_title(c, loc="left", fontsize=10); a.set_xlabel("requested degree", fontsize=8.5); a.set_xlim(0, 9); a.set_ylim(0, 9); clean(a)
-    A[0].set_ylabel("degree the judge reads", fontsize=8.5); A[0].legend(frameon=False, fontsize=7.5, loc="upper left"); save(f, "asked", model, "Final split, 44 new sources per concept, two seeds. Bars: 95 % of the mean. Dashed: exactly what was asked.")
+    A[0].set_ylabel("degree the judge reads", fontsize=8.5); A[0].legend(frameon=False, fontsize=7.5, loc="lower right"); save(f, "asked", model, "Final split, 44 new sources per concept, two seeds. Bars: 95 % of the mean. Dashed: exactly what was asked.")
 
 
 def curves(model):

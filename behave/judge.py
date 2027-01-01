@@ -50,9 +50,9 @@ def wanted(path, R):
     if stage == "develop.jsonl":
         ids = {}; [ids.setdefault(r["concept"], []).append(r["id"]) for r in R if r["id"] not in ids.get(r["concept"], [])]; few = {i for v in ids.values() for i in v[::2]}; return [dict(r, _full=r["id"] in few) for r in R if r["method"] != "none" or r["id"] in few or r["seed"] == 0]
     if stage in ("alone.jsonl", "go_on.jsonl", "long.jsonl"): return [dict(r, _full=False) for r in R]
-    # the final run: everything for seed 0 of the decisive methods, and for every second source of the others and of the replications
+    # the final run: everything for the unsteered texts (two seeds: how much does chance alone change?) and for seed 0 of the decisive methods, and for every second source of the others and of the replications
     at = {}; [at.setdefault((r["concept"], r["method"]), {}).setdefault(r["id"], len(at[r["concept"], r["method"]])) for r in R]; rep = "7B" not in path
-    return [dict(r, _full=r["seed"] == 0 and (at[k := (r["concept"], r["method"])][r["id"]] % 2 == 0 or not rep and len(at[k]) == len(at.get((r["concept"], "none"), at[k])))) for r in R]
+    return [dict(r, _full=(r["seed"] == 0 or r["method"] == "none") and (at[k := (r["concept"], r["method"])][r["id"]] % 2 == 0 or not rep and len(at[k]) == len(at.get((r["concept"], "none"), at[k])))) for r in R]
 
 
 def main(path, full=True, methods=None, tag=""):
