@@ -187,4 +187,18 @@ Weakness is not the reason. The mixtures of all directions stay put at any stren
 
 Said again, 7B: "became sad" is "felt sad" without an edit, "grew melancholy" one step up (gloomy) and "felt satisfied" three steps up (content). "visited us in January": one step "In February", three "In April". Name and city stay in .99 to 1.00 of 7B's sentences; on 1.5B in .63 (months) to .98, where the unedited months keep more. In the next two sentences of the story the change is smaller (.47 to .84) but there. Predictions: months and weekdays .8 or more (yes), scales .6 or more said again (yes but for temperature +1 on 1.5B, .45), about .4 in the story (too low). Limits: the edit exchanges the state of a word that stands in the prompt, so this changes an idea that is NAMED, by a chosen number of steps; it is not a dial for a text that only hints at it. One judge, 8 sentences on two openings, every value was among the fitting examples; one-step distances on the scales are small in the judge's points, so their scores are the least sure. The mean vector had its strength chosen on answers and cannot turn a ring.
 
+**E2 inside Nano** (`causal/halfway_nano.py`, white-box model, test sentences, its own answers; the edit always behind block 4, 10 % of the depth).
+
+| Nano, answers, +1 +2 +3 -3 | months | weekdays | happiness | temperature | quality |
+|---|---|---|---|---|---|
+| **single steps, repeated** | 0.92 0.88 0.83 0.83 | 1.00 1.00 1.00 1.00 | 0.51 0.55 0.65 0.82 | 0.79 0.91 0.96 0.94 | 0.77 0.88 0.97 0.93 |
+| fitted on the asked-for step | 0.92 1.00 1.00 1.00 | 1.00 1.00 1.00 1.00 | 0.51 0.55 0.66 0.81 | 0.78 0.91 0.96 0.94 | 0.77 0.88 0.97 0.92 |
+| part of a step of three | 0.00 0.00 0.67 0.00 | 0.00 0.00 1.00 0.00 | 0.01 0.30 0.44 -0.01 | 0.05 0.56 0.96 -0.01 | 0.06 0.63 0.96 0.06 |
+| mean vector | 0.00 0.00 0.00 0.00 | 0.00 0.00 0.00 0.00 | 0.04 0.01 0.00 0.08 | 0.14 0.16 0.31 0.20 | 0.02 0.03 0.04 0.02 |
+| an edit that does nothing | 0.00 0.00 0.00 0.00 | 0.00 0.00 0.00 0.00 | 0.02 -0.01 -0.01 -0.00 | 0.01 -0.00 0.00 -0.00 | 0.01 0.00 0.01 -0.00 |
+
+Carries over, less exactly than on 7B: weekdays exact, temperature close, happiness about half to four fifths. Months lose a little with every repetition (.92, .88, .83), where a map made for two or three steps does not. What Nano WRITES under the edit is not tested.
+
+**What single steps do not show.** The maps have rank 11 and no scale has more than 12 values: an affine map of that rank can send any 12 states to any 12 others, so the edit may be a table of pairs rather than a rule "one further", and running it twice then reaches the value after next as a matter of course. What is shown: the push has to depend on the place (one vector for all fails), and the edited state is close enough to a real one to be edited again, to be answered from and, on 1.5B and 7B, to be written from. And the edit acts on a word that stands in the prompt, where changing the word is simpler (README, section 15). Open, and the test that would matter: sentences where no word names the value.
+
 **Cut on 2027-01-01, 15:22 UTC, at the user's wish.** Too many branches, and Nano, which is here to be experimented on, spent two hours reading texts. Dropped, unrun: everything built on prompting (N3, N9, N11, N13 to N15, the confirmation in `confirm.py`), best of sixteen (E8), the gentler ways of pushing (N4 to N7, N10), the older reruns. E10 was trained, its texts were never rated. What goes on: the mixtures in written text (N16, 1.5B) and single steps (E2, 7B), then inside Nano what has worked. Written text is read by the small judge (OLMo-2-7B) from here on.
