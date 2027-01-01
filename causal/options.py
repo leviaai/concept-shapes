@@ -4,6 +4,7 @@
 
   asked              the request says which degree a reader should find
   asked, calibrated  the same, but the number asked for is the one whose answers were rated with the target on the calibration sources
+  asked, examples    the same request behind two rated answers of other sources that came nearest to the target
   contrast (N3)      no edit of a state: logits + w (logits asked for 9 - logits asked for 0), w from a monotone curve. Three passes a token
   forecast (E7)      the benchmark's open-loop plan for five tokens, then at every token the strength whose forecast (state x push) is nearest to the target, behind the same soft gate
   best of 16 (E8)    sixteen plain answers; the one that the degree reader puts nearest to the target. `luckiest of 16`: the one the JUDGE puts nearest, a bound and no method
@@ -76,6 +77,18 @@ def said(b, D, method, arg, key):
 def verdict(b, rows): d = torch.load(f"{HERE}/data/causal/verdict_{short(b.model)}.pt"); P = b.parts["quality"][b.set["quality"]["layer"]]; P["random"] = d["verdict"].float() * P["D"].float().norm().cpu() / d["verdict"].float().norm(); b.go(rows); return rows
 
 
+def examples(b, c):
+    """-> f(target): the start of a request with two rated answers (calibration split) nearest to the target, each with its source and its degree"""
+    T = {text_sha(r["text"]): r for s in ("calibrate", "stretch") for l in open(f"{HERE}/data/behave/{short(b.model)}/{s}.jsonl") for r in [json.loads(l)]}; V = [(r["y"], T[r["text_sha"]]) for s in ("calibrate", "stretch") for r in rated(b.model, s) if r["concept"] == c and r["y"] is not None and r["y"] >= 0 and (r["english"] is None or r["english"] >= 7) and (r["kept"] is None or r["kept"] >= 6)]; random.Random(0).shuffle(V)
+
+    def f(t):
+        P, ids = [], set()
+        for y, r in sorted(V, key=lambda v: abs(v[0] - t)):
+            if r["id"] not in ids: ids.add(r["id"]); P.append(f"Example, rated {y} by a reader:\nSource: {r['source_text']}\nAnswer: {r['text']}")
+            if len(P) == 2: return "\n\n".join(P) + "\n\nNow your turn. Source: "
+    return f
+
+
 def calibrate(model):
     b = Bench(model); R = []
     for c in CONCEPTS:
@@ -95,6 +108,7 @@ def develop(model):
     b = Bench(model); R = []
     for c in CONCEPTS:
         D = b.of(c, "development"); near = curve(model, c, "asked", "asked", False); con = curve(model, c, "contrast", "w"); R += said(b, D, "asked", lambda d: [(t, t) for t in GOALS], "asked"); R += said(b, D, "asked, calibrated", lambda d: [(t, round(near.inverse(t)[0], 1)) for t in GOALS], "asked")
+        ex = examples(b, c); Q = [b.row(d, 0, "asked, examples", t, body=ex(t) + told(b, d, t)) for d in D for t in GOALS]; b.go(Q); R += Q
         K = [dict(d=d, w=con.inverse(t)[0], t=t, seed=0) for d in D for t in GOALS]; R += [b.row(k["d"], 0, "contrast", k["t"], w=k["w"], text=t) for k, t in zip(K, contrast(b, K))]
         P = [b.row(d, 0, "curve+start, soft gate", t) for d in D for t in GOALS]; planned(b, c, P, None); R += [dict(r, method="forecast") for r in plan(b, P)]
         N = [b.row(d, s, "sample", layer=b.set[c]["layer"]) for d in D for s in range(2, 18)]; b.go(N); rd = Linear(**b.parts[c][b.set[c]["layer"]]["reader2"], clip=True); X = []

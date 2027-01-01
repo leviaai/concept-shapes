@@ -85,3 +85,31 @@ def test_crossed_reviews():
     T = texts(("hotel", "clinic"), "test", 4, 0); assert len(T) == 2 * 5 * 3 * 4 and abs(np.corrcoef([t["e"] for t in T], [t["v"] for t in T])[0, 1]) < 1e-9 and all(len(p) == 6 for p in PLACE.values())
     for t in T: assert sum(a in t["text"] for a, _ in PLACE[t["place"]]) == 4 * t["e"] and any(s in t["text"] for s in SAYS["test"][2 * t["v"]])
     assert not {s for v in SAYS["fit"].values() for s in v} & {s for v in SAYS["test"].values() for s in v}
+
+
+def test_clean_memory_leaves_only_the_newest_push():
+    """causal.ways.write on a tiny random model against a loop without any cache: `clean` = at each step only the newest token is pushed; otherwise all written tokens are. And `add` is the benchmark's own writer"""
+    from types import SimpleNamespace as N
+    from transformers import Qwen2Config, Qwen2ForCausalLM
+    from behave.control import Controller
+    from behave.write import noise, pick, write as old
+    from causal.ways import write
+    torch.manual_seed(0); m = Qwen2ForCausalLM(Qwen2Config(vocab_size=97, hidden_size=32, intermediate_size=64, num_hidden_layers=4, num_attention_heads=4, num_key_value_heads=2, max_position_embeddings=256)).eval().float(); D = torch.randn(32, generator=torch.Generator().manual_seed(0)); Xs = [[5, 6, 7, 8], [9, 10], [11, 12, 13, 14, 15]]
+
+    class Tok:
+        pad_token_id, eos_token_id = 0, 1
+        def decode(self, t, skip_special_tokens=False): return " ".join(map(str, t))
+    b = N(lab=N(m=m, tok=Tok(), L=m.model.layers), ids=lambda q: q, eos={1}); rows = [dict(body=x, id=str(i), seed=0, u=6.) for i, x in enumerate(Xs)]; got = {c: [[int(t) for t in r["text"].split()] for r in write(b, rows, 1, lambda h, u, r: h + u[:, None] * D, clean=c, n=16)] for c in (True, False)}
+
+    def slow(x, i, clean):
+        U, y = noise([(str(i), 0)], 16), []
+        for t in range(16):
+            s = torch.zeros(1, len(x) + len(y), 1); s[:, (len(x) + len(y) - 1 if clean else len(x)):] = float(len(y) > 0)
+            h = m.model.layers[1].register_forward_hook(lambda _, __, o: (o[0] + 6 * s * D, *o[1:]) if isinstance(o, tuple) else o + 6 * s * D)
+            try: z = int(pick(m(torch.tensor([x + y]), use_cache=False).logits[:, -1], U[:, t])[0])
+            finally: h.remove()
+            if z == 1: break
+            y.append(z)
+        return y
+    for c in (True, False): assert got[c] == [slow(x, i, c) for i, x in enumerate(Xs)]
+    assert got[True] != got[False] and got[False] == old(m, m.model.layers, Tok(), Xs, [(str(i), 0) for i in range(3)], layer=1, D=D, control=Controller([6.] * 3, 6.), n=16, eos={1})[0]

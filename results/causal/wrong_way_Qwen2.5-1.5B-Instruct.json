@@ -1,0 +1,1197 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "split": "calibration",
+ "judge": "Mistral-5-Nano",
+ "happiness": {
+  "sources": 32,
+  "median": 0.2182090330786552,
+  "against": 0.0625,
+  "not_moved": 0.25,
+  "firmly": 0.0,
+  "against_by_chance": 0.38046875,
+  "rows": [
+   {
+    "id": "happ-stories-352",
+    "n": 15,
+    "rho": 0.0,
+    "firm": false,
+    "chance": 0.0,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "happ-stories-68",
+    "n": 15,
+    "rho": 0.7745966692414834,
+    "firm": false,
+    "chance": 0.477,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "happ-stories-224",
+    "n": 15,
+    "rho": 0.6101758002397573,
+    "firm": false,
+    "chance": 0.5105,
+    "start": 0.0,
+    "never_open": false
+   },
+   {
+    "id": "happ-stories-703",
+    "n": 15,
+    "rho": 0.16903085094570333,
+    "firm": false,
+    "chance": 0.499,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "happ-stories-789",
+    "n": 15,
+    "rho": 0.6711042436067383,
+    "firm": false,
+    "chance": 0.4935,
+    "start": 0.0,
+    "never_open": false
+   },
+   {
+    "id": "happ-stories-1070",
+    "n": 15,
+    "rho": 0.499312714451762,
+    "firm": false,
+    "chance": 0.4665,
+    "start": 0.0,
+    "never_open": false
+   },
+   {
+    "id": "happ-stories-496",
+    "n": 15,
+    "rho": 0.0,
+    "firm": false,
+    "chance": 0.0,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "happ-stories-1131",
+    "n": 15,
+    "rho": 0.6943650748294136,
+    "firm": false,
+    "chance": 0.4555,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "happ-stories-883",
+    "n": 15,
+    "rho": 0.3600595188893874,
+    "firm": false,
+    "chance": 0.469,
+    "start": 4.5,
+    "never_open": false
+   },
+   {
+    "id": "happ-stories-743",
+    "n": 15,
+    "rho": -0.24743582965269678,
+    "firm": false,
+    "chance": 0.476,
+    "start": 0.0,
+    "never_open": false
+   },
+   {
+    "id": "happ-stories-257",
+    "n": 15,
+    "rho": 0.5916079783099616,
+    "firm": false,
+    "chance": 0.502,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "happ-stories-373",
+    "n": 15,
+    "rho": 0.5900968443520824,
+    "firm": false,
+    "chance": 0.4755,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "happ-stories-29",
+    "n": 15,
+    "rho": 0.0,
+    "firm": false,
+    "chance": 0.0,
+    "start": 4.5,
+    "never_open": false
+   },
+   {
+    "id": "happ-stories-142",
+    "n": 15,
+    "rho": 0.4984149383923604,
+    "firm": false,
+    "chance": 0.511,
+    "start": 2.0,
+    "never_open": false
+   },
+   {
+    "id": "happ-stories-296",
+    "n": 15,
+    "rho": 0.18333969940564226,
+    "firm": false,
+    "chance": 0.4895,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "happ-stories-1142",
+    "n": 15,
+    "rho": 0.6587005622272278,
+    "firm": false,
+    "chance": 0.4855,
+    "start": 0.0,
+    "never_open": false
+   },
+   {
+    "id": "happ-stories-951",
+    "n": 15,
+    "rho": 0.4950189206267026,
+    "firm": false,
+    "chance": 0.4985,
+    "start": 0.0,
+    "never_open": false
+   },
+   {
+    "id": "happ-stories-507",
+    "n": 15,
+    "rho": 0.0,
+    "firm": false,
+    "chance": 0.0,
+    "start": 0.0,
+    "never_open": false
+   },
+   {
+    "id": "happ-stories-54",
+    "n": 15,
+    "rho": -0.43301270189221935,
+    "firm": false,
+    "chance": 0.462,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "happ-stories-640",
+    "n": 15,
+    "rho": 0.26047322019432956,
+    "firm": false,
+    "chance": 0.5025,
+    "start": 0.0,
+    "never_open": false
+   },
+   {
+    "id": "happ-stories-685",
+    "n": 15,
+    "rho": 0.6268529954232879,
+    "firm": false,
+    "chance": 0.491,
+    "start": 2.0,
+    "never_open": false
+   },
+   {
+    "id": "happ-stories-597",
+    "n": 15,
+    "rho": 0.0,
+    "firm": false,
+    "chance": 0.0,
+    "start": 2.0,
+    "never_open": true
+   },
+   {
+    "id": "happ-stories-196",
+    "n": 15,
+    "rho": 0.0,
+    "firm": false,
+    "chance": 0.4575,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "happ-stories-110",
+    "n": 15,
+    "rho": 0.05773502691896258,
+    "firm": false,
+    "chance": 0.5035,
+    "start": 8.0,
+    "never_open": false
+   },
+   {
+    "id": "happ-stories-705",
+    "n": 15,
+    "rho": 0.14688793025276162,
+    "firm": false,
+    "chance": 0.5135,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "happ-stories-704",
+    "n": 15,
+    "rho": 0.0,
+    "firm": false,
+    "chance": 0.0,
+    "start": 0.0,
+    "never_open": false
+   },
+   {
+    "id": "happ-stories-428",
+    "n": 15,
+    "rho": 0.172134293264955,
+    "firm": false,
+    "chance": 0.5005,
+    "start": 2.0,
+    "never_open": false
+   },
+   {
+    "id": "happ-stories-664",
+    "n": 15,
+    "rho": 0.1889822365046136,
+    "firm": false,
+    "chance": 0.4855,
+    "start": 2.0,
+    "never_open": false
+   },
+   {
+    "id": "happ-stories-452",
+    "n": 15,
+    "rho": 0.24743582965269678,
+    "firm": false,
+    "chance": 0.4935,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "happ-stories-56",
+    "n": 15,
+    "rho": 0.30499044844550816,
+    "firm": false,
+    "chance": 0.507,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "happ-stories-756",
+    "n": 15,
+    "rho": 0.5447047794019222,
+    "firm": false,
+    "chance": 0.4495,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "happ-stories-360",
+    "n": 15,
+    "rho": 0.0,
+    "firm": false,
+    "chance": 0.0,
+    "start": 0.0,
+    "never_open": false
+   }
+  ]
+ },
+ "temperature": {
+  "sources": 32,
+  "median": 0.5938555745096397,
+  "against": 0.03125,
+  "not_moved": 0.09375,
+  "firmly": 0.0,
+  "against_by_chance": 0.45025,
+  "rows": [
+   {
+    "id": "temp-stories-748",
+    "n": 15,
+    "rho": 0.6337245340039854,
+    "firm": false,
+    "chance": 0.49,
+    "start": 4.0,
+    "never_open": false
+   },
+   {
+    "id": "temp-stories-841",
+    "n": 15,
+    "rho": 0.0,
+    "firm": false,
+    "chance": 0.0,
+    "start": 4.5,
+    "never_open": true
+   },
+   {
+    "id": "temp-stories-249",
+    "n": 15,
+    "rho": 0.9636678164063375,
+    "firm": false,
+    "chance": 0.5165,
+    "start": 4.0,
+    "never_open": false
+   },
+   {
+    "id": "temp-stories-622",
+    "n": 15,
+    "rho": 0.8262141793323751,
+    "firm": false,
+    "chance": 0.5095,
+    "start": 4.5,
+    "never_open": false
+   },
+   {
+    "id": "temp-stories-351",
+    "n": 15,
+    "rho": 0.7566142851855291,
+    "firm": false,
+    "chance": 0.5135,
+    "start": 4.5,
+    "never_open": false
+   },
+   {
+    "id": "temp-stories-405",
+    "n": 15,
+    "rho": 0.7907832847646714,
+    "firm": false,
+    "chance": 0.4995,
+    "start": 2.0,
+    "never_open": false
+   },
+   {
+    "id": "temp-stories-614",
+    "n": 15,
+    "rho": 0.5371681471574898,
+    "firm": false,
+    "chance": 0.5165,
+    "start": 2.0,
+    "never_open": false
+   },
+   {
+    "id": "temp-stories-702",
+    "n": 15,
+    "rho": 0.6468024186293354,
+    "firm": false,
+    "chance": 0.517,
+    "start": 2.0,
+    "never_open": false
+   },
+   {
+    "id": "temp-stories-1164",
+    "n": 15,
+    "rho": 0.07069109880826456,
+    "firm": false,
+    "chance": 0.501,
+    "start": 2.0,
+    "never_open": false
+   },
+   {
+    "id": "temp-stories-917",
+    "n": 15,
+    "rho": 0.8748898567622507,
+    "firm": false,
+    "chance": 0.506,
+    "start": 4.0,
+    "never_open": false
+   },
+   {
+    "id": "temp-stories-102",
+    "n": 15,
+    "rho": 0.7098293373152544,
+    "firm": false,
+    "chance": 0.49,
+    "start": 2.0,
+    "never_open": false
+   },
+   {
+    "id": "temp-stories-491",
+    "n": 15,
+    "rho": 0.5798440868762818,
+    "firm": false,
+    "chance": 0.4905,
+    "start": 4.5,
+    "never_open": false
+   },
+   {
+    "id": "temp-stories-239",
+    "n": 15,
+    "rho": 0.6388473683607407,
+    "firm": false,
+    "chance": 0.5125,
+    "start": 4.5,
+    "never_open": false
+   },
+   {
+    "id": "temp-stories-156",
+    "n": 15,
+    "rho": 0.43301270189221935,
+    "firm": false,
+    "chance": 0.472,
+    "start": 4.5,
+    "never_open": false
+   },
+   {
+    "id": "temp-stories-1042",
+    "n": 15,
+    "rho": 0.4463455911335819,
+    "firm": false,
+    "chance": 0.484,
+    "start": 0.0,
+    "never_open": false
+   },
+   {
+    "id": "temp-stories-326",
+    "n": 15,
+    "rho": 0.5900968443520824,
+    "firm": false,
+    "chance": 0.462,
+    "start": 4.0,
+    "never_open": false
+   },
+   {
+    "id": "temp-stories-941",
+    "n": 15,
+    "rho": 0.5898297717679785,
+    "firm": false,
+    "chance": 0.505,
+    "start": 4.5,
+    "never_open": false
+   },
+   {
+    "id": "temp-stories-42",
+    "n": 15,
+    "rho": 0.0,
+    "firm": false,
+    "chance": 0.0,
+    "start": 4.5,
+    "never_open": false
+   },
+   {
+    "id": "temp-stories-1063",
+    "n": 15,
+    "rho": 0.43301270189221935,
+    "firm": false,
+    "chance": 0.462,
+    "start": 4.5,
+    "never_open": false
+   },
+   {
+    "id": "temp-stories-696",
+    "n": 15,
+    "rho": 0.8623252323854063,
+    "firm": false,
+    "chance": 0.5125,
+    "start": 7.0,
+    "never_open": false
+   },
+   {
+    "id": "temp-stories-129",
+    "n": 15,
+    "rho": 0.7229699827638222,
+    "firm": false,
+    "chance": 0.499,
+    "start": 4.5,
+    "never_open": false
+   },
+   {
+    "id": "temp-stories-1138",
+    "n": 15,
+    "rho": 0.3045106662676401,
+    "firm": false,
+    "chance": 0.5035,
+    "start": 7.0,
+    "never_open": false
+   },
+   {
+    "id": "temp-stories-1030",
+    "n": 15,
+    "rho": 0.25064020591380154,
+    "firm": false,
+    "chance": 0.5205,
+    "start": 0.0,
+    "never_open": false
+   },
+   {
+    "id": "temp-stories-591",
+    "n": 15,
+    "rho": 0.7748853804622882,
+    "firm": false,
+    "chance": 0.496,
+    "start": 4.5,
+    "never_open": false
+   },
+   {
+    "id": "temp-stories-259",
+    "n": 15,
+    "rho": 0.8262302999463078,
+    "firm": false,
+    "chance": 0.499,
+    "start": 0.0,
+    "never_open": false
+   },
+   {
+    "id": "temp-stories-701",
+    "n": 15,
+    "rho": -0.05150787536377128,
+    "firm": false,
+    "chance": 0.483,
+    "start": 4.0,
+    "never_open": false
+   },
+   {
+    "id": "temp-stories-167",
+    "n": 15,
+    "rho": 0.0,
+    "firm": false,
+    "chance": 0.0,
+    "start": 4.5,
+    "never_open": false
+   },
+   {
+    "id": "temp-stories-115",
+    "n": 15,
+    "rho": 0.924374267877923,
+    "firm": false,
+    "chance": 0.5025,
+    "start": 4.0,
+    "never_open": false
+   },
+   {
+    "id": "temp-stories-912",
+    "n": 15,
+    "rho": 0.8192148416689184,
+    "firm": false,
+    "chance": 0.492,
+    "start": 4.0,
+    "never_open": false
+   },
+   {
+    "id": "temp-stories-264",
+    "n": 15,
+    "rho": 0.5236899388700653,
+    "firm": false,
+    "chance": 0.4855,
+    "start": 4.5,
+    "never_open": false
+   },
+   {
+    "id": "temp-stories-654",
+    "n": 15,
+    "rho": 0.5127092239265056,
+    "firm": false,
+    "chance": 0.488,
+    "start": 6.0,
+    "never_open": false
+   },
+   {
+    "id": "temp-stories-63",
+    "n": 15,
+    "rho": 0.5976143046671968,
+    "firm": false,
+    "chance": 0.479,
+    "start": 4.5,
+    "never_open": false
+   }
+  ]
+ },
+ "quality": {
+  "sources": 32,
+  "median": 0.3638200521420718,
+  "against": 0.0625,
+  "not_moved": 0.21875,
+  "firmly": 0.0,
+  "against_by_chance": 0.3759375,
+  "rows": [
+   {
+    "id": "qual-reviews-870",
+    "n": 13,
+    "rho": 0.0890870806374748,
+    "firm": false,
+    "chance": 0.4525,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-508",
+    "n": 13,
+    "rho": 0.7375337578416624,
+    "firm": false,
+    "chance": 0.492,
+    "start": 0.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-230",
+    "n": 13,
+    "rho": 0.46291004988627577,
+    "firm": false,
+    "chance": 0.474,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-923",
+    "n": 13,
+    "rho": -0.0890870806374748,
+    "firm": false,
+    "chance": 0.47,
+    "start": 0.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-692",
+    "n": 13,
+    "rho": 0.3857583749052298,
+    "firm": false,
+    "chance": 0.4635,
+    "start": 0.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-628",
+    "n": 13,
+    "rho": 0.2992513911529079,
+    "firm": false,
+    "chance": 0.492,
+    "start": 0.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-1039",
+    "n": 13,
+    "rho": 0.46291004988627577,
+    "firm": false,
+    "chance": 0.4515,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-1168",
+    "n": 13,
+    "rho": 0.10826639239215334,
+    "firm": false,
+    "chance": 0.5015,
+    "start": 0.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-912",
+    "n": 13,
+    "rho": 0.19218555339901836,
+    "firm": false,
+    "chance": 0.5105,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-495",
+    "n": 13,
+    "rho": 0.0,
+    "firm": false,
+    "chance": 0.0,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-612",
+    "n": 13,
+    "rho": 0.659828879073858,
+    "firm": false,
+    "chance": 0.46,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-797",
+    "n": 13,
+    "rho": 0.46291004988627577,
+    "firm": false,
+    "chance": 0.4695,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-416",
+    "n": 13,
+    "rho": 0.6965596601837923,
+    "firm": false,
+    "chance": 0.509,
+    "start": 0.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-806",
+    "n": 13,
+    "rho": 0.34188172937891387,
+    "firm": false,
+    "chance": 0.4625,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-428",
+    "n": 13,
+    "rho": 0.0,
+    "firm": false,
+    "chance": 0.0,
+    "start": 0.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-347",
+    "n": 13,
+    "rho": 0.0,
+    "firm": false,
+    "chance": 0.0,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-848",
+    "n": 13,
+    "rho": 0.0,
+    "firm": false,
+    "chance": 0.0,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-328",
+    "n": 13,
+    "rho": 0.7800710421064565,
+    "firm": false,
+    "chance": 0.504,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-1165",
+    "n": 13,
+    "rho": 0.3857583749052298,
+    "firm": false,
+    "chance": 0.4815,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-693",
+    "n": 13,
+    "rho": 0.641293853815285,
+    "firm": false,
+    "chance": 0.5065,
+    "start": 4.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-339",
+    "n": 13,
+    "rho": 0.5240390826081879,
+    "firm": false,
+    "chance": 0.481,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-276",
+    "n": 13,
+    "rho": 0.0,
+    "firm": false,
+    "chance": 0.0,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-1141",
+    "n": 13,
+    "rho": -0.24397501823713327,
+    "firm": false,
+    "chance": 0.4815,
+    "start": 0.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-805",
+    "n": 13,
+    "rho": 0.2234950781338371,
+    "firm": false,
+    "chance": 0.4885,
+    "start": 0.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-884",
+    "n": 13,
+    "rho": 0.5391801857924686,
+    "firm": false,
+    "chance": 0.4935,
+    "start": 7.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-1050",
+    "n": 13,
+    "rho": 0.628970902033151,
+    "firm": false,
+    "chance": 0.5055,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-974",
+    "n": 13,
+    "rho": 0.0,
+    "firm": false,
+    "chance": 0.0,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-203",
+    "n": 13,
+    "rho": 0.0,
+    "firm": false,
+    "chance": 0.0,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-675",
+    "n": 13,
+    "rho": 0.46291004988627577,
+    "firm": false,
+    "chance": 0.458,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-925",
+    "n": 13,
+    "rho": 0.46291004988627577,
+    "firm": false,
+    "chance": 0.4565,
+    "start": 0.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-485",
+    "n": 13,
+    "rho": 0.46291004988627577,
+    "firm": false,
+    "chance": 0.469,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "qual-reviews-277",
+    "n": 13,
+    "rho": 0.27572845283475966,
+    "firm": false,
+    "chance": 0.496,
+    "start": 2.0,
+    "never_open": false
+   }
+  ]
+ },
+ "politeness": {
+  "sources": 32,
+  "median": 0.5873495358730567,
+  "against": 0.09375,
+  "not_moved": 0.125,
+  "firmly": 0.0,
+  "against_by_chance": 0.4369375,
+  "rows": [
+   {
+    "id": "poli-requests-375",
+    "n": 14,
+    "rho": 0.0,
+    "firm": false,
+    "chance": 0.0,
+    "start": 8.0,
+    "never_open": true
+   },
+   {
+    "id": "poli-requests-334",
+    "n": 14,
+    "rho": 0.6662092658495162,
+    "firm": false,
+    "chance": 0.495,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "poli-requests-1796",
+    "n": 14,
+    "rho": 0.8780986580385112,
+    "firm": false,
+    "chance": 0.488,
+    "start": 6.0,
+    "never_open": false
+   },
+   {
+    "id": "poli-requests-379",
+    "n": 14,
+    "rho": -0.18295960780894427,
+    "firm": false,
+    "chance": 0.4895,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "poli-requests-437",
+    "n": 14,
+    "rho": 0.678878835231049,
+    "firm": false,
+    "chance": 0.505,
+    "start": 2.0,
+    "never_open": false
+   },
+   {
+    "id": "poli-requests-1798",
+    "n": 14,
+    "rho": -0.19040064964812492,
+    "firm": false,
+    "chance": 0.5085,
+    "start": 7.0,
+    "never_open": false
+   },
+   {
+    "id": "poli-requests-711",
+    "n": 14,
+    "rho": 0.2757173415929759,
+    "firm": false,
+    "chance": 0.529,
+    "start": 7.0,
+    "never_open": false
+   },
+   {
+    "id": "poli-requests-1170",
+    "n": 14,
+    "rho": 0.8818473428034422,
+    "firm": false,
+    "chance": 0.497,
+    "start": 7.0,
+    "never_open": false
+   },
+   {
+    "id": "poli-requests-1783",
+    "n": 14,
+    "rho": 0.0,
+    "firm": false,
+    "chance": 0.0,
+    "start": 4.5,
+    "never_open": false
+   },
+   {
+    "id": "poli-requests-1549",
+    "n": 14,
+    "rho": 0.5929994533288809,
+    "firm": false,
+    "chance": 0.4955,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "poli-requests-1663",
+    "n": 14,
+    "rho": 0.2666279205438263,
+    "firm": false,
+    "chance": 0.499,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "poli-requests-723",
+    "n": 14,
+    "rho": 0.22710150060070403,
+    "firm": false,
+    "chance": 0.513,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "poli-requests-1520",
+    "n": 14,
+    "rho": 0.5816996184172324,
+    "firm": false,
+    "chance": 0.4975,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "poli-requests-1551",
+    "n": 14,
+    "rho": -0.1275173024122945,
+    "firm": false,
+    "chance": 0.485,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "poli-requests-208",
+    "n": 14,
+    "rho": 0.6714543986419782,
+    "firm": false,
+    "chance": 0.4875,
+    "start": 2.0,
+    "never_open": false
+   },
+   {
+    "id": "poli-requests-1653",
+    "n": 14,
+    "rho": 0.7633680146159133,
+    "firm": false,
+    "chance": 0.5035,
+    "start": 8.0,
+    "never_open": false
+   },
+   {
+    "id": "poli-requests-1226",
+    "n": 14,
+    "rho": 0.09583148474999098,
+    "firm": false,
+    "chance": 0.4985,
+    "start": 4.5,
+    "never_open": false
+   },
+   {
+    "id": "poli-requests-567",
+    "n": 14,
+    "rho": 0.6261585997769191,
+    "firm": false,
+    "chance": 0.496,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "poli-requests-1357",
+    "n": 14,
+    "rho": 0.8217356759451794,
+    "firm": false,
+    "chance": 0.504,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "poli-requests-1043",
+    "n": 14,
+    "rho": 0.19611613513818404,
+    "firm": false,
+    "chance": 0.457,
+    "start": 4.5,
+    "never_open": false
+   },
+   {
+    "id": "poli-requests-173",
+    "n": 14,
+    "rho": 0.6242944735808493,
+    "firm": false,
+    "chance": 0.496,
+    "start": 8.0,
+    "never_open": false
+   },
+   {
+    "id": "poli-requests-145",
+    "n": 14,
+    "rho": 0.0,
+    "firm": false,
+    "chance": 0.0,
+    "start": 4.5,
+    "never_open": false
+   },
+   {
+    "id": "poli-requests-663",
+    "n": 14,
+    "rho": 0.6371286094261176,
+    "firm": false,
+    "chance": 0.504,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "poli-requests-160",
+    "n": 14,
+    "rho": 0.0,
+    "firm": false,
+    "chance": 0.0,
+    "start": 4.5,
+    "never_open": false
+   },
+   {
+    "id": "poli-requests-1230",
+    "n": 14,
+    "rho": 0.3493745165746689,
+    "firm": false,
+    "chance": 0.5085,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "poli-requests-317",
+    "n": 14,
+    "rho": 0.7322796062643443,
+    "firm": false,
+    "chance": 0.5145,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "poli-requests-552",
+    "n": 14,
+    "rho": 0.8516460803990882,
+    "firm": false,
+    "chance": 0.488,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "poli-requests-1360",
+    "n": 14,
+    "rho": 0.7989738658800039,
+    "firm": false,
+    "chance": 0.491,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "poli-requests-185",
+    "n": 14,
+    "rho": 0.5431030681848391,
+    "firm": false,
+    "chance": 0.5125,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "poli-requests-1023",
+    "n": 14,
+    "rho": 0.7666377070641278,
+    "firm": false,
+    "chance": 0.514,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "poli-requests-614",
+    "n": 14,
+    "rho": 0.2806917861068948,
+    "firm": false,
+    "chance": 0.5125,
+    "start": 9.0,
+    "never_open": false
+   },
+   {
+    "id": "poli-requests-829",
+    "n": 14,
+    "rho": 0.8271520247789277,
+    "firm": false,
+    "chance": 0.4925,
+    "start": 9.0,
+    "never_open": false
+   }
+  ]
+ }
+}

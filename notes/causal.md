@@ -26,9 +26,29 @@ Status of each part: **planned** (no code), **written** (code and CPU tests, not
 | N1 | Can the safe strength be forecast from the KL it causes, without writing a text? | `causal/cost.py` | written | Within a factor 1.5 for half of the limits, better than one strength for all; the KL at full size better than the curvature at zero |
 | N2 | Is a push spread over layers gentler than one push at equal effect? | part of `swaps.py` (band) | written | see E1 |
 | N3 | Is a contrast of prompts at the output (logits + w (l+ - l-)) a stronger baseline than any edit of states? Is simply asking, with calibrated numbers? | `contrast`, `asked, calibrated` in `options.py` | written | Yes: both reach the far targets on 7B that no edit reaches, with a smaller error than the frozen controllers |
+| N4 | Does the damage come from the altered states that later tokens read again (cache), and not from the push itself? | `clean memory` in `causal/ways.py` | written | Less damage at equal movement, and less movement at equal strength. In texts of 60 tokens the gain is under .3 points |
+| N5 | Is a push that keeps the state's length gentler? | `turn` in `ways.py` | written | No difference within the limits: a push of this size changes the length by a few percent |
+| N6 | Is a direction taken from what a request does better than one taken from sentences? With a strength for each token? | `prompted`, `prompted, token by token` in `ways.py` | written | The direction moves quality further than the benchmark's vector; the strength per token lowers damage a little |
+| N7 | Is a vector fitted by gradient on rated answers better than a difference of means? | `learned` in `ways.py` | written | Less damage at equal movement, smaller reach |
+| N8 | Do some sources go the wrong way? | `causal/wrong_way.py` | run before a prediction was written | see Results |
+| N9 | Do two rated examples in the request help? | `asked, examples` in `options.py` | written | Better than asking alone, about equal to asking with calibrated numbers |
 
-The second half of the predictions (E3, E7 to E10, N1, N3) was added at 12:44 UTC, before any of these parts was run.
+N4 to N9 come from a second look at the literature (12:54 UTC), also written down before they were run, except N8. The second second half of the predictions (E3, E7 to E10, N1, N3) was added at 12:44 UTC, before any of these parts was run.
 
 ## Rules
 
 Layers, strengths and ranks are chosen on validation items, numbers come from test items of the older benches (`shapes/steer.py`, `shapes/protect.py`). `options.py`, `forecast.py`, `cost.py` and `distil.py` use the benchmark's fit, calibration and development sources, never the final ones. Those benches were inspected before, so everything here is exploratory. A first-order number (gradient, Fisher) is a forecast, never a result: only the edits run at full size count.
+
+## Literature behind N4 to N9 (read in part: abstract, method, the passages named)
+
+- Kang et al., arXiv 2605.10664: steered states pile up in the key-value cache; with a clean cache their answers stay coherent. Mostly shown over ten turns of dialogue.
+- Heyman and Vandeputte, arXiv 2605.03907: a prompt moves some tokens strongly and most hardly at all; strengths per token, read from the state, imitate it better than one constant.
+- arXiv 2606.06735 (angle and length): the concept sits in the direction of a state, but strictly keeping the length at large angles hurts perplexity. 2602.08169 argues for keeping it.
+- Tan et al., arXiv 2407.12404, and Braun et al., arXiv 2505.22637: per-example effects vary, up to half of the inputs can go the wrong way.
+- Wu et al., AxBench, arXiv 2501.17148: prompting beats every steering method there. So asking, asking with calibrated numbers and asking with examples are baselines here.
+- Skifstad et al., arXiv 2604.19018 (linear-quadratic control over the layers) and Nguyen et al., arXiv 2510.04309 (proportional, integral and derivative terms): **not tried**. The benchmark's feedback runs over tokens, theirs over layers.
+- arXiv 2511.21140 and 2601.05420 (correcting a judge with human labels): **not done for the benchmark's texts**, which no person has rated.
+
+## Results
+
+**N8** (calibration split, Nano's ratings). Of 32 sources a concept, 0 to 6 % on 7B and 3 to 9 % on 1.5B have a negative rank correlation between strength and degree; shuffled ratings give 36 to 48 %, and no single source is firmly against. What happens far more often is nothing: 3 to 31 % on 7B and 9 to 25 % on 1.5B do not move at all.
