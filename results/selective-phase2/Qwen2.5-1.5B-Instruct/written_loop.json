@@ -1,0 +1,140 @@
+{
+ "none": {
+  "moved": [
+   0.0,
+   0.0,
+   0.0,
+   237
+  ],
+  "other_absolute": [
+   0.0,
+   0.0,
+   0.0,
+   235
+  ],
+  "follows_the_goal": -0.14,
+  "who_did_what": {
+   "right": 0.498,
+   "wrong": 0.05
+  },
+  "quantities_named": 0.838,
+  "english": 7.13,
+  "repetition": 0.0,
+  "no_evidence": 0.013
+ },
+ "word": {
+  "moved": [
+   0.71,
+   0.6,
+   0.82,
+   232
+  ],
+  "other_absolute": [
+   0.42,
+   0.36,
+   0.47,
+   234
+  ],
+  "follows_the_goal": 0.71,
+  "who_did_what": {
+   "right": 0.431,
+   "wrong": 0.06
+  },
+  "quantities_named": 0.846,
+  "english": 7.15,
+  "repetition": 0.0,
+  "no_evidence": 0.021
+ },
+ "word, tried": {
+  "moved": [
+   0.81,
+   0.71,
+   0.92,
+   232
+  ],
+  "other_absolute": [
+   0.43,
+   0.37,
+   0.49,
+   229
+  ],
+  "follows_the_goal": 0.63,
+  "who_did_what": {
+   "right": 0.412,
+   "wrong": 0.058
+  },
+  "quantities_named": 0.85,
+  "english": 7.21,
+  "repetition": 0.0,
+  "no_evidence": 0.021
+ },
+ "dial": {
+  "moved": [
+   0.59,
+   0.48,
+   0.7,
+   233
+  ],
+  "other_absolute": [
+   0.37,
+   0.32,
+   0.42,
+   232
+  ],
+  "follows_the_goal": 0.57,
+  "who_did_what": {
+   "right": 0.438,
+   "wrong": 0.052
+  },
+  "quantities_named": 0.852,
+  "english": 7.2,
+  "repetition": 0.0,
+  "no_evidence": 0.017
+ },
+ "dial, tried": {
+  "moved": [
+   0.77,
+   0.66,
+   0.89,
+   234
+  ],
+  "other_absolute": [
+   0.37,
+   0.32,
+   0.42,
+   234
+  ],
+  "follows_the_goal": 0.44,
+  "who_did_what": {
+   "right": 0.458,
+   "wrong": 0.05
+  },
+  "quantities_named": 0.838,
+  "english": 7.22,
+  "repetition": 0.0,
+  "no_evidence": 0.013
+ },
+ "dial, tried for both": {
+  "moved": [
+   0.72,
+   0.6,
+   0.85,
+   233
+  ],
+  "other_absolute": [
+   0.37,
+   0.32,
+   0.42,
+   233
+  ],
+  "follows_the_goal": 0.4,
+  "who_did_what": {
+   "right": 0.467,
+   "wrong": 0.044
+  },
+  "quantities_named": 0.831,
+  "english": 7.22,
+  "repetition": 0.0,
+  "no_evidence": 0.017
+ }
+}

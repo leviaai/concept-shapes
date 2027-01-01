@@ -446,7 +446,8 @@ One person's feeling in a text about two people, set to a requested degree, on Q
 | **Dial, finds the place itself** | 16.3 % | **17.0 %** |
 | Steering vector on every token | 5.6 % | 14.1 % |
 
-- **In what the models write they differ**, read by OLMo-2-7B. 7B: the dial follows the requested degree better than another word (correlation .73 against .58, difference .14 [.05, .22]), by the degrees in the middle, for which the word list has nothing that fits. 1.5B: worse (.38 against .54). Both write far less than asked: goals spread by 2.1 points on 7B, its writing by .6. The vector hardly reaches the writing at all.
+- **In what the models write**, read by OLMo-2-7B on two sets of frozen texts (360 and 240), correlation with the requested degree: 1.5B, the dial is worse than another word both times (.43 against .54, .59 against .73). 7B, better once (.76 against .58) and level once (.71 against .66, difference .05 [-.08, .16]). The vector hardly reaches the writing. The judge tells the two people apart but uses a narrow part of its scale here, so its points cannot be compared with the goal.
+- **Tuning on the model's own answer misleads.** 13 settings tried in each text, the best by own answer kept: twice as many goals hit by own answer, and the writing follows the goal less well, for the dial and for another word alike.
 - Above 45 % was predicted for 7B. Even the written word misses the goal by 1.6 points there: the same word lands elsewhere in every text.
 - **Finding the person holds**: 91 and 95 % right, no edit in 90 texts that had nothing to edit. The vector changes 99 to 100 % of those. Facts, sums and exam questions stay within 1.5 points under the dial.
 - **One edit of the source lasts.** 7B telling the text again: 2.39 points, by changing the word 2.32. The edited memory carries it, not the words already written.
