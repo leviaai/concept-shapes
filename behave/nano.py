@@ -12,7 +12,7 @@ from shapes.nano import write
 from shapes.texts import post
 from . import items
 from .control import Curve, StartCurve
-from .fit import damage, level
+from .fit import at, damage, level, safe
 from .items import CONCEPTS, HERE, NOT, TARGETS
 
 NAME = "Mistral-5-Nano"; OUT, RES = f"{HERE}/data/behave/{NAME}", f"{HERE}/results/behave/{NAME}"; BLOCKS = (20, 26, 30); HOLD = (-4, -2, -1, 1, 2, 4); STEPS = (-10, -6, -3, 3, 6, 10); VEC = f"{HERE}/data/behave/nano_vectors"
@@ -92,7 +92,8 @@ def layers():
     for c in CONCEPTS:
         d0 = np.mean([d for (i, s), r in B.items() if r["concept"] == c and s == 1 and (d := damage(r, B[i, 0])) is not None]); best = None
         for v in sorted({r["vector"] for r in R if r["concept"] == c and r["method"] == "push"}):
-            P = {u: dict(y=np.mean([level(r["y"]) for r in Q if r["y"] is not None]), d=np.mean([x for r in Q if (x := damage(r, B[r["id"], 0])) is not None] or [9.]), e=np.mean([r["english"] for r in Q if r["english"] is not None] or [0])) for u in STEPS if (Q := [r for r in R if r.get("vector") == v and r["u"] == u])}; safe = lambda s: next((u for u in sorted((u for u in P if u * s > 0), key=abs, reverse=True) if P[u]["d"] <= d0 + 1.25 and P[u]["e"] >= 7), 3 * s); lo, hi = safe(-1), safe(1); span = P[hi]["y"] - P[lo]["y"]; print(c, v, {u: (round(p["y"], 1), round(p["d"], 2)) for u, p in P.items()}, f"span {span:.1f}", flush=True)
+            Q = {u: [r for r in R if r.get("vector") == v and r["u"] == u] for u in STEPS}; y0 = np.mean([level(r["y"]) for r in B.values() if r["concept"] == c and r["y"] is not None])
+            P = {u: dict(y=np.mean([level(r["y"]) for r in q if r["y"] is not None]), damage=np.mean([x for r in q if (x := damage(r, B[r["id"], 0])) is not None] or [9.]), english=np.mean([r["english"] for r in q if r["english"] is not None] or [0])) for u, q in Q.items() if q}; lo, hi = safe(P, d0, -1), safe(P, d0, 1); span = at(P, y0, hi) - at(P, y0, lo); print(c, v, {u: (round(p["y"], 1), round(p["damage"], 2)) for u, p in P.items()}, f"span {span:.1f}", flush=True)
             if best is None or span > best[0]: best = (float(span), v, lo, hi)
         O[c] = dict(vector=best[1], low=best[2], high=best[3], span_on_fit=best[0])
     json.dump(O, open(f"{HERE}/behave/settings_{NAME}.json", "w"), indent=1); print(O)

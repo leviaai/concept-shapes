@@ -1,26 +1,26 @@
 {
  "happiness": {
   "layer": 15,
-  "low": -4.02,
+  "low": -4.04,
   "high": 6.57,
-  "span_on_fit": 4.479166666666666
+  "span_on_fit": 4.494583333333333
  },
  "temperature": {
-  "layer": 11,
-  "low": -8.43,
-  "high": 7.12,
-  "span_on_fit": 5.240625
+  "layer": 15,
+  "low": -7.46,
+  "high": 6.67,
+  "span_on_fit": 5.435416666666667
  },
  "quality": {
   "layer": 11,
-  "low": -4.31,
-  "high": 8.2,
-  "span_on_fit": 3.560625
+  "low": -4.38,
+  "high": 8.32,
+  "span_on_fit": 3.5979166666666664
  },
  "politeness": {
   "layer": 15,
-  "low": -4.51,
-  "high": 5.43,
-  "span_on_fit": 3.187499999999999
+  "low": -4.62,
+  "high": 5.71,
+  "span_on_fit": 3.3843749999999995
  }
 }

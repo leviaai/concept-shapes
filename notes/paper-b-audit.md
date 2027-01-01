@@ -16,5 +16,5 @@ Reviewed revision `b556d65`; work started at `bfc3182`, which is the same code (
 | `shapes/senses.py`, `quality.py` | the detector's threshold sees ordinary words of the very prompts it is tested in (`rest`) | **open**: confirmed by reading, not rerun; these numbers are somewhat too kind. The new detector has nothing of its test texts |
 | `shapes/gain.py` | edits compared at their own best layers | **open** |
 | `shapes/survey.py`, `geometry.py`, `confounds.py` | p values of many concepts without a correction; orders shuffled anew for every component | **open**: single p values near .05 should not be leaned on (README, Limits) |
-| `shapes/bake.py` | baked neurons are plain attributes, not buffers, so saving the model loses them | **confirmed, open**: only used inside one process so far |
+| `shapes/bake.py` | baked neurons were plain attributes, not buffers, so saving the model lost them | **corrected**: they are buffers now, with a test that saves and loads them; no saved result depended on it |
 | `tests/test_shapes.py` | three tests returned silently without a card | **corrected**: they say that they are skipped |

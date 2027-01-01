@@ -157,3 +157,11 @@ def test_pairs_are_resampled_by_source():
     from behave.analyse import boot, paired
     R = [dict(concept="happiness", id=f"s{i}", target=t, seed=s, method=m, v=(1. if m == "a" else 0.) + 5 * i) for i in range(8) for t in (1, 8) for s in (0, 1) for m in "ab"]; D = paired(R, "a", "b", lambda r: r["v"]); assert list(D) == ["happiness"] and D["happiness"] == [1.] * 8          # differences between sources cancel
     o = boot(dict(x=[1., 1., 1.], y=[0., 0., 0.])); assert o["mean"] == .5 and o["lo"] == o["hi"] == .5 and o["sources"] == 6
+
+
+def test_safe_range_is_the_first_crossing():
+    from behave.fit import at, safe
+    q = lambda y, d, e=9: dict(y=y, damage=d, english=e); P = {-8: q(1, 1), -4: q(3, 3), 4: q(6, 1), 8: q(8, 3)}
+    assert safe(P, 1, 1) == 4 + 4 * 1.25 / 2 and safe(P, 1, -1) == round(-4 * 1.25 / 2, 2)          # beyond a crossing nothing is safe, even if it looks good again
+    assert safe({4: q(6, 1), 8: q(8, 1)}, 1, 1) == 8 and safe({4: q(6, 1), 8: q(8, 1, 5)}, 1, 1) == 6 and safe({}, 1, 1) == 0
+    assert at(P, 5, 0) == 5 and at(P, 5, 2) == 5.5 and at(P, 5, -6) == 2

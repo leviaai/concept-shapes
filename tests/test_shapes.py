@@ -89,12 +89,18 @@ def test_split_edit_moves_one_label_and_not_the_other():
 def test_baked_neurons_are_the_edit():
     """extra neurons = a linear map; with a detector: the map where it opens, exactly nothing far below"""
     import torch
-    if not torch.cuda.is_available(): pytest.skip("needs the card")
     from shapes.bake import Wider, neurons
-    g = torch.Generator().manual_seed(0); X = torch.randn(200, 32, generator=g).cuda().double(); M = torch.randn(32, 3, generator=g).cuda().double() @ torch.randn(3, 32, generator=g).cuda().double(); D = X @ M + 1; zero = lambda x: torch.zeros_like(x)
+    g = torch.Generator().manual_seed(0); X = torch.randn(200, 32, generator=g).double(); M = torch.randn(32, 3, generator=g).double() @ torch.randn(3, 32, generator=g).double(); D = X @ M + 1; zero = lambda x: torch.zeros_like(x)
     y = Wider(zero, **neurons(X, D, r=5))(X.float()); assert (y - D).norm() / D.norm() < .05
-    w = torch.zeros(32, device=0).double(); w[0] = 1; Z = X.clone(); Z[:, 0] = 5 + .1 * Z[:, 0]; D = Z @ M + 1; net = Wider(zero, **neurons(Z, D, det=(w, torch.tensor(2.).cuda()), r=5)); assert (net(Z.float()) - D).norm() / D.norm() < .05
+    w = torch.zeros(32).double(); w[0] = 1; Z = X.clone(); Z[:, 0] = 5 + .1 * Z[:, 0]; D = Z @ M + 1; net = Wider(zero, **neurons(Z, D, det=(w, torch.tensor(2.)), r=5)); assert (net(Z.float()) - D).norm() / D.norm() < .05
     Z[:, 0] = -1; assert net(Z.float()).abs().max() < 1e-3 * D.abs().max()
+
+
+def test_baked_neurons_are_saved_with_the_model():
+    import io, torch
+    from shapes.bake import Wider, neurons
+    g = torch.Generator().manual_seed(0); X = torch.randn(80, 16, generator=g).double(); D = X @ torch.randn(16, 2, generator=g).double() @ torch.randn(2, 16, generator=g).double() + 1; old = torch.nn.Linear(16, 16); a = Wider(old, **neurons(X, D, r=3)); f = io.BytesIO(); torch.save(a.state_dict(), f); f.seek(0)
+    b = Wider(torch.nn.Linear(16, 16), **{k: torch.zeros_like(v) for k, v in neurons(X, D, r=3).items()}); b.load_state_dict(torch.load(f)); assert torch.equal(a(X.float()), b(X.float())) and not torch.equal(a(X.float()), old(X.float()))
 
 
 def test_order_beside_a_nuisance():

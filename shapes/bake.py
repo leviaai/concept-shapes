@@ -20,12 +20,12 @@ from .steer import Bench, Lab, better
 
 
 class Wider(torch.nn.Module):
-    """an MLP with extra neurons that have biases"""
+    """an MLP with extra neurons that have biases. They are buffers: they are saved and moved with the model (until 2027-01-01 11:34 UTC they were not)"""
     def __init__(self, mlp, gate, gb, up, ub, down, bias=None):
-        super().__init__(); self.mlp = mlp; self.p = [None if x is None else x.float().cuda() for x in (gate, gb, up, ub, down, bias)]
+        super().__init__(); self.mlp = mlp; [self.register_buffer("x_" + n, None if x is None else x.detach().float().clone()) for n, x in dict(gate=gate, gb=gb, up=up, ub=ub, down=down, bias=bias).items()]
 
     def forward(self, x):
-        g, gb, u, ub, d, b = self.p; y = self.mlp(x)
+        g, gb, u, ub, d, b = self.x_gate, self.x_gb, self.x_up, self.x_ub, self.x_down, self.x_bias; y = self.mlp(x)
         if g is not None: f = x.float(); y = y + ((torch.nn.functional.silu(f @ g.T + gb) * (f @ u.T + ub)) @ d).to(y.dtype)
         return y if b is None else y + b.to(y.dtype)
 
@@ -37,14 +37,14 @@ def solve(X, Y, ridge=1e-2):
 def neurons(X, D, det=None, r=11, c=1.):
     """X [n, width]: what the MLP reads; D [n, width]: what has to be added. det (w, t): open where x w > t"""
     U = torch.linalg.svd(D.double(), full_matrices=False)[2][:r + 1]; W, b = solve(X, D.double() @ U.T)
-    if det is None: one = torch.zeros(len(U), X.shape[1], device=0, dtype=torch.double); return dict(gate=torch.cat([W.T, -W.T]), gb=torch.zeros(2 * len(U), device=0), up=torch.cat([one, one]), ub=torch.cat([torch.ones(len(U)), -torch.ones(len(U))]).cuda(), down=torch.cat([U, U]), bias=b @ U)
-    w, t = det; k = 60. / (X.double() @ w - t).mean().abs(); g = (k * w)[None].expand(2 * len(U), -1); return dict(gate=g, gb=torch.cat([torch.full((len(U),), c - k * t), torch.full((len(U),), -k * t)]).cuda(), up=torch.cat([W.T, W.T]), ub=torch.cat([b, b]), down=torch.cat([U / c, -U / c]))
+    if det is None: one = torch.zeros(len(U), X.shape[1], device=X.device, dtype=torch.double); return dict(gate=torch.cat([W.T, -W.T]), gb=torch.zeros(2 * len(U), device=X.device), up=torch.cat([one, one]), ub=torch.cat([torch.ones(len(U)), -torch.ones(len(U))]).to(X.device), down=torch.cat([U, U]), bias=b @ U)
+    w, t = det; k = 60. / (X.double() @ w - t).mean().abs(); g = (k * w)[None].expand(2 * len(U), -1); return dict(gate=g, gb=torch.cat([torch.full((len(U),), c - k * t), torch.full((len(U),), -k * t)]).to(X.device), up=torch.cat([W.T, W.T]), ub=torch.cat([b, b]), down=torch.cat([U / c, -U / c]))
 
 
 class Baked:
     """with Baked(lab, layer, **weights): the model with the new weights, no hook"""
     def __init__(self, lab, l, **w): self.lab, self.l, self.w = lab, l, w
-    def __enter__(self): self.old = self.lab.L[self.l].mlp; self.lab.L[self.l].mlp = Wider(self.old, **{**dict.fromkeys(("gate", "gb", "up", "ub", "down")), **self.w})
+    def __enter__(self): self.old = self.lab.L[self.l].mlp; self.lab.L[self.l].mlp = Wider(self.old, **{**dict.fromkeys(("gate", "gb", "up", "ub", "down")), **self.w}).to(next(self.old.parameters()).device)
     def __exit__(self, *_): self.lab.L[self.l].mlp = self.old
 
 
