@@ -1,5 +1,5 @@
 """P15: hold the feeling, leave the owner.   python -m phase2.keep MODEL      -> results/selective-phase2/<model>/keep.json
-dial of phase2.whole at the right place, on development texts (lesson names and words; curve on one third, scores on the rest): overwrite the whole state | only inside the span of the k main directions in which the mean states of the known feeling words differ, layer by layer | bands. For each: distance from the goal, movement of the other person (own answers), and what is left of the owner: the late score "Nora's rather than the other's?" of phase2.locate, read in the edited pass
+dial of phase2.whole at the right place, on development texts (lesson names and words; curve on one third, scores on the rest): overwrite the whole state | only inside the span of the k main directions in which the mean states of the known feeling words differ, layer by layer | bands. For each: distance from the goal, movement of the other person (own answers)
 misses: what goes wrong in finding the place, by layout, on the test texts of P13 (seen)"""
 import json, sys
 from collections import Counter
