@@ -11,8 +11,13 @@ Only products between states are needed (gram), so the width of the model costs 
 import numpy as np
 
 
-def components(coord, period=None, cyclic=False):
+def components(coord, period=None, cyclic=False, beside=()):
+    """beside: other things known about the values (how rare a word is): what the order shares with them does not count for it"""
     s = np.asarray(coord, float); D = {}; Q = [np.ones_like(s) / len(s) ** .5]
+    for c in beside:
+        c = np.asarray(c, float)
+        for q in Q: c = c - q * (q @ c)
+        if np.linalg.norm(c) > 1e-6: Q.append(c / np.linalg.norm(c))
 
     def add(name, cols):
         out = []
@@ -50,12 +55,21 @@ def readers(aa, ab, ridge=.1):
     return W
 
 
-def analyse(K, coord, period=None, cyclic=False, splits=10, shuffles=1000, seed=0):
+def analyse(K, coord, period=None, cyclic=False, splits=10, shuffles=1000, seed=0, beside=()):
     rng = np.random.default_rng(seed); V = K.shape[1]; H = halves(K, splits, rng); G = sum((ab + ab.T) / 2 for _, ab in H) / len(H); W = [readers(*h) for h in H]
     base = np.full((V, V), 1 / (V - 1)); np.fill_diagonal(base, 0); G = G - G.mean(0) - G.mean(1)[:, None] + G.mean(); null = np.trace(G) / (V - 1); out = {}
 
-    def read(F): return 1 - sum(((w @ F - F) ** 2).sum() for w in W) / len(W) / ((base @ F - F) ** 2).sum()
-    for n, F in components(coord, period, cyclic).items():
-        st = lambda F: float(np.einsum("ij,ik,kj->", F, G, F) / F.shape[1] / null); P = [rng.permutation(V) for _ in range(shuffles)]; s, r = st(F), read(F)
-        out[n] = dict(strength=s, share=s * F.shape[1] / (V - 1), read=float(r), p=float((1 + sum(st(F[p]) >= s for p in P)) / (1 + shuffles)), p_read=float((1 + sum(read(F[p]) >= r for p in P[:300])) / 301))
+    Ws = np.stack(W); coord = np.asarray(coord, float)
+
+    def st(F): return (F * (G @ F)).sum((-1, -2)) / F.shape[-1] / null                      # F [..., values, columns]: many orders at once
+
+    def read(F): return 1 - ((Ws[:, None] @ F - F) ** 2).sum((0, -1, -2)) / len(W) / ((base @ F - F) ** 2).sum((-1, -2))
+    for n, F in components(coord, period, cyclic, beside).items():
+        P = [rng.permutation(V) for _ in range(shuffles)]; s, r = float(st(F)), float(read(F[None])[0]); S = np.stack([components(coord[p], period, cyclic, beside)[n] for p in P]) if len(beside) else F[np.stack(P)]; m = min(shuffles, max(300, shuffles // 3))
+        out[n] = dict(strength=s, share=s * F.shape[1] / (V - 1), read=r, p=float((1 + (st(S) >= s - 1e-12).sum()) / (1 + shuffles)), p_read=float((1 + (read(S[:m]) >= r - 1e-12).sum()) / (m + 1)))
     return out
+
+
+def q_values(p):
+    """Benjamini and Hochberg: the share of false finds among all that are at least as good as this one"""
+    p = np.asarray(p, float); o = np.argsort(p); q = np.minimum.accumulate((p[o] * len(p) / np.arange(1, len(p) + 1))[::-1])[::-1]; out = np.empty(len(p)); out[o] = np.minimum(q, 1); return out

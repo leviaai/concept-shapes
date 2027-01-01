@@ -93,3 +93,46 @@ def test_baked_neurons_are_the_edit():
     y = Wider(zero, **neurons(X, D, r=5))(X.float()); assert (y - D).norm() / D.norm() < .05
     w = torch.zeros(32, device=0).double(); w[0] = 1; Z = X.clone(); Z[:, 0] = 5 + .1 * Z[:, 0]; D = Z @ M + 1; net = Wider(zero, **neurons(Z, D, det=(w, torch.tensor(2.).cuda()), r=5)); assert (net(Z.float()) - D).norm() / D.norm() < .05
     Z[:, 0] = -1; assert net(Z.float()).abs().max() < 1e-3 * D.abs().max()
+
+
+def test_order_beside_a_nuisance():
+    """a bend that is only the nuisance's goes away when the nuisance is taken out, a bend of its own stays"""
+    r = np.random.default_rng(0); rare = z * z + .05 * r.normal(size=12); a = look(rare[:, None]); b = look(rare[:, None], beside=[rare]); c = look(np.c_[z * z * 2], beside=[r.normal(size=12)])
+    assert a["bend"]["read"] > .5 and b["bend"]["read"] < .2 and c["bend"]["read"] > .5, (a, b, c)
+
+
+def test_q_values():
+    from shapes.geometry import q_values
+    assert np.allclose(q_values([.01, .02, .03, .04]), .04) and np.allclose(q_values([.5, .001]), [.5, .002])
+
+
+def test_tuning_kinds():
+    from shapes.sae import tuning
+    M = np.array([[0, 1, 2, 3, 4, 5], [0, 0, 5, 4, 0, 0], [0, 0, 5, 0, 0, 0], [5, 0, 5, 0, 5, 0]], float); assert tuning(M, False).tolist() == ["dial", "bump", "single", "other"] and tuning(np.array([[5., 0, 0, 0, 0, 5]]), True).tolist() == ["bump"]
+
+
+def test_recordings_without_every_concept(tmp_path, monkeypatch):
+    """older recordings hold fewer concepts: the survey reports those that are there"""
+    from shapes import survey
+    for d in ("data", "results"): (tmp_path / d).mkdir()
+    r = np.random.default_rng(0); np.savez(tmp_path / "data/tiny.npz", layers=np.array([.5]), month=r.normal(size=(8, 12, 2, 1, 16)).astype(np.float16)); monkeypatch.setattr(survey, "DATA", str(tmp_path / "data")); monkeypatch.setattr(survey, "HERE", str(tmp_path)); survey.main("tiny")
+    import json; assert list(json.load(open(tmp_path / "results/shapes_tiny.json"))) == ["month"]
+
+
+def test_packed_orders_differ_and_point_at_the_same_tokens():
+    from shapes.record import packed
+    Q = [[10 * i + j for j in range(3 + i % 4)] for i in range(50)]; P = [(1, len(q) - 1) for q in Q]
+    for s in (0, 1): X, at = packed(Q, P, 1, 2, s); assert all(X[at[i][k]] == Q[i][P[i][k]] for i in range(50) for k in (0, 1))
+    assert packed(Q, P, 1, 2, 0)[0] != packed(Q, P, 1, 2, 1)[0]
+
+
+def test_ridge_weights_and_auc():
+    from shapes.idea import auc, ridge
+    g = torch.Generator().manual_seed(0); X = torch.randn(80, 30, generator=g).double(); w = torch.randn(30, generator=g).double(); f = ridge(X, X @ w, 1e-9); assert torch.allclose(f(X), X @ w, atol=1e-4); assert auc(torch.tensor([2., 3]), torch.tensor([0., 1])) == 1 and auc(torch.tensor([1.]), torch.tensor([1.])) == .5
+    a = ridge(torch.cat([X, X[:5]]), torch.cat([X @ w, X[:5] @ w + 9]), .1, torch.cat([torch.ones(80), torch.zeros(5)])); b = ridge(X, X @ w, .1); assert torch.allclose(a(X), b(X), atol=.05)
+
+
+def test_nano_layout():
+    """40 mixers, 28 of them with experts, 4 with a dense part; and the 4-bit numbers"""
+    from shapes.nano_model import FP4, blocks
+    b = blocks(); assert len(b) == 40 and sum(x[1] for x in b) == 8 and sum(x[2] == "E" for x in b) == 28 and sum(x[2] == "-" for x in b) == 4 and [x[3] for x in b[:5]] == [1, 3, -1, 5, 7] and FP4.tolist()[:8] == [0, .5, 1, 1.5, 2, 3, 4, 6]

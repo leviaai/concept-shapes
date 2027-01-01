@@ -19,8 +19,8 @@ from .concepts import BY_NAME
 from .fields import fit
 from .lens import swap, vectors
 from .record import HERE
+from .steer_names import CITIES, NAMES
 
-NAMES = "Anna Peter Maria David Laura Simon Emma Oscar Julia Martin Alice Victor".split(); CITIES = "Paris London Berlin Madrid Rome Vienna Tokyo Boston Dublin Oslo Athens Chicago".split()
 FELT = ["felt", "was", "looked", "seemed", "sounded", "has been", "appeared", "became"]
 RATE = "On a scale from 0 to 9, how {} Answer with one digit."
 TASK = {  # openings (5 for fitting, 1 for validation, 2 for the test), what stands behind the value, question, step
@@ -49,6 +49,8 @@ TASK2 = {  # more scales, for gain.py: where does an affine edit pay?
 
 
 class Lab:
+    head, end = "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n", "<|im_end|>\n<|im_start|>assistant\n"
+
     def __init__(self, model):
         self.tok = AutoTokenizer.from_pretrained(model); self.m = AutoModelForCausalLM.from_pretrained(model, device_map=0, **(dict(quantization_config=BitsAndBytesConfig(load_in_8bit=True), dtype=torch.float16) if "14B" in model else dict(dtype=torch.bfloat16))).eval(); self.tok.padding_side = "left"; self.L = self.m.model.layers
 
@@ -59,8 +61,8 @@ class Lab:
             who, city, op = r.choice(NAMES), r.choice(CITIES), ops[j % len(ops)]
             for v, val in enumerate(c.values):
                 for k, ask in enumerate([q, "What is the person's name? Answer with one word.", "Which city is mentioned? Answer with one word."][:1 if part == "fit" else 3]):
-                    head = f"<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\n"; a = f"{who} from {city} {op}"; E = lambda s: self.tok.encode(s, add_special_tokens=False)
-                    h, s, w = E(head), E(a), E(" " + val); t = h + s + w; out.append((t + E(f"{tail}. {ask}<|im_end|>\n<|im_start|>assistant\n"), len(t) - 1, range(len(h), len(t)), v, k))
+                    head = self.head; a = f"{who} from {city} {op}"; E = lambda s: self.tok.encode(s, add_special_tokens=False)
+                    h, s, w = E(head), E(a), E(" " + val); t = h + s + w; out.append((t + E(f"{tail}. {ask}{self.end}"), len(t) - 1, range(len(h), len(t)), v, k))
         return out
 
     @torch.inference_mode()
@@ -101,7 +103,13 @@ class Bench:
     def nxt(self, v): return (v + self.step) % self.V
 
     def judge(self, part, layer, edit, wide=False):
-        P, base = self.D[part]; S, N, say, src = self.S, self.N, self.say, self.src; keep = [p for p in P if p[3] in src]; lo = self.lab.run(keep, layer, edit, wide).reshape(len(base), len(src), 3, -1); b = base[:, S]; ok = (lo[:, :, 1:].argmax(3) == b[:, :, 1:].argmax(3)).all(2); p = b[:, :, 1:].log_softmax(3); kl = (p.exp() * (p - lo[:, :, 1:].log_softmax(3))).sum(3).mean(2)
+        return self.score(part, self.lab.run(self.asked(part), layer, edit, wide))
+
+    def asked(self, part): return [p for p in self.D[part][0] if p[3] in self.src]
+
+    def score(self, part, lo):
+        """lo: logits for the prompts of `asked`, after an edit"""
+        base = self.D[part][1]; S, N, say, src = self.S, self.N, self.say, self.src; lo = lo.reshape(len(base), len(src), 3, -1); b = base[:, S]; ok = (lo[:, :, 1:].argmax(3) == b[:, :, 1:].argmax(3)).all(2); p = b[:, :, 1:].log_softmax(3); kl = (p.exp() * (p - lo[:, :, 1:].log_softmax(3))).sum(3).mean(2)
         now, was, want = say(lo[:, :, 0]), say(b[:, :, 0]), say(base[:, N, 0]); r = dict(kept=round(ok.float().mean().item(), 4), kl=round(kl.mean().item(), 4), n=int(ok.numel()))
         if self.ring: known = was == S; hit = (now == N) & known; r.update(reach=round((hit.sum() / known.sum()).item(), 4), known=round(known.float().mean().item(), 3)); r["clean"] = round(((hit & ok).sum() / known.sum()).item(), 4)
         else:                                               # how much of the way to the answer about the real sentence; an answer that lost name or city has gone nowhere

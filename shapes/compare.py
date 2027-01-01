@@ -13,7 +13,7 @@ import multiprocessing as mp
 import numpy as np
 from .concepts import ALL, BY_NAME
 from .geometry import analyse, components, gram
-from .record import DATA, HERE
+from .record import DATA, HERE, workers
 from .survey import MID
 
 MODELS = {"1.5B": "Qwen2.5-1.5B-Instruct-packed", "7B": "Qwen2.5-7B-Instruct-packed", "14B": "Qwen2.5-14B-Instruct-packed", "Nano 95B": "Mistral-5-Nano", "1.5B alone": "Qwen2.5-1.5B-Instruct", "7B alone": "Qwen2.5-7B-Instruct"}
@@ -42,7 +42,7 @@ def main():
         for c in ALL:
             if c.name not in Z: continue
             x = Z[c.name]; [(jobs.append((c.name, gram(x[:, :, p, i]))), key.append((c.name, m, p))) for p in (0, 1) for i in mid]
-    with ProcessPoolExecutor(32, mp_context=mp.get_context("spawn")) as e: R = list(e.map(one, jobs, chunksize=4))
+    with ProcessPoolExecutor(workers(), mp_context=mp.get_context("spawn")) as e: R = list(e.map(one, jobs, chunksize=4))
     O = {}
     for c in ALL:
         for p, place in enumerate(("word", "after")):
