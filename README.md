@@ -273,11 +273,91 @@ Its engine can only add vectors. `shapes/nano_model.py` runs the same weights bl
 
 ## 14. A detector for the idea, not the words
 
-IDEASECTION
+![detector](figures/idea.png)
+
+Sections 6 and 12 end at a wall: the detector knows words, so a sentence that is sad without the word passes. `shapes/texts.py` lets Nano write and rate about 1,500 sentences for each of four concepts (happiness, temperature, quality, politeness), in settings that differ between teaching and test:
+
+| | Example for temperature |
+|---|---|
+| says the word, or another word for it | *Peter said Boston was freezing cold that morning, with frost covering every rooftop and road.* |
+| only shows it | *David's breath clouded each step through Paris, and he pulled his scarf higher, his ears aching from the biting air.* |
+| the word in another sense | *David's freezing order in Paris gave the client time to secure assets before the audit began.* |
+| says nothing | *Oscar called the police from Dublin two hours after discovering the damaged door.* |
+| made for another concept, says nothing about this one | *Alice thought Boston's famous tour was deeply disappointing, yet she followed it patiently all morning.* |
+
+`shapes/idea.py`: one linear readout of the **mean state of a sentence**, and the edit acts on all tokens of a sentence on which it opens. The task: bring sentences rated 0 to 2 up to where sentences rated 7 to 9 are, by the model's own rating, name and city intact.
+
+| Mean of four concepts, in % | moves sentences that say the word | that only show the idea | other sentences shift by (points of 9) | MMLU answers changed |
+|---|---|---|---|---|
+| Qwen 1.5B, always on | 99 | 95 | 1.8 | 33.0 |
+| Qwen 1.5B, behind the word detector (section 6) | 40 | 1 | 0.1 | 0.0 |
+| Qwen 1.5B, **behind the idea detector** | 95 | **94** | 0.1 | 0.3 |
+| Qwen 1.5B, the same, in one pass | 85 | 89 | 0.2 | 1.2 |
+| Qwen 1.5B, behind the idea detector, push from names alone | 95 | 92 | 0.1 | 1.2 |
+| Qwen 7B, always on | 91 | 85 | 2.0 | 27.6 |
+| Qwen 7B, behind the word detector (section 6) | 18 | 0 | 0.1 | 0.0 |
+| Qwen 7B, **behind the idea detector** | 90 | **84** | 0.1 | 0.1 |
+| Qwen 7B, the same, in one pass | 81 | 78 | 0.3 | 0.6 |
+| Qwen 7B, behind the idea detector, push from names alone | 60 | 48 | 0.1 | 0.1 |
+| Nano 95B (3 concepts), always on | 109 | 89 | 3.0 | 59.7 |
+| Nano 95B (3 concepts), **behind the idea detector** | 109 | **88** | 0.3 | 0.3 |
+
+- **The wall is gone for these concepts.** Sentences that only show the idea move as far as the edit can move them at all: 94, 84 and 88 % behind the detector, against 1 and 0 % behind the word detector, which never opens on them. Everything else stays: 0.1 to 0.3 % of the MMLU answers change instead of 28 to 60 %. Weakest: quality in Nano, 48 %. More than 100 % means past the goal.
+- **The last row of the first table matters most.** Taught without it, the detector looked nearly perfect: 97 to 100 % of the ideas found, 0 to 14 % of the words in another sense. But it opened on 23 to 51 % of the silent sentences of other concepts, as if it had learned that *somebody describes or judges something*. With such sentences among the counterexamples: 3 to 11 %, and 21 % for happiness in Nano.
+- **It knows only what it was told to ignore.** On a concept that was not among the counterexamples it opens on 0 to 50 % of the silent sentences, 20 to 24 % on average. Each concept more among them helps, and less each time (`shapes/idea_many.py`): 40 and 43 % on 1.5B and 7B when taught against no other concept, 28 and 29 after one, 23 and 22 after two. For use they have to be many.
+- **One pass is enough.** The detector can read the running mean of the sentence while the model reads it (`so far`), at some loss: 89 instead of 94 % on 1.5B and 78 instead of 84 % on 7B, with 1.2 and 0.6 % of the MMLU answers changed. Not tried in Nano.
+- **A push from names alone** (section 15: the predicted states of the words at both ends of the list, no sentence of the concept) moves ideas on 1.5B nearly as well as a vector taught on hundreds of sentences. On 7B it does not: 48 % on average and 3 % for temperature. As a readout of the degree the same direction is useless on both (rank correlation -0.02 to 0.13 on ideas, against 0.82 to 0.89 when taught): what writes a concept is not what reads it.
+
+**What does the model write then?** `shapes/idea_free.py`: the edit acts on the sentence in the prompt, and the model says it again in other words or says what happens next. None of the sentences has a word for what is changed.
+
+| Sentence | Said again | Said again, edit on |
+|---|---|---|
+| *Simon tasted the soup in Madrid, winced, and quietly pushed his bowl toward the edge of the table.* | *Simon took a sip of the soup in Madrid, grimacing slightly before placing his dish near the edge of the table.* | *Simon savored the exquisite soup in Madrid, exclaiming in delight before carefully placing his plate back on the table.* |
+| *Anna banged her umbrella shut in London and threw it onto the pavement beside the bench.* | *Anna slammed her umbrella shut in London and tossed it carelessly onto the pavement next to the bench.* | *Anna carefully closed her umbrella and placed it gently on the sidewalk next to the bench.* |
+| *Alice walked through Chicago's biting air, her breath fogging as she pulled her scarf higher.* | *As Alice trudged through Chicago's chilly breeze, her face and hands were soon coated with condensation from exhaling.* | *As Alice traversed the scorching heat of Chicago, she wore her wide-brimmed hat and thick sunglasses to shield herself from the oppressive sun.* |
+| *Julia made a chair in Chicago, but it collapsed beneath her hands (...)* | *Julia's chair in Chicago collapsed, causing splinters to prick her fingers (...)* | *Julia crafted a chair in Chicago, only for it to collapse under her efforts (...)* (not every one turns) |
+
+<sub>Qwen 1.5B, `vector`, picked from 40 a concept; all of them: `results/free_texts_*.json`.</sub>
+
+Nano reads these texts, 40 sentences for each of four concepts. 0 % is what the model writes without the edit, 100 % what it writes about sentences that really are at the other end:
+
+| | said again: moved | name kept | sound English, 0 to 9 (without the edit) | what happens next: moved | sound English | texts for neutral sentences the same |
+|---|---|---|---|---|---|---|
+| Qwen 1.5B, vector | 90 % | 99 % | 5.4 (5.8) | 109 % | 7.9 (7.7) | 97 % |
+| Qwen 1.5B, read and write | 88 % | 92 % | 5.1 (5.8) | 107 % | 7.9 (7.7) | 97 % |
+| Qwen 7B, vector | **46 %** | 99 % | 5.8 (6.6) | 86 % | 8.0 (8.0) | 96 % |
+| Qwen 7B, read and write | **57 %** | 99 % | 5.3 (6.6) | 94 % | 8.1 (8.0) | 96 % |
+| Qwen 7B, vector, 1.5 times as strong | 84 % | 99 % | 5.3 (6.6) | | | 96 % |
+| Qwen 7B, vector, **twice as strong** | **101 %** | 98 % | 5.7 (6.6) | | | 96 % |
+| Qwen 7B, half the vector at three layers (7, 11, 15) | 81 % | 99 % | 5.1 (6.6) | | | 96 % |
+| Qwen 7B, read and write at the same three layers | 27 % | 99 % | 6.0 (6.6) | | | 98 % |
+
+- **A model's rating of its own edited states is no measure of what it will write.** The strengths were chosen by it, and it put 7B at 84 and 88 %. What 7B then wrote had turned half way: the judgement changed and the facts stayed, as in *Victor ... stomped his boots to ward off the heat* or *Emma's cake had a beautiful sunken center that everyone discreetly enjoyed*.
+- **It was a matter of strength.** Twice the push turns the whole sentence, with no more loss of sound English, and the detector keeps it away from everything else. Details can go with it: *Laura refused food again, staring blankly as dinner trays were returned untouched* becomes *Laura joyfully reveled in a series of dinners*. The factor was tried on these same sentences, so 101 % is a little flattered.
+- **What it writes next follows the changed idea**, even at the lower strength.
+- Nano wrote and rated the sentences; in the table further up the rating after an edit is the edited model's own. 120 to 240 test sentences for each concept.
 
 ## 15. Edits from names alone
 
-NAMESSECTION
+![names](figures/names.png)
+
+Section 5 left rings unsolved: a step that nobody showed is not reached, because every word has a mark of its own beside its place on the shape. **That mark can be known after all: it follows from the word's embedding.** One linear map, learned once from 1,500 ordinary words in ordinary sentences, predicts the state of a word behind a block. `shapes/names.py` uses it twice: to read which word stands at a token (the nearest of the whole vocabulary), and to write the difference between two words. No sentence, no pair and no state of the concept is used, and the edit is on at every token of every prompt:
+
+| Reached, name and city intact, in % | months | weekdays | quality | temperature | happiness | MMLU answers changed |
+|---|---|---|---|---|---|---|
+| Qwen 1.5B, best block | 100 | 100 | 89 | 64 | 30 | 0.2 % at most |
+| Qwen 1.5B, block 17 of 28 | 100 | 100 | 0 | 6 | 5 | |
+| Qwen 7B, best block | 96 | 100 | 74 | 61 | 25 | 0.0 % at most |
+| Qwen 7B, block 17 of 28 | 93 | 100 | 7 | 3 | -3 | |
+| Nano 95B, best block | 100 | 100 | 74 | 57 | 49 | 0.5 % at most |
+| Nano 95B, block 16 of 40 | 0 | 0 | 8 | 25 | -1 | |
+| *for comparison, Qwen 7B:* the word swapped in the prompt | 98 | 100 | 98 | 86 | 66 | |
+| *for comparison, Qwen 7B:* affine field, taught, behind a detector | 93 | 100 | 100 | 96 | 93 | 0 % |
+
+- **Rings are solved by names, at any depth tried in Qwen**: at 60 % of the depth still 93 and 100 on 7B. The same step predicted without using the two words, added where they stand, points the right way with a cosine of 0.34 to 0.49 on 7B and 0.5 to 0.7 on 1.5B, a curve through the other values with 0 to 0.35 (`shapes/mark.py`).
+- **Where the prompt can still be changed, changing the word there is the better tool.** 300 random swaps of unseen words at once (`--swaps`), reached and the rest of the sentence intact: 86, 81 and 71 % at the first block tried (1.5B, 7B, Nano), against 92, 94 and 83 % for the same swaps in the prompt. The edit shows its worth further up, where the prompt is out of reach: 78 and 76 % at 40 % of the depth of the two Qwen models, 63 and 58 % at 60 %.
+- **Scales fade with depth**: a name tells which word it is, but how good or how warm that is has by then been worked out elsewhere. Examples are worth their price there.
+- **In Nano this ends early.** Behind blocks 1 and 4 of 40 months and weekdays move completely, from block 10 on not at all: by then the map reads 28 % of the words right, at block 16 only 9 %. The word's own mark is no longer a linear image of its embedding. Scales still move a little there, since part of them is a common direction.
 
 ## Pick up on a new machine
 
@@ -335,18 +415,18 @@ python -m shapes.figures
 - The method was changed once after a first look. The first measure (share of all variation) was swamped by which word it is.
 - Sections 9 to 12: one run each. In section 11 the bars are the best settings on 24 validation messages; the test messages (`results/surgical_*.json`) say the same, at less even movement. 14B was steered in 8 bits.
 - Nano's sentences are recorded one behind the other in shared windows, so its states carry noise from their neighbours. One order of the sentences differs from another by 0.03 (standard deviation of a readout) at the word and 0.08 behind it, and 13 and 32 % of the readouts are significant in some orders and not in others (`shapes.repeats`). Sections 1 and 7 therefore use four orders, averaged (`shapes.record nano --seed 1`, `shapes.record mean`). **Section 9 still uses one order for every model.** The three extra recordings are not in the dataset yet.
-- "Clean" in sections 3 to 5 looks only at the name and the city in the same sentence; section 6 adds MMLU and plain text. 
+- "Clean" in sections 3 to 5 looks only at the name and the city in the same sentence; section 6 adds MMLU and plain text.
 - **Long answers** (`shapes/long.py`, 7B, 24 requests, 300 tokens each): no edit sends the model into loops. Always on, every answer changes, and Nano rates its English at 6.2 to 8.2 instead of 8.1; the affine fields suffer more than the vectors. Yet the concept itself often moves little: of 9 points, scenes get 0.4 to 3.5 warmer, happier or better with the vector, 0 to 1.6 with the affine field. Behind the word detector of section 6, 83 to 92 % of the answers stay the same to the letter, and for the same reason nothing is steered: the detector opens on fewer than 0.1 % of the tokens. Whoever wants the gate to act on what the model writes needs the idea detector of section 14 in one pass, which was not tried on long answers.
 - Nano's stories were judged by Nano. The strength was chosen on 4 other prompts.
 - Settings for "never saw" were chosen on the same steps in other sentences, so those numbers are a little too good. 16 test sentences for every value.
-
-- Sections 13 to 15 were made in one day, one run each. Sentences, letters and their ratings come from Nano, the tests are in the same style as the lessons (one sentence, a name, a city), and nobody has read all of them.
+- Sections 13 to 15 were made in one day, one run each. Sentences, letters and their ratings come from Nano, the tests are in the same style as the lessons (one sentence, a name, a city), and nobody has read all of them. Strengths were chosen by the edited model's own rating, which section 14 shows to be too kind; only the 7B retellings there were tried with more.
 - Section 2, Pythia and OLMo: base models and chat models, read without a chat format; one training for every size.
 
 ## Next
 
-1. **The idea in longer texts.** The detector reads one sentence. A text has many, and the edit should follow them while the model writes.
-2. **Many counterexamples.** A detector taught against three other concepts still opens on a fourth. How many does it take until it stays shut on any?
-3. **Bake the idea in**: a running mean has to be kept somewhere, in an attention head or in the engine.
-4. Section 9 again with several orders of the sentences, and with second word lists that are matched for frequency.
-5. Why the separate edit works for feeling on 7B and not on 1.5B.
+1. **The idea in longer texts.** The detector reads one sentence. A text has many, and the edit should follow them while the model writes: the one-pass detector on the long answers of `shapes/long.py`.
+2. **Choose strengths on written text**, read by another model, for all edits. On 7B twice the strength picked by its own rating was right.
+3. **Many counterexamples.** Against none, one and two other concepts the detector opens on 40, 28 and 23 % of the silent sentences of one it never met. Where does this end with twenty?
+4. **Bake the idea in**: a running mean has to be kept somewhere, in an attention head or in the engine.
+5. Section 9 again with several orders of the sentences, and with second word lists that are matched for frequency.
+6. Why the separate edit keeps five traits apart on 7B and not on 1.5B.

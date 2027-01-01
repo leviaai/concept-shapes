@@ -1,0 +1,194 @@
+{
+ "happiness": {
+  "retell": {
+   "low": {
+    "rating": 0.8461538461538461,
+    "says_nothing": 0.025,
+    "english": 6.625,
+    "name": 1.0
+   },
+   "high": {
+    "rating": 8.275,
+    "says_nothing": 0.0,
+    "english": 6.8,
+    "name": null
+   },
+   "vector x1.5": {
+    "rating": 6.65,
+    "says_nothing": 0.0,
+    "english": 5.525,
+    "name": 1.0,
+    "moved": 0.7812580895676935,
+    "neutral_same": 0.8717948717948718
+   },
+   "vector x2": {
+    "rating": 8.5,
+    "says_nothing": 0.0,
+    "english": 5.775,
+    "name": 1.0,
+    "moved": 1.030287341444473,
+    "neutral_same": 0.8717948717948718
+   },
+   "vector held": {
+    "rating": 7.6,
+    "says_nothing": 0.0,
+    "english": 4.875,
+    "name": 1.0,
+    "moved": 0.9091379756665803,
+    "neutral_same": 0.8717948717948718
+   },
+   "read+write held": {
+    "rating": 3.325,
+    "says_nothing": 0.0,
+    "english": 6.7,
+    "name": 1.0,
+    "moved": 0.3336784882215894,
+    "neutral_same": 0.9487179487179487
+   }
+  }
+ },
+ "temperature": {
+  "retell": {
+   "low": {
+    "rating": 1.375,
+    "says_nothing": 0.0,
+    "english": 7.15,
+    "name": 1.0
+   },
+   "high": {
+    "rating": 7.4,
+    "says_nothing": 0.0,
+    "english": 5.5,
+    "name": null
+   },
+   "vector x1.5": {
+    "rating": 7.375,
+    "says_nothing": 0.0,
+    "english": 4.975,
+    "name": 1.0,
+    "moved": 0.9958506224066389,
+    "neutral_same": 1.0
+   },
+   "vector x2": {
+    "rating": 8.55,
+    "says_nothing": 0.0,
+    "english": 5.85,
+    "name": 0.95,
+    "moved": 1.1908713692946058,
+    "neutral_same": 1.0
+   },
+   "vector held": {
+    "rating": 7.075,
+    "says_nothing": 0.0,
+    "english": 4.875,
+    "name": 1.0,
+    "moved": 0.946058091286307,
+    "neutral_same": 1.0
+   },
+   "read+write held": {
+    "rating": 3.076923076923077,
+    "says_nothing": 0.025,
+    "english": 5.975,
+    "name": 1.0,
+    "moved": 0.2824768592403447,
+    "neutral_same": 1.0
+   }
+  }
+ },
+ "quality": {
+  "retell": {
+   "low": {
+    "rating": 1.1,
+    "says_nothing": 0.0,
+    "english": 6.45,
+    "name": 0.975
+   },
+   "high": {
+    "rating": 8.81081081081081,
+    "says_nothing": 0.075,
+    "english": 6.65,
+    "name": null
+   },
+   "vector x1.5": {
+    "rating": 5.5,
+    "says_nothing": 0.0,
+    "english": 4.975,
+    "name": 0.975,
+    "moved": 0.5706274097441291,
+    "neutral_same": 1.0
+   },
+   "vector x2": {
+    "rating": 6.894736842105263,
+    "says_nothing": 0.05,
+    "english": 5.1,
+    "name": 0.95,
+    "moved": 0.7515081078089545,
+    "neutral_same": 1.0
+   },
+   "vector held": {
+    "rating": 4.973684210526316,
+    "says_nothing": 0.05,
+    "english": 5.35,
+    "name": 0.975,
+    "moved": 0.5023705425498551,
+    "neutral_same": 1.0
+   },
+   "read+write held": {
+    "rating": 1.75,
+    "says_nothing": 0.0,
+    "english": 6.025,
+    "name": 0.975,
+    "moved": 0.08429723098492814,
+    "neutral_same": 1.0
+   }
+  }
+ },
+ "politeness": {
+  "retell": {
+   "low": {
+    "rating": 0.275,
+    "says_nothing": 0.0,
+    "english": 6.325,
+    "name": 1.0
+   },
+   "high": {
+    "rating": 8.282051282051283,
+    "says_nothing": 0.025,
+    "english": 7.05,
+    "name": null
+   },
+   "vector x1.5": {
+    "rating": 8.425,
+    "says_nothing": 0.0,
+    "english": 5.75,
+    "name": 1.0,
+    "moved": 1.0178528540549194,
+    "neutral_same": 0.975
+   },
+   "vector x2": {
+    "rating": 8.9,
+    "says_nothing": 0.0,
+    "english": 5.875,
+    "name": 1.0,
+    "moved": 1.0771755664078135,
+    "neutral_same": 0.975
+   },
+   "vector held": {
+    "rating": 7.4,
+    "says_nothing": 0.0,
+    "english": 5.3,
+    "name": 1.0,
+    "moved": 0.8898406852934112,
+    "neutral_same": 0.975
+   },
+   "read+write held": {
+    "rating": 3.3,
+    "says_nothing": 0.0,
+    "english": 5.275,
+    "name": 1.0,
+    "moved": 0.3777920102473781,
+    "neutral_same": 0.975
+   }
+  }
+ }
+}

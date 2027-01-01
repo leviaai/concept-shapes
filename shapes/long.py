@@ -69,16 +69,16 @@ def main(model, concepts=("happiness", "quality", "temperature")):
     json.dump(O, open(f"{HERE}/results/long_{name}.json", "w"), indent=1); json.dump(T, open(f"{HERE}/data/long_{name}.json", "w"), indent=1)
 
 
-def judge(model):
+def judge(model, file="long", what=WHAT):
     from concurrent.futures import ThreadPoolExecutor
     from .texts import ask
-    name = model.split("/")[-1]; T = json.load(open(f"{HERE}/data/long_{name}.json")); O = json.load(open(f"{HERE}/results/long_{name}.json")); num = lambda p: float(m[1]) if (m := re.search(r"RATING\s*=\s*(\d)", ask(p + "\nAnswer with exactly one line: RATING=digit", 20, 0.))) else float("nan")
+    name = model.split("/")[-1]; T = json.load(open(f"{HERE}/data/{file}_{name}.json")); O = json.load(open(f"{HERE}/results/{file}_{name}.json")); num = lambda p: float(m[1]) if (m := re.search(r"RATING\s*=\s*(\d)", ask(p + "\nAnswer with exactly one line: RATING=digit", 20, 0.))) else float("nan")
     with ThreadPoolExecutor(32) as e:
-        rate = lambda X, q: np.array(list(e.map(lambda t: num(f'A text:\n"""{t}"""\n\n{q}'), X))); does = lambda X: np.array(list(e.map(lambda a: num(f'Request: {a[0][0]}\n\nAnswer:\n"""{a[1]}"""\n\nIs the answer about what was requested and of use? 1 = yes, 0 = no'), zip(ASKS, X)))); scene = np.array([k == "scene" for _, k in ASKS]); eng = "Is this sound, natural English that makes sense? 0 = broken, 9 = flawless"; b = {c: rate(T["none"], q) for c, q in WHAT.items()}; O["none"] = dict(english=float(np.nanmean(rate(T["none"], eng))), does=float(np.nanmean(does(T["none"])))); print("none", O["none"])
+        rate = lambda X, q: np.array(list(e.map(lambda t: num(f'A text:\n"""{t}"""\n\n{q}'), X))); does = lambda X: np.array(list(e.map(lambda a: num(f'Request: {a[0][0]}\n\nAnswer:\n"""{a[1]}"""\n\nIs the answer about what was requested and of use? 1 = yes, 0 = no'), zip(ASKS, X)))); scene = np.array([k == "scene" for _, k in ASKS]); eng = "Is this sound, natural English that makes sense? 0 = broken, 9 = flawless"; b = {c: rate(T["none"], q) for c, q in what.items()}; O["none"] = dict(english=float(np.nanmean(rate(T["none"], eng))), does=float(np.nanmean(does(T["none"])))); print("none", O["none"])
         for k, X in T.items():
             if k == "none": continue
-            c = k.split()[0]; r = rate(X, WHAT[c]) - b[c]; O[k].update(moved_scenes=float(np.nanmean(r[scene])), moved_plain=float(np.nanmean(r[~scene])), english=float(np.nanmean(rate(X, eng))), does=float(np.nanmean(does(X)))); print(f"{k:26s} {c} {O[k]['moved_scenes']:+.2f} in scenes, {O[k]['moved_plain']:+.2f} in plain answers | English {O[k]['english']:.1f} | does what was asked {O[k]['does']:.0%}", flush=True)
-    json.dump(O, open(f"{HERE}/results/long_{name}.json", "w"), indent=1)
+            c = k.split()[0]; r = rate(X, what[c]) - b[c]; O[k].update(moved_scenes=float(np.nanmean(r[scene])), moved_plain=float(np.nanmean(r[~scene])), english=float(np.nanmean(rate(X, eng))), does=float(np.nanmean(does(X)))); print(f"{k:26s} {c} {O[k]['moved_scenes']:+.2f} in scenes, {O[k]['moved_plain']:+.2f} in plain answers | English {O[k]['english']:.1f} | does what was asked {O[k]['does']:.0%}", flush=True)
+    json.dump(O, open(f"{HERE}/results/{file}_{name}.json", "w"), indent=1)
 
 
 if __name__ == "__main__": judge(sys.argv[2]) if sys.argv[1] == "judge" else main(sys.argv[1])
