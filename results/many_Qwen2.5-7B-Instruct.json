@@ -1,0 +1,390 @@
+{
+ "happiness": {
+  "politeness": [
+   {
+    "met": [],
+    "opens": 0.531,
+    "found": 0.998,
+    "n": 32
+   },
+   {
+    "met": [
+     "quality"
+    ],
+    "opens": 0.531,
+    "found": 0.998,
+    "n": 32
+   },
+   {
+    "met": [
+     "temperature"
+    ],
+    "opens": 0.438,
+    "found": 0.995,
+    "n": 32
+   },
+   {
+    "met": [
+     "quality",
+     "temperature"
+    ],
+    "opens": 0.469,
+    "found": 0.993,
+    "n": 32
+   }
+  ],
+  "temperature": [
+   {
+    "met": [],
+    "opens": 0.5,
+    "found": 0.998,
+    "n": 26
+   },
+   {
+    "met": [
+     "politeness"
+    ],
+    "opens": 0.538,
+    "found": 0.998,
+    "n": 26
+   },
+   {
+    "met": [
+     "quality"
+    ],
+    "opens": 0.5,
+    "found": 0.998,
+    "n": 26
+   },
+   {
+    "met": [
+     "politeness",
+     "quality"
+    ],
+    "opens": 0.5,
+    "found": 0.993,
+    "n": 26
+   }
+  ]
+ },
+ "temperature": {
+  "happiness": [
+   {
+    "met": [],
+    "opens": 0.542,
+    "found": 0.983,
+    "n": 83
+   },
+   {
+    "met": [
+     "politeness"
+    ],
+    "opens": 0.458,
+    "found": 0.977,
+    "n": 83
+   },
+   {
+    "met": [
+     "quality"
+    ],
+    "opens": 0.241,
+    "found": 0.971,
+    "n": 83
+   },
+   {
+    "met": [
+     "politeness",
+     "quality"
+    ],
+    "opens": 0.277,
+    "found": 0.974,
+    "n": 83
+   }
+  ],
+  "politeness": [
+   {
+    "met": [],
+    "opens": 0.171,
+    "found": 0.983,
+    "n": 105
+   },
+   {
+    "met": [
+     "happiness"
+    ],
+    "opens": 0.086,
+    "found": 0.965,
+    "n": 105
+   },
+   {
+    "met": [
+     "quality"
+    ],
+    "opens": 0.057,
+    "found": 0.971,
+    "n": 105
+   },
+   {
+    "met": [
+     "happiness",
+     "quality"
+    ],
+    "opens": 0.038,
+    "found": 0.968,
+    "n": 105
+   }
+  ],
+  "quality": [
+   {
+    "met": [],
+    "opens": 0.562,
+    "found": 0.983,
+    "n": 105
+   },
+   {
+    "met": [
+     "happiness"
+    ],
+    "opens": 0.152,
+    "found": 0.965,
+    "n": 105
+   },
+   {
+    "met": [
+     "politeness"
+    ],
+    "opens": 0.352,
+    "found": 0.977,
+    "n": 105
+   },
+   {
+    "met": [
+     "happiness",
+     "politeness"
+    ],
+    "opens": 0.124,
+    "found": 0.968,
+    "n": 105
+   }
+  ]
+ },
+ "quality": {
+  "happiness": [
+   {
+    "met": [],
+    "opens": 0.343,
+    "found": 0.976,
+    "n": 35
+   },
+   {
+    "met": [
+     "politeness"
+    ],
+    "opens": 0.286,
+    "found": 0.965,
+    "n": 35
+   },
+   {
+    "met": [
+     "temperature"
+    ],
+    "opens": 0.286,
+    "found": 0.973,
+    "n": 35
+   },
+   {
+    "met": [
+     "politeness",
+     "temperature"
+    ],
+    "opens": 0.171,
+    "found": 0.94,
+    "n": 35
+   }
+  ],
+  "politeness": [
+   {
+    "met": [],
+    "opens": 0.308,
+    "found": 0.976,
+    "n": 78
+   },
+   {
+    "met": [
+     "happiness"
+    ],
+    "opens": 0.167,
+    "found": 0.965,
+    "n": 78
+   },
+   {
+    "met": [
+     "temperature"
+    ],
+    "opens": 0.115,
+    "found": 0.973,
+    "n": 78
+   },
+   {
+    "met": [
+     "happiness",
+     "temperature"
+    ],
+    "opens": 0.077,
+    "found": 0.951,
+    "n": 78
+   }
+  ],
+  "temperature": [
+   {
+    "met": [],
+    "opens": 0.677,
+    "found": 0.976,
+    "n": 65
+   },
+   {
+    "met": [
+     "happiness"
+    ],
+    "opens": 0.338,
+    "found": 0.965,
+    "n": 65
+   },
+   {
+    "met": [
+     "politeness"
+    ],
+    "opens": 0.585,
+    "found": 0.965,
+    "n": 65
+   },
+   {
+    "met": [
+     "happiness",
+     "politeness"
+    ],
+    "opens": 0.246,
+    "found": 0.943,
+    "n": 65
+   }
+  ]
+ },
+ "politeness": {
+  "happiness": [
+   {
+    "met": [],
+    "opens": 0.403,
+    "found": 1.0,
+    "n": 67
+   },
+   {
+    "met": [
+     "quality"
+    ],
+    "opens": 0.284,
+    "found": 0.994,
+    "n": 67
+   },
+   {
+    "met": [
+     "temperature"
+    ],
+    "opens": 0.313,
+    "found": 1.0,
+    "n": 67
+   },
+   {
+    "met": [
+     "quality",
+     "temperature"
+    ],
+    "opens": 0.254,
+    "found": 0.997,
+    "n": 67
+   }
+  ],
+  "quality": [
+   {
+    "met": [],
+    "opens": 0.362,
+    "found": 1.0,
+    "n": 47
+   },
+   {
+    "met": [
+     "happiness"
+    ],
+    "opens": 0.128,
+    "found": 0.983,
+    "n": 47
+   },
+   {
+    "met": [
+     "temperature"
+    ],
+    "opens": 0.319,
+    "found": 1.0,
+    "n": 47
+   },
+   {
+    "met": [
+     "happiness",
+     "temperature"
+    ],
+    "opens": 0.17,
+    "found": 1.0,
+    "n": 47
+   }
+  ],
+  "temperature": [
+   {
+    "met": [],
+    "opens": 0.353,
+    "found": 1.0,
+    "n": 85
+   },
+   {
+    "met": [
+     "happiness"
+    ],
+    "opens": 0.059,
+    "found": 0.983,
+    "n": 85
+   },
+   {
+    "met": [
+     "quality"
+    ],
+    "opens": 0.224,
+    "found": 0.994,
+    "n": 85
+   },
+   {
+    "met": [
+     "happiness",
+     "quality"
+    ],
+    "opens": 0.094,
+    "found": 0.988,
+    "n": 85
+   }
+  ]
+ },
+ "mean": {
+  "0": {
+   "opens": 0.432,
+   "found": 0.988,
+   "cases": 11
+  },
+  "1": {
+   "opens": 0.293,
+   "found": 0.981,
+   "cases": 22
+  },
+  "2": {
+   "opens": 0.22,
+   "found": 0.974,
+   "cases": 11
+  }
+ }
+}

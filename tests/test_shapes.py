@@ -1,4 +1,5 @@
 """Known shapes, hidden under what is special to each word, have to be found, and nothing where there is nothing.  No model needed."""
+import re
 import numpy as np, torch
 from shapes.geometry import analyse, gram
 from shapes.fields import fit
@@ -150,6 +151,12 @@ def test_many_edits_in_one_pass_keep_their_prompts():
     DEV = "cuda" if torch.cuda.is_available() else None
     if DEV is None: import pytest; pytest.skip("needs the card")
     lab = NanoLab.__new__(NanoLab); lab.n = types.SimpleNamespace(run=run); P = [([1, 2, 3], 1, range(0, 2), 0, 0), ([4, 5, 6], 2, range(1, 3), 1, 0), ([1, 2, 3], 1, range(0, 2), 0, 0)]; a, b = lab.many([(P, 0, lambda h, v: h + 10 * (v[:, None] + 1), False), (P[1:], 0, lambda h, v: h * 0, True)]); assert a[:, 0].tolist() == [16, 35, 16] and b[:, 0].tolist() == [4, 3]
+
+
+def test_the_swaps_leave_the_questions_alone():
+    """a swapped "person" in "What is the person's name?" looked like damage done by the edit"""
+    from shapes.names import ASKW, OURS, SAY
+    assert {"person", "card", "signed", "word", "city", "name"} <= OURS and all(w.lower() in OURS for t in [*ASKW, *SAY.values()] for w in re.findall("[A-Za-z]+", re.sub("{.*?}", "", t)))
 
 
 def test_a_word_is_read_and_moved_by_its_name():

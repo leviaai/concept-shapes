@@ -10,7 +10,7 @@ It is on at every token of every prompt (as in quality.py), beside the edits tha
   input   the same swap made in the prompt itself, token for token: the plain way to do it, and the most that an edit of this kind can reach. An edit in the first blocks is hardly more than that; the question is how deep the names still tell the states
 --swaps: 300 ordinary words that the map has never seen, each turned into another one at random, all 300 swaps in one table. `spared`: words outside the table that are still answered the same.
 The map's sentences are of a sort that no concept uses ("The word on the sign was bridge."), and the edit is tested in those of steer.py."""
-import argparse, json, os, random
+import argparse, json, os, random, re
 import torch
 from .follow import solve
 from .mark import pool
@@ -89,6 +89,7 @@ def main(model, concepts):
 
 
 SAY = {"val": "{who} from {city} wrote down the word{w}", "test": "A card in {city}, signed by {who}, carries the word{w}"}; ASKW = ["Which word is it? Answer with that one word.", "What is the person's name? Answer with one word.", "Which city is mentioned? Answer with one word."]
+OURS = set(re.findall("[a-z]+", " ".join([*SAY.values(), *ASKW]).lower()))      # the words of the sentences and questions themselves: swapping them would change what is asked
 
 
 def swaps(model, n=300):
@@ -97,7 +98,7 @@ def swaps(model, n=300):
     import types
     if model == "nano": from .nano_edit import Tok; tk = Tok()
     else: from transformers import AutoTokenizer; tk = AutoTokenizer.from_pretrained(model)
-    one = lambda s: len(tk.encode(s, add_special_tokens=False)) == 1; r = random.Random(0); W = [w for w, _ in pool(types.SimpleNamespace(tok=tk), set()) if all(map(one, (w, w.capitalize(), " " + w.capitalize())))]; held = r.sample(W, n); lab, layers, N = setup(model, {x for w in held for x in (w, w.capitalize())}); nano = model == "nano"; enc = lambda s: lab.tok.encode(s, add_special_tokens=False); h = enc(lab.head); forms = torch.tensor([[enc(f)[0] for f in (w, w.capitalize(), " " + w, " " + w.capitalize())] for w in held], device=0); tok = [enc(" " + w)[0] for w in held]
+    one = lambda s: len(tk.encode(s, add_special_tokens=False)) == 1; r = random.Random(0); W = [w for w, _ in pool(types.SimpleNamespace(tok=tk), OURS) if all(map(one, (w, w.capitalize(), " " + w.capitalize())))]; held = r.sample(W, n); lab, layers, N = setup(model, {x for w in held for x in (w, w.capitalize())}); nano = model == "nano"; enc = lambda s: lab.tok.encode(s, add_special_tokens=False); h = enc(lab.head); forms = torch.tensor([[enc(f)[0] for f in (w, w.capitalize(), " " + w, " " + w.capitalize())] for w in held], device=0); tok = [enc(" " + w)[0] for w in held]
     o = list(range(n)); r.shuffle(o); nxt = [0] * n
     for a, b in zip(o, o[1:] + o[:1]): nxt[a] = b           # one long circle: everybody gets a new word, nobody twice
     other = [w for w, t in pool(lab, set(held)) if all(map(one, (w, w.capitalize())))][:100]
