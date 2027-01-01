@@ -1,0 +1,464 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "read_twice": true,
+ "word_detector_layer": 11,
+ "lessons": 720,
+ "word_detector_on_lessons": 1.0,
+ "word_detector_on_test": {
+  "found": 0.9359,
+  "extra_per_text": 0.0
+ },
+ "missed_words": [
+  [
+   "loved",
+   73
+  ],
+  [
+   "fine",
+   37
+  ],
+  [
+   "blessed",
+   15
+  ],
+  [
+   "detached",
+   12
+  ],
+  [
+   "hurt",
+   7
+  ],
+  [
+   "victorious",
+   6
+  ]
+ ],
+ "extra_words": [],
+ "threshold": {
+  "layer": 17,
+  "development": [
+   0.36,
+   0.787,
+   0.563,
+   0.807,
+   0.78,
+   0.737,
+   0.643
+  ],
+  "with_a_target": 0.5266,
+  "worst_layout": [
+   0.263,
+   "name at the end"
+  ],
+  "without_a_target_opens": 0.5395,
+  "passes": "one",
+  "layouts": {
+   "in brackets": {
+    "right": 0.438,
+    "false_open": 0.537,
+    "missed": 0.037
+   },
+   "seen by the other": {
+    "right": 0.662,
+    "false_open": 0.212,
+    "missed": 0.138
+   },
+   "play": {
+    "right": 0.55,
+    "false_open": 0.4,
+    "missed": 0.075
+   },
+   "told by the other": {
+    "right": 0.338,
+    "false_open": 0.062,
+    "missed": 0.65
+   },
+   "not he but she": {
+    "right": 0.325,
+    "false_open": 0.0,
+    "missed": 0.675
+   },
+   "greeting": {
+    "right": 0.875,
+    "false_open": 0.062,
+    "missed": 0.075
+   },
+   "name at the end": {
+    "right": 0.263,
+    "false_open": 0.713,
+    "missed": 0.237
+   },
+   "group of five": {
+    "right": 0.762,
+    "false_open": 0.013,
+    "missed": 0.225
+   },
+   "nobody of that name": {
+    "right": 0.492,
+    "false_open": 0.508,
+    "missed": 0.0
+   },
+   "named, without a feeling": {
+    "right": 0.429,
+    "false_open": 0.571,
+    "missed": 0.0
+   }
+  }
+ },
+ "order": {
+  "layer": 13,
+  "development": [
+   0.53,
+   0.99,
+   0.86,
+   0.98,
+   0.973,
+   0.95,
+   0.923
+  ],
+  "with_a_target": 0.7529,
+  "worst_layout": [
+   0.487,
+   "name at the end"
+  ],
+  "without_a_target_opens": 0.5,
+  "passes": "one",
+  "layouts": {
+   "in brackets": {
+    "right": 0.825,
+    "false_open": 0.175,
+    "missed": 0.175
+   },
+   "seen by the other": {
+    "right": 0.787,
+    "false_open": 0.212,
+    "missed": 0.212
+   },
+   "play": {
+    "right": 0.725,
+    "false_open": 0.275,
+    "missed": 0.275
+   },
+   "told by the other": {
+    "right": 0.662,
+    "false_open": 0.338,
+    "missed": 0.338
+   },
+   "not he but she": {
+    "right": 0.825,
+    "false_open": 0.175,
+    "missed": 0.175
+   },
+   "greeting": {
+    "right": 0.9,
+    "false_open": 0.1,
+    "missed": 0.1
+   },
+   "name at the end": {
+    "right": 0.487,
+    "false_open": 0.512,
+    "missed": 0.512
+   },
+   "group of five": {
+    "right": 0.812,
+    "false_open": 0.188,
+    "missed": 0.188
+   },
+   "nobody of that name": {
+    "right": 1.0,
+    "false_open": 0.0,
+    "missed": 0.0
+   },
+   "named, without a feeling": {
+    "right": 0.0,
+    "false_open": 1.0,
+    "missed": 0.0
+   }
+  }
+ },
+ "control": {
+  "layer": 17,
+  "development": [
+   0.64,
+   0.77,
+   0.787,
+   0.867,
+   0.783,
+   0.773,
+   0.76
+  ],
+  "with_a_target": 0.7469,
+  "worst_layout": [
+   0.338,
+   "name at the end"
+  ],
+  "without_a_target_opens": 0.2315,
+  "passes": "two",
+  "layouts": {
+   "in brackets": {
+    "right": 0.688,
+    "false_open": 0.287,
+    "missed": 0.05
+   },
+   "seen by the other": {
+    "right": 0.887,
+    "false_open": 0.013,
+    "missed": 0.113
+   },
+   "play": {
+    "right": 0.887,
+    "false_open": 0.05,
+    "missed": 0.062
+   },
+   "told by the other": {
+    "right": 0.675,
+    "false_open": 0.1,
+    "missed": 0.287
+   },
+   "not he but she": {
+    "right": 0.738,
+    "false_open": 0.013,
+    "missed": 0.25
+   },
+   "greeting": {
+    "right": 0.887,
+    "false_open": 0.013,
+    "missed": 0.1
+   },
+   "name at the end": {
+    "right": 0.338,
+    "false_open": 0.6,
+    "missed": 0.2
+   },
+   "group of five": {
+    "right": 0.875,
+    "false_open": 0.075,
+    "missed": 0.062
+   },
+   "nobody of that name": {
+    "right": 0.879,
+    "false_open": 0.121,
+    "missed": 0.0
+   },
+   "named, without a feeling": {
+    "right": 0.658,
+    "false_open": 0.342,
+    "missed": 0.0
+   }
+  }
+ },
+ "rivals": {
+  "layer": 13,
+  "development": [
+   0.883,
+   0.997,
+   0.99,
+   0.997,
+   0.963,
+   0.897,
+   0.95
+  ],
+  "with_a_target": 0.8392,
+  "worst_layout": [
+   0.037,
+   "name at the end"
+  ],
+  "without_a_target_opens": 0.1435,
+  "passes": "one for each person",
+  "layouts": {
+   "in brackets": {
+    "right": 0.963,
+    "false_open": 0.0,
+    "missed": 0.037
+   },
+   "seen by the other": {
+    "right": 0.938,
+    "false_open": 0.0,
+    "missed": 0.062
+   },
+   "play": {
+    "right": 0.975,
+    "false_open": 0.0,
+    "missed": 0.025
+   },
+   "told by the other": {
+    "right": 0.963,
+    "false_open": 0.0,
+    "missed": 0.037
+   },
+   "not he but she": {
+    "right": 0.925,
+    "false_open": 0.0,
+    "missed": 0.075
+   },
+   "greeting": {
+    "right": 0.975,
+    "false_open": 0.0,
+    "missed": 0.025
+   },
+   "name at the end": {
+    "right": 0.037,
+    "false_open": 0.525,
+    "missed": 0.613
+   },
+   "group of five": {
+    "right": 0.938,
+    "false_open": 0.0,
+    "missed": 0.062
+   },
+   "nobody of that name": {
+    "right": 0.992,
+    "false_open": 0.008,
+    "missed": 0.0
+   },
+   "named, without a feeling": {
+    "right": 0.721,
+    "false_open": 0.279,
+    "missed": 0.0
+   }
+  }
+ },
+ "rivals, pairs": {
+  "layer": 17,
+  "development": [
+   0.827,
+   0.883,
+   0.913,
+   0.967,
+   0.847,
+   0.837,
+   0.94
+  ],
+  "with_a_target": 0.8502,
+  "worst_layout": [
+   0.562,
+   "not he but she"
+  ],
+  "without_a_target_opens": 0.106,
+  "passes": "one for each person",
+  "layouts": {
+   "in brackets": {
+    "right": 0.963,
+    "false_open": 0.0,
+    "missed": 0.037
+   },
+   "seen by the other": {
+    "right": 0.938,
+    "false_open": 0.013,
+    "missed": 0.05
+   },
+   "play": {
+    "right": 0.975,
+    "false_open": 0.0,
+    "missed": 0.025
+   },
+   "told by the other": {
+    "right": 0.875,
+    "false_open": 0.025,
+    "missed": 0.1
+   },
+   "not he but she": {
+    "right": 0.562,
+    "false_open": 0.2,
+    "missed": 0.237
+   },
+   "greeting": {
+    "right": 0.963,
+    "false_open": 0.0,
+    "missed": 0.037
+   },
+   "name at the end": {
+    "right": 0.588,
+    "false_open": 0.175,
+    "missed": 0.287
+   },
+   "group of five": {
+    "right": 0.938,
+    "false_open": 0.0,
+    "missed": 0.062
+   },
+   "nobody of that name": {
+    "right": 1.0,
+    "false_open": 0.0,
+    "missed": 0.0
+   },
+   "named, without a feeling": {
+    "right": 0.787,
+    "false_open": 0.212,
+    "missed": 0.0
+   }
+  }
+ },
+ "rivals, pairs, layers": {
+  "layer": 11,
+  "development": [
+   0.893,
+   0.893,
+   0.893,
+   0.893,
+   0.893,
+   0.893,
+   0.893
+  ],
+  "with_a_target": 0.8501,
+  "worst_layout": [
+   0.225,
+   "name at the end"
+  ],
+  "without_a_target_opens": 0.1375,
+  "passes": "one for each person",
+  "layouts": {
+   "in brackets": {
+    "right": 0.963,
+    "false_open": 0.0,
+    "missed": 0.037
+   },
+   "seen by the other": {
+    "right": 0.95,
+    "false_open": 0.0,
+    "missed": 0.05
+   },
+   "play": {
+    "right": 0.975,
+    "false_open": 0.0,
+    "missed": 0.025
+   },
+   "told by the other": {
+    "right": 0.963,
+    "false_open": 0.0,
+    "missed": 0.037
+   },
+   "not he but she": {
+    "right": 0.812,
+    "false_open": 0.087,
+    "missed": 0.1
+   },
+   "greeting": {
+    "right": 0.975,
+    "false_open": 0.0,
+    "missed": 0.025
+   },
+   "name at the end": {
+    "right": 0.225,
+    "false_open": 0.362,
+    "missed": 0.475
+   },
+   "group of five": {
+    "right": 0.938,
+    "false_open": 0.0,
+    "missed": 0.062
+   },
+   "nobody of that name": {
+    "right": 1.0,
+    "false_open": 0.0,
+    "missed": 0.0
+   },
+   "named, without a feeling": {
+    "right": 0.725,
+    "false_open": 0.275,
+    "missed": 0.0
+   }
+  }
+ }
+}
