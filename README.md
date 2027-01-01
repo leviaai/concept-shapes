@@ -337,6 +337,25 @@ Nano reads these texts, 40 sentences for each of four concepts. 0 % is what the 
 - **What it writes next follows the changed idea**, even at the lower strength.
 - Nano wrote and rated the sentences; in the table further up the rating after an edit is the edited model's own. 120 to 240 test sentences for each concept.
 
+**And while it writes?** `shapes/idea_long.py`: the one-pass detector follows the model's own text, sentence by sentence, for 300 tokens; where it opens, the token gets the vector. 12 scenes ("a woman opens a letter") and 12 plain questions ("How is paper made?"), read by Nano:
+
+| points of 9 | scenes: happier | warmer | better | more polite | plain answers shift by | plain answers the same to the letter | sound English (worst concept) | does what was asked |
+|---|---|---|---|---|---|---|---|---|
+| Qwen 7B, strength x1, always on | +1.5 | +1.2 | +0.4 | +0.0 | 0.3 | 0 % | 8.1 (7.8) | 70 % |
+| Qwen 7B, strength x1, **behind the detector** | +1.2 | +0.2 | +0.4 | -0.1 | 0.0 | 54 % | 8.2 (8.0) | 71 % |
+| Qwen 7B, strength x2, always on | +1.8 | +2.1 | -0.7 | +0.0 | 1.5 | 0 % | 4.9 (3.4) | 30 % |
+| Qwen 7B, strength x2, **behind the detector** | +1.5 | +1.3 | +0.1 | +0.1 | 0.1 | 56 % | 7.7 (7.1) | 66 % |
+| Qwen 1.5B, strength x1, always on | +1.6 | +2.4 | +0.3 | +0.5 | 1.2 | 0 % | 4.9 (4.2) | 24 % |
+| Qwen 1.5B, strength x1, **behind the detector** | +1.3 | +1.2 | +0.5 | +0.3 | 0.3 | 29 % | 6.5 (6.2) | 41 % |
+| Qwen 1.5B, strength x2, always on | -0.2 | +4.8 | +0.5 | +0.9 | 3.3 | 0 % | 1.3 (0.0) | 0 % |
+| Qwen 1.5B, strength x2, **behind the detector** | +0.5 | +2.5 | +0.2 | +0.2 | 0.5 | 29 % | 5.5 (3.3) | 38 % |
+| *without an edit: Qwen 7B / 1.5B* | | | | | | | 8.1 / 7.2 | 62 / 54 % |
+
+- **It follows the text.** On 7B the detector for happiness opens at 62 % of the tokens of scenes and at 0.1 % of the tokens of plain answers, over all four concepts at 22 to 62 and 0.1 to 4 %.
+- **Strong pushes become usable.** Always on, twice the strength breaks the text; behind the detector it stays readable and does about the same to the scenes. At the lower strength the vector does no harm to the English of 7B even when always on, and moves the scenes as much or more; the detector then only keeps the other answers as they were.
+- **Quality and politeness of a scene hardly move in any setting.** On 1.5B the detector opens more often where it should not (3 to 13 %), and English suffers even behind it.
+- 24 texts for each setting, one run.
+
 ## 15. Edits from names alone
 
 ![names](figures/names.png)
@@ -402,7 +421,7 @@ python -m shapes.confounds && python -m shapes.intensity Qwen/Qwen2.5-7B-Instruc
 python -m shapes.record EleutherAI/pythia-1b               # section 2, and the other sizes; then shapes.growth pythia
 python -m shapes.nano_check && python -m shapes.nano_edit  # section 13, the engine stopped
 python -m shapes.texts                                     # section 14: writes and rates the sentences, engine running (they are in texts/)
-python -m shapes.idea Qwen/Qwen2.5-7B-Instruct             # section 14; shapes.nano_idea for Nano, shapes.idea_free for what is written
+python -m shapes.idea Qwen/Qwen2.5-7B-Instruct             # section 14; shapes.nano_idea for Nano, shapes.idea_free and shapes.idea_long for what is written
 python -m shapes.names Qwen/Qwen2.5-7B-Instruct            # section 15, also with --swaps, also for nano; shapes.mark
 python -m shapes.protect Qwen/Qwen2.5-7B-Instruct          # section 11, four protected traits; then: shapes.protect judge ...
 python -m shapes.long Qwen/Qwen2.5-7B-Instruct             # section 6, long answers; then: shapes.long judge ...
@@ -416,7 +435,7 @@ python -m shapes.figures
 - Sections 9 to 12: one run each. In section 11 the bars are the best settings on 24 validation messages; the test messages (`results/surgical_*.json`) say the same, at less even movement. 14B was steered in 8 bits.
 - Nano's sentences are recorded one behind the other in shared windows, so its states carry noise from their neighbours. One order of the sentences differs from another by 0.03 (standard deviation of a readout) at the word and 0.08 behind it, and 13 and 32 % of the readouts are significant in some orders and not in others (`shapes.repeats`). Sections 1 and 7 therefore use four orders, averaged (`shapes.record nano --seed 1`, `shapes.record mean`). **Section 9 still uses one order for every model.** The three extra recordings are not in the dataset yet.
 - "Clean" in sections 3 to 5 looks only at the name and the city in the same sentence; section 6 adds MMLU and plain text.
-- **Long answers** (`shapes/long.py`, 7B, 24 requests, 300 tokens each): no edit sends the model into loops. Always on, every answer changes, and Nano rates its English at 6.2 to 8.2 instead of 8.1; the affine fields suffer more than the vectors. Yet the concept itself often moves little: of 9 points, scenes get 0.4 to 3.5 warmer, happier or better with the vector, 0 to 1.6 with the affine field. Behind the word detector of section 6, 83 to 92 % of the answers stay the same to the letter, and for the same reason nothing is steered: the detector opens on fewer than 0.1 % of the tokens. Whoever wants the gate to act on what the model writes needs the idea detector of section 14 in one pass, which was not tried on long answers.
+- **Long answers** (`shapes/long.py`, 7B, 24 requests, 300 tokens each): no edit sends the model into loops. Always on, every answer changes, and Nano rates its English at 6.2 to 8.2 instead of 8.1; the affine fields suffer more than the vectors. Yet the concept itself often moves little: of 9 points, scenes get 0.4 to 3.5 warmer, happier or better with the vector, 0 to 1.6 with the affine field. Behind the word detector of section 6, 83 to 92 % of the answers stay the same to the letter, and for the same reason nothing is steered: the detector opens on fewer than 0.1 % of the tokens. The one-pass idea detector of section 14 does act on what the model writes.
 - Nano's stories were judged by Nano. The strength was chosen on 4 other prompts.
 - Settings for "never saw" were chosen on the same steps in other sentences, so those numbers are a little too good. 16 test sentences for every value.
 - Sections 13 to 15 were made in one day, one run each. Sentences, letters and their ratings come from Nano, the tests are in the same style as the lessons (one sentence, a name, a city), and nobody has read all of them. Strengths were chosen by the edited model's own rating, which section 14 shows to be too kind; only the 7B retellings there were tried with more.
@@ -424,7 +443,7 @@ python -m shapes.figures
 
 ## Next
 
-1. **The idea in longer texts.** The detector reads one sentence. A text has many, and the edit should follow them while the model writes: the one-pass detector on the long answers of `shapes/long.py`.
+1. **Longer texts.** The one-pass detector follows 300 tokens of the model's own text (section 14). Next: several hundred texts instead of 24, a conversation, and a read-and-write edit that stops when the text is where it should be.
 2. **Choose strengths on written text**, read by another model, for all edits. On 7B twice the strength picked by its own rating was right.
 3. **Many counterexamples.** Against none, one and two other concepts the detector opens on 40, 28 and 23 % of the silent sentences of one it never met. Where does this end with twenty?
 4. **Bake the idea in**: a running mean has to be kept somewhere, in an attention head or in the engine.
