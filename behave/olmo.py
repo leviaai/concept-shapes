@@ -1,5 +1,5 @@
 """A second judge of another family: OLMo-2-7B-Instruct reads the chance of every digit in one pass instead of writing an answer (the card, QENano stopped). No controller, curve or reader was fitted to it.
-    python -m behave.olmo check SAMPLE      against Nano on the same texts and against human labels (results/behave/judges.json); its scale -> Nano's scale, one monotone curve per question (behave/judge_map.json)
+    python -m behave.olmo check             against Nano on the same texts and against human labels (results/behave/judges.json); its scale -> Nano's scale, one monotone curve per question (behave/judge_map.json)
     python -m behave.olmo FILE...           data/behave/<model>/<stage>.jsonl -> results/behave/<model>/<stage>-olmo.jsonl, like behave.judge, the degree alone"""
 import hashlib, json, os, sys, time
 import numpy as np, torch
@@ -58,19 +58,20 @@ def main(paths, full=False):
         print(f"{out}: {len(R)} texts in {time.time() - t:.0f} s", flush=True)
 
 
-def sample(path):
-    """texts that Nano rated: the sample of the 7B pilot (fit split) and the old rated sentences (test settings)"""
-    S = json.load(open(path)); R = [json.loads(l) for l in open(f"{HERE}/data/behave/Qwen2.5-7B-Instruct/pilot.jsonl")]; A = [(R[i], y) for i, y in zip(S["ix"], S["y"])]; B = [(R[i], z) for i, z in zip(S["ix"], S["rest"])]; C = []
+def sample():
+    """texts that Nano rated: the 7B pilot (fit split) and the old rated sentences (test settings)"""
+    from .run import rated, text_sha
+    T = {text_sha(r["text"]): r for l in open(f"{HERE}/data/behave/Qwen2.5-7B-Instruct/pilot.jsonl") for r in [json.loads(l)]}; V = rated("Qwen/Qwen2.5-7B-Instruct", "pilot"); A = [(T[v["text_sha"]], v["y"]) for v in V]; B = [(T[v["text_sha"]], v) for v in V if v["others"]]; C = []
     for c in CONCEPTS:
         D = [json.loads(l) for l in open(f"{HERE}/texts/{c}.jsonl")]; D = [d for d in D if d["split"] == "test" and d["kind"] in ("idea", "synonym", "neutral", "real")]; ix = np.random.default_rng(0).permutation(len(D))[:250]; C += [(dict(concept=c, text=D[i]["text"]), -1 if D[i]["rating"] is None else D[i]["rating"]) for i in ix]
     return A, B, C
 
 
-def check(path, fit=False):
+def check():
     """the map is fitted on four fifths of the sources and judged on the last one, in turn"""
     from scipy.stats import spearmanr
     from .control import pav
-    J = Judge(); A, B, C = sample(path); t = time.time(); VA, VB, VC = raw(J, [r for r, _ in A], False), raw(J, [r for r, _ in B]), raw(J, [r for r, _ in C], False); print(f"{time.time() - t:.0f} s"); M, O = {}, {}
+    J = Judge(); A, B, C = sample(); t = time.time(); VA, VB, VC = raw(J, [r for r, _ in A], False), raw(J, [r for r, _ in B]), raw(J, [r for r, _ in C], False); print(f"{time.time() - t:.0f} s"); M, O = {}, {}
     def curve(x, y): u, f, _ = pav(np.round(np.array(x) * 4) / 4, y); return dict(x=u.tolist(), y=f.tolist())
     for c in CONCEPTS:
         P = [(v["y"], y, r.get("id", "s")) for (r, y), v in zip(A, VA) if r["concept"] == c and y is not None] + [(v[c], z["others"][c], r["id"]) for (r, z), v in zip(B, VB) if c in z["others"] and z["others"][c] is not None]; Z = [(v["y"], y) for (r, y), v in zip(C, VC) if r["concept"] == c]
@@ -85,4 +86,4 @@ def check(path, fit=False):
     print(json.dumps(O, indent=0)); json.dump(O, open(f"{HERE}/results/behave/judges.json", "w"), indent=1); json.dump(M, open(MAP, "w"), indent=1)
 
 
-if __name__ == "__main__": check(sys.argv[2]) if sys.argv[1] == "check" else main(sys.argv[1:])
+if __name__ == "__main__": check() if sys.argv[1] == "check" else main(sys.argv[1:])

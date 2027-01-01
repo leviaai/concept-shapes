@@ -49,11 +49,14 @@ def wanted(path, R):
         few = {i for v in ids.values() for i in v[:10]}; return [dict(r, _full=r["id"] in few and (r["method"] == "none" or r["method"].startswith(("gate", "hold")) or r["u"] in us[r["concept"]])) for r in R]
     if stage == "develop.jsonl":
         ids = {}; [ids.setdefault(r["concept"], []).append(r["id"]) for r in R if r["id"] not in ids.get(r["concept"], [])]; few = {i for v in ids.values() for i in v[::2]}; return [dict(r, _full=r["id"] in few) for r in R if r["method"] != "none" or r["id"] in few or r["seed"] == 0]
-    return [dict(r, _full=r["seed"] == 0) for r in R]
+    if stage in ("alone.jsonl", "go_on.jsonl", "long.jsonl"): return [dict(r, _full=False) for r in R]
+    # the final run: everything for seed 0 of the decisive methods, and for every second source of the others and of the replications
+    at = {}; [at.setdefault((r["concept"], r["method"]), {}).setdefault(r["id"], len(at[r["concept"], r["method"]])) for r in R]; rep = "7B" not in path
+    return [dict(r, _full=r["seed"] == 0 and (at[k := (r["concept"], r["method"])][r["id"]] % 2 == 0 or not rep and len(at[k]) == len(at.get((r["concept"], "none"), at[k])))) for r in R]
 
 
 def main(path, full=True, methods=None, tag=""):
-    """everything for the rows that `wanted` marks (seed 0 in the final run), the degree alone for the others. methods: only these; tag: behind the name of the file"""
+    """everything for the rows that `wanted` marks (the rule is in the code, in git before the run), the degree alone for the others. methods: only these; tag: behind the name of the file"""
     R = [json.loads(l) for l in open(path)]; R = wanted(path, [r for r in R if methods is None or r["method"] in methods]); P = [r for r in R if full and r["_full"]]; Q = [r for r in R if not (full and r["_full"])]; V = dict(zip(map(id, P + Q), read(P) + read(Q, full=False))); V = [dict(dict(others=None, english=None, kept=None, wrong=None, new=None), **V[id(r)]) for r in R]; out = path.replace("/data/", "/results/").replace(".jsonl", tag + ".jsonl"); os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out + ".part", "w") as f:
         for r, v in zip(R, V): f.write(json.dumps({**{k: x for k, x in r.items() if k not in ("text", "source_text", "_full")}, "text_sha": hashlib.sha256(r["text"].encode()).hexdigest()[:16], **v}, ensure_ascii=False) + "\n")

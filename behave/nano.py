@@ -120,7 +120,7 @@ def final():
     if os.path.exists(f"{OUT}/final.jsonl"): raise SystemExit("the final run is made once")
     for c in CONCEPTS:
         q = S[c]; P = [r for r in K if r["concept"] == c and r["method"] != "hold curve"]; H = [r for r in K if r["concept"] == c and r["method"] in ("none", "hold curve")]; B = {r["id"]: r for r in P if r["method"] == "none"}; loss = {x: np.mean([d for r in H if r["u"] == x and r["id"] in B and (d := damage(r, B[r["id"]])) is not None]) for x in HOLD}; top = {s: max([abs(x) for x in HOLD if x * s > 0 and loss[x] <= loss[s] + 1.25]) for s in (-1, 1)}; h = StartCurve([r["u"] for r in H], [level(r["y"]) for r in H], [st[r["id"]] for r in H]); u, y = [r["u"] for r in P], [level(r["y"]) for r in P]; C, D = Curve(u, y), StartCurve(u, y, [st[r["id"]] for r in P]); near = lambda v: round(float(np.clip(v, q["low"], q["high"])), 2); keep = lambda v: round(float(np.clip(v, -top[-1], top[1])), 2); print(c, "levels up to", top, {t: round(h.inverse(t, 4.5)[0], 1) for t in TARGETS}, [round(C.inverse(t)[0], 1) for t in TARGETS], f"reach {C.y.min():.1f} to {C.y.max():.1f}", flush=True)
-        for d in of(c, "final")[:20]:
+        for d in of(c, "final")[:16]:
             R += [rows(d, 0, "none")]
             for t in TARGETS:
                 W = {"fixed": .6 * (q["high"] if t > 4.5 else q["low"] if t < 4.5 else 0), "curve+start, always open": D.inverse(t, st[d["id"]])[0]}
