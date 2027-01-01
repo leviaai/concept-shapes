@@ -1,0 +1,26 @@
+{
+ "happiness": {
+  "vector": "happiness_b26",
+  "low": -15.2,
+  "high": 25.21,
+  "span_on_fit": 4.8904499999999995
+ },
+ "temperature": {
+  "vector": "temperature_b26",
+  "low": -18.18,
+  "high": 34.29,
+  "span_on_fit": 4.074
+ },
+ "quality": {
+  "vector": "quality_b20",
+  "low": -20.33,
+  "high": 10.0,
+  "span_on_fit": 4.6370499999999995
+ },
+ "politeness": {
+  "vector": "politeness_b20",
+  "low": -23.2,
+  "high": 16.3,
+  "span_on_fit": 2.3125
+ }
+}
