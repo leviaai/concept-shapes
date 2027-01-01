@@ -212,3 +212,40 @@ What this says about the aim: an edit does not turn into a state that keeps itse
 Not run in this phase: temporal Jacobians, retained experts, mixtures of local maps, the learned predictor. The temporal lens has a concrete question now (does it point at layers 14 to 20 on 7B?), but its condition is a use for the answer.
 
 Limits: one concept family (feelings), two tasks, two sizes of one model family, one judge. Hidden-prompt cells are unnatural states. Layers and the nearness measure were looked at afterwards. Word pairs cross from one side to the other; degrees within a side were not tested.
+
+## 8. Third round: Y5, the oracle for implied feelings
+
+Written 2027-01-01 before any run of `phase3.oracle`. Agreed by the user.
+
+Text: "By the end of the day {A} was W." + an event of A that implies a feeling (outcome, full stop, one plain sentence after) + an event of B. Three versions, same length, same places: W neutral; W a feeling AGAINST the one the event implies; W another neutral word (control). Keys and values at chosen entries are taken from another version, everything behind them is read anew, as it would be after a real edit. Task of P8: tell it again and say how each feels. All 40 events; intervals drawn over events, not texts.
+
+| | Condition | Prediction (share of what the sentence itself moves, in the writing, OLMo) |
+|---|---|---|
+| | the sentence read openly | 1 by definition. **Needed for any verdict: 1 point of 9 or more** |
+| Y5a | **the entries of A's event, all layers, from the version with the feeling; the sentence itself stays neutral** | 7B .45, 1.5B .25 |
+| Y5b | every entry behind the sentence | 7B .7, 1.5B .45 |
+| Y5c | control: A's event from the other neutral version | under .05 in size |
+| Y5d | A's event, layers 14 to 20 only | 7B .3: most of what the event carries |
+| Y5e | facts of A right under Y5a | within 5 points of no edit; the other person within .1 points of the control |
+
+Rule, on 7B, by Y5a: **under 1/3: Experiment 3 is closed** (no map on these entries can do what even the true entries cannot). **2/3 or more: it gets a fair run** with these entries as the target. Between: the event carries a part; then no map is trained either unless Y5b is 2/3 or more, in which case the target is the whole stretch behind the sentence.
+
+Limit known beforehand: the entries come from a text in which the feeling was STATED. A different edit, not reachable by any stated text, could in principle do more; the rule is about edits learnt from counterfactual pairs, which is what Experiment 3 proposes.
+
+### Y5. Result
+
+160 texts a model, 40 events. Shares of what the stated sentence does; intervals over events. The sentence itself: 7B 2.36 [1.91, 2.81] points in the writing, 1.5B 1.67 [1.40, 1.95]; both over the 1 point needed.
+
+| entries taken from the version with the feeling | 7B, writing | 7B, probe | 1.5B, writing | 1.5B, probe |
+|---|---|---|---|---|
+| **A's event, all layers** | **.02 [-.06, .10]** | .04 [-.02, .10] | -.05 [-.16, .07] | .05 [.02, .09] |
+| A's event, layers 14 to 20 | -.03 [-.12, .04] | .03 [-.03, .08] | -.04 [-.15, .08] | .05 [.01, .08] |
+| everything behind the sentence | .14 [.04, .23] | .35 [.28, .42] | -.00 [-.10, .09] | .24 [.19, .30] |
+| control: A's event from the other neutral version | -.01 [-.07, .04] | -.02 [-.03, -.00] | .01 [-.05, .08] | .00 [-.01, .02] |
+| check: all entries, the sentence too | | 1.00 | | 1.00 |
+
+- **Y5a wrong, and far off** (.45 and .25 predicted). **Y5b wrong** (.7 and .45 predicted). Y5c right. Y5d wrong. Y5e right: facts of A right 89 % with and without; other person .41 points, control .44.
+- The rule's first case holds on 7B (the upper end .10 is well under 1/3): **Experiment 3, learnt from pairs in which the feeling is stated, is closed.** The true entries of the event hold next to nothing of a feeling stated one sentence earlier, so a map that copied them perfectly would do nothing.
+- **What this does NOT show: that no edit of these entries can work.** The wording of the rule in section 8 ("no map on these entries can do what even the true entries cannot") claims too much. P8 already moved the writing of 7B by .75 [.46, 1.04] points there, with a direction made from good and bad OUTCOMES, on other texts. So the natural counterfactual is not an upper bound for an edit at a given place. It is only the limit of an edit that imitates it.
+- The reading that fits Y1, Y4 and Y5 together: a statement is kept where it was made, and is looked up there. The entries behind it do not take it over, above all when they bring evidence of their own. Here the event goes on implying the old feeling, and the model works that out anew each time.
+- Even the sentence is not lossless: with it the facts of A are right in 70 % of the texts on 7B, against 89 %. Part of the cost of moving an implied feeling lies in the contradiction, not in the method.

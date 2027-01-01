@@ -52,3 +52,13 @@ def test_writing_on_from_a_memory_is_writing_on(batch):
 def test_the_source_write_leaves_the_entries_before_the_word_alone(batch):
     core, B, Y = batch; c, s = B.memory("clean", Y), B.memory("clean", Y, source=True); col = B.p.min()
     assert all(torch.equal(a[0][:, :, :col], b[0][:, :, :col]) for a, b in zip(c, s)) and not torch.equal(c[core.SRC + 1][0], s[core.SRC + 1][0]) and torch.equal(c[core.SRC][0], s[core.SRC][0])
+
+
+def test_oracle_swap_is_exact():
+    """entries of the whole prompt from the other version = that version read openly; no entries = no change; layers and places that are not named stay"""
+    from transformers import Qwen2Config, Qwen2ForCausalLM
+    from phase3 import oracle
+    torch.manual_seed(0); m = Qwen2ForCausalLM(Qwen2Config(vocab_size=400, hidden_size=32, intermediate_size=64, num_hidden_layers=4, num_attention_heads=4, num_key_value_heads=2, max_position_embeddings=1024)).cuda().float().eval(); ids = {}
+    E = lambda s: [5 + ids.setdefault(w, len(ids)) % 390 for w in s.split()] or [4]; b = NS(m=m, E=E, lab=NS(head="system line", end=" end now", L=m.model.layers), tok=NS(pad_token_id=0, eos_token_id=399)); B = oracle.Events(b, oracle.rows(6)); K = {k: B.record(k) for k in ("sentence", "other")}; C = B.conditions(K, True); f = {c: B.under(v, B.first) for c, v in C.items()}
+    assert torch.allclose(f["everything (check)"], f["sentence"], atol=2e-4) and not torch.allclose(f["event"], f["none"], atol=1e-4) and not torch.allclose(f["event"], f["sentence"], atol=1e-4)
+    assert torch.allclose(B.under(("none", (K["sentence"], B.at["event"] & False)), B.first), f["none"], atol=1e-6) and torch.allclose(B.first("none"), f["none"], atol=1e-6)

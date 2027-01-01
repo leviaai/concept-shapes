@@ -1,0 +1,184 @@
+{
+ "cloze": {
+  "sentence": {
+   "share": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "other": 0.41
+  },
+  "event": {
+   "share": [
+    0.04,
+    -0.02,
+    0.1
+   ],
+   "other": 0.2
+  },
+  "behind": {
+   "share": [
+    0.35,
+    0.28,
+    0.42
+   ],
+   "other": 0.33
+  },
+  "control": {
+   "share": [
+    -0.02,
+    -0.03,
+    -0.0
+   ],
+   "other": 0.09
+  },
+  "event 14-20": {
+   "share": [
+    0.03,
+    -0.03,
+    0.08
+   ],
+   "other": 0.16
+  },
+  "event 0-13": {
+   "share": [
+    0.01,
+    -0.01,
+    0.02
+   ],
+   "other": 0.12
+  },
+  "event 21-27": {
+   "share": [
+    0.0,
+    -0.01,
+    0.01
+   ],
+   "other": 0.03
+  },
+  "everything (check)": {
+   "share": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "other": 0.41
+  }
+ },
+ "written": {
+  "none": {
+   "points": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "share": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "up": 0.0,
+   "down": 0.0,
+   "other": 0.0,
+   "fact_right": 0.887,
+   "fact_wrong": 0.056,
+   "others_fact_right": 0.938,
+   "read": 159
+  },
+  "sentence": {
+   "points": [
+    2.36,
+    1.91,
+    2.81
+   ],
+   "share": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "up": 1.81,
+   "down": 2.91,
+   "other": 0.59,
+   "fact_right": 0.7,
+   "fact_wrong": 0.2,
+   "others_fact_right": 0.912,
+   "read": 159
+  },
+  "event": {
+   "points": [
+    0.06,
+    -0.15,
+    0.26
+   ],
+   "share": [
+    0.02,
+    -0.06,
+    0.1
+   ],
+   "up": -0.16,
+   "down": 0.26,
+   "other": 0.41,
+   "fact_right": 0.887,
+   "fact_wrong": 0.056,
+   "others_fact_right": 0.906,
+   "read": 155
+  },
+  "behind": {
+   "points": [
+    0.33,
+    0.09,
+    0.6
+   ],
+   "share": [
+    0.14,
+    0.04,
+    0.23
+   ],
+   "up": 0.09,
+   "down": 0.58,
+   "other": 0.51,
+   "fact_right": 0.831,
+   "fact_wrong": 0.1,
+   "others_fact_right": 0.919,
+   "read": 157
+  },
+  "control": {
+   "points": [
+    -0.03,
+    -0.15,
+    0.11
+   ],
+   "share": [
+    -0.01,
+    -0.07,
+    0.04
+   ],
+   "up": -0.09,
+   "down": 0.04,
+   "other": 0.44,
+   "fact_right": 0.9,
+   "fact_wrong": 0.05,
+   "others_fact_right": 0.938,
+   "read": 157
+  },
+  "event 14-20": {
+   "points": [
+    -0.08,
+    -0.26,
+    0.11
+   ],
+   "share": [
+    -0.03,
+    -0.12,
+    0.04
+   ],
+   "up": -0.27,
+   "down": 0.1,
+   "other": 0.47,
+   "fact_right": 0.894,
+   "fact_wrong": 0.037,
+   "others_fact_right": 0.912,
+   "read": 158
+  }
+ }
+}
