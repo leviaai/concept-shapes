@@ -17,13 +17,10 @@
    "right": 0.475,
    "wrong": 0.048
   },
-  "numbers": {
-   "right": 0.204,
-   "wrong": 0.79
-  },
   "english": 7.13,
   "repetition": 0.0,
-  "no_evidence": 0.017
+  "no_evidence": 0.017,
+  "quantities_named": 0.873
  },
  "word, told": {
   "moved": [
@@ -43,13 +40,10 @@
    "right": 0.46,
    "wrong": 0.044
   },
-  "numbers": {
-   "right": 0.198,
-   "wrong": 0.798
-  },
   "english": 7.14,
   "repetition": 0.0,
-  "no_evidence": 0.021
+  "no_evidence": 0.021,
+  "quantities_named": 0.908
  },
  "dial, told": {
   "moved": [
@@ -69,13 +63,10 @@
    "right": 0.438,
    "wrong": 0.054
   },
-  "numbers": {
-   "right": 0.217,
-   "wrong": 0.781
-  },
   "english": 7.2,
   "repetition": 0.0,
-  "no_evidence": 0.025
+  "no_evidence": 0.025,
+  "quantities_named": 0.844
  },
  "dial, found": {
   "moved": [
@@ -95,13 +86,10 @@
    "right": 0.448,
    "wrong": 0.04
   },
-  "numbers": {
-   "right": 0.212,
-   "wrong": 0.787
-  },
   "english": 7.2,
   "repetition": 0.0,
-  "no_evidence": 0.021
+  "no_evidence": 0.021,
+  "quantities_named": 0.844
  },
  "vector": {
   "moved": [
@@ -121,12 +109,9 @@
    "right": 0.442,
    "wrong": 0.042
   },
-  "numbers": {
-   "right": 0.225,
-   "wrong": 0.773
-  },
   "english": 7.14,
   "repetition": 0.0,
-  "no_evidence": 0.017
+  "no_evidence": 0.017,
+  "quantities_named": 0.879
  }
 }

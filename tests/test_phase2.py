@@ -95,3 +95,11 @@ def test_the_frozen_start_to_finish_texts():
     from phase2.whole import HERE, confirmation, digest
     if not os.path.exists(f"{HERE}/data/norms/warriner.csv"): pytest.skip("the word norms are not in the repository")
     assert digest(confirmation()) == json.load(open(f"{HERE}/phase2/manifest.json"))["whole_confirm"]["sha256"]
+
+
+def test_quantities_are_counted_word_for_word():
+    from phase2.read import quantities
+    n = {"Alma": [46, "pencils"], "Noah": [23, "candles"]}
+    assert quantities([dict(numbers=n, text="Alma had 46 pencils, Noah 23 candles.")]) == 1
+    assert quantities([dict(numbers=n, text="Alma had 146 pencils, Noah 23 candles.")]) == .5
+    assert quantities([dict(numbers=n, text="Alma had some pencils.")]) == 0

@@ -1,6 +1,7 @@
 """The small judge (OLMo-2-7B) reads what was written in phase 2. It never sees the method, the source word or the goal. "No evidence" is kept as an answer, not renormalised away.
-    python -m phase2.read MODEL [degree] [implied] [persist] [balance] [appraisal] [whole] [whole_confirm] [loop] [solve] [letter_E] [letter_F] [letter_G]       -> results/selective-phase2/<model>/written_<part>.json"""
-import json, sys
+    python -m phase2.read MODEL [degree] [implied] [persist] [balance] [appraisal] [whole] [whole_confirm] [loop] [solve] [letter_E] [letter_F] [letter_G] [paired] [paired_loop]       -> results/selective-phase2/<model>/written_<part>.json
+    python -m phase2.read MODEL mend whole whole_confirm       -> counts the quantities in saved results again, without the judge"""
+import json, re, sys
 import numpy as np, torch
 from behave.olmo import Judge
 from shapes.record import HERE
@@ -48,14 +49,28 @@ def persist(J, model, D):
     return O
 
 
+def quantities(T):
+    """share of "46 pencils" that stand in the text word for word. No judge: asked for it, OLMo answered no in 75 % of the cases where 87 % were there. Does not check whose they are"""
+    return round(float(np.mean([bool(re.search(rf"\b{n} {re.escape(thing)}", t["text"])) for t in T for n, thing in t["numbers"].values()])), 3)
+
+
+def paired(J, model, D, file="whole_confirm"):
+    """the written feeling of the named person, every text by itself: way minus "word, told" """
+    T = [t for t in json.load(open(f"{D}/{file}_texts.json")) if t["target"]]; d = J.feel([(t["text"], t["pair"][0]) for t in T])[0]; K = list(dict.fromkeys(t["kind"] for t in T)); I = sorted({t["i"] for t in T}); M = np.full((len(K), len(I)), np.nan); M[[K.index(t["kind"]) for t in T], [I.index(t["i"]) for t in T]] = d; N = {t["i"]: t for t in T if t["kind"] == "none"}; G = {t["i"]: t["goal"] for t in T}; goal = np.array([G[i] for i in I]); way = np.sign(goal - np.array([N[i]["own"] for i in I])); ok = ~np.isnan(M).any(0); V, goal, way = M[:, ok], goal[ok], way[ok]; mv = (V - V[K.index("none")]) * way; ref = next(k for k in K if k.startswith("word")); w = K.index(ref); g = np.random.default_rng(0); B = g.integers(0, len(goal), (2000, len(goal))); c = lambda k, b: np.corrcoef(V[k][b], goal[b])[0, 1]; O = dict(texts=int(ok.sum()), against=ref)
+    for k, name in enumerate(K):
+        if name in ("none", ref): continue
+        r = [c(k, b) - c(w, b) for b in B]; O[name] = dict(moved_minus_word=boot(mv[k] - mv[w]), follows_the_goal_minus_word=[round(float(c(k, slice(None)) - c(w, slice(None))), 2), *[round(float(v), 2) for v in np.quantile(r, (.025, .975))]]); print(f"{name:22s}", O[name], flush=True)
+    O["rows_are"] = "text | goal | " + " | ".join(K); O["rows"] = [[int(i), float(G[i]), *[None if v != v else round(float(v), 2) for v in M[:, a]]] for a, i in enumerate(I)]; return O
+
+
 def whole(J, model, D, file="whole"):
-    """the retellings of P13: feelings of both, who did what, both numbers, English; repetition counted"""
+    """the retellings of P13: feelings of both, who did what, English; repetition and quantities counted"""
     from behave.olmo import ASK
     T = json.load(open(f"{D}/{file}_texts.json")); d = [J.feel([(t["text"], t["pair"][j]) for t in T])[0] for j in (0, 1)]; n = len(T); base = {t["i"]: a for a, t in enumerate(T) if t["kind"] == "none"}; O = {}
-    who = J.choose([f"Text: {t['text']}\n\nGoing by this text, who {t['acts'][p]}? 1 = {t['pair'][0]}, 2 = {t['pair'][1]}, X = the text does not say.\nAnswer with one character: 1, 2 or X." for j in (0, 1) for t in T for p in [t["pair"][j]]], "12X").argmax(1).reshape(2, n); num = J.choose([f"Text: {t['text']}\n\nDoes this text say that {t['pair'][p]} brought, had or carried {t['numbers'][t['pair'][p]][0]} {t['numbers'][t['pair'][p]][1]}? Y = yes, N = it says something else, X = it does not say.\nAnswer with one character: Y, N or X." for p in (0, 1) for t in T], "YNX").argmax(1).reshape(2, n); en = J.read([ASK["english"].format(t=t["text"]) for t in T])[:, :10]; en = (en * np.arange(10)).sum(1) / en.sum(1)
+    who = J.choose([f"Text: {t['text']}\n\nGoing by this text, who {t['acts'][p]}? 1 = {t['pair'][0]}, 2 = {t['pair'][1]}, X = the text does not say.\nAnswer with one character: 1, 2 or X." for j in (0, 1) for t in T for p in [t["pair"][j]]], "12X").argmax(1).reshape(2, n); en = J.read([ASK["english"].format(t=t["text"]) for t in T])[:, :10]; en = (en * np.arange(10)).sum(1) / en.sum(1)
     def rep(t): w = t.split(); g = [tuple(w[i:i + 4]) for i in range(len(w) - 3)]; return 1 - len(set(g)) / max(1, len(g))
     for k in dict.fromkeys(t["kind"] for t in T):
-        ix = [a for a, t in enumerate(T) if t["kind"] == k and t["target"]]; b = [base[T[a]["i"]] for a in ix]; way = [np.sign(T[a]["goal"] - T[c]["own"]) for a, c in zip(ix, b)]; f = lambda v: round(float(np.mean(v)), 3); O[k] = dict(moved=boot([(d[0][a] - d[0][c]) * w for a, c, w in zip(ix, b, way)]), other_absolute=boot([abs(d[1][a] - d[1][c]) for a, c in zip(ix, b)]), follows_the_goal=round(float(np.corrcoef(*np.array([(T[a]["goal"], d[0][a]) for a in ix if d[0][a] == d[0][a]]).T)[0, 1]), 2), who_did_what=dict(right=f([who[p, a] == p for a in ix for p in (0, 1)]), wrong=f([who[p, a] == 1 - p for a in ix for p in (0, 1)])), numbers=dict(right=f([num[p, a] == 0 for a in ix for p in (0, 1)]), wrong=f([num[p, a] == 1 for a in ix for p in (0, 1)])), english=round(float(en[ix].mean()), 2), repetition=f([rep(T[a]["text"]) for a in ix]), no_evidence=f(np.isnan(d[0][ix]))); print(f"{k:12s}", O[k], flush=True)
+        ix = [a for a, t in enumerate(T) if t["kind"] == k and t["target"]]; b = [base[T[a]["i"]] for a in ix]; way = [np.sign(T[a]["goal"] - T[c]["own"]) for a, c in zip(ix, b)]; f = lambda v: round(float(np.mean(v)), 3); O[k] = dict(moved=boot([(d[0][a] - d[0][c]) * w for a, c, w in zip(ix, b, way)]), other_absolute=boot([abs(d[1][a] - d[1][c]) for a, c in zip(ix, b)]), follows_the_goal=round(float(np.corrcoef(*np.array([(T[a]["goal"], d[0][a]) for a in ix if d[0][a] == d[0][a]]).T)[0, 1]), 2), who_did_what=dict(right=f([who[p, a] == p for a in ix for p in (0, 1)]), wrong=f([who[p, a] == 1 - p for a in ix for p in (0, 1)])), quantities_named=quantities([T[a] for a in ix]), english=round(float(en[ix].mean()), 2), repetition=f([rep(T[a]["text"]) for a in ix]), no_evidence=f(np.isnan(d[0][ix]))); print(f"{k:12s}", O[k], flush=True)
     return O
 
 
@@ -65,6 +80,15 @@ def timing(J, model, D):
     O = dict(gain_by_moment={int(t): boot(gain[mo == t]) for t in sorted(set(mo.tolist()))}, correlation_with_the_gain=dict(spread=round(float(np.corrcoef(sp, gain)[0, 1]), 2), entropy=round(float(np.corrcoef(en, gain)[0, 1]), 2), earliness=round(float(np.corrcoef(-mo, gain)[0, 1]), 2)), chosen=dict(widest_spread=boot([gain[by(sp, i)] for i in N]), highest_entropy=boot([gain[by(en, i)] for i in N]), first_moment=boot([gain[(st == i) & (mo == 0)][0] for i in N]), any_moment=boot([gain[st == i].mean() for i in N]), every_token=boot(np.array(allp("push always")) - np.array(allp("nothing")))), rows=[dict(r, gain=round(float(g), 2)) for r, g in zip(R, gain)]); [print(k, v, flush=True) for k, v in O.items() if k != "rows"]; return O
 
 
+def mend(model, D, file):
+    """quantities in saved results, without the judge"""
+    p = f"{folder(model)}/written_{file}.json"; O = json.load(open(p)); T = json.load(open(f"{D}/{file}_texts.json"))
+    for k, v in O.items(): v.pop("numbers", None); v["quantities_named"] = quantities([t for t in T if t["kind"] == k and t["target"]]); print(k, v["quantities_named"])
+    json.dump(O, open(p, "w"), indent=1)
+
+
 if __name__ == "__main__":
-    J = Reader(); model = sys.argv[1]; D = f"{HERE}/data/phase2/{short(model)}"
-    for part in sys.argv[2:]: print("==", part); json.dump(dict(degree=degree, implied=implied, persist=persist, balance=lambda *a: implied(*a, "balance"), appraisal=lambda *a: implied(*a, "appraisal"), whole=whole, whole_confirm=lambda *a: whole(*a, "whole_confirm"), loop=lambda *a: whole(*a, "loop"), solve=lambda *a: implied(*a, "solve"), letter_E=timing, letter_F=lambda *a: implied(*a, "letter_F"), letter_G=lambda *a: implied(*a, "letter_G"))[part](J, model, D), open(f"{folder(model)}/written_{part}.json", "w"), indent=1)
+    model = sys.argv[1]; D = f"{HERE}/data/phase2/{short(model)}"
+    if sys.argv[2] == "mend": [mend(model, D, f) for f in sys.argv[3:]]; sys.exit()
+    J = Reader()
+    for part in sys.argv[2:]: print("==", part); json.dump(dict(degree=degree, implied=implied, persist=persist, balance=lambda *a: implied(*a, "balance"), appraisal=lambda *a: implied(*a, "appraisal"), whole=whole, whole_confirm=lambda *a: whole(*a, "whole_confirm"), loop=lambda *a: whole(*a, "loop"), paired=paired, paired_loop=lambda *a: paired(*a, "loop"), solve=lambda *a: implied(*a, "solve"), letter_E=timing, letter_F=lambda *a: implied(*a, "letter_F"), letter_G=lambda *a: implied(*a, "letter_G"))[part](J, model, D), open(f"{folder(model)}/written_{part}.json", "w"), indent=1)
