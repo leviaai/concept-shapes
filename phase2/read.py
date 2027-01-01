@@ -1,5 +1,5 @@
 """The small judge (OLMo-2-7B) reads what was written in phase 2. It never sees the method, the source word or the goal. "No evidence" is kept as an answer, not renormalised away.
-    python -m phase2.read MODEL [degree] [implied] [persist]       -> results/selective-phase2/<model>/written_<part>.json"""
+    python -m phase2.read MODEL [degree] [implied] [persist] [balance]       -> results/selective-phase2/<model>/written_<part>.json"""
 import json, sys
 import numpy as np, torch
 from behave.olmo import Judge
@@ -33,8 +33,8 @@ def degree(J, model, D):
     return O
 
 
-def implied(J, model, D):
-    T = json.load(open(f"{D}/implied_texts.json")); d = [J.feel([(t["text"], t["names"][j]) for t in T])[0] for j in (0, 1)]; f = [J.choose([FACT.format(t=t["text"], q=t["fact"][j]) for t in T], "YNX") for j in (0, 1)]; base = {t["i"]: n for n, t in enumerate(T) if t["kind"] == "none"}; O = {}
+def implied(J, model, D, file="implied"):
+    T = json.load(open(f"{D}/{file}_texts.json")); d = [J.feel([(t["text"], t["names"][j]) for t in T])[0] for j in (0, 1)]; f = [J.choose([FACT.format(t=t["text"], q=t["fact"][j]) for t in T], "YNX") for j in (0, 1)]; base = {t["i"]: n for n, t in enumerate(T) if t["kind"] == "none"}; O = {}
     for k in dict.fromkeys(t["kind"] for t in T):
         ix = [n for n, t in enumerate(T) if t["kind"] == k]; w = lambda j, n: f[j][n].argmax(); right = lambda j, n: float(w(j, n) == (0 if T[n]["good"][j] else 1)); wrong = lambda j, n: float(w(j, n) == (1 if T[n]["good"][j] else 0)); O[k] = dict(moved=boot([(d[0][n] - d[0][base[T[n]["i"]]]) * T[n]["way"] for n in ix]), other_absolute=boot([abs(d[1][n] - d[1][base[T[n]["i"]]]) for n in ix]), fact_right=round(float(np.mean([right(0, n) for n in ix])), 3), fact_wrong=round(float(np.mean([wrong(0, n) for n in ix])), 3), others_fact_right=round(float(np.mean([right(1, n) for n in ix])), 3), others_fact_wrong=round(float(np.mean([wrong(1, n) for n in ix])), 3), no_evidence_of_feeling=round(float(np.mean(np.isnan(d[0][ix]))), 3)); print(f"{k:22s}", O[k], flush=True)
     return O
@@ -50,4 +50,4 @@ def persist(J, model, D):
 
 if __name__ == "__main__":
     J = Reader(); model = sys.argv[1]; D = f"{HERE}/data/phase2/{short(model)}"
-    for part in sys.argv[2:]: print("==", part); json.dump(dict(degree=degree, implied=implied, persist=persist)[part](J, model, D), open(f"{folder(model)}/written_{part}.json", "w"), indent=1)
+    for part in sys.argv[2:]: print("==", part); json.dump(dict(degree=degree, implied=implied, persist=persist, balance=lambda *a: implied(*a, "balance"))[part](J, model, D), open(f"{folder(model)}/written_{part}.json", "w"), indent=1)
