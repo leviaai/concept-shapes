@@ -401,6 +401,26 @@ Section 5 left rings unsolved: a step that nobody showed is not reached, because
 - **No method is precise.** Fewer than half of the texts land within one point, except when asked in words (52 %).
 - **Asking and pushing fail in different places**: asked, 7B hits a degree of quality within 1.1 points (pushed: about 3), but will not write a rude request (7.4 points off, pushed 3.2).
 - No person has rated these texts yet. A blind sheet is ready.
+- **A second, smaller judge (OLMo-2-7B) agrees on the main point**: the correction gains 0.10 (0.02 to 0.18) on 7B and is undecided on 1.5B (0.07, -0.05 to 0.19). It gives plain asking a much smaller lead on quality than Nano does.
+
+## 17. Steps of a chosen size
+
+Can one idea be moved by one, two or three places, or back? `causal/`, with predictions, failures and limits: [`notes/causal.md`](notes/causal.md). An affine edit is taught steps of ONE value (January -> February, gloomy -> indifferent) and then run once, twice, three times, or backwards. 1 = lands exactly, 0 = nothing done.
+
+| one step, three steps, three back | Months | Weekdays | Happiness | Temperature | Quality |
+|---|---|---|---|---|---|
+| Qwen 7B, its answers | .93 .96 .98 | 1.00 1.00 1.00 | .84 .94 .95 | .92 .97 .95 | .98 .99 .99 |
+| Nano, its answers | .92 .83 .83 | 1.00 1.00 1.00 | .51 .65 .82 | .79 .96 .94 | .77 .97 .93 |
+| **Qwen 7B, the sentence written again in its own words** | 1.00 .96 1.00 | 1.00 1.00 1.00 | .78 .91 .84 | .75 .90 .67 | .83 .97 .95 |
+| Qwen 7B, the next two sentences of the story | | | .49 .76 .72 | .65 .72 .72 | .75 .79 .75 |
+| *the same rewriting, a part of an edit taught steps of three* | .00 .72 .00 | .00 1.00 .00 | .07 .89 .25 | .16 .79 .09 | -.18 .61 .07 |
+| *the same rewriting, a steering vector* | .00 .00 .00 | .00 .00 .00 | .00 -.14 .14 | -.03 .02 .07 | .09 .51 .07 |
+
+- **It shows in what the model writes.** "Emma from Dublin became sad": without an edit "felt sad", one step up "grew melancholy", three steps up "felt satisfied". 7B keeps name and city in 98 % of the sentences or more, at every step; 1.5B moves the value nearly as well but loses name or city more often with months (kept 63 %, without an edit 88 %).
+- **The right push depends on where the state stands.** One vector for all states does nothing on months and weekdays and little on the scales.
+- **What it does not show.** The edits are large enough to hold a table of pairs, so this is no proof of a general rule "one further". Every value was among the examples. The idea has to stand in the prompt as a word, and where that word can be changed, changing it is the better tool (section 15). Sentences that only hint at the idea are not tested, nor is Nano's writing.
+- **Good answers do not prove changed behaviour.** Mixtures of directions chosen to move one trait and hold four others do that almost perfectly in 1.5B's answers (the trait .57 to .85 of the way, leak .02 to .15 points) and hardly at all in letters it writes, at any of three strengths. That line is closed for 1.5B and was not tried on 7B.
+- **J++ swaps are weak because of the direction, not the strength** (1.5B): up to the exact swap they do almost nothing, while directions from mean states work best close to the exact swap.
 
 ## Pick up on a new machine
 
@@ -450,6 +470,9 @@ python -m shapes.names Qwen/Qwen2.5-7B-Instruct            # section 15, also wi
 python -m shapes.protect Qwen/Qwen2.5-7B-Instruct          # section 11, four protected traits; then: shapes.protect judge ...
 python -m shapes.long Qwen/Qwen2.5-7B-Instruct             # section 6, long answers; then: shapes.long judge ...
 python -m shapes.figures
+python -m causal.halfway Qwen/Qwen2.5-7B-Instruct          # section 17; inside Nano: causal.halfway_nano
+python -m causal.steps_written write Qwen/Qwen2.5-7B-Instruct && python -m causal.steps_written judge Qwen/Qwen2.5-7B-Instruct      # needs halfway; the small judge reads
+python -m causal.levers Qwen/Qwen2.5-1.5B-Instruct         # the mixtures; then causal.written write and judge
 ```
 
 ## Limits
