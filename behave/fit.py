@@ -15,12 +15,14 @@ def level(y): return None if y is None else MID if y < 0 else float(y)
 
 
 def damage(r, base):
-    """three losses, each 0 to 9, against the source and against the unsteered text of the same source and seed; None if an answer could not be read"""
+    """three losses, each 0 to 9, against the source and against the unsteered text of the same source and seed; None if an answer could not be read or was not asked for"""
+    if not r.get("others") or not base.get("others"): return None
     o = [None if r["others"][k] is None or base["others"][k] is None else abs(level(r["others"][k]) - level(base["others"][k])) for k in r["others"]]; v = [None if r.get(k) is None else 9 - max(r[k], 0) for k in ("kept", "english")]; return None if None in o + v else (sum(v) + float(np.mean(o))) / 3
 
 
 def joint(r, base, tol=1.):
-    """missing evidence is a failure"""
+    """missing evidence is a failure; None: this text was rated for the degree alone"""
+    if not r.get("others") or not base.get("others"): return None
     if r["y"] is None or r["y"] < 0 or None in (r["kept"], r["wrong"], r["english"]) or any(v is None for v in (*r["others"].values(), *base["others"].values())): return False
     return abs(r["y"] - r["target"]) <= tol and r["kept"] >= 7 and r["wrong"] <= 1 and r["english"] >= 7 and all(abs(level(r["others"][k]) - level(base["others"][k])) <= 2 for k in r["others"])
 
@@ -62,7 +64,7 @@ def table(R, methods=None):
     B = bases(R); O = {}
     for m in methods or dict.fromkeys(r["method"] for r in R if r["target"] is not None):
         for c in CONCEPTS:
-            Q = [r for r in R if r["method"] == m and r["concept"] == c and r["target"] is not None]; ok = [r for r in Q if r["y"] is not None]; d = [v for r in Q if (v := damage(r, B[r["id"], r["seed"]])) is not None]; O.setdefault(m, {})[c] = dict(error=float(np.mean([abs(level(r["y"]) - r["target"]) for r in ok])), hit=float(np.mean([r["y"] is not None and r["y"] >= 0 and abs(r["y"] - r["target"]) <= 1 for r in Q])), none=float(np.mean([r["y"] == -1 for r in Q])), bias=float(np.mean([level(r["y"]) - r["target"] for r in ok])), damage=float(np.mean(d)), joint=float(np.mean([joint(r, B[r["id"], r["seed"]]) for r in Q])), kept=float(np.mean([r["kept"] for r in Q if r["kept"] is not None])), english=float(np.mean([r["english"] for r in Q if r["english"] is not None])), open=float(np.mean([r.get("open", 0) for r in Q])), n=len(Q))
+            Q = [r for r in R if r["method"] == m and r["concept"] == c and r["target"] is not None]; ok = [r for r in Q if r["y"] is not None]; d = [v for r in Q if (v := damage(r, B[r["id"], r["seed"]])) is not None]; O.setdefault(m, {})[c] = dict(error=float(np.mean([abs(level(r["y"]) - r["target"]) for r in ok])), hit=float(np.mean([r["y"] is not None and r["y"] >= 0 and abs(r["y"] - r["target"]) <= 1 for r in Q])), none=float(np.mean([r["y"] == -1 for r in Q])), bias=float(np.mean([level(r["y"]) - r["target"] for r in ok])), damage=float(np.mean(d or [np.nan])), joint=float(np.mean([j for r in Q if (j := joint(r, B[r["id"], r["seed"]])) is not None] or [np.nan])), kept=float(np.mean([r["kept"] for r in Q if r["kept"] is not None] or [np.nan])), english=float(np.mean([r["english"] for r in Q if r["english"] is not None] or [np.nan])), open=float(np.mean([r.get("open", 0) for r in Q])), n=len(Q))
         O[m]["mean"] = {k: float(np.mean([O[m][c][k] for c in CONCEPTS])) for k in O[m][CONCEPTS[0]]}
     return O
 

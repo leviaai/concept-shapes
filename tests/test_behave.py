@@ -130,3 +130,22 @@ def test_manifest():
         where = {}
         for d in M["items"]: assert where.setdefault(d[key], d["split"]) == d["split"]
     asks = [a for c in M["families"].values() for f in c.values() for a in f]; assert all(len(set(a for f in c.values() for a in f)) == sum(map(len, c.values())) for c in M["families"].values()) and set(M["contract"]["used_in_development"]) < set(M["contract"]["targets"]) and M["contract"] == json.loads(json.dumps(CONTRACT)) and len({d["id"] for d in M["items"]}) == len(M["items"])
+
+
+def test_damage_and_joint_success():
+    from behave.fit import damage, joint
+    b = dict(y=4, others=dict(a=5, b=5, c=-1), kept=8, wrong=0, english=9); r = dict(b, y=7, target=8); assert damage(r, b) == pytest.approx(1 / 3) and joint(r, b)
+    assert damage(dict(r, others=dict(a=8, b=5, c=-1)), b) == pytest.approx((1 + 0 + 1) / 3) and not joint(dict(r, others=dict(a=8, b=5, c=-1)), b)
+    assert not joint(dict(r, y=-1), b) and not joint(dict(r, y=None), b) and not joint(dict(r, kept=None), b) and not joint(dict(r, wrong=3), b)          # missing evidence is a failure ...
+    assert joint(dict(r, others=None), b) is None and damage(dict(r, others=None), b) is None and damage(dict(r, kept=None), b) is None          # ... a question that was never asked is not
+
+
+def test_second_judge_is_put_on_the_scale_of_the_first():
+    from behave.olmo import translate
+    M = dict(a=dict(x=[0., 4., 9.], y=[1., 3., 8.], none=.5), kept=dict(x=[0., 9.], y=[2., 9.])); assert translate(M, "a", (4., .1)) == 3 and translate(M, "a", (4., .9)) == -1 and translate(M, "a", (6.5, 0.)) == 5.5 and translate(M, "kept", (9., .99)) == 9
+
+
+def test_pairs_are_resampled_by_source():
+    from behave.analyse import boot, paired
+    R = [dict(concept="happiness", id=f"s{i}", target=t, seed=s, method=m, v=(1. if m == "a" else 0.) + 5 * i) for i in range(8) for t in (1, 8) for s in (0, 1) for m in "ab"]; D = paired(R, "a", "b", lambda r: r["v"]); assert list(D) == ["happiness"] and D["happiness"] == [1.] * 8          # differences between sources cancel
+    o = boot(dict(x=[1., 1., 1.], y=[0., 0., 0.])); assert o["mean"] == .5 and o["lo"] == o["hi"] == .5 and o["sources"] == 6

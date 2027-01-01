@@ -3,7 +3,7 @@
 
   y        the concept, 0 to 9; -1: the text shows nothing of it; None: the answer could not be read
   others   the three protected traits, same scale;   kept, wrong, new: how much of the source is there, facts contradicted, facts invented;   english"""
-import hashlib, json, os, random, re, sys
+import hashlib, json, os, random, re
 from concurrent.futures import ThreadPoolExecutor
 from shapes.texts import WHAT, ask
 from .items import CONCEPTS
@@ -35,12 +35,15 @@ def read(rows, threads=64, full=True):
     J = dict(zip(K, V)); return [dict(y=J[("y", r["concept"], r["text"])], **(J[("rest", r["concept"], r["text"], r.get("source_text"))] if full else {})) for r in rows]
 
 
-def main(path, full=True):
-    R = [json.loads(l) for l in open(path)]; V = read(R, full=full); out = path.replace("/data/", "/results/"); os.makedirs(os.path.dirname(out), exist_ok=True)
+def main(path, full=True, methods=None, tag=""):
+    """everything for seed 0, the degree alone for other seeds. methods: only these; tag: behind the name of the file"""
+    R = [json.loads(l) for l in open(path)]; R = [r for r in R if methods is None or r["method"] in methods]; P = [r for r in R if full and r["seed"] == 0]; Q = [r for r in R if not (full and r["seed"] == 0)]; V = dict(zip(map(id, P + Q), read(P) + read(Q, full=False))); V = [dict(dict(others=None, english=None, kept=None, wrong=None, new=None), **V[id(r)]) for r in R]; out = path.replace("/data/", "/results/").replace(".jsonl", tag + ".jsonl"); os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out + ".part", "w") as f:
         for r, v in zip(R, V): f.write(json.dumps({**{k: x for k, x in r.items() if k not in ("text", "source_text")}, "text_sha": hashlib.sha256(r["text"].encode()).hexdigest()[:16], **v}, ensure_ascii=False) + "\n")
     os.replace(out + ".part", out); print(f"{out}: {len(R)} texts, {sum(v['y'] is None for v in V)} answers that could not be read, {sum(v['y'] == -1 for v in V)} say nothing", flush=True)
 
 
 if __name__ == "__main__":
-    for p in sys.argv[1:]: main(os.path.abspath(p))
+    import argparse
+    p = argparse.ArgumentParser(); p.add_argument("files", nargs="+"); p.add_argument("--methods", help="a;b"); p.add_argument("--tag", default=""); p.add_argument("--degree", action="store_true"); a = p.parse_args()
+    for f in a.files: main(os.path.abspath(f), not a.degree, a.methods and a.methods.split(";"), a.tag)

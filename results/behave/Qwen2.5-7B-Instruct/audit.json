@@ -1,0 +1,112 @@
+{
+ "happiness": {
+  "politeness": {
+   "layer": 20,
+   "lam": 0.3,
+   "opens": 0.46875,
+   "own_sentences": 0.9927360774818402,
+   "n": 32,
+   "before": 0.46875
+  },
+  "quality": {
+   "layer": 20,
+   "lam": 3,
+   "opens": 0.06666666666666667,
+   "own_sentences": 0.9951573849878935,
+   "n": 15,
+   "before": 0.0
+  },
+  "temperature": {
+   "layer": 20,
+   "lam": 0.3,
+   "opens": 0.5,
+   "own_sentences": 0.9927360774818402,
+   "n": 26,
+   "before": 0.5
+  }
+ },
+ "temperature": {
+  "happiness": {
+   "layer": 11,
+   "lam": 0.3,
+   "opens": 0.3132530120481928,
+   "own_sentences": 0.9798270893371758,
+   "n": 83,
+   "before": 0.27710843373493976
+  },
+  "politeness": {
+   "layer": 11,
+   "lam": 0.3,
+   "opens": 0.028571428571428574,
+   "own_sentences": 0.9769452449567723,
+   "n": 105,
+   "before": 0.0380952380952381
+  },
+  "quality": {
+   "layer": 11,
+   "lam": 0.03,
+   "opens": 0.12380952380952381,
+   "own_sentences": 0.9682997118155618,
+   "n": 105,
+   "before": 0.12380952380952381
+  }
+ },
+ "quality": {
+  "happiness": {
+   "layer": 20,
+   "lam": 0.3,
+   "opens": 0.22857142857142856,
+   "own_sentences": 0.9566395663956639,
+   "n": 35,
+   "before": 0.17142857142857143
+  },
+  "politeness": {
+   "layer": 15,
+   "lam": 0.3,
+   "opens": 0.07692307692307693,
+   "own_sentences": 0.9512195121951219,
+   "n": 78,
+   "before": 0.07692307692307693
+  },
+  "temperature": {
+   "layer": 15,
+   "lam": 0.3,
+   "opens": 0.24615384615384617,
+   "own_sentences": 0.943089430894309,
+   "n": 65,
+   "before": 0.24615384615384617
+  }
+ },
+ "politeness": {
+  "happiness": {
+   "layer": 20,
+   "lam": 0.3,
+   "opens": 0.2537313432835821,
+   "own_sentences": 0.997093023255814,
+   "n": 67,
+   "before": 0.2537313432835821
+  },
+  "quality": {
+   "layer": 20,
+   "lam": 0.3,
+   "opens": 0.1702127659574468,
+   "own_sentences": 1.0,
+   "n": 47,
+   "before": 0.1702127659574468
+  },
+  "temperature": {
+   "layer": 20,
+   "lam": 0.3,
+   "opens": 0.09411764705882353,
+   "own_sentences": 0.9883720930232558,
+   "n": 85,
+   "before": 0.09411764705882353
+  }
+ },
+ "mean": {
+  "before": 0.20169420387042072,
+  "strict": 0.21423006158700134,
+  "own_sentences": 0.9785096009854374,
+  "cases": 12
+ }
+}

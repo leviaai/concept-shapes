@@ -15,7 +15,7 @@ from .control import Curve, StartCurve
 from .fit import damage, level
 from .items import CONCEPTS, HERE, NOT, TARGETS
 
-NAME = "Mistral-5-Nano"; OUT, RES = f"{HERE}/data/behave/{NAME}", f"{HERE}/results/behave/{NAME}"; BLOCKS = (20, 26, 30); HOLD = (-4, -2.5, -1.5, -1, -.5, .5, 1, 1.5, 2.5, 4); STEPS = (-10, -6, -3, 3, 6, 10); VEC = f"{HERE}/data/behave/nano_vectors"
+NAME = "Mistral-5-Nano"; OUT, RES = f"{HERE}/data/behave/{NAME}", f"{HERE}/results/behave/{NAME}"; BLOCKS = (20, 26, 30); HOLD = (-4, -2, -1, 1, 2, 4); STEPS = (-10, -6, -3, 3, 6, 10); VEC = f"{HERE}/data/behave/nano_vectors"
 
 
 def vectors():
@@ -80,7 +80,7 @@ def of(c, split): return [d for d in items.load()[1] if d["concept"] == c and d[
 def pilot():
     V = json.load(open(f"{VEC}/../nano_vectors.json")); R = []
     for c in CONCEPTS:
-        F = of(c, "fit")[:8]; R += [rows(d, s, "none") for d in F for s in (0, 1)] + [rows(d, 0, "push", vector=v, layer=int(v.split("_b")[1]), u=u) for v in V if v.startswith(c) for d in F for u in STEPS]
+        F = of(c, "fit")[:6]; R += [rows(d, s, "none") for d in F for s in (0, 1)] + [rows(d, 0, "push", vector=v, layer=int(v.split("_b")[1]), u=u) for v in V if v.startswith(c) and not v.endswith("b20") for d in F for u in STEPS]
     go(R, "pilot")
 
 
@@ -103,7 +103,7 @@ def most(q): return float(max(-q["low"], q["high"]))
 
 def calibrate():
     S = json.load(open(f"{HERE}/behave/settings_{NAME}.json")); R = []
-    for c in CONCEPTS: q = S[c]; R += [rows(d, 0, "none", u=0) for d in of(c, "calibration")] + [rows(d, 0, "curve", vector=q["vector"], u=x * f) for d in of(c, "calibration") for x in (q["low"], q["high"]) for f in (.25, .5, .75, 1.)] + [rows(d, 0, "hold curve", vector=q["vector"], u=x, hold=True, most=most(q)) for d in of(c, "calibration")[:24] for x in HOLD]
+    for c in CONCEPTS: q = S[c]; R += [rows(d, 0, "none", u=0) for d in of(c, "calibration")[:14]] + [rows(d, 0, "curve", vector=q["vector"], u=x * f) for d in of(c, "calibration")[:14] for x in (q["low"], q["high"]) for f in (.5, 1.)] + [rows(d, 0, "hold curve", vector=q["vector"], u=x, hold=True, most=most(q)) for d in of(c, "calibration")[:14] for x in HOLD]
     go(R, "calibrate")
 
 
@@ -118,12 +118,12 @@ def final():
     S = json.load(open(f"{HERE}/behave/settings_{NAME}.json")); K = [r for r in read("calibrate") if r["y"] is not None]; st = starts(); R = []
     if os.path.exists(f"{OUT}/final.jsonl"): raise SystemExit("the final run is made once")
     for c in CONCEPTS:
-        q = S[c]; P = [r for r in K if r["concept"] == c and r["method"] != "hold curve"]; H = [r for r in K if r["concept"] == c and r["method"] in ("none", "hold curve")]; B = {r["id"]: r for r in P if r["method"] == "none"}; loss = {x: np.mean([d for r in H if r["u"] == x and r["id"] in B and (d := damage(r, B[r["id"]])) is not None]) for x in HOLD}; top = {s: max([abs(x) for x in HOLD if x * s > 0 and loss[x] <= loss[.5 * s] + 1.25]) for s in (-1, 1)}; h = StartCurve([r["u"] for r in H], [level(r["y"]) for r in H], [st[r["id"]] for r in H]); u, y = [r["u"] for r in P], [level(r["y"]) for r in P]; C, D = Curve(u, y), StartCurve(u, y, [st[r["id"]] for r in P]); near = lambda v: round(float(np.clip(v, q["low"], q["high"])), 2); keep = lambda v: round(float(np.clip(v, -top[-1], top[1])), 2); print(c, "levels up to", top, {t: round(h.inverse(t, 4.5)[0], 1) for t in TARGETS}, [round(C.inverse(t)[0], 1) for t in TARGETS], f"reach {C.y.min():.1f} to {C.y.max():.1f}", flush=True)
-        for d in of(c, "final"):
-            R += [rows(d, s, "none") for s in (0, 1)]
+        q = S[c]; P = [r for r in K if r["concept"] == c and r["method"] != "hold curve"]; H = [r for r in K if r["concept"] == c and r["method"] in ("none", "hold curve")]; B = {r["id"]: r for r in P if r["method"] == "none"}; loss = {x: np.mean([d for r in H if r["u"] == x and r["id"] in B and (d := damage(r, B[r["id"]])) is not None]) for x in HOLD}; top = {s: max([abs(x) for x in HOLD if x * s > 0 and loss[x] <= loss[s] + 1.25]) for s in (-1, 1)}; h = StartCurve([r["u"] for r in H], [level(r["y"]) for r in H], [st[r["id"]] for r in H]); u, y = [r["u"] for r in P], [level(r["y"]) for r in P]; C, D = Curve(u, y), StartCurve(u, y, [st[r["id"]] for r in P]); near = lambda v: round(float(np.clip(v, q["low"], q["high"])), 2); keep = lambda v: round(float(np.clip(v, -top[-1], top[1])), 2); print(c, "levels up to", top, {t: round(h.inverse(t, 4.5)[0], 1) for t in TARGETS}, [round(C.inverse(t)[0], 1) for t in TARGETS], f"reach {C.y.min():.1f} to {C.y.max():.1f}", flush=True)
+        for d in of(c, "final")[:20]:
+            R += [rows(d, 0, "none")]
             for t in TARGETS:
-                W = {"fixed": .6 * (q["high"] if t > 4.5 else q["low"] if t < 4.5 else 0), "curve, always open": C.inverse(t)[0], "curve+start, always open": D.inverse(t, st[d["id"]])[0]}
-                R += [rows(d, s, m, target=t, vector=q["vector"], u=near(v), start=st[d["id"]], supported=C.inverse(t)[1]) for m, v in W.items() for s in ((0,) if m == "fixed" else (0, 1))] + [rows(d, s, "hold curve+start (feedback)", target=t, vector=q["vector"], u=keep(h.inverse(t, st[d["id"]])[0]), hold=True, most=most(q), start=st[d["id"]], supported=h.inverse(t)[1]) for s in (0, 1)]
+                W = {"fixed": .6 * (q["high"] if t > 4.5 else q["low"] if t < 4.5 else 0), "curve+start, always open": D.inverse(t, st[d["id"]])[0]}
+                R += [rows(d, s, m, target=t, vector=q["vector"], u=near(v), start=st[d["id"]], supported=C.inverse(t)[1]) for m, v in W.items() for s in (0,)] + [rows(d, s, "hold curve+start (feedback)", target=t, vector=q["vector"], u=keep(h.inverse(t, st[d["id"]])[0]), hold=True, most=most(q), start=st[d["id"]], supported=h.inverse(t)[1]) for s in (0,)]
     go(R, "final")
 
 
