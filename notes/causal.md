@@ -13,17 +13,17 @@ Status of each part: **planned** (no code), **written** (code and CPU tests, not
 
 | | Question | Code | Status | Prediction |
 |---|---|---|---|---|
-| E1 | Does J++ do better at or below the exact swap, centred, or set to the value's place? | `causal/swaps.py` | written | Parts up to 1 at one layer do little (clean < .2 on most concepts); "set" beats "exchange" on scales; a band of layers needs smaller parts |
+| E1 | Does J++ do better at or below the exact swap, centred, or set to the value's place? | `causal/swaps.py` | run on 1.5B | Parts up to 1 at one layer do little (clean < .2 on most concepts); "set" beats "exchange" on scales; a band of layers needs smaller parts |
 | E2 | Does a fitted affine step land on the values between its ends? | `causal/halfway.py` | run on 1.5B | Flow beats the scaled step on rings (months, weekdays) and ties on scales; maps fitted on steps of one value beat both |
-| E4 | How much control of one trait is left when four others must not move? | `causal/levers.py` | written | 7B keeps a larger part than 1.5B; at full size the mixture leaks less than the plain vector on 7B, and its advantage shrinks from the first-order forecast |
+| E4 | How much control of one trait is left when four others must not move? | `causal/levers.py` | run on 1.5B | 7B keeps a larger part than 1.5B; at full size the mixture leaks less than the plain vector on 7B, and its advantage shrinks from the first-order forecast |
 | E5 | Does the Fisher metric choose better mixtures than plain length? | same | written | Lower KL at the same movement, little change in leak |
 | E6 | Phrase gradients, effects by distance, clusters weighted by what they do | same | written | "ask" is the most efficient to first order but transfers worst to full size; "say" beats the single-word J++ contrast on tone and style |
 | E3 | Evidence apart from judgement: can the verdict move while the facts and the sensitivity to them stay? | `causal/verdict.py` | run | The benchmark's quality vector moves both answers. The split verdict direction moves the other answer less than half as much on 7B, and the ear for facts stays above .8. As a writer it is no better than the dial |
 | E7 | Does a forecast of the final degree, given the push, beat a reading of the present one? | `causal/forecast.py`, method `forecast` in `options.py` | forecast run, method not yet | After 4 to 8 tokens state + push beats state alone by .1 to .3 points; the product adds nothing measurable. The planner ties with the open-loop controller |
 | E8 | How often does plain sampling already reach the target (best of N)? | `best of 16` in `options.py` | written | Targets on the source's own side only. The reader's pick beats every edit in damage and loses in error at the far targets |
-| E9 | How far are the edits from the least KL that could do the same? | `causal/cost.py` | run on 1.5B | Ten times or more above the bound everywhere |
+| E9 | How far are the edits from the least KL that could do the same? | `causal/cost.py` | run | Ten times or more above the bound everywhere |
 | E10 | Can steering be written into the weights? By hindsight: every rated answer is an example of the degree it got | `causal/distil.py` (1.5B) | written | Smaller error than the same request before training and than the 1.5B controller, at less damage; KL on ordinary text below .02 |
-| N1 | Can the safe strength be forecast from the KL it causes, without writing a text? | `causal/cost.py` | run on 1.5B | Within a factor 1.5 for half of the limits, better than one strength for all; the KL at full size better than the curvature at zero |
+| N1 | Can the safe strength be forecast from the KL it causes, without writing a text? | `causal/cost.py` | run | Within a factor 1.5 for half of the limits, better than one strength for all; the KL at full size better than the curvature at zero |
 | N2 | Is a push spread over layers gentler than one push at equal effect? | part of `swaps.py` (band) | written | see E1 |
 | N3 | Is a contrast of prompts at the output (logits + w (l+ - l-)) a stronger baseline than any edit of states? Is simply asking, with calibrated numbers? | `contrast`, `asked, calibrated` in `options.py` | written | Yes: both reach the far targets on 7B that no edit reaches, with a smaller error than the frozen controllers |
 | N4 | Does the damage come from the altered states that later tokens read again (cache), and not from the push itself? | `clean memory` in `causal/ways.py` | written | Less damage at equal movement, and less movement at equal strength. In texts of 60 tokens the gain is under .3 points |
@@ -38,6 +38,7 @@ Status of each part: **planned** (no code), **written** (code and CPU tests, not
 | N13 | Ask first, and push only where the text drifts off? | `asked and corrected` in `options.py` | written | Smallest error of all on politeness (the request fails at low degrees, the push does not), no gain on quality; damage between asking and pushing |
 | N14 | Ask eight times and keep what the reader likes best? | `asked, best of 8` | written | .3 points less error than asking once at the same damage; the best method on quality and temperature, no help for low politeness |
 | N15 | Show the model its own answer with the reader's number and ask again? | `asked again` | written | Less than N14: the reader is off by 1.5 to 2 points, and the model overcorrects |
+| N16 | Do the mixtures of E4 change what is written, or only the answers to the questions they were made from? | `causal/written.py` | written | Half of it survives: the mixture still leaks less than the plain vector in written letters (by a third, not by five sixths), and moves the trait less than it moves the answers; without the questions' own gradients the result is the same within the intervals |
 
 N4 to N11 come from a second look at the literature (12:54 UTC), also written down before they were run, except N8; N10 and N11 from a third search, added at 12:56 UTC. The second second half of the predictions (E3, E7 to E10, N1, N3) was added at 12:44 UTC, before any of these parts was run.
 
@@ -107,4 +108,30 @@ On 1.5B there are no development ratings; held-out calibration sources, after 8 
 
 The flow knows the way back, which the straight version does not. But in between neither lands on the values between the ends: a map taught January -> April has no reason to pass through February, as the advice warned. What works is to teach neighbouring steps and repeat them: as good as a map of its own for every distance, forwards and backwards. Predicted: flow ahead on rings (only months at two thirds), level on scales (no, behind at two thirds), steps of one value ahead of both (yes, by far).
 
-**Not run yet:** E10 stopped for want of graphics memory (it shared the card with the 7B model); it is queued again, alone. E1, E4 to E6, E8, N2 to N7, N9 to N11 and N13 to N15 are running or queued, and E2 on 7B.
+**E1 and N2, 1.5B** (test sentences; clean = reached, with name, city and the rest intact; part 1 = the exact swap).
+
+| one layer, best part | months | weekdays | happiness | temperature | quality |
+|---|---|---|---|---|---|
+| J++ directions, parts up to 1 | .08 | .00 | .02 | .20 | .00 |
+| J++, exchange, larger parts | .69 | .75 | .28 | **.64** | .41 |
+| J++, centred, larger parts | .88 | .85 | .16 | .45 | .63 |
+| J++, set to the value's place, in both directions of the plane | .83 | .95 | **.39** | .45 | **.71** |
+| directions from mean states, parts up to 1.25 | 1.00 | 1.00 | .74 | .95 | .98 |
+
+The algebra of the advice holds, its guess does not: with J++ directions every part up to the exact swap does next to nothing, and the best parts lie at 4 to 16. With directions from the mean states of the same words the exact swap is right (best at .75 to 1.25). So the old strengths were not too large for what they pushed; the lens direction holds only a small piece of what separates two values, and a large part makes up for it. Setting the place beats exchanging on happiness and quality and loses on temperature. A band of layers needs smaller parts (.25 to 1) and with J++ is worse everywhere.
+
+**E4 to E6, 1.5B** (test letters; leak = mean shift of the four other answers, points of 9, where the trait moves about .7 gaps).
+
+| | feeling | tone | hurry | style | certain |
+|---|---|---|---|---|---|
+| plain vector | .88 (moved .32) | .47 | .92 | .15 | did not get there |
+| mixture of vectors over the layers, others held | .44 | .16 | .58 | .07 | .32 |
+| mixture of all directions, Fisher metric, others held | .22 | .07 | .04 | .02 | .11 |
+| the same, held letter by letter | **.15** | **.04** | **.03** | **.02** | **.07** |
+| the same, nothing held | .69 | .65 | 1.17 | .29 | 1.43 |
+
+This model was thought to mix its traits (README, section 11). In its answers it does not have to: 52 to 99 % of the best efficiency is left when the other four are held, and the full-size edits keep the promise. Caution: the mixtures contain the gradients of the questions that they are then judged by, and their KL on ordinary text is close to zero (.001 to .05), which fits an edit that reaches the answer more than the letter. N16 asks what the model writes. Predicted: 7B keeps more than 1.5B (open), the advantage shrinks at full size (hardly), Fisher gives less KL with little change in leak (yes for the vectors: half the KL, the same leak or more).
+
+**E9 and N1, 7B.** Where a push moves the share of high or low texts by 30 points or more it spends 160 to 440 nats, 480 to 1,300 times the bound (1.5B: 100 to 190). The safe limit: typical error a factor 1.17 from the KL at full size, 1.20 from a share of the state's length, 1.30 from one strength for all; r = .63. Better than on 1.5B and here as predicted, still a first guess and no replacement for a pilot.
+
+**Not run yet:** E10 stopped for want of graphics memory (it shared the card with the 7B model); it is queued again, alone. E1 and E4 to E6 on 7B, E8, N2 to N7, N9 to N11 and N13 to N15 are running or queued, and E2 on 7B.

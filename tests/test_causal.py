@@ -141,3 +141,9 @@ def test_confirm_rule_and_pairs():
     T["asked, best of 8"]["mean_error"] = 2.5; assert k.pick(T) == "asked, calibrated"
     M = {"a": {(c, i, t): (1. + .01 * i, None, 1.) for c in "xy" for i in range(20) for t in (1, 8)}, "b": {(c, i, t): (2. + .01 * i, None, 0.) for c in "xy" for i in range(20) for t in (1, 8)}}; d = k.paired(M, "a", "b", 0)
     assert abs(d["mean"] + 1) < 1e-9 and abs(d["low"] + 1) < 1e-9 and d["sources"] == 40 and k.paired(M, "a", "b", 1) is None
+
+
+def test_written_letters_are_scored_in_gaps():
+    from causal.written import score
+    D = np.zeros((20, 5)); D[:, 1] = 3.; D[:, 3] = -1.; D[0, 0] = np.nan; r = score(D, 1, 6., B=50)
+    assert abs(r["moved"]["mean"] - .5) < 1e-9 and abs(r["leak"]["mean"] - .25) < 1e-9 and abs(r["worst"]["mean"] - 1) < 1e-9 and r["leak"]["lo"] <= .25 <= r["leak"]["hi"] + 1e-9

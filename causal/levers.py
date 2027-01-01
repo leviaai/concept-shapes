@@ -11,6 +11,7 @@ Directions, each scaled to the length of its trait's mean difference at that lay
 For every direction:  response  change of the five answers per unit, from the gradient, averaged over letters   |   disturbance  u'Mu / 2 = KL of ordinary text for a small mixture u; M is the pulled-back Fisher matrix between the directions (secants of one unit, the 1000 likeliest words)
   efficiency  points of the trait per root of a nat                    retained  the part of the best efficiency that is left when the four other answers must not move (maths.retained)
 Mixtures: least disturbance for one gap of the trait, the other four answers held (to first order). Then everything is run at full size on letters it has not seen, with the strength that moves the trait 0.7 gaps on the validation letters:
+`all but the questions`: without the gradients of the very questions that the edit is then judged by. Whether the edits change what the model WRITES: causal/written.py
   moved  in gaps    leak, worst  mean and largest shift of the other four, points of 9    name  kept    KL  of ordinary text, always on"""
 import json, os, sys
 import numpy as np, torch
@@ -119,7 +120,7 @@ def main(model):
     for t, f in enumerate(F):
         for kind in kinds:
             J = [k for k, (a, b, _) in enumerate(names) if a.split(" ")[0] == kind and b == t]; k = max(J, key=lambda k: abs(R[t, k]) / M[k, k] ** .5); o = [j for j in range(5) if j != t]; eff.setdefault(kind, {})[f] = dict(layer=names[k][2], points_per_root_nat=float(R[t, k] / M[k, k] ** .5), leak_per_point=float(np.abs(R[o, k]).mean() / max(abs(R[t, k]), 1e-9)), cos_with_mean=float(torch.cosine_similarity(D[k], D[names.index(("mean", t, names[k][2]))], dim=0)))
-    O["efficiency"] = eff; sets = {"vectors": ("mean",), "all": ("mean", "split", "ask", "say", "J", "J++"), "clusters": ("cluster",)}; pick = {s: [k for k, v in enumerate(names) if v[0].split(" ")[0] in K] for s, K in sets.items()}
+    O["efficiency"] = eff; sets = {"vectors": ("mean",), "all": ("mean", "split", "ask", "say", "J", "J++"), "all but the questions": ("mean", "split", "say", "J", "J++"), "clusters": ("cluster",)}; pick = {s: [k for k, v in enumerate(names) if v[0].split(" ")[0] in K] for s, K in sets.items()}
     O["retained"] = {s: {f: dict(zip(("free", "held", "part"), retained(M[np.ix_(J, J)], R[:, J], t, [j for j in range(5) if j != t]))) for t, f in enumerate(F)} for s, J in pick.items()}
     for s, v in O["retained"].items(): print(f"left when the other four are held ({s}):", {f: f"{x['free']:.1f} -> {x['held']:.1f} ({x['part']:.0%})" for f, x in v.items()}, flush=True)
     print("points per root nat:", {k: {f: round(x["points_per_root_nat"], 1) for f, x in v.items()} for k, v in eff.items()}, flush=True)
@@ -127,12 +128,12 @@ def main(model):
     def push(u, J): """{layer: vector} of a mixture"""; return {l: sum(float(a) * D[k] for a, k in zip(u, J) if where[k] == l) for l in sorted({where[k] for k in J})}
 
     def run(ix, P, s): W_ = tuple(P); return B.answers(ix, W_, tuple((lambda h, d=P[l]: h + s * d) for l in W_))
-    euclid = lambda J: np.array([[float(D[a] @ D[b]) if where[a] == where[b] else 0. for b in J] for a in J]); O["edits"] = {}
+    kept = {}; euclid = lambda J: np.array([[float(D[a] @ D[b]) if where[a] == where[b] else 0. for b in J] for a in J]); O["edits"] = {}
     for t, f in enumerate(F):
         o = [j for j in range(5) if j != t]; g = gap["val"][t]; I = {q: [i for i in ids[q] if B.y[i, t] == 0] for q in ids}; at = {q: [ids[q].index(i) for i in I[q]] for q in ids}; b0 = {q: (ans[q][0][at[q]], ans[q][1][at[q]]) for q in ids}; want = np.eye(5)[t] * g; C = {}
         for kind in ("mean", "split", "say", "ask", "J++"):
             for l in L[1:3]: k = names.index((kind, t, l)); C[f"{kind} L{l}"] = push([g / R[t, k] if R[t, k] > .05 else 1.], [k])
-        for s, J, how in (("vectors", pick["vectors"], "length"), ("vectors", pick["vectors"], "Fisher"), ("all", pick["all"], "Fisher"), ("all", pick["all"], "Fisher, letter by letter"), ("all", pick["all"], "Fisher, nothing held"), ("clusters", pick["clusters"], "Fisher")):
+        for s, J, how in (("vectors", pick["vectors"], "length"), ("vectors", pick["vectors"], "Fisher"), ("all", pick["all"], "Fisher"), ("all", pick["all"], "Fisher, letter by letter"), ("all", pick["all"], "Fisher, nothing held"), ("all but the questions", pick["all but the questions"], "Fisher"), ("clusters", pick["clusters"], "Fisher")):
             A = euclid(J) if how == "length" else M[np.ix_(J, J)]
             if "letter" in how: q = Rn[o][:, J]; A = A + np.einsum("tkn,tjn->kj", q, q) / q.shape[2] / 10          # a tenth of a nat for a point of leak in a single letter
             try: u = least(A, R[:, J], want, 1e-3) if "nothing" not in how else least(A, R[[t]][:, J], [g], 1e-3)
@@ -146,8 +147,8 @@ def main(model):
             k = c.split(" L")[0] if " L" in c else c; lk = float(np.interp(s, (0., *SCALES), [0.] + [v["leak"] for v in T])) if s else 99 - max(v["moved"] for v in T)
             if k not in fam or lk < fam[k][1]: fam[k] = (c, lk)
         for k, (c, _) in fam.items():
-            s, T = V[c]; s_ = s or max(zip(SCALES, T), key=lambda v: v[1]["moved"] * v[1]["name"])[0]; r = sc("test", *run(I["test"], C[c], s_)); r.update(edit=c, strength=s_, reached=s is not None, kl=true({l: s_ * d for l, d in C[c].items()}), predicted_kl=None); O["edits"].setdefault(f, {})[k] = r; print(f"{f:8s} {c:42s} x{s_:<4.2f} moved {r['moved']:5.2f} leak {r['leak']:.2f} worst {r['worst']:.2f} name {r['name']:.2f} KL {r['kl']:.3f} {'' if s else '(did not reach the goal)'}", flush=True)
-        json.dump(O, open(f"{HERE}/results/causal/levers_{short(model)}.json", "w"), indent=1)
+            s, T = V[c]; s_ = s or max(zip(SCALES, T), key=lambda v: v[1]["moved"] * v[1]["name"])[0]; r = sc("test", *run(I["test"], C[c], s_)); r.update(edit=c, strength=s_, reached=s is not None, kl=true({l: s_ * d for l, d in C[c].items()}), predicted_kl=None); O["edits"].setdefault(f, {})[k] = r; kept.setdefault(f, {})[k] = dict(edit=c, strength=s_, push={l: (s_ * d).cpu() for l, d in C[c].items()}); print(f"{f:8s} {c:42s} x{s_:<4.2f} moved {r['moved']:5.2f} leak {r['leak']:.2f} worst {r['worst']:.2f} name {r['name']:.2f} KL {r['kl']:.3f} {'' if s else '(did not reach the goal)'}", flush=True)
+        json.dump(O, open(f"{HERE}/results/causal/levers_{short(model)}.json", "w"), indent=1); torch.save(kept, f"{HERE}/data/causal/levers_{short(model)}.pt")
 
 
 @torch.inference_mode()
