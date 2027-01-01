@@ -160,3 +160,13 @@ def test_edits_for_a_part_of_a_step():
     far = lambda e, s: float((e(H[:, :, 1].flatten(0, 1), s) - ring.roll(-s, 0).repeat(20, 1)).norm(dim=1).mean())
     for s in (1, 2, 3, -3): assert far(make("steps", 1, 4), s) < .5 and far(make("own", 1, 4), s) < .5
     assert far(make("vector", 1, 1), 1) > 2 and far(make("scaled", 1, 4), 1) > .3
+
+
+def test_steps_in_written_text_are_scored():
+    from causal.steps_written import named, table
+    from shapes.concepts import BY_NAME
+    M = BY_NAME["month"].values; assert named("In May, not in Mayfair.", M) == {4}; assert named("She swims on Tuesdays.", BY_NAME["weekday"].values) == {BY_NAME["weekday"].values.index("Tuesday")}
+    row = lambda k, s, v, t, c="month": dict(concept=c, task="again", kind=k, step=s, sentence=0, value=v, source="Anna from Paris was born in", text=t); R = [row("none", None, v, f"Anna from Paris, {M[v]}") for v in range(12)] + [row("steps", 1, 0, "Anna from Paris, February"), row("steps", 1, 1, "Anna, February")]
+    x = table(R, lambda r: named(r["text"], M), 20)["steps"]["+1"]; assert x["score"] == .5 and x["n"] == 2
+    R = [row("none", None, v, str(v), "quality") for v in range(8)] + [row("steps", 3, 0, "3", "quality"), row("vector", 3, 0, "0", "quality"), row("scaled", 3, 0, "6", "quality")]
+    x = table(R, lambda r: float(r["text"]), 20); assert x["steps"]["+3"]["score"] == 1 and x["vector"]["+3"]["score"] == 0 and x["scaled"]["+3"]["score"] == 0
