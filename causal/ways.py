@@ -3,7 +3,8 @@
 
   add             h + u D at every token that the soft gate opens for: the benchmark's writer
   clean memory    the same push for the choice of the next token, but the keys and values that later tokens read are those of the untouched state (Kang et al., arXiv 2605.10664: steered states pile up in the cache)
-  turn            the same, and the state gets its old length back (arXiv 2606.06735, 2602.08169)
+  early           the same push for the first 16 tokens only
+  turn            the same push at all of them, and the state gets its old length back (arXiv 2606.06735, 2602.08169)
   prompted        D is not taken from sentences but from what a request does: state under "asked for 9" minus state under the plain request, on the answers to "asked for 9", and the other way round for 0 (Heyman and Vandeputte, arXiv 2605.03907). Same length as D
   prompted, token by token    the strength of each token is read from its own state: how far a request would have moved it there (ridge), instead of the gate
   learned         a vector fitted by gradient: the answers that got the rating y become likeliest when (y - m) v is added to every token. It is asked for a degree and not for a strength; no gate
@@ -18,11 +19,11 @@ from behave.write import noise, pick
 from shapes.idea import ridge, run
 from .options import save, told, where
 
-PARTS = (.5, 1., 1.5); DEGREES = (0, 1.5, 3, 6, 7.5, 9); N = 16; WAYS = ("add", "clean memory", "turn", "prompted", "prompted, token by token", "learned")
+PARTS = (.5, 1., 1.5); DEGREES = (0, 1.5, 3, 6, 7.5, 9); N = 16; WAYS = ("add", "clean memory", "early", "turn", "prompted", "prompted, token by token", "learned")
 
 
 @torch.inference_mode()
-def write(b, rows, l, push, gate=None, clean=False, n=130):
+def write(b, rows, l, push, gate=None, clean=False, n=130, until=10 ** 6):
     """push(h, strength [rows], relevance [rows]) -> new state of the newest token. rows: body, id, seed, u"""
     m, tok = b.lab.m, b.lab.tok; dev = next(m.parameters()).device; X = [b.ids(r["body"]) for r in rows]; R, w = len(X), max(map(len, X)); x = torch.full((R, w), tok.pad_token_id); a = torch.zeros_like(x)
     for i, t in enumerate(X): x[i, w - len(t):] = torch.tensor(t); a[i, w - len(t):] = 1
@@ -34,7 +35,7 @@ def write(b, rows, l, push, gate=None, clean=False, n=130):
         v = h[:, -1].float()
         if not S: S.update(s=torch.zeros_like(v), g=torch.zeros_like(v), n=torch.zeros(R, device=dev), t=0)
         new = now["new"]; S["s"][new] = 0; S["n"][new] = 0; S["s"] += v; S["g"] += v; S["n"] += 1; S["t"] += 1; rel = gate(S["s"] / S["n"][:, None], S["n"], S["g"] / S["t"], torch.full((R,), float(S["t"]), device=dev)) if gate else torch.full((R,), 9., device=dev)
-        k = u * ~done; z = push(v, k, rel); z = torch.where((k != 0)[:, None], z, v); seen.append((z - v).norm(dim=1)); h[:, -1] = z.to(h.dtype); return o
+        k = u * ~done * (S["t"] <= until); z = push(v, k, rel); z = torch.where((k != 0)[:, None], z, v); seen.append((z - v).norm(dim=1)); h[:, -1] = z.to(h.dtype); return o
     H = b.lab.L[l].register_forward_hook(hook)
     try:
         for t in range(n):
@@ -92,10 +93,10 @@ def main(model):
         q = b.set[c]; l = q["layer"]; P = b.parts[c][l]; D = P["D"].float().cuda(); gate = Gate(Linear(**P["score"]), P["limits"], 5); I = b.of(c, "calibration")[:N]; U = [q["low"] * p for p in PARTS] + [q["high"] * p for p in PARTS]; e, K, i1 = prompted(b, c, l); v, m, i2 = learned(b, c, l); info[c] = dict(prompted=dict(i1, cos_with_vector=float(torch.cosine_similarity(e, D, dim=0))), learned=i2); print(c, info[c], flush=True); V = e * D.norm()
 
         def strength(h, u): return torch.where(u > 0, K[1](h).float(), K[-1](h).float()).clamp(0, 3)[:, None]
-        turn = lambda h, d: (h + d) * h.norm(dim=1, keepdim=True) / (h + d).norm(dim=1, keepdim=True); F = {"add": lambda h, u, r: h + u[:, None] * soft(r) * D, "turn": lambda h, u, r: turn(h, u[:, None] * soft(r) * D), "prompted": lambda h, u, r: h + u[:, None] * soft(r) * V, "prompted, token by token": lambda h, u, r: h + u[:, None] * strength(h, u) * V, "learned": lambda h, u, r: h + u[:, None] * v}; F["clean memory"] = F["add"]
+        turn = lambda h, d: (h + d) * h.norm(dim=1, keepdim=True) / (h + d).norm(dim=1, keepdim=True); F = {"add": lambda h, u, r: h + u[:, None] * soft(r) * D, "turn": lambda h, u, r: turn(h, u[:, None] * soft(r) * D), "prompted": lambda h, u, r: h + u[:, None] * soft(r) * V, "prompted, token by token": lambda h, u, r: h + u[:, None] * strength(h, u) * V, "learned": lambda h, u, r: h + u[:, None] * v}; F["clean memory"] = F["early"] = F["add"]
         for w in WAYS:
             Q = [b.row(d, 0, w, u=float(t - m) if w == "learned" else u, step=(t if w == "learned" else u)) for d in I for u, t in zip(U, DEGREES)]; Q = [dict(r, asked=t) for r, t in zip(Q, [t for _ in I for t in (*[-p for p in PARTS], *PARTS)])]
-            for at in range(0, len(Q), b.size): R += write(b, Q[at:at + b.size], l, F[w], None if "token" in w or w == "learned" else gate, clean=w == "clean memory")
+            for at in range(0, len(Q), b.size): R += write(b, Q[at:at + b.size], l, F[w], None if "token" in w or w == "learned" else gate, clean=w == "clean memory", until=16 if w == "early" else 10 ** 6)
         N0 = [b.row(d, s, "none", layer=l) for d in I for s in (0, 1)]; b.go(N0); R += N0
     save(model, "ways", R); os.makedirs(where(model, "results"), exist_ok=True); json.dump(info, open(f"{where(model, 'results')}/ways_fit.json", "w"), indent=1)
 

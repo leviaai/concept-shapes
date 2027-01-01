@@ -32,8 +32,10 @@ Status of each part: **planned** (no code), **written** (code and CPU tests, not
 | N7 | Is a vector fitted by gradient on rated answers better than a difference of means? | `learned` in `ways.py` | written | Less damage at equal movement, smaller reach |
 | N8 | Do some sources go the wrong way? | `causal/wrong_way.py` | run before a prediction was written | see Results |
 | N9 | Do two rated examples in the request help? | `asked, examples` in `options.py` | written | Better than asking alone, about equal to asking with calibrated numbers |
+| N10 | Is pushing the first 16 tokens enough? | `early` in `ways.py` | written | Most of the movement at a third of the push; less damage at equal movement |
+| N11 | Do a request and a push add up? | `asked and pushed` in `options.py` | written | The smallest error of all methods at the far targets on 7B, with more damage than asking alone |
 
-N4 to N9 come from a second look at the literature (12:54 UTC), also written down before they were run, except N8. The second second half of the predictions (E3, E7 to E10, N1, N3) was added at 12:44 UTC, before any of these parts was run.
+N4 to N11 come from a second look at the literature (12:54 UTC), also written down before they were run, except N8; N10 and N11 from a third search, added at 12:56 UTC. The second second half of the predictions (E3, E7 to E10, N1, N3) was added at 12:44 UTC, before any of these parts was run.
 
 ## Rules
 
@@ -48,6 +50,11 @@ Layers, strengths and ranks are chosen on validation items, numbers come from te
 - Wu et al., AxBench, arXiv 2501.17148: prompting beats every steering method there. So asking, asking with calibrated numbers and asking with examples are baselines here.
 - Skifstad et al., arXiv 2604.19018 (linear-quadratic control over the layers) and Nguyen et al., arXiv 2510.04309 (proportional, integral and derivative terms): **not tried**. The benchmark's feedback runs over tokens, theirs over layers.
 - arXiv 2511.21140 and 2601.05420 (correcting a judge with human labels): **not done for the benchmark's texts**, which no person has rated.
+- arXiv 2505.24859 (steering, prompting and both, on summaries): both together give the strongest control, with the best trade-off at moderate strengths.
+- Sadeghi and Becker, arXiv 2611.19499, and arXiv 2606.24952: the direction that detects best is seldom the one that steers best. `levers.py` measures both for every candidate.
+- Kong et al., PRE-Control, arXiv 2510.12121: a value function on the states predicts the final intensity of a partial text, and its gradient is the edit. `forecast` is the same thought with the push as an input and no gradient.
+- Conditional steering (CAST, arXiv 2409.05907; per-token scaling, 2512.03661): the benchmark's gates are of this family.
+- Training a model so that steering costs less on harmless inputs (KL-then-steer, arXiv 2406.15518) and features of sparse autoencoders as directions: **not tried**.
 
 ## Results
 

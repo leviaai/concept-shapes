@@ -5,6 +5,7 @@
   asked              the request says which degree a reader should find
   asked, calibrated  the same, but the number asked for is the one whose answers were rated with the target on the calibration sources
   asked, examples    the same request behind two rated answers of other sources that came nearest to the target
+  asked and pushed   the request and the benchmark's vector together; number and strength are the pair whose calibration answers came nearest to the target, the weaker push among equals
   contrast (N3)      no edit of a state: logits + w (logits asked for 9 - logits asked for 0), w from a monotone curve. Three passes a token
   forecast (E7)      the benchmark's open-loop plan for five tokens, then at every token the strength whose forecast (state x push) is nearest to the target, behind the same soft gate
   best of 16 (E8)    sixteen plain answers; the one that the degree reader puts nearest to the target. `luckiest of 16`: the one the JUDGE puts nearest, a bound and no method
@@ -93,7 +94,8 @@ def calibrate(model):
     b = Bench(model); R = []
     for c in CONCEPTS:
         D = b.of(c, "calibration"); R += said(b, D, "asked", lambda d: [(None, a) for a in ASKED], "asked"); K = [dict(d=d, w=w, seed=0) for d in D[:20] for w in WEIGHTS]; R += [b.row(k["d"], 0, "contrast", w=k["w"], text=t) for k, t in zip(K, contrast(b, K))]; print(c, flush=True)
-        if c == "quality": q = b.set[c]; R += verdict(b, [b.row(d, 0, "verdict", gate="new", way="verdict", layer=q["layer"], u=u, ctl=dict(u0=u)) for d in D[:20] for u in (-9, -6, -3, 3, 6, 9)])
+        q = b.set[c]; P = [b.row(d, 0, "asked and pushed", body=told(b, d, a), asked=a, u=f * q[s], gate="new", layer=q["layer"], ctl=dict(u0=f * q[s], soft=1.)) for d in D[:20] for a, s in ((0, "low"), (2, "low"), (7, "high"), (9, "high")) for f in (.5, 1.)]; b.go(P); R += P
+        if c == "quality": R += verdict(b, [b.row(d, 0, "verdict", gate="new", way="verdict", layer=q["layer"], u=u, ctl=dict(u0=u)) for d in D[:20] for u in (-9, -6, -3, 3, 6, 9)])
     save(model, "calibrate", R)
 
 
@@ -104,11 +106,17 @@ def curve(model, c, method, key, zero=True):
     return Curve(u, y)
 
 
+def pairs(model, c):
+    """{(number asked for, strength): mean rating} on the calibration sources that all pairs share"""
+    V = [r for r in map(json.loads, open(f"{where(model, 'results')}/calibrate.jsonl")) if r["concept"] == c and r["method"] in ("asked", "asked and pushed") and r["y"] is not None]; ids = {r["id"] for r in V if r["method"] == "asked and pushed"}; M = {}; [M.setdefault((r["asked"], r.get("u") or 0.), []).append(level(r["y"])) for r in V if r["id"] in ids]; return {k: float(np.mean(v)) for k, v in M.items()}
+
+
 def develop(model):
     b = Bench(model); R = []
     for c in CONCEPTS:
         D = b.of(c, "development"); near = curve(model, c, "asked", "asked", False); con = curve(model, c, "contrast", "w"); R += said(b, D, "asked", lambda d: [(t, t) for t in GOALS], "asked"); R += said(b, D, "asked, calibrated", lambda d: [(t, round(near.inverse(t)[0], 1)) for t in GOALS], "asked")
         ex = examples(b, c); Q = [b.row(d, 0, "asked, examples", t, body=ex(t) + told(b, d, t)) for d in D for t in GOALS]; b.go(Q); R += Q
+        M = pairs(model, c); q = b.set[c]; best = {t: min(M, key=lambda k: abs(M[k] - t) + .02 * abs(k[1])) for t in GOALS}; Q = [b.row(d, 0, "asked and pushed", t, body=told(b, d, best[t][0]), asked=best[t][0], u=best[t][1], gate="new", layer=q["layer"], ctl=dict(u0=best[t][1], soft=1.)) for d in D for t in GOALS]; b.go(Q); R += Q; print(c, "asked and pushed:", best, flush=True)
         K = [dict(d=d, w=con.inverse(t)[0], t=t, seed=0) for d in D for t in GOALS]; R += [b.row(k["d"], 0, "contrast", k["t"], w=k["w"], text=t) for k, t in zip(K, contrast(b, K))]
         P = [b.row(d, 0, "curve+start, soft gate", t) for d in D for t in GOALS]; planned(b, c, P, None); R += [dict(r, method="forecast") for r in plan(b, P)]
         N = [b.row(d, s, "sample", layer=b.set[c]["layer"]) for d in D for s in range(2, 18)]; b.go(N); rd = Linear(**b.parts[c][b.set[c]["layer"]]["reader2"], clip=True); X = []
