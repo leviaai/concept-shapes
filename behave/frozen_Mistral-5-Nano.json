@@ -1,0 +1,10 @@
+{
+ "model": "Mistral-5-Nano",
+ "open": "curve+start, always open",
+ "feedback": "hold curve+start (feedback)",
+ "also": [
+  "fixed",
+  "curve, always open"
+ ],
+ "rule": "named before the run: the server allows no gate of ours, so both act on every token; both calibrated on the same split with the same knowledge of the start"
+}

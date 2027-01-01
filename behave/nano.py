@@ -1,5 +1,5 @@
-"""The same benchmark on Mistral 5 Nano, as far as its server allows: a vector pushed from the first token of the answer on, at a strength that the request names. No gate and no reader of ours run inside that engine, so this tests calibration (one fixed strength, curve, curve that knows the start), not feedback.
-    python -m behave.nano vectors      data/behave/nano_vectors (lines through the word centroids of the recordings, averaged over four orders), for: ./qenano up --vectors DIR
+"""The same benchmark on Mistral 5 Nano, as far as its server allows: a vector pushed from the first token of the answer on, at a strength that the request names. No gate and no reader of ours run inside that engine, so the calibrated strengths here are always on. The server has a feedback of its own (`level`): at every token the state is pushed only as far as it is below a set point; calibrated in the same way, it stands for the feedback controller.
+    python -m behave.nano vectors      data/behave/nano_vectors, then `levels` (lines through the word centroids of the recordings, averaged over four orders), for: ./qenano up --vectors DIR
     python -m behave.nano pilot        `fit` sources: response to signed strength at two blocks          python -m behave.nano layers
     python -m behave.nano calibrate    `calibration` sources at the chosen block
     python -m behave.nano final        `final` sources: three ways to choose the strength
@@ -15,7 +15,7 @@ from .control import Curve, StartCurve
 from .fit import damage, level
 from .items import CONCEPTS, HERE, NOT, TARGETS
 
-NAME = "Mistral-5-Nano"; OUT, RES = f"{HERE}/data/behave/{NAME}", f"{HERE}/results/behave/{NAME}"; BLOCKS = (20, 26, 30); STEPS = (-10, -6, -3, 3, 6, 10); VEC = f"{HERE}/data/behave/nano_vectors"
+NAME = "Mistral-5-Nano"; OUT, RES = f"{HERE}/data/behave/{NAME}", f"{HERE}/results/behave/{NAME}"; BLOCKS = (20, 26, 30); HOLD = (-4, -2.5, -1.5, -1, -.5, .5, 1, 1.5, 2.5, 4); STEPS = (-10, -6, -3, 3, 6, 10); VEC = f"{HERE}/data/behave/nano_vectors"
 
 
 def vectors():
@@ -29,9 +29,35 @@ def vectors():
     json.dump(got, open(f"{VEC}/../nano_vectors.json", "w")); print(len(got), "vectors:", got)
 
 
+def mixing(b):
+    """how the next block mixes the three streams behind block b, and how much of an added vector arrives there (see nano_model.py)"""
+    import torch
+    from safetensors import safe_open
+    from shapes.nano_model import MODEL, blocks
+    ix = json.load(open(MODEL + "/consolidated.safetensors.index.json"))["weight_map"]; P = blocks(); sg = lambda k: torch.sigmoid(safe_open(f"{MODEL}/{ix[k]}", "pt").get_tensor(k).float()); m = sg(f"layers.{P[b + 1][0]}.attention_connection.reader.read_logit"); i, _, f, j = P[b]; w = 2 * sg(f"layers.{j}.ffn_connection.writer.write_logit" if f else f"layers.{i}.attention_connection.writer.write_logit"); return m.tolist(), float((m * w).sum())
+
+
+def levels():
+    """for the server's own feedback (`level`: at every token only what is missing up to a set point of the state): the same vectors and their opposites, each with a scale of set points.
+    Level 0: two standard deviations below the mean projection of the recorded sentences, so that hardly a token is pushed; level 1: the mean; one level is two standard deviations"""
+    import gguf
+    Z = np.load(f"{HERE}/data/{NAME}-mean.npz"); L = [round(d * 40) - 1 for d in Z["layers"].tolist()]
+    for n in [v for v in json.load(open(f"{VEC}/../nano_vectors.json")) if not v.startswith("less")]:
+        c, b = n.split("_b"); b = int(b); T = gguf.GGUFReader(f"{VEC}/{n}.gguf").tensors; v = next(np.array(t.data) for t in T if t.name == f"direction.{b}").astype(np.float64); m, g = mixing(b); X = np.concatenate([Z[q][:, :, :, L.index(b)].reshape(-1, 3072) for q in CONCEPTS]).astype(np.float64) @ v; mean, sd = float(X.mean()), float(X.std()); write(f"{VEC}/less-{n}", -v, b, f"less {c}")
+        for name, s in ((n, 1), (f"less-{n}", -1)): json.dump(dict(zero=s * mean - 2 * sd, one=s * mean, k=1 / (g * float(v @ v)), mix=m), open(f"{VEC}/{name}.floor.json", "w"))
+        print(f"{n}: gain {g:.3f}, projection {mean:.1f} +- {sd:.1f}, one unit of strength moves it by {g * float(v @ v):.1f}", flush=True)
+
+
+def steer(r):
+    """a constant push, or (`hold`) the server's feedback: every token gets what is missing up to the level, at most `most`"""
+    if not r.get("u"): return False
+    if r.get("hold"): return dict(vector=r["vector"] if r["u"] > 0 else "less-" + r["vector"], level=round(abs(r["u"]), 2), scale=r["most"], start="answer")
+    return dict(vector=r["vector"], scale=r["u"], start="answer")
+
+
 def tell(r):
     for k in range(3):
-        try: return post(dict(model="qenano", messages=[dict(role="user", content=r["body"])], max_tokens=220, temperature=.7, top_p=.9, seed=1 + r["seed"], reasoning_effort="low", thinking_budget=1, steering=dict(vector=r["vector"], scale=r["u"], start="answer") if r.get("u") else False)).strip()
+        try: return post(dict(model="qenano", messages=[dict(role="user", content=r["body"])], max_tokens=220, temperature=.7, top_p=.9, seed=1 + r["seed"], reasoning_effort="low", thinking_budget=1, steering=steer(r))).strip()
         except Exception as e: err = e; time.sleep(2)
     print("no answer:", err); return ""
 
@@ -72,9 +98,12 @@ def layers():
     json.dump(O, open(f"{HERE}/behave/settings_{NAME}.json", "w"), indent=1); print(O)
 
 
+def most(q): return float(max(-q["low"], q["high"]))
+
+
 def calibrate():
     S = json.load(open(f"{HERE}/behave/settings_{NAME}.json")); R = []
-    for c in CONCEPTS: q = S[c]; R += [rows(d, 0, "none", u=0) for d in of(c, "calibration")] + [rows(d, 0, "curve", vector=q["vector"], u=x * f) for d in of(c, "calibration") for x in (q["low"], q["high"]) for f in (.25, .5, .75, 1.)]
+    for c in CONCEPTS: q = S[c]; R += [rows(d, 0, "none", u=0) for d in of(c, "calibration")] + [rows(d, 0, "curve", vector=q["vector"], u=x * f) for d in of(c, "calibration") for x in (q["low"], q["high"]) for f in (.25, .5, .75, 1.)] + [rows(d, 0, "hold curve", vector=q["vector"], u=x, hold=True, most=most(q)) for d in of(c, "calibration")[:24] for x in HOLD]
     go(R, "calibrate")
 
 
@@ -89,12 +118,12 @@ def final():
     S = json.load(open(f"{HERE}/behave/settings_{NAME}.json")); K = [r for r in read("calibrate") if r["y"] is not None]; st = starts(); R = []
     if os.path.exists(f"{OUT}/final.jsonl"): raise SystemExit("the final run is made once")
     for c in CONCEPTS:
-        q = S[c]; P = [r for r in K if r["concept"] == c]; u, y = [r["u"] for r in P], [level(r["y"]) for r in P]; C, D = Curve(u, y), StartCurve(u, y, [st[r["id"]] for r in P]); near = lambda v: round(float(np.clip(v, q["low"], q["high"])), 2); print(c, [round(C.inverse(t)[0], 1) for t in TARGETS], f"reach {C.y.min():.1f} to {C.y.max():.1f}", flush=True)
+        q = S[c]; P = [r for r in K if r["concept"] == c and r["method"] != "hold curve"]; H = [r for r in K if r["concept"] == c and r["method"] in ("none", "hold curve")]; B = {r["id"]: r for r in P if r["method"] == "none"}; loss = {x: np.mean([d for r in H if r["u"] == x and r["id"] in B and (d := damage(r, B[r["id"]])) is not None]) for x in HOLD}; top = {s: max([abs(x) for x in HOLD if x * s > 0 and loss[x] <= loss[.5 * s] + 1.25]) for s in (-1, 1)}; h = StartCurve([r["u"] for r in H], [level(r["y"]) for r in H], [st[r["id"]] for r in H]); u, y = [r["u"] for r in P], [level(r["y"]) for r in P]; C, D = Curve(u, y), StartCurve(u, y, [st[r["id"]] for r in P]); near = lambda v: round(float(np.clip(v, q["low"], q["high"])), 2); keep = lambda v: round(float(np.clip(v, -top[-1], top[1])), 2); print(c, "levels up to", top, {t: round(h.inverse(t, 4.5)[0], 1) for t in TARGETS}, [round(C.inverse(t)[0], 1) for t in TARGETS], f"reach {C.y.min():.1f} to {C.y.max():.1f}", flush=True)
         for d in of(c, "final"):
             R += [rows(d, s, "none") for s in (0, 1)]
             for t in TARGETS:
                 W = {"fixed": .6 * (q["high"] if t > 4.5 else q["low"] if t < 4.5 else 0), "curve, always open": C.inverse(t)[0], "curve+start, always open": D.inverse(t, st[d["id"]])[0]}
-                R += [rows(d, s, m, target=t, vector=q["vector"], u=near(v), start=st[d["id"]], supported=C.inverse(t)[1]) for m, v in W.items() for s in ((0,) if m == "fixed" else (0, 1))]
+                R += [rows(d, s, m, target=t, vector=q["vector"], u=near(v), start=st[d["id"]], supported=C.inverse(t)[1]) for m, v in W.items() for s in ((0,) if m == "fixed" else (0, 1))] + [rows(d, s, "hold curve+start (feedback)", target=t, vector=q["vector"], u=keep(h.inverse(t, st[d["id"]])[0]), hold=True, most=most(q), start=st[d["id"]], supported=h.inverse(t)[1]) for s in (0, 1)]
     go(R, "final")
 
 
