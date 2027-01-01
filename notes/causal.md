@@ -161,10 +161,10 @@ The prediction (half of the gain survives) was wrong for the mixtures of all dir
 
 | mean of tone, hurry, style: moved / leak / facts kept | x1 | x2 | x4 |
 |---|---|---|---|
-| plain vector | .57 / .35 / -0.7 | 1.01 / .78 / -1.7 | .95 / .74 / -2.6 |
+| plain vector | .57 / .36 / -0.7 | 1.01 / .78 / -1.7 | .95 / .74 / -2.6 |
 | mixture of vectors | .41 / .20 / -0.4 | .84 / .72 / -1.4 | .88 / .95 / -2.7 |
 | mixture of all, letter by letter | .01 / .10 / -0.1 | .11 / .10 / -0.2 | .21 / .26 / -0.4 |
-| mixture without the questions' gradients | .28 / .21 / -0.3 | .41 / .24 / -0.5 | .48 / .59 / -1.4 |
+| mixture without the questions' gradients | .28 / .21 / -0.1 | .41 / .24 / -0.5 | .48 / .59 / -1.4 |
 
 Weakness is not the reason. The mixtures of all directions stay put at any strength, and the mixture of vectors pays for movement about what the plain vector pays. Doubling any push that works costs facts (1 to 4 points of 9 on tone and hurry). **This line is closed**: minimum-disturbance mixtures separate traits in 1.5B's answers, not in its writing. Not tried on 7B.
 
