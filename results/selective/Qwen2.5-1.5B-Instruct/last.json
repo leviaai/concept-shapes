@@ -1,0 +1,144 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "judge": "OLMo-2-7B, mean digit",
+ "split": "calibration and development sources",
+ "push": 4.0,
+ "happiness": {
+  "cut 8": {
+   "pushed words, altered memory": {
+    "moved": -0.05,
+    "lo": -0.13,
+    "hi": 0.02
+   },
+   "pushed words, clean memory": {
+    "moved": -0.07,
+    "lo": -0.14,
+    "hi": -0.0
+   },
+   "plain words, altered memory": {
+    "moved": 0.02,
+    "lo": -0.04,
+    "hi": 0.08
+   },
+   "still pushed": {
+    "moved": 1.14,
+    "lo": 0.98,
+    "hi": 1.28
+   },
+   "n": {
+    "sources": 52,
+    "texts": 208
+   }
+  },
+  "cut 24": {
+   "pushed words, altered memory": {
+    "moved": -0.01,
+    "lo": -0.1,
+    "hi": 0.08
+   },
+   "pushed words, clean memory": {
+    "moved": -0.02,
+    "lo": -0.1,
+    "hi": 0.05
+   },
+   "plain words, altered memory": {
+    "moved": 0.06,
+    "lo": 0.02,
+    "hi": 0.11
+   },
+   "still pushed": {
+    "moved": 1.08,
+    "lo": 0.96,
+    "hi": 1.19
+   },
+   "n": {
+    "sources": 52,
+    "texts": 201
+   }
+  },
+  "fixed after 8": {
+   "share": 0.1,
+   "lo": -0.05,
+   "hi": 0.29
+  },
+  "fixed after 24": {
+   "share": 0.18,
+   "lo": 0.05,
+   "hi": 0.4
+  },
+  "fixed after 48": {
+   "share": 0.24,
+   "lo": -0.07,
+   "hi": 0.72
+  }
+ },
+ "temperature": {
+  "cut 8": {
+   "pushed words, altered memory": {
+    "moved": 0.07,
+    "lo": 0.0,
+    "hi": 0.14
+   },
+   "pushed words, clean memory": {
+    "moved": 0.03,
+    "lo": -0.03,
+    "hi": 0.09
+   },
+   "plain words, altered memory": {
+    "moved": 0.04,
+    "lo": -0.02,
+    "hi": 0.1
+   },
+   "still pushed": {
+    "moved": 0.39,
+    "lo": 0.31,
+    "hi": 0.48
+   },
+   "n": {
+    "sources": 52,
+    "texts": 208
+   }
+  },
+  "cut 24": {
+   "pushed words, altered memory": {
+    "moved": 0.14,
+    "lo": 0.08,
+    "hi": 0.21
+   },
+   "pushed words, clean memory": {
+    "moved": -0.01,
+    "lo": -0.08,
+    "hi": 0.07
+   },
+   "plain words, altered memory": {
+    "moved": 0.14,
+    "lo": 0.07,
+    "hi": 0.21
+   },
+   "still pushed": {
+    "moved": 0.4,
+    "lo": 0.3,
+    "hi": 0.5
+   },
+   "n": {
+    "sources": 52,
+    "texts": 208
+   }
+  },
+  "fixed after 8": {
+   "share": 0.11,
+   "lo": -0.04,
+   "hi": 0.29
+  },
+  "fixed after 24": {
+   "share": 0.37,
+   "lo": 0.14,
+   "hi": 0.54
+  },
+  "fixed after 48": {
+   "share": 0.6,
+   "lo": 0.44,
+   "hi": 0.72
+  }
+ }
+}

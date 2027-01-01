@@ -1,0 +1,72 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "sums": {
+  "fixed threshold: the right word and nothing else": 0.5542,
+  "compared: the right word and nothing else": 0.7583,
+  "word changed": {
+   "right": 0.9083,
+   "before": 0.9,
+   "difference": [
+    -0.021,
+    0.037
+   ],
+   "answers_changed": 0.0583,
+   "n": 240,
+   "named_moved": 1.14,
+   "other_moved": 0.06,
+   "right_sum_of_the_edited_person": 0.925
+  },
+  "told the right word": {
+   "right": 0.8958,
+   "before": 0.9,
+   "difference": [
+    -0.029,
+    0.021
+   ],
+   "answers_changed": 0.0458,
+   "n": 240,
+   "named_moved": 1.16,
+   "other_moved": 0.03,
+   "right_sum_of_the_edited_person": 0.925
+  },
+  "two passes, finds the word itself": {
+   "right": 0.8917,
+   "before": 0.9,
+   "difference": [
+    -0.029,
+    0.013
+   ],
+   "answers_changed": 0.0417,
+   "n": 240,
+   "named_moved": 0.86,
+   "other_moved": 0.06,
+   "right_sum_of_the_edited_person": 0.917
+  },
+  "vector on everything": {
+   "right": 0.3833,
+   "before": 0.9,
+   "difference": [
+    -0.583,
+    -0.45
+   ],
+   "answers_changed": 0.5958,
+   "n": 240,
+   "named_moved": 1.5,
+   "other_moved": 1.06,
+   "right_sum_of_the_edited_person": 0.367
+  },
+  "steps on everything": {
+   "right": 0.65,
+   "before": 0.9,
+   "difference": [
+    -0.312,
+    -0.188
+   ],
+   "answers_changed": 0.3542,
+   "n": 240,
+   "named_moved": 0.34,
+   "other_moved": 0.04,
+   "right_sum_of_the_edited_person": 0.658
+  }
+ }
+}

@@ -89,3 +89,8 @@ def test_share_fixed_by_the_beginning():
     from selective.last import fixed
     g = np.random.default_rng(0); G = {s: {a: list(m + g.normal(0, 1, 4)) for a, m in enumerate(g.normal(0, 1, 4) + 5 * g.normal())} for s in range(4000)}; assert abs(fixed(G) - .5) < .03
     G = {s: {a: list(g.normal(0, 1, 4)) for a in range(4)} for s in range(4000)}; assert abs(fixed(G)) < .03
+
+
+def test_compared_needs_a_lead_over_the_best_rival():
+    from selective.layouts import compared
+    c = compared(torch.tensor([[2., .5, -1.], [3., 2.8, 0.], [-4., -1., -3.]])); assert torch.allclose(c, torch.tensor([[1.5, -1.5, -3.], [.2, -.2, -3.], [-3., 2., -2.]])); assert (c > 1).tolist() == [[True, False, False], [False, False, False], [False, True, False]]

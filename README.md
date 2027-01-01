@@ -422,6 +422,17 @@ Can one idea be moved by one, two or three places, or back? `causal/`, with pred
 - **Good answers do not prove changed behaviour.** Mixtures of directions chosen to move one trait and hold four others do that almost perfectly in 1.5B's answers (the trait .57 to .85 of the way, leak .02 to .15 points) and hardly at all in letters it writes, at any of three strengths. That line is closed for 1.5B and was not tried on 7B.
 - **J++ swaps are weak because of the direction, not the strength** (1.5B): up to the exact swap they do almost nothing, while directions from mean states work best close to the exact swap.
 
+## 18. Whose idea, and can it still think?
+
+Tests of a set of proposals for selective steering, on Qwen 1.5B only. `selective/`, with the mathematics, predictions, failures and a keep-or-drop table: [`notes/selective.md`](notes/selective.md).
+
+- **Read late, write early.** The request names one of two people. In which layer a word can be changed and in which the model knows whose word it is are not the same. One pass that only reads (layers 15 to 19) and a second that edits (layer 3 or 7) move the named person's month and leave the other's in 98 %; one pass alone 40 %.
+- **The edit of one word leaves ability alone.** Sums in the same text 89 % right against 90 %, 400 exam questions 55 % against 55 %. The same kind of edit on every token: sums 65 %, exam 35 %; a steering vector on every token: sums 38 %.
+- **A detector with a fixed threshold breaks when the text is laid out differently** (55 to 98 % right, by layout and layer). The order of its scores holds (97 to 100 %). A rule built on the order alone is not confirmed on new texts yet.
+- **Months are mended**: the step of one month on a ring of twelve is a reflection, the fit had been forced to a rotation. Now 100 % at one, two, three steps and back. It is a table of pairs: a month left out of the lessons is not reached. Quality and, less, temperature do reach a value left out.
+- **Ideas that no word names** move by about a third of what is asked, and not without other changes. A push that stops leaves nothing in the text written after it.
+- For an idea that stands in the text as a word, changing the word does the same as this edit. The use of the edit is to find out how the model holds it.
+
 ## Pick up on a new machine
 
 The recordings (39 GB, not in git) are in a private Hugging Face dataset. With `gh auth login` and `hf auth login` done:

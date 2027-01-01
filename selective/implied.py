@@ -51,11 +51,11 @@ def go(lab, c, texts):
 
 @torch.inference_mode()
 def generate(lab, X, layer=None, edit=None, n=60, size=64):
-    """X: [(ids, first, last + 1 of what is edited)], greedy"""
+    """X: [(ids, first, last + 1 of what is edited)] or [(ids, [places that are edited])], greedy"""
     out = []
     for at in range(0, len(X), size):
-        B = X[at:at + size]; w = max(len(t) for t, _, _ in B); x = torch.full((len(B), w), lab.tok.pad_token_id); m = torch.zeros_like(x); S = torch.zeros(len(B), w, dtype=torch.bool); H = None
-        for j, (t, a, b) in enumerate(B): o = w - len(t); x[j, o:] = torch.tensor(t); m[j, o:] = 1; S[j, o + a:o + b] = True
+        B = X[at:at + size]; B = [(q[0], list(range(q[1], q[2])) if len(q) == 3 else q[1]) for q in B]; w = max(len(t) for t, _ in B); x = torch.full((len(B), w), lab.tok.pad_token_id); m = torch.zeros_like(x); S = torch.zeros(len(B), w, dtype=torch.bool); H = None
+        for j, (t, P) in enumerate(B): o = w - len(t); x[j, o:] = torch.tensor(t); m[j, o:] = 1; S[j, [o + p for p in P]] = True
         if edit:
             S = S.cuda(); who = S.nonzero()[:, 0] + at
             def f(_, __, o, S=S, who=who):

@@ -1,0 +1,101 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "names": {
+  "happiness": {
+   "none": {
+    "name": 1.0,
+    "city": 0.863,
+    "n": 80
+   },
+   "named steps": {
+    "name": 0.688,
+    "city": 0.45,
+    "n": 80
+   },
+   "named vector": {
+    "name": 1.0,
+    "city": 0.725,
+    "n": 80
+   },
+   "implied vector": {
+    "name": 1.0,
+    "city": 0.838,
+    "n": 80
+   },
+   "implied, placed": {
+    "name": 1.0,
+    "city": 0.75,
+    "n": 80
+   },
+   "random": {
+    "name": 0.988,
+    "city": 0.787,
+    "n": 80
+   }
+  },
+  "temperature": {
+   "none": {
+    "name": 1.0,
+    "city": 0.688,
+    "n": 80
+   },
+   "named steps": {
+    "name": 0.9,
+    "city": 0.775,
+    "n": 80
+   },
+   "named vector": {
+    "name": 1.0,
+    "city": 0.575,
+    "n": 80
+   },
+   "implied vector": {
+    "name": 0.938,
+    "city": 0.537,
+    "n": 80
+   },
+   "implied, placed": {
+    "name": 0.8,
+    "city": 0.55,
+    "n": 80
+   },
+   "random": {
+    "name": 1.0,
+    "city": 0.738,
+    "n": 80
+   }
+  },
+  "quality": {
+   "none": {
+    "name": 0.975,
+    "city": 0.675,
+    "n": 80
+   },
+   "named steps": {
+    "name": 0.475,
+    "city": 0.212,
+    "n": 80
+   },
+   "named vector": {
+    "name": 0.938,
+    "city": 0.662,
+    "n": 80
+   },
+   "implied vector": {
+    "name": 0.975,
+    "city": 0.738,
+    "n": 80
+   },
+   "implied, placed": {
+    "name": 0.95,
+    "city": 0.562,
+    "n": 80
+   },
+   "random": {
+    "name": 0.988,
+    "city": 0.675,
+    "n": 80
+   }
+  }
+ }
+}

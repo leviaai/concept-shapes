@@ -1,0 +1,134 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "judge": "OLMo-2-7B, mean digit",
+ "split": "calibration and development sources",
+ "push": 4.0,
+ "happiness": {
+  "cut 48": {
+   "pushed words, altered memory": {
+    "moved": 0.07,
+    "lo": -0.16,
+    "hi": 0.29
+   },
+   "pushed words, clean memory": {
+    "moved": 0.22,
+    "lo": 0.02,
+    "hi": 0.4
+   },
+   "plain words, altered memory": {
+    "moved": 0.11,
+    "lo": -0.08,
+    "hi": 0.3
+   },
+   "still pushed": {
+    "moved": 1.49,
+    "lo": 1.2,
+    "hi": 1.78
+   },
+   "beginning": {
+    "moved": 0.98,
+    "lo": 0.77,
+    "hi": 1.2
+   },
+   "n": {
+    "sources": 30,
+    "texts": 83
+   }
+  },
+  "cut 72": {
+   "pushed words, altered memory": {
+    "moved": 0.09,
+    "lo": -0.23,
+    "hi": 0.4
+   },
+   "pushed words, clean memory": {
+    "moved": -0.03,
+    "lo": -0.4,
+    "hi": 0.28
+   },
+   "plain words, altered memory": {
+    "moved": 0.22,
+    "lo": -0.13,
+    "hi": 0.57
+   },
+   "still pushed": {
+    "moved": 0.8,
+    "lo": 0.53,
+    "hi": 1.09
+   },
+   "beginning": {
+    "moved": 1.17,
+    "lo": 0.77,
+    "hi": 1.64
+   },
+   "n": {
+    "sources": 9,
+    "texts": 15
+   }
+  }
+ },
+ "temperature": {
+  "cut 48": {
+   "pushed words, altered memory": {
+    "moved": 0.16,
+    "lo": 0.09,
+    "hi": 0.25
+   },
+   "pushed words, clean memory": {
+    "moved": 0.0,
+    "lo": -0.08,
+    "hi": 0.08
+   },
+   "plain words, altered memory": {
+    "moved": 0.1,
+    "lo": 0.03,
+    "hi": 0.17
+   },
+   "still pushed": {
+    "moved": 0.38,
+    "lo": 0.29,
+    "hi": 0.48
+   },
+   "beginning": {
+    "moved": 0.31,
+    "lo": 0.21,
+    "hi": 0.41
+   },
+   "n": {
+    "sources": 50,
+    "texts": 194
+   }
+  },
+  "cut 72": {
+   "pushed words, altered memory": {
+    "moved": 0.09,
+    "lo": -0.02,
+    "hi": 0.21
+   },
+   "pushed words, clean memory": {
+    "moved": 0.02,
+    "lo": -0.07,
+    "hi": 0.11
+   },
+   "plain words, altered memory": {
+    "moved": -0.02,
+    "lo": -0.1,
+    "hi": 0.06
+   },
+   "still pushed": {
+    "moved": 0.27,
+    "lo": 0.15,
+    "hi": 0.38
+   },
+   "beginning": {
+    "moved": 0.34,
+    "lo": 0.24,
+    "hi": 0.45
+   },
+   "n": {
+    "sources": 48,
+    "texts": 161
+   }
+  }
+ }
+}
