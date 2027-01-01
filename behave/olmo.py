@@ -1,6 +1,6 @@
-"""A second judge, fast and of another family: OLMo-2-7B-Instruct reads the chance of every digit in ONE pass instead of writing an answer (the card, QENano stopped). It rates the runs that fit, calibrate and choose; Nano, which took no part in those choices, rates the final run.
+"""A second judge of another family: OLMo-2-7B-Instruct reads the chance of every digit in one pass instead of writing an answer (the card, QENano stopped). No controller, curve or reader was fitted to it.
     python -m behave.olmo check SAMPLE      against Nano on the same texts and against human labels (results/behave/judges.json); its scale -> Nano's scale, one monotone curve per question (behave/judge_map.json)
-    python -m behave.olmo FILE...           data/behave/<model>/<stage>.jsonl -> results/behave/<model>/<stage>.jsonl, like behave.judge"""
+    python -m behave.olmo FILE...           data/behave/<model>/<stage>.jsonl -> results/behave/<model>/<stage>-olmo.jsonl, like behave.judge, the degree alone"""
 import hashlib, json, os, sys, time
 import numpy as np, torch
 from shapes.texts import WHAT
@@ -49,10 +49,10 @@ def translate(M, key, v):
     q = M[key]; return -1 if "none" in q and v[1] > q["none"] else float(np.interp(v[0], q["x"], q["y"]))
 
 
-def main(paths, full=True):
+def main(paths, full=False):
     J, M = Judge(), json.load(open(MAP))
     for p in paths:
-        t = time.time(); p = os.path.abspath(p); R = [json.loads(l) for l in open(p)]; V = raw(J, R, full); out = p.replace("/data/", "/results/"); os.makedirs(os.path.dirname(out), exist_ok=True)
+        t = time.time(); p = os.path.abspath(p); R = [json.loads(l) for l in open(p)]; V = raw(J, R, full); out = p.replace("/data/", "/results/").replace(".jsonl", "-olmo.jsonl"); os.makedirs(os.path.dirname(out), exist_ok=True)
         with open(out, "w") as f:
             for r, v in zip(R, V): f.write(json.dumps({**{k: x for k, x in r.items() if k not in ("text", "source_text")}, "text_sha": hashlib.sha256(r["text"].encode()).hexdigest()[:16], "judge": "OLMo-2-7B, on Nano's scale", "y": translate(M, r["concept"], v["y"]), **({"others": {o: translate(M, o, v[o]) for o in CONCEPTS if o != r["concept"]}, **{k: translate(M, k, v[k]) for k in ("kept", "wrong", "english")}, "new": None} if full else {})}) + "\n")
         print(f"{out}: {len(R)} texts in {time.time() - t:.0f} s", flush=True)

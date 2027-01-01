@@ -67,7 +67,7 @@ class Bench:
                 B = ix[at:at + self.size]; R = [rows[i] for i in B]; k = {}
                 if P:
                     C = [r.get("ctl") for r in R]; con = None
-                    if any(C): C = [q or dict(u0=0.) for q in C]; g = lambda key, d: [d if q.get(key) is None else q[key] for q in C]; con = Controller([r["target"] if r["target"] is not None else 4.5 for r in R], g("u0", 0.), ff=g("ff", 1.), slope=g("slope", 0.), kp=g("kp", 0.), ridge=g("ridge", .25), deadband=g("deadband", .75), cap=g("cap", 1e6), budget=g("budget", np.inf), prior=g("prior", 10.), least=g("least", 5), stop=g("stop", 0.), soft=g("soft", 0.), tau=g("tau", .1), device=0)
+                    if any(C): C = [q or dict(u0=0.) for q in C]; g = lambda key, d: [d if q.get(key) is None else q[key] for q in C]; con = Controller([r["target"] if r["target"] is not None else 4.5 for r in R], g("u0", 0.), ff=g("ff", 1.), slope=g("slope", 0.), kp=g("kp", 0.), ridge=g("ridge", .25), deadband=g("deadband", .75), cap=g("cap", 1e6), low=g("low", -1e6), budget=g("budget", np.inf), prior=g("prior", 10.), least=g("least", 5), stop=g("stop", 0.), soft=g("soft", 0.), tau=g("tau", .1), device=0)
                     M = torch.zeros(len(B), n, dtype=torch.bool)
                     for j, r in enumerate(R):
                         if r.get("gate") == "random": M[j] = noise([("gate", r["id"], r["seed"])], n)[0] < r["rate"]
@@ -133,11 +133,11 @@ def calibrate(model):
 
 def controllers(q, curve, curve2, legacy):
     """name -> settings(target, start). q: layer, low, high, slope, bias of the reader. Open loop: the strength is fixed before the first token. fb: it is corrected by the reader while writing"""
-    near = lambda u: float(np.clip(u, q["low"], q["high"])); cap = max(-q["low"], q["high"]); g = max(q["slope"], .05); plan = lambda t, s: near(curve.inverse(t)[0]); plan2 = lambda t, s: near(curve2.inverse(t, s)[0]); adj = lambda r, **k: dict(slope=g, ridge=r * g * g, cap=cap, **k); sign = lambda t: float(np.sign(t - 4.5))
+    near = lambda u: float(np.clip(u, q["low"], q["high"])); cap = dict(cap=q["high"], low=q["low"]); g = max(q["slope"], .05); plan = lambda t, s: near(curve.inverse(t)[0]); plan2 = lambda t, s: near(curve2.inverse(t, s)[0]); adj = lambda r, **k: dict(slope=g, ridge=r * g * g, **cap, **k); sign = lambda t: float(np.sign(t - 4.5))
     return {
         "fixed, old gate": lambda t, s: ("old", dict(u0=legacy * sign(t))), "fixed x2, old gate": lambda t, s: ("old", dict(u0=2 * legacy * sign(t))),
         "curve, always open": lambda t, s: ("always", dict(u0=plan(t, s))), "curve": lambda t, s: ("new", dict(u0=plan(t, s))), "curve+start": lambda t, s: ("new", dict(u0=plan2(t, s))), "curve+start, soft gate": lambda t, s: ("new", dict(u0=plan2(t, s), soft=1.)),
-        "fb proportional": lambda t, s: ("new", dict(u0=plan2(t, s), kp=1., cap=cap)), "fb adjusted": lambda t, s: ("new", dict(u0=plan2(t, s), **adj(1.))), "fb adjusted strong": lambda t, s: ("new", dict(u0=plan2(t, s), **adj(.25))), "fb adjusted, stops": lambda t, s: ("new", dict(u0=plan2(t, s), stop=1., **adj(1.))), "fb adjusted, no start": lambda t, s: ("new", dict(u0=plan(t, s), **adj(1.))), "fb alone": lambda t, s: ("new", dict(ff=0., **adj(.25))),
+        "fb proportional": lambda t, s: ("new", dict(u0=plan2(t, s), kp=1., **cap)), "fb adjusted": lambda t, s: ("new", dict(u0=plan2(t, s), **adj(1.))), "fb adjusted strong": lambda t, s: ("new", dict(u0=plan2(t, s), **adj(.25))), "fb adjusted, stops": lambda t, s: ("new", dict(u0=plan2(t, s), stop=1., **adj(1.))), "fb adjusted, no start": lambda t, s: ("new", dict(u0=plan(t, s), **adj(1.))), "fb alone": lambda t, s: ("new", dict(ff=0., **adj(.25))),
     }
 
 

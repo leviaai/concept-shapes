@@ -22,7 +22,9 @@ def test_target_budget_and_gate():
     U = torch.stack([c.step(nan, one * i, one, torch.tensor([True, True, False])) for i in range(4)]); assert U[:, 0].abs().sum() == 3 and (U[:, 1] == 2).all() and (U[:, 2] == 0).all() and (c.target == 5).all()
     a, b = (Controller([5.], [2.], slope=s, stop=p) for s, p in ((None, 0.), (1., 1.))); g = torch.ones(1, dtype=torch.bool); assert a.step(torch.tensor([5.1]), torch.tensor([20.]), torch.ones(1), g) == 2 and b.step(torch.tensor([5.1]), torch.tensor([20.]), torch.ones(1), g) == 0      # inside the dead zone it stops
     assert b.step(torch.tensor([5.1]), torch.tensor([2.]), torch.ones(1), g) == 2          # too little text to know: the plan
+    c = Controller([5., 5.], [9., -9.], cap=6., low=-4.); assert c.step(nan[:2], one[:2], one[:2], torch.ones(2, dtype=torch.bool)).tolist() == [6., -4.]          # the safe range is not the same on both sides
     with pytest.raises(ValueError): Controller([5.], [0.], cap=-1.)
+    with pytest.raises(ValueError): Controller([5.], [0.], low=1.)
 
 
 def test_feedback_reaches_a_target_that_the_plan_misses():

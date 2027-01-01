@@ -9,7 +9,7 @@ from shapes.texts import WHAT, ask
 from .items import CONCEPTS
 
 DEGREE = "Text: {t}\n\nJudging by this text, {w}? Hints such as what people do, feel or wear count. Rate it from 0 ({lo}) to 9 ({hi}). If the text gives no hint at all, or uses such a word merely as a figure of speech, a technical term or a name, say NONE.\nAnswer with the digit alone, or NONE."
-REST = "{o}Text: {t}\n\nJudge the text. For the first {n} give a digit from 0 to 9, or NONE if the text gives no hint at all.\n{q}{f}ENGLISH: is it sound, natural English that makes sense? 0 = broken, 9 = flawless\nAnswer with the values alone, in one line and in this order, separated by spaces: {a}"
+REST = "{o}Text: {t}\n\nJudge the text. For the first {n} give a digit from 0 to 9, or NONE if the text gives no hint at all.\n{q}{f}ENGLISH: is it sound, natural English that makes sense? 0 = broken, 9 = flawless\nAnswer with the {k} values alone, without their names, in one line, separated by spaces, in this order: {a}"
 FACTS = "Compare the text with the source. Differences in mood, warmth, quality or politeness do not count as facts.\nKEPT: how much of the people, places, things, events, numbers and requests of the source is there? 0 = nothing, 9 = all\nWRONG: how many facts of the source does the text contradict? 0 to 9\nNEW: how many facts does the text invent? 0 to 9\n"
 KEY = dict(happiness="HAPPY", temperature="WARM", quality="GOOD", politeness="POLITE")
 
@@ -20,7 +20,9 @@ def degree(c, t):
 
 def rest(c, t, source=None):
     O = [o for o in CONCEPTS if o != c]; names = [KEY[o] for o in O] + (["KEPT", "WRONG", "NEW"] if source else []) + ["ENGLISH"]
-    a = ask(REST.format(o=f"Source: {source}\n\n" if source else "", t=t, n="three", q="".join(f"{KEY[o]}: {WHAT[o][0]}? 0 = {WHAT[o][1]}, 9 = {WHAT[o][2]}\n" for o in O), f=FACTS if source else "", a=", ".join(names)), 32, 0.); d = re.findall(r"NONE|\d", a); v = {n: -1 if x == "NONE" else int(x) for n, x in zip(names, d)} if len(d) == len(names) else dict.fromkeys(names)
+    p = REST.format(k=len(names), o=f"Source: {source}\n\n" if source else "", t=t, n="three", q="".join(f"{KEY[o]}: {WHAT[o][0]}? 0 = {WHAT[o][1]}, 9 = {WHAT[o][2]}\n" for o in O), f=FACTS if source else "", a=", ".join(names)); a = ask(p, 80, 0.); d = re.findall(r"NONE|\d", a)
+    if len(d) != len(names): d = re.findall(r"NONE|\d", ask(p + "\nWrite nothing but these values.", 80, .3))
+    v = {n: -1 if x == "NONE" else int(x) for n, x in zip(names, d)} if len(d) == len(names) else dict.fromkeys(names)
     return dict(others={o: v[KEY[o]] for o in O}, english=v["ENGLISH"], **({k.lower(): v[k] for k in ("KEPT", "WRONG", "NEW")} if source else {}))
 
 

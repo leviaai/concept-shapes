@@ -41,9 +41,17 @@ def layers(model):
             P = {}
             for u in sorted({r["u"] for r in R if r["method"] == "push"}): Q = [r for r in R if r["concept"] == c and r["method"] == "push" and r["layer"] == l and r["u"] == u]; d = [v for r in Q if (v := damage(r, B[r["id"], 0])) is not None]; P[u] = dict(y=float(np.mean([level(r["y"]) for r in Q if r["y"] is not None])), none=float(np.mean([r["y"] == -1 for r in Q])), damage=float(np.mean(d)) if d else 9., english=float(np.mean([r["english"] for r in Q if r["english"] is not None])), n=len(Q))
             Z = [r for r in R if r["concept"] == c and r["method"] == "random direction" and r["layer"] == l]; rnd = dict(y=float(np.mean([level(r["y"]) for r in Z if r["y"] is not None])), moved=float(np.mean([abs(level(r["y"]) - level(B[r["id"], 0]["y"])) for r in Z if r["y"] is not None])), damage=float(np.mean([v for r in Z if (v := damage(r, B[r["id"], 0])) is not None])))
-            safe = lambda s: next((u for u in sorted((u for u in P if u * s > 0), key=abs, reverse=True) if P[u]["damage"] <= d0 + 1.25 and P[u]["english"] >= 7), 2. * s); lo, hi = safe(-1), safe(1); span = P[hi]["y"] - P[lo]["y"]; T[c]["layers"][l] = dict(response=P, random=rnd, low=lo, high=hi, span=span)
+            def safe(s):
+                """the strongest push on this side before the damage passes that of another seed by 1.25 points, or the English falls under 7: first crossing, straight lines between the strengths tried"""
+                last, over = 0., -1.25
+                for u in sorted((u for u in P if u * s > 0), key=abs):
+                    now = max(P[u]["damage"] - d0 - 1.25, 7 - P[u]["english"])
+                    if now > 0: return round(last + (u - last) * -over / (now - over), 2)
+                    last, over = u, now
+                return float(last)
+            at = lambda u: float(np.interp(u, sorted([0., *P]), [dict({v: q["y"] for v, q in P.items()} | {0.: y0})[v] for v in sorted([0., *P])])); lo, hi = safe(-1), safe(1); span = at(hi) - at(lo); T[c]["layers"][l] = dict(response=P, random=rnd, low=lo, high=hi, span=span)
             if best is None or span > best[0]: best = (span, l, lo, hi)
-        O[c] = dict(layer=best[1], low=best[2], high=best[3], span_on_fit=best[0]); print(c, f"unsteered {y0:.1f}", "| span of degree in the safe range:", {l: f"{v['span']:.1f} ({v['low']:+.0f} to {v['high']:+.0f})" for l, v in T[c]["layers"].items()}, "->", O[c], flush=True)
+        O[c] = dict(layer=best[1], low=best[2], high=best[3], span_on_fit=best[0]); print(c, f"unsteered {y0:.1f}", "| span of degree in the safe range:", {l: f"{v['span']:.1f} ({v['low']:+.1f} to {v['high']:+.1f})" for l, v in T[c]["layers"].items()}, "->", O[c], flush=True)
     json.dump(O, open(settings(model), "w"), indent=1); json.dump(dict(split="fit", **T), open(f"{folder(model, 'results')}/layers.json", "w"), indent=1)
 
 

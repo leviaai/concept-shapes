@@ -1,0 +1,26 @@
+{
+ "happiness": {
+  "layer": 15,
+  "low": -4.02,
+  "high": 6.57,
+  "span_on_fit": 4.479166666666666
+ },
+ "temperature": {
+  "layer": 11,
+  "low": -8.43,
+  "high": 7.12,
+  "span_on_fit": 5.240625
+ },
+ "quality": {
+  "layer": 11,
+  "low": -4.31,
+  "high": 8.2,
+  "span_on_fit": 3.560625
+ },
+ "politeness": {
+  "layer": 15,
+  "low": -4.51,
+  "high": 5.43,
+  "span_on_fit": 3.187499999999999
+ }
+}

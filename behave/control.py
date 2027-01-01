@@ -67,13 +67,13 @@ class Resets:
 class Controller:
     """for n rows, at every written token: step(reading, count, relevance) -> strength [n]. All settings are fixed before the first token; `target` never changes.
     u0 feed-forward strength, ff: is it used. feedback 0 (open loop), `slope` > 0: correction = slope e / (slope^2 + ridge), or kp: correction = kp e. prior: tokens' worth of trust in the plan before the reading counts. stop: no push at all while the reading is inside the dead zone
-    soft: relevance scales the strength smoothly (width tau) instead of a threshold. budget: sum of |strength| over the text"""
-    def __init__(self, target, u0, *, ff=1., slope=None, kp=0., ridge=.25, deadband=.75, cap=10., budget=math.inf, prior=10., least=5, stop=0., soft=0., tau=.1, device=None):
-        t = lambda v: torch.as_tensor(v, dtype=torch.float32, device=device); self.target = t(target).clone(); n = len(self.target); f = lambda v: t(v).expand(n).clone(); self.u0, self.ff, self.kp, self.ridge, self.deadband, self.cap, self.left, self.prior, self.least, self.stop, self.soft, self.tau = map(f, (u0, ff, kp, ridge, deadband, cap, budget, prior, least, stop, soft, tau)); self.slope = f(0. if slope is None else slope)
-        if (self.cap < 0).any() or (self.left < 0).any() or (self.ridge <= 0).any(): raise ValueError("cap and budget have to be >= 0, ridge > 0")
+    soft: relevance scales the strength smoothly (width tau) instead of a threshold. budget: sum of |strength| over the text. cap: the strongest push up, low (negative; default -cap): the strongest push down"""
+    def __init__(self, target, u0, *, ff=1., slope=None, kp=0., ridge=.25, deadband=.75, cap=10., low=None, budget=math.inf, prior=10., least=5, stop=0., soft=0., tau=.1, device=None):
+        t = lambda v: torch.as_tensor(v, dtype=torch.float32, device=device); self.target = t(target).clone(); n = len(self.target); f = lambda v: t(v).expand(n).clone(); self.u0, self.ff, self.kp, self.ridge, self.deadband, self.cap, self.left, self.prior, self.least, self.stop, self.soft, self.tau = map(f, (u0, ff, kp, ridge, deadband, cap, budget, prior, least, stop, soft, tau)); self.slope = f(0. if slope is None else slope); self.low = self.cap if low is None else -f(low)
+        if (self.cap < 0).any() or (self.low < 0).any() or (self.left < 0).any() or (self.ridge <= 0).any(): raise ValueError("cap and budget have to be >= 0, ridge > 0")
 
     def step(self, reading, count, relevance, open_):
         """reading [n]: degree of the text so far, count [n]: its tokens, relevance [n]: detector minus threshold, open_ [n] bool"""
         known = torch.isfinite(reading) & (count >= self.least); miss = torch.where(known, self.target - torch.nan_to_num(reading), torch.zeros_like(reading)); e = miss * count / (count + self.prior); act = miss.abs() > self.deadband
         fb = torch.where(self.slope > 0, self.slope * e / (self.slope ** 2 + self.ridge), self.kp * e) * act; u = self.ff * self.u0 + fb; u = torch.where((self.stop > 0) & known & ~act, torch.zeros_like(u), u)
-        u = u * torch.where(self.soft > 0, torch.sigmoid(relevance / self.tau), open_.float()); lim = torch.minimum(self.cap, self.left.clamp(min=0)); u = torch.maximum(torch.minimum(u, lim), -lim); self.left = self.left - u.abs(); return u
+        u = u * torch.where(self.soft > 0, torch.sigmoid(relevance / self.tau), open_.float()); left = self.left.clamp(min=0); u = torch.maximum(torch.minimum(u, torch.minimum(self.cap, left)), -torch.minimum(self.low, left)); self.left = self.left - u.abs(); return u
