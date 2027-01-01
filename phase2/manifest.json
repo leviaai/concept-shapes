@@ -1,0 +1,22 @@
+{
+ "locate_test": {
+  "sha256": "bee49cf59eab2a297fae97be69a5efbc488e5e816407e3134fa31486c6423977",
+  "items": 1700,
+  "layouts": [
+   "crowd of 2",
+   "crowd of 3",
+   "crowd of 4",
+   "crowd of 6",
+   "crowd of 8",
+   "far apart",
+   "feeling first",
+   "named, without a feeling",
+   "names again",
+   "nobody of that name",
+   "pronouns",
+   "quotation",
+   "two feelings"
+  ],
+  "made_by": "phase2.locate.texts(100, 77)"
+ }
+}
