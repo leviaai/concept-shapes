@@ -119,18 +119,19 @@ def judge(model, stage):
     print(stage, len(V), "rated,", sum(v["y"] is None for _, v in V), "not readable", flush=True)
 
 
-def table(model, B=4000):
+def table(model, stage="develop", B=4000):
     """development sources, seed 0; differences are paired by source and target, intervals over whole sources"""
-    old = rated(model, "develop"); base = bases(old); new = [json.loads(l) for l in open(f"{where(model, 'results')}/develop.jsonl")]; S = {}; [S.setdefault((r["concept"], r["id"]), []).append(level(r["y"])) for r in new if r["method"] == "sample" and r["y"] is not None]; ref = "curve+start, soft gate"; M = {}
+    new = [json.loads(l) for l in open(f"{where(model, 'results')}/{stage}.jsonl")]; old = rated(model, "develop") if stage == "develop" else []; base = bases([*old, *new]); S = {}; [S.setdefault((r["concept"], r["id"]), []).append(level(r["y"])) for r in new if r["method"] == "sample" and r["y"] is not None]; ref = "curve+start, soft gate"; M = {}
     for r in [*old, *new]:
-        if r["method"] in ("none", "sample") or r["y"] is None: continue
+        if r["target"] is None or r["y"] is None: continue
         b0 = base.get((r["id"], 0)); d = damage(r, b0) if b0 else None; M.setdefault(r["method"], {})[r["concept"], r["id"], r["target"]] = (abs(level(r["y"]) - r["target"]), d, joint(r, b0) if b0 else None, r["y"])
-    M["luckiest of 16 (no method)"] = {(c, i, t): (min(abs(v - t) for v in V), None, None, 0) for (c, i), V in S.items() for t in GOALS}; M["plain"] = {(r["concept"], r["id"], t): (abs(level(r["y"]) - t), 0., None, 0) for r in old if r["method"] == "none" and r["seed"] == 0 and r["y"] is not None for t in GOALS}; O = {}; rng = random.Random(0); mean = lambda v: float(np.mean(v)) if len(v) else None
+    if S: M["luckiest of 16 (no method)"] = {(c, i, t): (min(abs(v - t) for v in V), None, None, 0) for (c, i), V in S.items() for t in GOALS}
+    M["plain"] = {(r["concept"], r["id"], t): (abs(level(r["y"]) - t), 0., None, 0) for r in [*old, *new] if r["method"] == "none" and r["seed"] == 0 and r["y"] is not None for t in GOALS}; O = {}; rng = random.Random(0); mean = lambda v: float(np.mean(v)) if len(v) else None
     for m, V in M.items():
         k = [x for x in V if x in M[ref]]; ids = sorted({x[:2] for x in k}); by = {i: [V[x][0] - M[ref][x][0] for x in k if x[:2] == i] for i in ids}; dd = [V[x][1] - M[ref][x][1] for x in k if V[x][1] is not None and M[ref][x][1] is not None]; bs = sorted(mean([v for i in rng.choices(ids, k=len(ids)) for v in by[i]]) for _ in range(B // (1 if len(k) < 400 else 2)))
         O[m] = dict(n=len(V), error={c: mean([v[0] for x, v in V.items() if x[0] == c]) for c in CONCEPTS}, mean_error=mean([v[0] for v in V.values()]), hit=mean([v[0] <= 1 for v in V.values()]), damage=mean([v[1] for v in V.values() if v[1] is not None]), joint=mean([v[2] for v in V.values() if v[2] is not None]), against_reference=dict(error=mean([v for w in by.values() for v in w]), low=bs[int(.025 * len(bs))], high=bs[int(.975 * len(bs))], damage=mean(dd), n=len(k)))
     for m, v in sorted(O.items(), key=lambda q: q[1]["mean_error"]): a = v["against_reference"]; f = lambda x: "  - " if x is None else f"{x:4.2f}"; print(f"{m:28s} n {v['n']:3d} error {v['mean_error']:.2f} (" + " ".join(f"{c[:5]} {f(e)}" for c, e in v["error"].items()) + f") hit {v['hit']:.0%} damage {f(v['damage'])} joint {f(v['joint'])} | against {ref}: {a['error']:+.2f} [{a['low']:+.2f}, {a['high']:+.2f}]", flush=True)
-    json.dump(dict(model=model, split="development (inspected before: exploratory)", judge="Mistral-5-Nano", reference=ref, methods=O), open(f"{where(model, 'results')}/table.json", "w"), indent=1)
+    json.dump(dict(model=model, split="development (inspected before: exploratory)", judge="Mistral-5-Nano", reference=ref, methods=O), open(f"{where(model, 'results')}/table_{stage}.json", "w"), indent=1)
 
 
 if __name__ == "__main__": globals()[sys.argv[1]](*sys.argv[2:])

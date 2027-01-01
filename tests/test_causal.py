@@ -65,3 +65,23 @@ def test_fisher_is_the_kl_of_small_pushes():
     from causal.maths import fisher
     g = torch.Generator().manual_seed(0); lo = torch.randn(40, 30, generator=g).double(); J = torch.randn(3, 40, 30, generator=g).double(); p = lo.softmax(-1); F = fisher(J, p); assert torch.allclose(F, F.T)
     for e in torch.eye(3).double() * 1e-3: q = lo + torch.einsum("k,kpw->pw", e, J); kl = (p * (p.log() - q.log_softmax(-1))).sum(-1).mean(); assert torch.isclose(kl, e @ F @ e / 2, rtol=1e-2)
+
+
+def test_forecast_finds_an_effect_that_depends_on_the_state():
+    from causal.forecast import Forecast, choose
+    g = torch.Generator().manual_seed(0); H = torch.randn(300, 8, generator=g).double(); u = (torch.randint(-3, 4, (300,), generator=g) * 2.).double(); y = (4.5 + H[:, 0] + .3 * u * (H[:, 1] > 0)).clamp(0, 9); grp = torch.arange(300) % 5; a, b = slice(0, 240), slice(240, 300); e = {}
+    for k in ("from push", "from state", "state + push", "state x push"): e[k] = float((Forecast(k, H[a], u[a], y[a], choose(k, H[a], u[a], y[a], grp[a]))(H[b], u[b]) - y[b]).square().mean())          # squares: an effect on half of the cases leaves the mean absolute error of its average as it is
+    assert e["state x push"] < e["state + push"] < min(e["from push"], e["from state"])
+    F = Forecast("state x push", H[a], u[a], y[a], .03); h = torch.zeros(2, 8).double(); h[:, 1] = 2; best = F.best(h, [-6., -3., 0., 3., 6.], torch.tensor([1., 8.])); assert best[0] < 0 < best[1] and F.best(h, [-6., 0., 6.], F(h, torch.zeros(2).double()).float()).abs().max() == 0
+
+
+def test_low_rank_change_starts_at_nothing():
+    from causal.distil import Low
+    l = torch.nn.Linear(12, 7); w = Low(l, r=3); x = torch.randn(5, 12); assert torch.equal(w(x), l(x)); w.b.data.normal_(); assert torch.allclose(w(x) - l(x), x @ w.a.T @ w.b.T * 2, atol=1e-5)
+
+
+def test_crossed_reviews():
+    from causal.verdict import PLACE, SAYS, texts
+    T = texts(("hotel", "clinic"), "test", 4, 0); assert len(T) == 2 * 5 * 3 * 4 and abs(np.corrcoef([t["e"] for t in T], [t["v"] for t in T])[0, 1]) < 1e-9 and all(len(p) == 6 for p in PLACE.values())
+    for t in T: assert sum(a in t["text"] for a, _ in PLACE[t["place"]]) == 4 * t["e"] and any(s in t["text"] for s in SAYS["test"][2 * t["v"]])
+    assert not {s for v in SAYS["fit"].values() for s in v} & {s for v in SAYS["test"].values() for s in v}
