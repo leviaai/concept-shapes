@@ -1,5 +1,5 @@
 """The small judge (OLMo-2-7B) reads what was written in phase 2. It never sees the method, the source word or the goal. "No evidence" is kept as an answer, not renormalised away.
-    python -m phase2.read MODEL [degree] [implied] [persist] [balance] [appraisal] [whole] [solve]       -> results/selective-phase2/<model>/written_<part>.json"""
+    python -m phase2.read MODEL [degree] [implied] [persist] [balance] [appraisal] [whole] [whole_confirm] [solve]       -> results/selective-phase2/<model>/written_<part>.json"""
 import json, sys
 import numpy as np, torch
 from behave.olmo import Judge
@@ -48,10 +48,10 @@ def persist(J, model, D):
     return O
 
 
-def whole(J, model, D):
+def whole(J, model, D, file="whole"):
     """the retellings of P13: feelings of both, who did what, both numbers, English; repetition counted"""
     from behave.olmo import ASK
-    T = json.load(open(f"{D}/whole_texts.json")); d = [J.feel([(t["text"], t["pair"][j]) for t in T])[0] for j in (0, 1)]; n = len(T); base = {t["i"]: a for a, t in enumerate(T) if t["kind"] == "none"}; O = {}
+    T = json.load(open(f"{D}/{file}_texts.json")); d = [J.feel([(t["text"], t["pair"][j]) for t in T])[0] for j in (0, 1)]; n = len(T); base = {t["i"]: a for a, t in enumerate(T) if t["kind"] == "none"}; O = {}
     who = J.choose([f"Text: {t['text']}\n\nGoing by this text, who {t['acts'][p]}? 1 = {t['pair'][0]}, 2 = {t['pair'][1]}, X = the text does not say.\nAnswer with one character: 1, 2 or X." for p in (0, 1) for t in T for p in [t["pair"][p]]], "12X").argmax(1).reshape(2, n); num = J.choose([f"Text: {t['text']}\n\nDoes this text say that {t['pair'][p]} brought, had or carried {t['numbers'][t['pair'][p]][0]} {t['numbers'][t['pair'][p]][1]}? Y = yes, N = it says something else, X = it does not say.\nAnswer with one character: Y, N or X." for p in (0, 1) for t in T], "YNX").argmax(1).reshape(2, n); en = J.read([ASK["english"].format(t=t["text"]) for t in T])[:, :10]; en = (en * np.arange(10)).sum(1) / en.sum(1)
     def rep(t): w = t.split(); g = [tuple(w[i:i + 4]) for i in range(len(w) - 3)]; return 1 - len(set(g)) / max(1, len(g))
     for k in dict.fromkeys(t["kind"] for t in T):
@@ -61,4 +61,4 @@ def whole(J, model, D):
 
 if __name__ == "__main__":
     J = Reader(); model = sys.argv[1]; D = f"{HERE}/data/phase2/{short(model)}"
-    for part in sys.argv[2:]: print("==", part); json.dump(dict(degree=degree, implied=implied, persist=persist, balance=lambda *a: implied(*a, "balance"), appraisal=lambda *a: implied(*a, "appraisal"), whole=whole, solve=lambda *a: implied(*a, "solve"))[part](J, model, D), open(f"{folder(model)}/written_{part}.json", "w"), indent=1)
+    for part in sys.argv[2:]: print("==", part); json.dump(dict(degree=degree, implied=implied, persist=persist, balance=lambda *a: implied(*a, "balance"), appraisal=lambda *a: implied(*a, "appraisal"), whole=whole, whole_confirm=lambda *a: whole(*a, "whole_confirm"), solve=lambda *a: implied(*a, "solve"))[part](J, model, D), open(f"{folder(model)}/written_{part}.json", "w"), indent=1)

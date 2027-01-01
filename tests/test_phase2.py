@@ -48,14 +48,14 @@ def test_events():
 def test_start_to_finish_texts_carry_the_answers_they_are_scored_on():
     import re
     from phase2.whole import HOURS, texts
-    R = texts(200, 2, ("Alma", "Greta", "Ida", "Bruno", "Hugo", "Ivan"), ["sad", "glad", "calm", "upset"])
+    N, W = ("Alma", "Greta", "Ida", "Bruno", "Hugo", "Ivan"), ["sad", "glad", "calm", "upset"]; R = texts(200, 2, N, W) + texts(240, 3, N, W, more=True); assert len({r["layout"] for r in R}) == 6
     for r in R:
         t = "".join(p if isinstance(p, str) else " " + p[0] for p in r["pieces"]); p, o = r["pair"]
         n = {q: (int(r["numbers"][q][0]), r["numbers"][q][1]) for q in (p, o)}
         assert all(f"{a} {b}" in t for a, b in n.values()) and r["facts"]["sum"][1] == str(sum(a for a, _ in n.values()))
         assert r["facts"]["number"][1] == str(n[p][0]) and r["facts"]["other's number"][1] == str(n[o][0])
         q, a = r["facts"]["who did it"]; assert f"{a} {q[4:q.index('?')]}" in t
-        at = {q: HOURS.index(next(m for m in re.search(rf"{q}(?:,\" said {q})?,? (?:arrived |who had arrived )?at (\w+) with|said {q}, who had arrived at (\w+) with", t).groups() if m)) for q in (p, o)}
+        at = {q: HOURS.index(next(m for m in re.search(rf"{q}(?:,|:)? (?:had )?(?:arrived )?at (\w+) with|said {q}, who had arrived at (\w+) with", t).groups() if m)) for q in (p, o)}
         assert r["facts"]["who came first"][1] == min(at, key=at.get)
         if r["target"]: assert r["who"] == p and sum(x[1] == p for x in r["pieces"] if not isinstance(x, str)) == 1
         else: assert r["who"] not in (p, o) and not any(x[1] == r["who"] for x in r["pieces"] if not isinstance(x, str))
@@ -87,3 +87,11 @@ def test_a_bias_for_a_name_drops_out_of_the_difference():
         bias, s = g.normal(0, 3), 1 + g.normal(0, .3, 2); d, e = bias + sign * s, bias - sign * s          # the named person feels word 0; in the exchanged text word 1
         wrong[0] += (d > 0).tolist() != [True, False]; wrong[1] += (d - e > 0).tolist() != [True, False]
     assert wrong[0] > 300 and wrong[1] < 5
+
+
+def test_the_frozen_start_to_finish_texts():
+    import json, os
+    import pytest
+    from phase2.whole import HERE, confirmation, digest
+    if not os.path.exists(f"{HERE}/data/norms/warriner.csv"): pytest.skip("the word norms are not in the repository")
+    assert digest(confirmation()) == json.load(open(f"{HERE}/phase2/manifest.json"))["whole_confirm"]["sha256"]

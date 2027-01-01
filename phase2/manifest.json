@@ -35,5 +35,18 @@
    "told by the other"
   ],
   "made_by": "phase2.locate_new.texts(80, 2027)"
+ },
+ "whole_confirm": {
+  "sha256": "63f3f5fb1e44fb3737c1cbfe2b31cfa74827f2951ba1995d0aa2c9e63bee38b3",
+  "items": 360,
+  "layouts": [
+   "feeling first",
+   "feelings, then facts",
+   "list",
+   "plain",
+   "quotation",
+   "seen by the other"
+  ],
+  "made_by": "phase2.whole.confirmation()"
  }
 }
