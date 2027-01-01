@@ -1,0 +1,442 @@
+{
+ "clean": {
+  "fidelity": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "written": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "own": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "other_written": 0.0,
+  "own_other": 0.0,
+  "english": 7.8,
+  "cost_nats": 0.0
+ },
+ "word": {
+  "fidelity": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "written": [
+   1.81,
+   1.56,
+   2.1
+  ],
+  "own": [
+   4.26,
+   3.83,
+   4.75
+  ],
+  "other_written": 0.56,
+  "own_other": 0.87,
+  "english": 7.84,
+  "cost_nats": 26.6
+ },
+ "another word of that side": {
+  "fidelity": [
+   0.42,
+   0.36,
+   0.49
+  ],
+  "written": [
+   1.8,
+   1.55,
+   2.13
+  ],
+  "own": [
+   4.41,
+   4.02,
+   4.85
+  ],
+  "other_written": 0.61,
+  "own_other": 0.84,
+  "english": 7.84,
+  "cost_nats": 24.8
+ },
+ "word of the same side": {
+  "fidelity": [
+   0.03,
+   -0.02,
+   0.06
+  ],
+  "written": [
+   -0.0,
+   -0.19,
+   0.17
+  ],
+  "own": [
+   0.04,
+   -0.22,
+   0.3
+  ],
+  "other_written": 0.58,
+  "own_other": 0.6,
+  "english": 7.8,
+  "cost_nats": 14.5
+ },
+ "source": {
+  "fidelity": [
+   0.9,
+   0.87,
+   0.93
+  ],
+  "written": [
+   1.83,
+   1.57,
+   2.11
+  ],
+  "own": [
+   3.88,
+   3.43,
+   4.36
+  ],
+  "other_written": 0.58,
+  "own_other": 0.74,
+  "english": 7.89,
+  "cost_nats": 24.1
+ },
+ "source, half": {
+  "fidelity": [
+   0.56,
+   0.5,
+   0.62
+  ],
+  "written": [
+   0.67,
+   0.42,
+   0.93
+  ],
+  "own": [
+   1.8,
+   1.46,
+   2.26
+  ],
+  "other_written": 0.45,
+  "own_other": 0.39,
+  "english": 7.77,
+  "cost_nats": 10.8
+ },
+ "push 0.5": {
+  "fidelity": [
+   -0.56,
+   -0.67,
+   -0.45
+  ],
+  "written": [
+   1.09,
+   0.83,
+   1.34
+  ],
+  "own": [
+   0.76,
+   0.58,
+   0.94
+  ],
+  "other_written": 0.78,
+  "own_other": 0.65,
+  "english": 7.63,
+  "cost_nats": 25.8
+ },
+ "push 1.0": {
+  "fidelity": [
+   -2.67,
+   -3.07,
+   -2.34
+  ],
+  "written": [
+   2.13,
+   1.84,
+   2.47
+  ],
+  "own": [
+   1.56,
+   1.28,
+   1.85
+  ],
+  "other_written": 1.06,
+  "own_other": 1.4,
+  "english": 7.34,
+  "cost_nats": 62.1
+ },
+ "push 2.0": {
+  "fidelity": [
+   -7.92,
+   -8.77,
+   -7.21
+  ],
+  "written": [
+   1.86,
+   1.6,
+   2.14
+  ],
+  "own": [
+   1.48,
+   1.14,
+   1.76
+  ],
+  "other_written": 0.95,
+  "own_other": 1.74,
+  "english": 6.5,
+  "cost_nats": 130.3
+ },
+ "push 4.0": {
+  "fidelity": [
+   -16.16,
+   -17.76,
+   -14.86
+  ],
+  "written": [
+   1.94,
+   1.62,
+   2.27
+  ],
+  "own": [
+   1.64,
+   1.05,
+   2.15
+  ],
+  "other_written": 0.99,
+  "own_other": 2.68,
+  "english": 2.3,
+  "cost_nats": 201.1
+ },
+ "push 1, 32 tokens": {
+  "fidelity": [
+   -0.4,
+   -0.53,
+   -0.3
+  ],
+  "written": [
+   1.05,
+   0.78,
+   1.39
+  ],
+  "own": [
+   1.56,
+   1.28,
+   1.85
+  ],
+  "other_written": 0.72,
+  "own_other": 1.4,
+  "english": 7.59,
+  "cost_nats": 23.1
+ },
+ "vector everywhere 0.5": {
+  "fidelity": [
+   -1.02,
+   -1.2,
+   -0.85
+  ],
+  "written": [
+   2.05,
+   1.73,
+   2.36
+  ],
+  "own": [
+   4.0,
+   3.31,
+   4.6
+  ],
+  "other_written": 1.02,
+  "own_other": 3.68,
+  "english": 7.55,
+  "cost_nats": 34.8
+ },
+ "vector everywhere 1.0": {
+  "fidelity": [
+   -3.8,
+   -4.26,
+   -3.4
+  ],
+  "written": [
+   2.27,
+   1.97,
+   2.61
+  ],
+  "own": [
+   3.59,
+   2.87,
+   4.27
+  ],
+  "other_written": 1.32,
+  "own_other": 3.67,
+  "english": 7.34,
+  "cost_nats": 75.3
+ },
+ "vector everywhere 2.0": {
+  "fidelity": [
+   -11.71,
+   -12.98,
+   -10.77
+  ],
+  "written": [
+   1.75,
+   1.46,
+   2.08
+  ],
+  "own": [
+   3.23,
+   2.42,
+   4.01
+  ],
+  "other_written": 0.95,
+  "own_other": 3.85,
+  "english": 4.35,
+  "cost_nats": 144.6
+ },
+ "story only 2": {
+  "fidelity": [
+   -1.31,
+   -1.48,
+   -1.17
+  ],
+  "written": [
+   1.47,
+   1.14,
+   1.88
+  ],
+  "own": [
+   3.23,
+   2.42,
+   4.01
+  ],
+  "other_written": 0.91,
+  "own_other": 3.85,
+  "english": 7.48,
+  "cost_nats": 40.9
+ },
+ "random everywhere 2": {
+  "fidelity": [
+   -7.61,
+   -8.42,
+   -7.0
+  ],
+  "written": [
+   0.69,
+   0.47,
+   0.92
+  ],
+  "own": [
+   2.06,
+   1.51,
+   2.65
+  ],
+  "other_written": 0.67,
+  "own_other": 2.3,
+  "english": 5.93,
+  "cost_nats": 125.7
+ },
+ "rank correlation over edits": {
+  "fidelity with written movement": [
+   -0.4,
+   -0.53,
+   -0.17
+  ],
+  "own answer with written movement": [
+   0.39,
+   0.27,
+   0.65
+  ],
+  "cost with written movement": [
+   0.53,
+   0.35,
+   0.64
+  ],
+  "fidelity with nearness to the other word's text, other person, English (looked at afterwards)": [
+   0.92,
+   0.78,
+   0.97
+  ],
+  "own answer with the same": [
+   0.29,
+   0.12,
+   0.46
+  ]
+ },
+ "least nats for the same share of texts on the side asked for": {
+  "word": [
+   0.9,
+   1.54,
+   17.0
+  ],
+  "another word of that side": [
+   0.86,
+   1.36,
+   18.0
+  ],
+  "word of the same side": [
+   0.12,
+   0.0,
+   14528.0
+  ],
+  "source": [
+   0.94,
+   1.71,
+   14.0
+  ],
+  "source, half": [
+   0.39,
+   0.22,
+   50.0
+  ],
+  "push 0.5": [
+   0.57,
+   0.54,
+   48.0
+  ],
+  "push 1.0": [
+   0.95,
+   1.76,
+   35.0
+  ],
+  "push 2.0": [
+   0.97,
+   1.86,
+   70.0
+  ],
+  "push 4.0": [
+   0.88,
+   1.43,
+   140.0
+  ],
+  "push 1, 32 tokens": [
+   0.52,
+   0.44,
+   52.0
+  ],
+  "vector everywhere 0.5": [
+   0.91,
+   1.57,
+   22.0
+  ],
+  "vector everywhere 1.0": [
+   0.98,
+   1.93,
+   39.0
+  ],
+  "vector everywhere 2.0": [
+   0.97,
+   1.87,
+   77.0
+  ],
+  "story only 2": [
+   0.86,
+   1.36,
+   30.0
+  ],
+  "random everywhere 2": [
+   0.46,
+   0.32,
+   394.0
+  ]
+ }
+}

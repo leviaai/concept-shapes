@@ -1,0 +1,98 @@
+{
+ "rows, layer 3": {
+  "J++ rules: divided against not": 0.921,
+  "last place in against out": 1.0,
+  "both, as in lens.py": 0.924,
+  "J: divided against not": 0.909,
+  "J++ rules against J": 0.683
+ },
+ "rows, layer 7": {
+  "J++ rules: divided against not": 0.948,
+  "last place in against out": 1.0,
+  "both, as in lens.py": 0.95,
+  "J: divided against not": 0.93,
+  "J++ rules against J": 0.756
+ },
+ "rows, layer 11": {
+  "J++ rules: divided against not": 0.958,
+  "last place in against out": 1.0,
+  "both, as in lens.py": 0.96,
+  "J: divided against not": 0.946,
+  "J++ rules against J": 0.79
+ },
+ "rows, layer 17": {
+  "J++ rules: divided against not": 0.976,
+  "last place in against out": 1.0,
+  "both, as in lens.py": 0.978,
+  "J: divided against not": 0.97,
+  "J++ rules against J": 0.844
+ },
+ "swaps, ours": [
+  {
+   "clean": 0.172,
+   "kept": 0.7232,
+   "layer": 3,
+   "knob": 16
+  },
+  {
+   "clean": 0.2505,
+   "kept": 0.875,
+   "layer": 7,
+   "knob": 16
+  },
+  {
+   "clean": 0.1803,
+   "kept": 0.875,
+   "layer": 7,
+   "knob": 16
+  }
+ ],
+ "swaps, upstream": [
+  {
+   "clean": 0.2745,
+   "kept": 0.8482,
+   "layer": 7,
+   "knob": 16
+  },
+  {
+   "clean": 0.2623,
+   "kept": 0.8125,
+   "layer": 7,
+   "knob": 16
+  },
+  {
+   "clean": 0.347,
+   "kept": 0.875,
+   "layer": 11,
+   "knob": 16
+  }
+ ],
+ "swaps, upstream, divided": [
+  {
+   "clean": 0.3082,
+   "kept": 0.8571,
+   "layer": 7,
+   "knob": 16
+  },
+  {
+   "clean": 0.2735,
+   "kept": 0.8661,
+   "layer": 7,
+   "knob": 16
+  },
+  {
+   "clean": 0.15,
+   "kept": 0.875,
+   "layer": 7,
+   "knob": 16
+  }
+ ],
+ "swaps, pooled": [
+  {
+   "clean": 0.1916,
+   "kept": 0.7857,
+   "layer": 7,
+   "knob": 16
+  }
+ ]
+}

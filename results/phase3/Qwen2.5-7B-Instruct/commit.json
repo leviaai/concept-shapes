@@ -1,0 +1,54 @@
+{
+ "again, named": {
+  "rows": 37,
+  "words_alone": [
+   0.04,
+   0.01,
+   0.08
+  ],
+  "written_memory": [
+   0.06,
+   0.0,
+   0.14
+  ]
+ },
+ "again, not named yet": {
+  "rows": 59,
+  "words_alone": [
+   0.01,
+   -0.0,
+   0.03
+  ],
+  "written_memory": [
+   0.08,
+   0.02,
+   0.14
+  ]
+ },
+ "continue, named": {
+  "rows": 27,
+  "words_alone": [
+   0.31,
+   0.12,
+   0.5
+  ],
+  "written_memory": [
+   0.24,
+   0.12,
+   0.4
+  ]
+ },
+ "continue, not named yet": {
+  "rows": 69,
+  "words_alone": [
+   0.21,
+   0.1,
+   0.32
+  ],
+  "written_memory": [
+   0.11,
+   0.06,
+   0.17
+  ]
+ }
+}
