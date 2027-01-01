@@ -123,7 +123,7 @@ A table, then. For steps it does not know, the state ends 1.4 to 5.5 times as fa
 | read the place, then J++ swap | 17 | 13 | 3 | 12 | **30** |
 | told the place, then J++ swap | 26 | 37 | -9 | 65 | 94 |
 
-It carries over far better than the affine field, and is only a little better than a plain vector. Rings stay unsolved. Two reasons: the reader puts an unseen month in the right place only about half the time, an unseen weekday hardly ever; and every word has a strong mark of its own beside its place on the shape, which nobody can know for a word left out. On made-up rings (`tests/`) the edit works for unseen steps, and stops working as soon as every value gets such a mark.
+It carries over far better than the affine field, and is only a little better than a plain vector. Rings stay unsolved here; section 15 solves them another way. Two reasons: the reader puts an unseen month in the right place only about half the time, an unseen weekday hardly ever; and every word has a strong mark of its own beside its place on the shape, which the other values do not tell. On made-up rings (`tests/`) the edit works for unseen steps, and stops working as soon as every value gets such a mark.
 
 ## 6. An edit that is always on: what does it cost?
 
@@ -142,7 +142,7 @@ It carries over far better than the affine field, and is only a little better th
 
 - **Always on, neither is surgical.** The affine field changes 8 to 28 % of the MMLU answers, the vector 8 to 32 % where it does anything. Name and city in one sentence did not show this.
 - **A detector is worth more than the kind of edit.** It is one linear readout: is this token a value of the concept? Behind it no MMLU answer changed on 7B. The affine field gains most: with nothing else to spoil, it can be stronger.
-- **The hard case is the same word in another sense** (`shapes/senses.py`: "cold war", "in good faith"; 14 for each of two concepts). At 10 % of the depth the detector opens on 21 to 100 % of them, from 40 % of the depth on none. But it also misses the real meaning in sentences unlike its examples: it opens on 80 to 90 % of them on 1.5B and only 40 to 60 % on 7B. It needs more varied examples before anybody bakes it in.
+- **The hard case is the same word in another sense** (`shapes/senses.py`: "cold war", "in good faith"; 14 for each of two concepts). At 10 % of the depth the detector opens on 21 to 100 % of them, from 40 % of the depth on none. But it also misses the real meaning in sentences unlike its examples: it opens on 80 to 90 % of them on 1.5B and only 40 to 60 % on 7B. It needs more varied examples before anybody bakes it in: section 14.
 - **A cheap warning light.** How far an edit moves ordinary states ranks edits by their damage almost perfectly (rank correlation 0.93 to 0.98). The same along J++ directions is worse (0.82 to 0.88). So J++ is a good referee for *where* a state landed, not the best meter for damage.
 
 ## 7. What sparse autoencoders are good for here
@@ -214,11 +214,18 @@ This moves the mood of a text. It does not turn *sad* into *happy* and leave the
 - **Order stops to matter**: feeling and tone edited in both orders differ by 146 and 166 % of the edit for the affine maps, by 0 for the separate ones (when each protects the other).
 - Leakage is not zero as in a simulation: what a linear measurement does not see, the model may still use. Name kept in at least 95 %.
 
-**Four protected traits instead of one** (`shapes.protect`): PROTECTN letters that each say five things at once (feeling, politeness, urgency, formality, certainty), all combinations equally often. Moved: share of the gap between real letters. Leak: mean shift of the other four answers, in points of 9.
+**Four protected traits instead of one** (`shapes.protect`): 509 letters that each say five things at once (feeling, politeness, urgency, formality, certainty), all 32 combinations about equally often. Messy: 80 % of the teaching letters agree with the target in most of the other labels. Moved: share of the gap between real letters. Leak: mean shift of the other four answers, in points of 9.
 
-PROTECTTABLE
+| Qwen2.5 7B, mean of the five as target | even letters: moved / leak | reached half the gap | messy letters: moved / leak | reached |
+|---|---|---|---|---|
+| steering vector | 0.58 / 0.58 | 3 of 5 | 0.71 / 1.04 | 4 of 5 |
+| **separate read and write** | 0.64 / **0.29** | **5 of 5** | 0.61 / **0.30** | **5 of 5** |
+| the same, told to protect the other four | 0.68 / 0.36 | 5 of 5 | 0.64 / 0.55 | 5 of 5 |
 
-PROTECTTEXT
+- **On 7B the separate edit changes one trait of five and leaves the others where they belong.** Real letters that differ in one trait differ a little in the others too; over the same distance that is 0.28 points. Scared -> sad: 0.86 of the gap with a leak of 0.30, where the vector gets 0.08.
+- **Naming what to protect does not help**, and with messy letters it does harm. What helps is that reading and writing are fitted apart from each other.
+- **On 1.5B it is not solved.** The separate edit reaches half the gap for 1 target of 4 (even) and 3 of 4 (messy), with leaks of 0.9 and 1.1; feeling leaks 2.1 points, four times what real letters would. A random push of the same length leaks 0.5: it is no general damage. That 7B keeps apart what 1.5B mixes up is the likely reason, and not tested.
+- FREETEXT
 
 Not new in its parts: [LEACE](https://arxiv.org/abs/2306.03819) erases with an oblique projection, SPLINCE (Holstege et al. 2025) does so while preserving chosen features, [MidSteer](https://arxiv.org/abs/2605.05220) (ICML 2026) switches a concept with the least change overall, [AlphaSteer](https://arxiv.org/abs/2506.07022) steers in the null space of harmless prompts. Moving a concept while protecting **named** others, with edits that can be swapped, was not found in a short search.
 
@@ -238,7 +245,7 @@ Not new in its parts: [LEACE](https://arxiv.org/abs/2306.03819) erases with an o
 | **neurons, with detector** | **99 / 102** | **72.8 / 72.8** | **0 / 0 %** |
 
 - Much the same on 1.5B (moved 95 and more, removed 89 and more, no more than 0.2 % of the answers changed), except that moving happiness reaches only 67 there with the detector (72 without).
-- A projection takes a direction away from every token; the neurons act only on words of the scale. That is why they cost nothing here, and why they are narrower: **they know these words, not the idea**. A text that is sad without any of the words passes. The limits of the detector in section 6 hold here too.
+- A projection takes a direction away from every token; the neurons act only on words of the scale. That is why they cost nothing here, and why they are narrower: **they know these words, not the idea**. A text that is sad without any of the words passes. The detector of section 14 knows the idea, but it reads a whole sentence, which a neuron at one token cannot; it has not been baked in.
 - The vector and the map were chosen for effect alone; weaker ones cost less (section 10). A bias also reaches the first token, which the runtime edits leave out.
 - The wider MLP with biases is not a standard Qwen2 file: it needs `Wider` from `shapes/bake.py` to load.
 
@@ -310,23 +317,35 @@ python -m shapes.record Qwen/Qwen2.5-7B-Instruct --packed  # section 9: 1.5B, 7B
 python -m shapes.gain Qwen/Qwen2.5-7B-Instruct             # section 10
 python -m shapes.surgical Qwen/Qwen2.5-7B-Instruct         # section 11
 python -m shapes.bake Qwen/Qwen2.5-7B-Instruct             # section 12
+python -m shapes.record nano --seed 1                      # a second order of the sentences; 2, 3, then: shapes.record mean Mistral-5-Nano Mistral-5-Nano-s1 ...
+python -m shapes.confounds && python -m shapes.intensity Qwen/Qwen2.5-7B-Instruct     # section 1, rare words and strength
+python -m shapes.record EleutherAI/pythia-1b               # section 2, and the other sizes; then shapes.growth pythia
+python -m shapes.nano_check && python -m shapes.nano_edit  # section 13, the engine stopped
+python -m shapes.texts                                     # section 14: writes and rates the sentences, engine running (they are in texts/)
+python -m shapes.idea Qwen/Qwen2.5-7B-Instruct             # section 14; shapes.nano_idea for Nano, shapes.idea_free for what is written
+python -m shapes.names Qwen/Qwen2.5-7B-Instruct            # section 15, also with --swaps, also for nano; shapes.mark
+python -m shapes.protect Qwen/Qwen2.5-7B-Instruct          # section 11, four protected traits; then: shapes.protect judge ...
+python -m shapes.long Qwen/Qwen2.5-7B-Instruct             # section 6, long answers; then: shapes.long judge ...
 python -m shapes.figures
 ```
 
 ## Limits
 
-- The order of the values is ours. The emotion angles follow Russell (1980), written down from memory and rounded: check them before citing.
+- The order of the values is ours. The emotion angles were written down from memory. Counted again from the table in Russell (1980) they differ by up to 12 degrees (`results/confounds.json`, `angles`); the code keeps the old ones, so that the results stay comparable.
 - The method was changed once after a first look. The first measure (share of all variation) was swamped by which word it is.
 - Sections 9 to 12: one run each. In section 11 the bars are the best settings on 24 validation messages; the test messages (`results/surgical_*.json`) say the same, at less even movement. 14B was steered in 8 bits.
-- Nano's sentences were recorded one behind the other in shared windows, so its states carry more noise, above all behind the word.
-- **Nano's numbers in sections 1 and 7 come from an older recording** than the `Mistral-5-Nano.npz` in the dataset. `results/shapes_Mistral-5-Nano.json` and `results/sae_nano.json` were made with 17 concepts; `eebf6b6` added 17 more, which reshuffled all sentences over the windows and gave the old ones new neighbours. Recorded again with the code of `223c693`, the published readouts and the SAE reconstruction values come back exactly. With the current recording (at the word, 16 of the 17 concepts compared) the strong shapes stay within about 0.07, but results near p = 0.05 move: frequency, line 0.47 -> 0.31 (p 0.050 -> 0.106); happiness, bend 0.53 -> 0.41 (p 0.020 -> 0.037); quality, bend 0.49 -> 0.56 (p 0.066 -> 0.043); hue, ring 0.16 -> 0.20 (p 0.076 -> 0.037). To do: make both files again, better from several shuffles averaged.
-- "Clean" in sections 3 to 5 looks only at the name and the city in the same sentence; section 6 adds MMLU and plain text. Long answers under a state-dependent edit were not tested.
+- Nano's sentences are recorded one behind the other in shared windows, so its states carry noise from their neighbours. One order of the sentences differs from another by 0.03 (standard deviation of a readout) at the word and 0.08 behind it, and 13 and 32 % of the readouts are significant in some orders and not in others (`shapes.repeats`). Sections 1 and 7 therefore use four orders, averaged (`shapes.record nano --seed 1`, `shapes.record mean`). **Section 9 still uses one order for every model.** The three extra recordings are not in the dataset yet.
+- "Clean" in sections 3 to 5 looks only at the name and the city in the same sentence; section 6 adds MMLU and plain text. LONGTEXT
 - Nano's stories were judged by Nano. The strength was chosen on 4 other prompts.
 - Settings for "never saw" were chosen on the same steps in other sentences, so those numbers are a little too good. 16 test sentences for every value.
 
+- Sections 13 to 15 were made in one day, one run each. Sentences, letters and their ratings come from Nano, the tests are in the same style as the lessons (one sentence, a name, a city), and nobody has read all of them.
+- Section 2, Pythia and OLMo: base models and chat models, read without a chat format; one training for every size.
+
 ## Next
 
-1. **A detector for the idea, not the words**: many ways to say it, other senses as counterexamples. Everything precise here (sections 6, 12) stands on it.
-2. **Affine or separate edits in Nano's engine.** Its shapes are measured; its steering is still constant pushes.
-3. A second family with several sizes, to tell size from family.
-4. Separate edits with three or more protected concepts, and on free answers.
+1. **The idea in longer texts.** The detector reads one sentence. A text has many, and the edit should follow them while the model writes.
+2. **Many counterexamples.** A detector taught against three other concepts still opens on a fourth. How many does it take until it stays shut on any?
+3. **Bake the idea in**: a running mean has to be kept somewhere, in an attention head or in the engine.
+4. Section 9 again with several orders of the sentences, and with second word lists that are matched for frequency.
+5. Why the separate edit works for feeling on 7B and not on 1.5B.
