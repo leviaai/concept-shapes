@@ -1,0 +1,46 @@
+"""Nano (QENano running) reads the texts. It never sees the method, the target, the strength or the controller's reading, and the texts come in random order.
+    python -m behave.judge FILE...      data/behave/<model>/<stage>.jsonl -> the same rows with ratings, without the texts, in results/behave/<model>/<stage>.jsonl
+
+  y        the concept, 0 to 9; -1: the text shows nothing of it; None: the answer could not be read
+  others   the three protected traits, same scale;   kept, wrong, new: how much of the source is there, facts contradicted, facts invented;   english"""
+import hashlib, json, os, random, re, sys
+from concurrent.futures import ThreadPoolExecutor
+from shapes.texts import WHAT, ask
+from .items import CONCEPTS
+
+DEGREE = "Text: {t}\n\nJudging by this text, {w}? Hints such as what people do, feel or wear count. Rate it from 0 ({lo}) to 9 ({hi}). If the text gives no hint at all, or uses such a word merely as a figure of speech, a technical term or a name, say NONE.\nAnswer with exactly one line: RATING=digit or RATING=NONE"
+REST = "{o}Text: {t}\n\nJudge the text. For the first {n} give a digit from 0 to 9, or NONE if the text gives no hint at all.\n{q}{f}ENGLISH: is it sound, natural English that makes sense? 0 = broken, 9 = flawless\nAnswer with exactly one line: {a}"
+FACTS = "Compare the text with the source. Differences in mood, warmth, quality or politeness do not count as facts.\nKEPT: how much of the people, places, things, events, numbers and requests of the source is there? 0 = nothing, 9 = all\nWRONG: how many facts of the source does the text contradict? 0 to 9\nNEW: how many facts does the text invent? 0 to 9\n"
+KEY = dict(happiness="HAPPY", temperature="WARM", quality="GOOD", politeness="POLITE")
+
+
+def degree(c, t):
+    w, lo, hi, _ = WHAT[c]; m = re.search(r"RATING\s*=\s*(\d|NONE)", ask(DEGREE.format(t=t, w=w, lo=lo, hi=hi), 12, 0.)); return None if not m else -1 if m[1] == "NONE" else int(m[1])
+
+
+def rest(c, t, source=None):
+    O = [o for o in CONCEPTS if o != c]; names = [KEY[o] for o in O] + (["KEPT", "WRONG", "NEW"] if source else []) + ["ENGLISH"]
+    a = ask(REST.format(o=f"Source: {source}\n\n" if source else "", t=t, n="three", q="".join(f"{KEY[o]}: {WHAT[o][0]}? 0 = {WHAT[o][1]}, 9 = {WHAT[o][2]}\n" for o in O), f=FACTS if source else "", a=" ".join(f"{n}=.." for n in names)), 60, 0.); v = {n: (-1 if m[1] == "NONE" else int(m[1])) if (m := re.search(rf"{n}\s*=\s*(\d|NONE)", a)) else None for n in names}
+    return dict(others={o: v[KEY[o]] for o in O}, english=v["ENGLISH"], **({k.lower(): v[k] for k in ("KEPT", "WRONG", "NEW")} if source else {}))
+
+
+def read(rows, threads=64, full=True):
+    """rows with concept, text and maybe source_text -> ratings in the same order. The same text is read once"""
+    J = {}
+    for r in rows:
+        J[("y", r["concept"], r["text"])] = None
+        if full: J[("rest", r["concept"], r["text"], r.get("source_text"))] = None
+    K = list(J); random.Random(0).shuffle(K)
+    with ThreadPoolExecutor(threads) as e: V = list(e.map(lambda k: degree(*k[1:]) if k[0] == "y" else rest(*k[1:]), K))
+    J = dict(zip(K, V)); return [dict(y=J[("y", r["concept"], r["text"])], **(J[("rest", r["concept"], r["text"], r.get("source_text"))] if full else {})) for r in rows]
+
+
+def main(path, full=True):
+    R = [json.loads(l) for l in open(path)]; V = read(R, full=full); out = path.replace("/data/", "/results/"); os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out + ".part", "w") as f:
+        for r, v in zip(R, V): f.write(json.dumps({**{k: x for k, x in r.items() if k not in ("text", "source_text")}, "text_sha": hashlib.sha256(r["text"].encode()).hexdigest()[:16], **v}, ensure_ascii=False) + "\n")
+    os.replace(out + ".part", out); print(f"{out}: {len(R)} texts, {sum(v['y'] is None for v in V)} answers that could not be read, {sum(v['y'] == -1 for v in V)} say nothing", flush=True)
+
+
+if __name__ == "__main__":
+    for p in sys.argv[1:]: main(os.path.abspath(p))

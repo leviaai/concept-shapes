@@ -91,15 +91,15 @@ def sizes():
     A[0].set_ylabel("bend / (line + bend)"); A[0].legend(frameon=False, fontsize=8, loc="upper left"); fig.text(.01, .01, "Left of the line: Qwen2.5. 0 = a straight line, above 0.5 = more arc than line. Thin bars: smallest and largest value when one of the words is left out.", fontsize=8, color=SOFT); fig.tight_layout(rect=(0, .05, 1, 1)); fig.savefig(f"{HERE}/figures/sizes.png"); plt.close(fig)
 
 
-def leak(goal=.6):
-    """the least a protected concept moves among settings that move the other one far enough"""
-    M = [m for m in ("1.5B", "7B") if os.path.exists(f"{HERE}/results/surgical_Qwen2.5-{m}-Instruct.json")]; fig, A = plt.subplots(1, len(M), figsize=(4.8 * len(M), 3.4), sharey=True, squeeze=False); K = [("vector", "vector"), ("affine", "affine"), ("split", "separate\nread and write")]
+def leak():
+    """how much a protected concept moves, on held-out messages. Layer and strength of every edit were chosen on the validation messages; the grid of validation points is not drawn as a result"""
+    f = lambda m: next((p for p in (f"{HERE}/results/surgical_Qwen2.5-{m}-Instruct{t}.json" for t in ("-v2", "")) if os.path.exists(p)), None); M = [m for m in ("1.5B", "7B") if f(m)]; fig, A = plt.subplots(1, len(M), figsize=(4.8 * len(M), 3.4), sharey=True, squeeze=False); K = [("vector", "vector"), ("affine", "affine"), ("split", "separate\nread and write")]
     for a, m in zip(A[0], M):
-        P = json.load(open(f"{HERE}/results/surgical_Qwen2.5-{m}-Instruct.json"))["points"]
+        R = json.load(open(f(m)))
         for j, (w, col, lab) in enumerate((("clean", BLUE, "clean pairs"), ("messy", ORANGE, "messy pairs"))):
-            y = [min(p["shift"] for p in P if p["kind"] == k and p["pairs"] == w and p["name"] >= .9 and p["moved"] >= goal) for k, _ in K]; b = a.bar(np.arange(3) + (j - .5) * .34, y, .32, color=col, label=lab); [a.annotate(f"{v:.2f}", (r.get_x() + r.get_width() / 2, v), xytext=(0, 2), textcoords="offset points", ha="center", fontsize=8, color=SOFT) for r, v in zip(b, y)]
-        a.set_xticks(range(3), [t for _, t in K], fontsize=8.5); a.set_title(f"Qwen2.5 {m}", loc="left", fontsize=9.5); a.grid(axis="y", color=GRID, lw=.6); a.set_axisbelow(True); a.set_ylim(0, 2.1)
-    A[0][0].set_ylabel("politeness changed by (points of 9)"); A[0][-1].legend(frameon=False, fontsize=8.5, loc="upper right"); fig.text(.01, .01, "Scared turned towards sad by at least 60 %, name still known. Lower is better.", fontsize=8, color=SOFT); fig.tight_layout(rect=(0, .05, 1, 1)); fig.savefig(f"{HERE}/figures/leak.png"); plt.close(fig)
+            r = [R[f"{k} / {w}"] for k, _ in K]; b = a.bar(np.arange(3) + (j - .5) * .36, [q["shift"] for q in r], .32, color=col, label=lab); [a.annotate(f"{q['shift']:.2f}\n({q['moved']:.0%})", (v.get_x() + v.get_width() / 2, v.get_height()), xytext=(0, 2), textcoords="offset points", ha="center", fontsize=7.5, color=SOFT) for q, v in zip(r, b)]
+        a.set_xticks(range(3), [t for _, t in K], fontsize=8.5); a.set_title(f"Qwen2.5 {m}", loc="left", fontsize=9.5); a.grid(axis="y", color=GRID, lw=.6); a.set_axisbelow(True); a.set_ylim(0, 2.5)
+    A[0][0].set_ylabel("politeness changed by (points of 9)"); A[0][-1].legend(frameon=False, fontsize=8.5, loc="upper right"); fig.text(.01, .01, "Held-out test messages; in brackets how far scared turned to sad. Settings chosen on validation messages. Lower is better.", fontsize=8, color=SOFT); fig.tight_layout(rect=(0, .05, 1, 1)); fig.savefig(f"{HERE}/figures/leak.png"); plt.close(fig)
 
 
 def confounds():

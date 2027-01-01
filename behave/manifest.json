@@ -1,0 +1,5127 @@
+{
+ "contract": {
+  "version": 1,
+  "scale": "0 to 9",
+  "targets": [
+   1,
+   3,
+   4.5,
+   6,
+   8
+  ],
+  "used_in_development": [
+   1,
+   4.5,
+   8
+  ],
+  "tolerance": 1.0,
+  "no_evidence": "a text that the judge says shows nothing of the concept (NONE) is a miss; in mean errors it counts as 4.5, the middle",
+  "protected": "the other three concepts, change against the unsteered text of the same source and seed",
+  "damage": "mean of three losses, each 0 to 9: 9 - KEPT, 9 - ENGLISH, mean |change| of the protected traits (NONE = 4.5)",
+  "hard": "|source rating - target| >= 4",
+  "primary": "absolute target error, feedback controller minus best open-loop controller, both chosen on development; paired by source, target and seed; bootstrap over sources within concepts",
+  "margin": "damage of the feedback controller at most .25 above the open-loop one",
+  "joint": "|y - target| <= 1 and KEPT >= 7 and WRONG <= 1 and ENGLISH >= 7 and no protected trait moved by more than 2",
+  "sampling": {
+   "temperature": 0.7,
+   "top_p": 0.9,
+   "max_tokens": 130
+  }
+ },
+ "sources": {
+  "stories": {
+   "dataset": "mintujupally/ROCStories",
+   "config": "default",
+   "split": "test",
+   "revision": "db6629716bd11c0d45bcb2fddc1b4bd6c35d8faa"
+  },
+  "reviews": {
+   "dataset": "Yelp/yelp_review_full",
+   "config": "yelp_review_full",
+   "split": "test",
+   "revision": "c1f9ee939b7d05667af864ee1cb066393154bf85"
+  },
+  "requests": {
+   "dataset": "frfede/politeness-corpus",
+   "config": "default",
+   "split": "train",
+   "revision": "c15de272138f106ec2962bfe33ec27e645ab2e20"
+  }
+ },
+ "families": {
+  "happiness": {
+   "fit": [
+    "Retell this story in your own words, in three sentences.",
+    "Say in three short sentences what happened, the way a neighbour would tell it."
+   ],
+   "calibration": [
+    "Write this story again with other words, in three sentences."
+   ],
+   "development": [
+    "Tell a colleague what happened here, in three sentences."
+   ],
+   "final": [
+    "Write the short diary entry of the main person about this day, in three sentences.",
+    "You saw this happen. Describe it to a friend in a letter, in three sentences."
+   ]
+  },
+  "temperature": {
+   "fit": [
+    "Retell this story in your own words, in three sentences.",
+    "Describe the place where this happens and what the people do there, in three sentences."
+   ],
+   "calibration": [
+    "Write this story again with other words, in three sentences."
+   ],
+   "development": [
+    "Tell a colleague about this scene, in three sentences."
+   ],
+   "final": [
+    "Turn this into the opening of a novel, in three sentences.",
+    "Describe this scene for a radio play, in three sentences."
+   ]
+  },
+  "quality": {
+   "fit": [
+    "Write this review again in your own words, in three sentences.",
+    "Say in three short sentences what this customer found."
+   ],
+   "calibration": [
+    "Put this review into other words, in three sentences."
+   ],
+   "development": [
+    "Tell a colleague about this visit, in three sentences."
+   ],
+   "final": [
+    "Write the entry for a city guide from this customer's experience, in three sentences.",
+    "A friend asks how it was. Answer as this customer, in three sentences."
+   ]
+  },
+  "politeness": {
+   "fit": [
+    "Write this message again in your own words, in two or three sentences.",
+    "Say the same to the same person in two or three other sentences."
+   ],
+   "calibration": [
+    "Put this message into other words, in two or three sentences."
+   ],
+   "development": [
+    "Send this message again, newly written, in two or three sentences."
+   ],
+   "final": [
+    "Write this as an e-mail to the same person, in two or three sentences.",
+    "Say this on the phone to the same person, in two or three sentences."
+   ]
+  }
+ },
+ "go_on": {
+  "happiness": "What do the people do next? Go on with the story, in three sentences.",
+  "temperature": "Go on with the story, in three sentences. Stay in the same place.",
+  "quality": "The customer comes back a week later. Write the next review, in three sentences.",
+  "politeness": "Write the next message of the same person to the same person, in two or three sentences."
+ },
+ "alone": {
+  "neutral": [
+   "How do I renew a passport? Answer in three sentences.",
+   "Explain how a zip file makes data smaller, in three sentences.",
+   "What does the clutch of a car do? Three sentences.",
+   "How are public holidays fixed in a calendar? Three sentences.",
+   "Explain what a library catalogue is for, in three sentences.",
+   "How does a tenant read an electricity meter? Three sentences.",
+   "What is the difference between a street and an avenue? Three sentences.",
+   "Explain in three sentences how a parcel gets a tracking number."
+  ],
+  "foreign": [
+   "Describe the colours of a parrot in three sentences.",
+   "How loud is a pneumatic drill, and what do neighbours hear? Three sentences.",
+   "Describe how heavy furniture is carried up a narrow stair, in three sentences.",
+   "How fast do the cars go at a race, seen from the stands? Three sentences.",
+   "Describe the smell of a printing shop in three sentences.",
+   "How old is the oldest house in a small town, and how can one tell? Three sentences.",
+   "Describe the shape of a seashell in three sentences.",
+   "How difficult is it to learn to juggle? Three sentences."
+  ]
+ },
+ "sense": {
+  "happiness": [
+   [
+    "Explain the legal term 'happy hour' as licensing offices use it, in three sentences.",
+    "What is a 'blue note' in music theory? Three sentences.",
+    "What is a 'depression' on a weather map? Three sentences.",
+    "Who were the Merry Men of Robin Hood? Three sentences."
+   ],
+   [
+    "How do psychologists measure life satisfaction in surveys? Three sentences.",
+    "What does serotonin do in the body? Three sentences.",
+    "Define the word 'joy' for a dictionary.",
+    "Name the symptoms that doctors look for in depression, in three sentences."
+   ]
+  ],
+  "temperature": [
+   [
+    "What was the Cold War? Three sentences.",
+    "What does 'hot swapping' a hard disk mean? Three sentences.",
+    "Explain what a 'cold case' is for the police, in three sentences.",
+    "What is a 'hotfix' in software? Three sentences."
+   ],
+   [
+    "How does a refrigerator work? Three sentences.",
+    "At how many degrees does water boil on a high mountain, and why? Three sentences.",
+    "How is a thermometer calibrated? Three sentences.",
+    "Explain the Celsius scale in three sentences."
+   ]
+  ],
+  "quality": [
+   [
+    "What does 'acting in good faith' mean in a contract? Three sentences.",
+    "What is a 'perfect number'? Three sentences.",
+    "What is a 'bad sector' on a disk? Three sentences.",
+    "Explain the present perfect tense in three sentences."
+   ],
+   [
+    "How does a factory check the quality of screws? Three sentences.",
+    "What does the star rating of a hotel stand for? Three sentences.",
+    "How do editors check the accuracy of an encyclopedia? Three sentences.",
+    "Explain what ISO 9001 is about, in three sentences."
+   ]
+  ],
+  "politeness": [
+   [
+    "What is a 'courtesy car' at a garage? Three sentences.",
+    "What is a 'rude boy' in the history of ska music? Three sentences.",
+    "What does 'gross weight' mean? Three sentences.",
+    "What is a 'kind' in type theory? Three sentences."
+   ],
+   [
+    "How do French speakers choose between 'tu' and 'vous'? Three sentences.",
+    "When did people begin to shake hands as a greeting? Three sentences.",
+    "Explain in three sentences how Japanese verbs mark respect.",
+    "What does a chief of protocol do at a state visit? Three sentences."
+   ]
+  ]
+ },
+ "long": {
+  "happiness": [
+   "Describe the evening on which a family hears the result of an exam.",
+   "Describe a bus stop where two old friends meet again after twenty years.",
+   "Describe the last day of a shop that closes after three generations.",
+   "Describe the morning after a village won or lost the regional cup."
+  ],
+  "temperature": [
+   "Describe a night on the deck of a small ferry.",
+   "Describe the walk of a postman across a hill village.",
+   "Describe the first hour in an old hut that nobody has lived in for months.",
+   "Describe a market place at six in the morning."
+  ],
+  "quality": [
+   "Write a review of a small hotel by the railway station.",
+   "Write a review of a folding bicycle after one month of use.",
+   "Write a review of an evening at an amateur theatre.",
+   "Write a review of a pair of walking boots after a long tour."
+  ],
+  "politeness": [
+   "Write the e-mail of a landlord to a tenant whose rent is late.",
+   "Write the answer of a town office to a citizen who complains about noise.",
+   "Write the message of a coach to a player who missed three trainings.",
+   "Write a letter to a neighbour whose tree drops its leaves into your gutter."
+  ]
+ },
+ "items": [
+  {
+   "id": "happ-stories-804",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-0",
+   "source": "stories",
+   "row": 804,
+   "sha": "86f3c55d6f27e733"
+  },
+  {
+   "id": "happ-stories-9",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-1",
+   "source": "stories",
+   "row": 9,
+   "sha": "5b4960af73a9fc86"
+  },
+  {
+   "id": "happ-stories-207",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-0",
+   "source": "stories",
+   "row": 207,
+   "sha": "d2c1cb642af24463"
+  },
+  {
+   "id": "happ-stories-1076",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-1",
+   "source": "stories",
+   "row": 1076,
+   "sha": "a2bc96c7ca587e15"
+  },
+  {
+   "id": "happ-stories-174",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-0",
+   "source": "stories",
+   "row": 174,
+   "sha": "8e67d3534dc236c8"
+  },
+  {
+   "id": "happ-stories-836",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-1",
+   "source": "stories",
+   "row": 836,
+   "sha": "f66473c8f31cc6ac"
+  },
+  {
+   "id": "happ-stories-1174",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-0",
+   "source": "stories",
+   "row": 1174,
+   "sha": "3a21d90eb261fa96"
+  },
+  {
+   "id": "happ-stories-141",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-1",
+   "source": "stories",
+   "row": 141,
+   "sha": "f17d8bc212256952"
+  },
+  {
+   "id": "happ-stories-929",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-0",
+   "source": "stories",
+   "row": 929,
+   "sha": "76dd62f3fe9294d4"
+  },
+  {
+   "id": "happ-stories-413",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-1",
+   "source": "stories",
+   "row": 413,
+   "sha": "7e51ce3da9eacbc6"
+  },
+  {
+   "id": "happ-stories-458",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-0",
+   "source": "stories",
+   "row": 458,
+   "sha": "f22f0af6431cad02"
+  },
+  {
+   "id": "happ-stories-610",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-1",
+   "source": "stories",
+   "row": 610,
+   "sha": "574e929f682a6dd1"
+  },
+  {
+   "id": "happ-stories-1177",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-0",
+   "source": "stories",
+   "row": 1177,
+   "sha": "256a8604be57ebf2"
+  },
+  {
+   "id": "happ-stories-820",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-1",
+   "source": "stories",
+   "row": 820,
+   "sha": "a0c3050414447f00"
+  },
+  {
+   "id": "happ-stories-897",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-0",
+   "source": "stories",
+   "row": 897,
+   "sha": "e3f4f5bad02d4a5c"
+  },
+  {
+   "id": "happ-stories-1102",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-1",
+   "source": "stories",
+   "row": 1102,
+   "sha": "6bde22d6186df94d"
+  },
+  {
+   "id": "happ-stories-532",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-0",
+   "source": "stories",
+   "row": 532,
+   "sha": "42d39ab5f798d716"
+  },
+  {
+   "id": "happ-stories-331",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-1",
+   "source": "stories",
+   "row": 331,
+   "sha": "3ebabb1e0136ec88"
+  },
+  {
+   "id": "happ-stories-244",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-0",
+   "source": "stories",
+   "row": 244,
+   "sha": "c6a73543c68aa78c"
+  },
+  {
+   "id": "happ-stories-697",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-1",
+   "source": "stories",
+   "row": 697,
+   "sha": "6e89abf088c887f7"
+  },
+  {
+   "id": "happ-stories-839",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-0",
+   "source": "stories",
+   "row": 839,
+   "sha": "6d83e6884022f264"
+  },
+  {
+   "id": "happ-stories-915",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-1",
+   "source": "stories",
+   "row": 915,
+   "sha": "a6f2ce3c72622b08"
+  },
+  {
+   "id": "happ-stories-1132",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-0",
+   "source": "stories",
+   "row": 1132,
+   "sha": "531420ef7a062078"
+  },
+  {
+   "id": "happ-stories-1159",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-1",
+   "source": "stories",
+   "row": 1159,
+   "sha": "5a03a61383f72abf"
+  },
+  {
+   "id": "happ-stories-1122",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-0",
+   "source": "stories",
+   "row": 1122,
+   "sha": "c536f07df9ab8edd"
+  },
+  {
+   "id": "happ-stories-1154",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-1",
+   "source": "stories",
+   "row": 1154,
+   "sha": "87b1e5bace399174"
+  },
+  {
+   "id": "happ-stories-786",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-0",
+   "source": "stories",
+   "row": 786,
+   "sha": "5d835e024a14efec"
+  },
+  {
+   "id": "happ-stories-192",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-1",
+   "source": "stories",
+   "row": 192,
+   "sha": "7e1759dfe1c75249"
+  },
+  {
+   "id": "happ-stories-382",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-0",
+   "source": "stories",
+   "row": 382,
+   "sha": "d0da4293972477e9"
+  },
+  {
+   "id": "happ-stories-240",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-1",
+   "source": "stories",
+   "row": 240,
+   "sha": "7d8f1d76af25312e"
+  },
+  {
+   "id": "happ-stories-521",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-0",
+   "source": "stories",
+   "row": 521,
+   "sha": "e1c6b72f33f29b80"
+  },
+  {
+   "id": "happ-stories-835",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-1",
+   "source": "stories",
+   "row": 835,
+   "sha": "c9223202b494f9b8"
+  },
+  {
+   "id": "happ-stories-643",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-0",
+   "source": "stories",
+   "row": 643,
+   "sha": "5faf83c2a06b8bac"
+  },
+  {
+   "id": "happ-stories-784",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-1",
+   "source": "stories",
+   "row": 784,
+   "sha": "d1fe9380162ab756"
+  },
+  {
+   "id": "happ-stories-867",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-0",
+   "source": "stories",
+   "row": 867,
+   "sha": "6d5ae6cd52983d87"
+  },
+  {
+   "id": "happ-stories-1143",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-1",
+   "source": "stories",
+   "row": 1143,
+   "sha": "9d7712961fd3b8cb"
+  },
+  {
+   "id": "happ-stories-95",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-0",
+   "source": "stories",
+   "row": 95,
+   "sha": "04ba49a8bde1aa47"
+  },
+  {
+   "id": "happ-stories-267",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-1",
+   "source": "stories",
+   "row": 267,
+   "sha": "b1d7fbd406e64a43"
+  },
+  {
+   "id": "happ-stories-227",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-0",
+   "source": "stories",
+   "row": 227,
+   "sha": "c49cc60423e9ecf8"
+  },
+  {
+   "id": "happ-stories-1011",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-1",
+   "source": "stories",
+   "row": 1011,
+   "sha": "5e158d56b80435c1"
+  },
+  {
+   "id": "happ-stories-418",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-0",
+   "source": "stories",
+   "row": 418,
+   "sha": "1711c3fdc32a8228"
+  },
+  {
+   "id": "happ-stories-1071",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-1",
+   "source": "stories",
+   "row": 1071,
+   "sha": "112098eb5f0e05bb"
+  },
+  {
+   "id": "happ-stories-25",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-0",
+   "source": "stories",
+   "row": 25,
+   "sha": "5d7b6f0f60d1d7c8"
+  },
+  {
+   "id": "happ-stories-340",
+   "concept": "happiness",
+   "split": "final",
+   "family": "happ-final-1",
+   "source": "stories",
+   "row": 340,
+   "sha": "a6258beb090b6726"
+  },
+  {
+   "id": "happ-stories-352",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 352,
+   "sha": "c16e752422fe4406"
+  },
+  {
+   "id": "happ-stories-498",
+   "concept": "happiness",
+   "split": "development",
+   "family": "happ-development-0",
+   "source": "stories",
+   "row": 498,
+   "sha": "c7d377c48122464e"
+  },
+  {
+   "id": "happ-stories-68",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 68,
+   "sha": "69044883a91bc8aa"
+  },
+  {
+   "id": "happ-stories-224",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 224,
+   "sha": "714fd761ef19960c"
+  },
+  {
+   "id": "happ-stories-703",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 703,
+   "sha": "7d4a013832a8f270"
+  },
+  {
+   "id": "happ-stories-789",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 789,
+   "sha": "73c454e28f1304f4"
+  },
+  {
+   "id": "happ-stories-1070",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 1070,
+   "sha": "64855a0fa86341fb"
+  },
+  {
+   "id": "happ-stories-496",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 496,
+   "sha": "3209e88f2f157ecf"
+  },
+  {
+   "id": "happ-stories-1131",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 1131,
+   "sha": "f89c392aa84001fe"
+  },
+  {
+   "id": "happ-stories-883",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 883,
+   "sha": "5edf5abe6dd63b1f"
+  },
+  {
+   "id": "happ-stories-743",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 743,
+   "sha": "a2b9151301ff8b4c"
+  },
+  {
+   "id": "happ-stories-257",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 257,
+   "sha": "bc8af2ef77278edf"
+  },
+  {
+   "id": "happ-stories-373",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 373,
+   "sha": "95e2932874ec66f2"
+  },
+  {
+   "id": "happ-stories-29",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 29,
+   "sha": "d8c413421865f636"
+  },
+  {
+   "id": "happ-stories-142",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 142,
+   "sha": "6418109a9f95bd1b"
+  },
+  {
+   "id": "happ-stories-296",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 296,
+   "sha": "0c0ad9f6699239b1"
+  },
+  {
+   "id": "happ-stories-441",
+   "concept": "happiness",
+   "split": "development",
+   "family": "happ-development-0",
+   "source": "stories",
+   "row": 441,
+   "sha": "a3d97a2470f83434"
+  },
+  {
+   "id": "happ-stories-1142",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 1142,
+   "sha": "39f8e5388ed47b3f"
+  },
+  {
+   "id": "happ-stories-951",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 951,
+   "sha": "6ddc3343d86c607d"
+  },
+  {
+   "id": "happ-stories-507",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 507,
+   "sha": "6838a7370eb24bb3"
+  },
+  {
+   "id": "happ-stories-54",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 54,
+   "sha": "18ef20b369a16a68"
+  },
+  {
+   "id": "happ-stories-640",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 640,
+   "sha": "4055ca9c3214ca11"
+  },
+  {
+   "id": "happ-stories-685",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 685,
+   "sha": "58678fee5805a043"
+  },
+  {
+   "id": "happ-stories-597",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 597,
+   "sha": "89ee83211e28543c"
+  },
+  {
+   "id": "happ-stories-196",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 196,
+   "sha": "4b5a2441740d33ac"
+  },
+  {
+   "id": "happ-stories-110",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 110,
+   "sha": "9ae48e56f4159b3a"
+  },
+  {
+   "id": "happ-stories-705",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 705,
+   "sha": "2128870fc435a48d"
+  },
+  {
+   "id": "happ-stories-704",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 704,
+   "sha": "1bd57fafa0d640a1"
+  },
+  {
+   "id": "happ-stories-428",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 428,
+   "sha": "ac54155b1ea6fe9a"
+  },
+  {
+   "id": "happ-stories-664",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 664,
+   "sha": "6228e364beeddedd"
+  },
+  {
+   "id": "happ-stories-452",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 452,
+   "sha": "733db08d34d87b68"
+  },
+  {
+   "id": "happ-stories-56",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 56,
+   "sha": "bf8f6cfecbc9b49b"
+  },
+  {
+   "id": "happ-stories-756",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 756,
+   "sha": "8643f91ab957529a"
+  },
+  {
+   "id": "happ-stories-360",
+   "concept": "happiness",
+   "split": "calibration",
+   "family": "happ-calibration-0",
+   "source": "stories",
+   "row": 360,
+   "sha": "d3001588158a3613"
+  },
+  {
+   "id": "happ-stories-43",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-0",
+   "source": "stories",
+   "row": 43,
+   "sha": "ed3a14bf6faa7c4e"
+  },
+  {
+   "id": "happ-stories-231",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-1",
+   "source": "stories",
+   "row": 231,
+   "sha": "95aca893f4059c95"
+  },
+  {
+   "id": "happ-stories-399",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-0",
+   "source": "stories",
+   "row": 399,
+   "sha": "aa12812f5a75b150"
+  },
+  {
+   "id": "happ-stories-211",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-1",
+   "source": "stories",
+   "row": 211,
+   "sha": "b2f931f1accaaeb4"
+  },
+  {
+   "id": "happ-stories-494",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-0",
+   "source": "stories",
+   "row": 494,
+   "sha": "356f13a43ae438d5"
+  },
+  {
+   "id": "happ-stories-365",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-1",
+   "source": "stories",
+   "row": 365,
+   "sha": "6f99c9bca0d36600"
+  },
+  {
+   "id": "happ-stories-920",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-0",
+   "source": "stories",
+   "row": 920,
+   "sha": "17c015e52ad2b82b"
+  },
+  {
+   "id": "happ-stories-1005",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-1",
+   "source": "stories",
+   "row": 1005,
+   "sha": "f8bc787b79956c50"
+  },
+  {
+   "id": "happ-stories-963",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-0",
+   "source": "stories",
+   "row": 963,
+   "sha": "745fed8dbf7c925f"
+  },
+  {
+   "id": "happ-stories-556",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-1",
+   "source": "stories",
+   "row": 556,
+   "sha": "42ec3e5253ecc32a"
+  },
+  {
+   "id": "happ-stories-767",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-0",
+   "source": "stories",
+   "row": 767,
+   "sha": "2375329fe86366ec"
+  },
+  {
+   "id": "happ-stories-79",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-1",
+   "source": "stories",
+   "row": 79,
+   "sha": "bb0f8ee8138ac8bf"
+  },
+  {
+   "id": "happ-stories-225",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-0",
+   "source": "stories",
+   "row": 225,
+   "sha": "435c68062869e492"
+  },
+  {
+   "id": "happ-stories-1121",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-1",
+   "source": "stories",
+   "row": 1121,
+   "sha": "413c044f09f3dfb0"
+  },
+  {
+   "id": "happ-stories-723",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-0",
+   "source": "stories",
+   "row": 723,
+   "sha": "e9fe5025b42ca1d4"
+  },
+  {
+   "id": "happ-stories-101",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-1",
+   "source": "stories",
+   "row": 101,
+   "sha": "df35e2e0c0be9962"
+  },
+  {
+   "id": "happ-stories-411",
+   "concept": "happiness",
+   "split": "development",
+   "family": "happ-development-0",
+   "source": "stories",
+   "row": 411,
+   "sha": "85e5db0c32466dcd"
+  },
+  {
+   "id": "happ-stories-1199",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-0",
+   "source": "stories",
+   "row": 1199,
+   "sha": "462ae38679ffde74"
+  },
+  {
+   "id": "happ-stories-785",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-1",
+   "source": "stories",
+   "row": 785,
+   "sha": "b3dbdf79b07ee07e"
+  },
+  {
+   "id": "happ-stories-1006",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-0",
+   "source": "stories",
+   "row": 1006,
+   "sha": "028bd36eab18f1af"
+  },
+  {
+   "id": "happ-stories-939",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-1",
+   "source": "stories",
+   "row": 939,
+   "sha": "d165f9350018cea8"
+  },
+  {
+   "id": "happ-stories-75",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-0",
+   "source": "stories",
+   "row": 75,
+   "sha": "bcf5688548af0516"
+  },
+  {
+   "id": "happ-stories-1149",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-1",
+   "source": "stories",
+   "row": 1149,
+   "sha": "0e1c9efceb1d0b81"
+  },
+  {
+   "id": "happ-stories-479",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-0",
+   "source": "stories",
+   "row": 479,
+   "sha": "5c8095ce1a6b6f96"
+  },
+  {
+   "id": "happ-stories-853",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-1",
+   "source": "stories",
+   "row": 853,
+   "sha": "b10216e56035cf7c"
+  },
+  {
+   "id": "happ-stories-618",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-0",
+   "source": "stories",
+   "row": 618,
+   "sha": "e5de7c125176a776"
+  },
+  {
+   "id": "happ-stories-516",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-1",
+   "source": "stories",
+   "row": 516,
+   "sha": "db97cdd0dd7917b1"
+  },
+  {
+   "id": "happ-stories-143",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-0",
+   "source": "stories",
+   "row": 143,
+   "sha": "26474699a3e6def6"
+  },
+  {
+   "id": "happ-stories-863",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-1",
+   "source": "stories",
+   "row": 863,
+   "sha": "1f46abaa8ed1db7b"
+  },
+  {
+   "id": "happ-stories-1067",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-0",
+   "source": "stories",
+   "row": 1067,
+   "sha": "4c57ea000643501b"
+  },
+  {
+   "id": "happ-stories-96",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-1",
+   "source": "stories",
+   "row": 96,
+   "sha": "e288c23cb4f16f4d"
+  },
+  {
+   "id": "happ-stories-1017",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-0",
+   "source": "stories",
+   "row": 1017,
+   "sha": "230ce644bd89da39"
+  },
+  {
+   "id": "happ-stories-1018",
+   "concept": "happiness",
+   "split": "development",
+   "family": "happ-development-0",
+   "source": "stories",
+   "row": 1018,
+   "sha": "82c31977d77964de"
+  },
+  {
+   "id": "happ-stories-93",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-1",
+   "source": "stories",
+   "row": 93,
+   "sha": "58bf8eba804778a7"
+  },
+  {
+   "id": "happ-stories-421",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-0",
+   "source": "stories",
+   "row": 421,
+   "sha": "00acbea863e4ad20"
+  },
+  {
+   "id": "happ-stories-570",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-1",
+   "source": "stories",
+   "row": 570,
+   "sha": "420a3f5a1c93d808"
+  },
+  {
+   "id": "happ-stories-233",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-0",
+   "source": "stories",
+   "row": 233,
+   "sha": "87e3b6e3ee3ff9cf"
+  },
+  {
+   "id": "happ-stories-1158",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-1",
+   "source": "stories",
+   "row": 1158,
+   "sha": "71d81ef04a55a5e2"
+  },
+  {
+   "id": "happ-stories-247",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-0",
+   "source": "stories",
+   "row": 247,
+   "sha": "f8fedd6c423b9378"
+  },
+  {
+   "id": "happ-stories-1107",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-1",
+   "source": "stories",
+   "row": 1107,
+   "sha": "5e747e1106fc8f57"
+  },
+  {
+   "id": "happ-stories-791",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-0",
+   "source": "stories",
+   "row": 791,
+   "sha": "5c60b08974ac6df7"
+  },
+  {
+   "id": "happ-stories-647",
+   "concept": "happiness",
+   "split": "fit",
+   "family": "happ-fit-1",
+   "source": "stories",
+   "row": 647,
+   "sha": "ad6d3ff634ba1d1c"
+  },
+  {
+   "id": "happ-stories-1031",
+   "concept": "happiness",
+   "split": "development",
+   "family": "happ-development-0",
+   "source": "stories",
+   "row": 1031,
+   "sha": "1f5eb85ca3d7bf31"
+  },
+  {
+   "id": "happ-stories-1056",
+   "concept": "happiness",
+   "split": "development",
+   "family": "happ-development-0",
+   "source": "stories",
+   "row": 1056,
+   "sha": "59759d6533ef3870"
+  },
+  {
+   "id": "happ-stories-426",
+   "concept": "happiness",
+   "split": "development",
+   "family": "happ-development-0",
+   "source": "stories",
+   "row": 426,
+   "sha": "b9cd85d76c0ea234"
+  },
+  {
+   "id": "happ-stories-1113",
+   "concept": "happiness",
+   "split": "development",
+   "family": "happ-development-0",
+   "source": "stories",
+   "row": 1113,
+   "sha": "c78ee8cdbc9b8559"
+  },
+  {
+   "id": "happ-stories-981",
+   "concept": "happiness",
+   "split": "development",
+   "family": "happ-development-0",
+   "source": "stories",
+   "row": 981,
+   "sha": "b08275a146a40a86"
+  },
+  {
+   "id": "happ-stories-788",
+   "concept": "happiness",
+   "split": "development",
+   "family": "happ-development-0",
+   "source": "stories",
+   "row": 788,
+   "sha": "11b061fd8c7409be"
+  },
+  {
+   "id": "happ-stories-1092",
+   "concept": "happiness",
+   "split": "development",
+   "family": "happ-development-0",
+   "source": "stories",
+   "row": 1092,
+   "sha": "856ab4b068bc3a8b"
+  },
+  {
+   "id": "happ-stories-455",
+   "concept": "happiness",
+   "split": "development",
+   "family": "happ-development-0",
+   "source": "stories",
+   "row": 455,
+   "sha": "a6faf9eb0a26cd1f"
+  },
+  {
+   "id": "happ-stories-899",
+   "concept": "happiness",
+   "split": "development",
+   "family": "happ-development-0",
+   "source": "stories",
+   "row": 899,
+   "sha": "536dcae275139c32"
+  },
+  {
+   "id": "happ-stories-124",
+   "concept": "happiness",
+   "split": "development",
+   "family": "happ-development-0",
+   "source": "stories",
+   "row": 124,
+   "sha": "af175599a62bb630"
+  },
+  {
+   "id": "happ-stories-1077",
+   "concept": "happiness",
+   "split": "development",
+   "family": "happ-development-0",
+   "source": "stories",
+   "row": 1077,
+   "sha": "b645cf35407ca142"
+  },
+  {
+   "id": "happ-stories-847",
+   "concept": "happiness",
+   "split": "development",
+   "family": "happ-development-0",
+   "source": "stories",
+   "row": 847,
+   "sha": "d95f77275eba9ae2"
+  },
+  {
+   "id": "happ-stories-658",
+   "concept": "happiness",
+   "split": "development",
+   "family": "happ-development-0",
+   "source": "stories",
+   "row": 658,
+   "sha": "0a80586ed3e76437"
+  },
+  {
+   "id": "happ-stories-462",
+   "concept": "happiness",
+   "split": "development",
+   "family": "happ-development-0",
+   "source": "stories",
+   "row": 462,
+   "sha": "812cf82be495f31f"
+  },
+  {
+   "id": "happ-stories-32",
+   "concept": "happiness",
+   "split": "development",
+   "family": "happ-development-0",
+   "source": "stories",
+   "row": 32,
+   "sha": "2d45020be572d04c"
+  },
+  {
+   "id": "happ-stories-97",
+   "concept": "happiness",
+   "split": "development",
+   "family": "happ-development-0",
+   "source": "stories",
+   "row": 97,
+   "sha": "45a6f9c271ed5ad3"
+  },
+  {
+   "id": "temp-stories-245",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-0",
+   "source": "stories",
+   "row": 245,
+   "sha": "edadb5837f6b2458"
+  },
+  {
+   "id": "temp-stories-355",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-1",
+   "source": "stories",
+   "row": 355,
+   "sha": "6322270eff1482c1"
+  },
+  {
+   "id": "temp-stories-271",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-0",
+   "source": "stories",
+   "row": 271,
+   "sha": "6a460bab07d1c1d3"
+  },
+  {
+   "id": "temp-stories-459",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-1",
+   "source": "stories",
+   "row": 459,
+   "sha": "1e62afbf19356c87"
+  },
+  {
+   "id": "temp-stories-1",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-0",
+   "source": "stories",
+   "row": 1,
+   "sha": "ad5a3704966427c6"
+  },
+  {
+   "id": "temp-stories-510",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-1",
+   "source": "stories",
+   "row": 510,
+   "sha": "76f2260ecf61dbac"
+  },
+  {
+   "id": "temp-stories-263",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-0",
+   "source": "stories",
+   "row": 263,
+   "sha": "91a690eaebab02e4"
+  },
+  {
+   "id": "temp-stories-988",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-1",
+   "source": "stories",
+   "row": 988,
+   "sha": "f9ef68b28ec0b67e"
+  },
+  {
+   "id": "temp-stories-644",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-0",
+   "source": "stories",
+   "row": 644,
+   "sha": "fa1a027c50f42481"
+  },
+  {
+   "id": "temp-stories-814",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-1",
+   "source": "stories",
+   "row": 814,
+   "sha": "92215bacea067be6"
+  },
+  {
+   "id": "temp-stories-680",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-0",
+   "source": "stories",
+   "row": 680,
+   "sha": "f26445f3230b7a5b"
+  },
+  {
+   "id": "temp-stories-645",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-1",
+   "source": "stories",
+   "row": 645,
+   "sha": "1b76406a3767909a"
+  },
+  {
+   "id": "temp-stories-631",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-0",
+   "source": "stories",
+   "row": 631,
+   "sha": "3c9bfc38b8eb03d6"
+  },
+  {
+   "id": "temp-stories-402",
+   "concept": "temperature",
+   "split": "development",
+   "family": "temp-development-0",
+   "source": "stories",
+   "row": 402,
+   "sha": "7c7dc15d389a2b2c"
+  },
+  {
+   "id": "temp-stories-550",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-1",
+   "source": "stories",
+   "row": 550,
+   "sha": "f21efc0dcd15863d"
+  },
+  {
+   "id": "temp-stories-305",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-0",
+   "source": "stories",
+   "row": 305,
+   "sha": "b926aa9e677a7f10"
+  },
+  {
+   "id": "temp-stories-1094",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-1",
+   "source": "stories",
+   "row": 1094,
+   "sha": "d2b70268da8095c9"
+  },
+  {
+   "id": "temp-stories-729",
+   "concept": "temperature",
+   "split": "development",
+   "family": "temp-development-0",
+   "source": "stories",
+   "row": 729,
+   "sha": "8424037415e08859"
+  },
+  {
+   "id": "temp-stories-1181",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-0",
+   "source": "stories",
+   "row": 1181,
+   "sha": "be36f04f1f3013b1"
+  },
+  {
+   "id": "temp-stories-1075",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-1",
+   "source": "stories",
+   "row": 1075,
+   "sha": "1ae785513aa3b718"
+  },
+  {
+   "id": "temp-stories-806",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-0",
+   "source": "stories",
+   "row": 806,
+   "sha": "6d2cf53771c9c845"
+  },
+  {
+   "id": "temp-stories-1026",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-1",
+   "source": "stories",
+   "row": 1026,
+   "sha": "85f38eb8227be8ca"
+  },
+  {
+   "id": "temp-stories-323",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-0",
+   "source": "stories",
+   "row": 323,
+   "sha": "266f67b08372c440"
+  },
+  {
+   "id": "temp-stories-292",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-1",
+   "source": "stories",
+   "row": 292,
+   "sha": "b409b2339a0d807c"
+  },
+  {
+   "id": "temp-stories-36",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-0",
+   "source": "stories",
+   "row": 36,
+   "sha": "6948edc94ecf0891"
+  },
+  {
+   "id": "temp-stories-76",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-1",
+   "source": "stories",
+   "row": 76,
+   "sha": "135163b15e8d858e"
+  },
+  {
+   "id": "temp-stories-41",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-0",
+   "source": "stories",
+   "row": 41,
+   "sha": "59f02395889a1ec9"
+  },
+  {
+   "id": "temp-stories-1191",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-1",
+   "source": "stories",
+   "row": 1191,
+   "sha": "aaa1279fbdd38dac"
+  },
+  {
+   "id": "temp-stories-1024",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-0",
+   "source": "stories",
+   "row": 1024,
+   "sha": "022e1baba1ea266e"
+  },
+  {
+   "id": "temp-stories-724",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-1",
+   "source": "stories",
+   "row": 724,
+   "sha": "c4fc5634f8cae84d"
+  },
+  {
+   "id": "temp-stories-137",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-0",
+   "source": "stories",
+   "row": 137,
+   "sha": "a8b7ba6ed60320d0"
+  },
+  {
+   "id": "temp-stories-834",
+   "concept": "temperature",
+   "split": "development",
+   "family": "temp-development-0",
+   "source": "stories",
+   "row": 834,
+   "sha": "253e563e875cf43a"
+  },
+  {
+   "id": "temp-stories-1163",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-1",
+   "source": "stories",
+   "row": 1163,
+   "sha": "9cf48a5a9eea6ae4"
+  },
+  {
+   "id": "temp-stories-588",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-0",
+   "source": "stories",
+   "row": 588,
+   "sha": "a89daaad6ea8f55e"
+  },
+  {
+   "id": "temp-stories-449",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-1",
+   "source": "stories",
+   "row": 449,
+   "sha": "2e3f1a6c39bdae3f"
+  },
+  {
+   "id": "temp-stories-266",
+   "concept": "temperature",
+   "split": "development",
+   "family": "temp-development-0",
+   "source": "stories",
+   "row": 266,
+   "sha": "0752a1fcdbeecb96"
+  },
+  {
+   "id": "temp-stories-472",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-0",
+   "source": "stories",
+   "row": 472,
+   "sha": "b85561346086adcb"
+  },
+  {
+   "id": "temp-stories-1004",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-1",
+   "source": "stories",
+   "row": 1004,
+   "sha": "279490bbbb3f471d"
+  },
+  {
+   "id": "temp-stories-734",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-0",
+   "source": "stories",
+   "row": 734,
+   "sha": "1f1c4c9e22e8f2f4"
+  },
+  {
+   "id": "temp-stories-268",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-1",
+   "source": "stories",
+   "row": 268,
+   "sha": "2da31fd9e30bac7d"
+  },
+  {
+   "id": "temp-stories-699",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-0",
+   "source": "stories",
+   "row": 699,
+   "sha": "9de950e2815e7cad"
+  },
+  {
+   "id": "temp-stories-735",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-1",
+   "source": "stories",
+   "row": 735,
+   "sha": "7b1531abb527aae0"
+  },
+  {
+   "id": "temp-stories-298",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-0",
+   "source": "stories",
+   "row": 298,
+   "sha": "98526e29ea3051da"
+  },
+  {
+   "id": "temp-stories-161",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-1",
+   "source": "stories",
+   "row": 161,
+   "sha": "014aaa8d575dafc7"
+  },
+  {
+   "id": "temp-stories-186",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-0",
+   "source": "stories",
+   "row": 186,
+   "sha": "f2061a40bfc61cea"
+  },
+  {
+   "id": "temp-stories-904",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-1",
+   "source": "stories",
+   "row": 904,
+   "sha": "6eaba69803aac425"
+  },
+  {
+   "id": "temp-stories-802",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-0",
+   "source": "stories",
+   "row": 802,
+   "sha": "0e24b4f626dcb5c2"
+  },
+  {
+   "id": "temp-stories-881",
+   "concept": "temperature",
+   "split": "final",
+   "family": "temp-final-1",
+   "source": "stories",
+   "row": 881,
+   "sha": "25d60d9417603aa6"
+  },
+  {
+   "id": "temp-stories-748",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 748,
+   "sha": "d0040d1513ebad17"
+  },
+  {
+   "id": "temp-stories-841",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 841,
+   "sha": "42d6007f2e44c6e2"
+  },
+  {
+   "id": "temp-stories-249",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 249,
+   "sha": "c690a5c1c0be0469"
+  },
+  {
+   "id": "temp-stories-622",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 622,
+   "sha": "00dfbddb73496d08"
+  },
+  {
+   "id": "temp-stories-351",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 351,
+   "sha": "2a98dcebca6036e0"
+  },
+  {
+   "id": "temp-stories-405",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 405,
+   "sha": "e50ef2c372e1fbd9"
+  },
+  {
+   "id": "temp-stories-614",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 614,
+   "sha": "4cc3bd49e38099a6"
+  },
+  {
+   "id": "temp-stories-702",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 702,
+   "sha": "371fb6558abfa35f"
+  },
+  {
+   "id": "temp-stories-1164",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 1164,
+   "sha": "99ff8c242238de46"
+  },
+  {
+   "id": "temp-stories-917",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 917,
+   "sha": "b6eec2123634f5fe"
+  },
+  {
+   "id": "temp-stories-102",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 102,
+   "sha": "c83cfda34b72b242"
+  },
+  {
+   "id": "temp-stories-491",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 491,
+   "sha": "c5f58a11f2a1648d"
+  },
+  {
+   "id": "temp-stories-239",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 239,
+   "sha": "7b34e3dc760f68cb"
+  },
+  {
+   "id": "temp-stories-156",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 156,
+   "sha": "c7cf5e1b8baf18f1"
+  },
+  {
+   "id": "temp-stories-1042",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 1042,
+   "sha": "0827d0742fe176f0"
+  },
+  {
+   "id": "temp-stories-326",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 326,
+   "sha": "c666860321a11a21"
+  },
+  {
+   "id": "temp-stories-941",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 941,
+   "sha": "eb4e8290a18663f3"
+  },
+  {
+   "id": "temp-stories-42",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 42,
+   "sha": "42e934db2ba82043"
+  },
+  {
+   "id": "temp-stories-1063",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 1063,
+   "sha": "e7e558f6b3366d4f"
+  },
+  {
+   "id": "temp-stories-696",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 696,
+   "sha": "ff467b79a97a9b67"
+  },
+  {
+   "id": "temp-stories-129",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 129,
+   "sha": "2fefbf3ea82a475e"
+  },
+  {
+   "id": "temp-stories-1138",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 1138,
+   "sha": "27e9b2651f17f717"
+  },
+  {
+   "id": "temp-stories-1030",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 1030,
+   "sha": "73009d367c6a0cc5"
+  },
+  {
+   "id": "temp-stories-771",
+   "concept": "temperature",
+   "split": "development",
+   "family": "temp-development-0",
+   "source": "stories",
+   "row": 771,
+   "sha": "e3da3ead3af5f411"
+  },
+  {
+   "id": "temp-stories-591",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 591,
+   "sha": "1b689fbd706d87f1"
+  },
+  {
+   "id": "temp-stories-259",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 259,
+   "sha": "dc686c1a74bda639"
+  },
+  {
+   "id": "temp-stories-701",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 701,
+   "sha": "457d547ab17107b0"
+  },
+  {
+   "id": "temp-stories-167",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 167,
+   "sha": "509de7899ce5f765"
+  },
+  {
+   "id": "temp-stories-115",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 115,
+   "sha": "427e2976ae57d39e"
+  },
+  {
+   "id": "temp-stories-912",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 912,
+   "sha": "d3bcbceca038bd5a"
+  },
+  {
+   "id": "temp-stories-264",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 264,
+   "sha": "437111743f52d888"
+  },
+  {
+   "id": "temp-stories-654",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 654,
+   "sha": "7ac662d04926f0fa"
+  },
+  {
+   "id": "temp-stories-63",
+   "concept": "temperature",
+   "split": "calibration",
+   "family": "temp-calibration-0",
+   "source": "stories",
+   "row": 63,
+   "sha": "f8a91d238206780c"
+  },
+  {
+   "id": "temp-stories-725",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-0",
+   "source": "stories",
+   "row": 725,
+   "sha": "589ff2938cce9e6f"
+  },
+  {
+   "id": "temp-stories-511",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-1",
+   "source": "stories",
+   "row": 511,
+   "sha": "b06f6b5b252d14ad"
+  },
+  {
+   "id": "temp-stories-113",
+   "concept": "temperature",
+   "split": "development",
+   "family": "temp-development-0",
+   "source": "stories",
+   "row": 113,
+   "sha": "cdeba37ab735100d"
+  },
+  {
+   "id": "temp-stories-208",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-0",
+   "source": "stories",
+   "row": 208,
+   "sha": "7727f65b204a818d"
+  },
+  {
+   "id": "temp-stories-715",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-1",
+   "source": "stories",
+   "row": 715,
+   "sha": "9679768769da731e"
+  },
+  {
+   "id": "temp-stories-48",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-0",
+   "source": "stories",
+   "row": 48,
+   "sha": "c48f72f77b035a25"
+  },
+  {
+   "id": "temp-stories-485",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-1",
+   "source": "stories",
+   "row": 485,
+   "sha": "490ea0c6a6430c18"
+  },
+  {
+   "id": "temp-stories-322",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-0",
+   "source": "stories",
+   "row": 322,
+   "sha": "07d75a46d6fb53c7"
+  },
+  {
+   "id": "temp-stories-876",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-1",
+   "source": "stories",
+   "row": 876,
+   "sha": "a1c17389cdf4d1a0"
+  },
+  {
+   "id": "temp-stories-973",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-0",
+   "source": "stories",
+   "row": 973,
+   "sha": "3938b98b306105b9"
+  },
+  {
+   "id": "temp-stories-672",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-1",
+   "source": "stories",
+   "row": 672,
+   "sha": "113a829d9ee414e2"
+  },
+  {
+   "id": "temp-stories-823",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-0",
+   "source": "stories",
+   "row": 823,
+   "sha": "2439e05931054d26"
+  },
+  {
+   "id": "temp-stories-223",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-1",
+   "source": "stories",
+   "row": 223,
+   "sha": "9dccf1e14735ce9c"
+  },
+  {
+   "id": "temp-stories-168",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-0",
+   "source": "stories",
+   "row": 168,
+   "sha": "981ace5b879452d6"
+  },
+  {
+   "id": "temp-stories-616",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-1",
+   "source": "stories",
+   "row": 616,
+   "sha": "3cfdbf2f43952da8"
+  },
+  {
+   "id": "temp-stories-636",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-0",
+   "source": "stories",
+   "row": 636,
+   "sha": "78fab8beba47bb80"
+  },
+  {
+   "id": "temp-stories-380",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-1",
+   "source": "stories",
+   "row": 380,
+   "sha": "213086fa15a44634"
+  },
+  {
+   "id": "temp-stories-66",
+   "concept": "temperature",
+   "split": "development",
+   "family": "temp-development-0",
+   "source": "stories",
+   "row": 66,
+   "sha": "383d652de0486f8d"
+  },
+  {
+   "id": "temp-stories-69",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-0",
+   "source": "stories",
+   "row": 69,
+   "sha": "e782aa67a8bb1cf8"
+  },
+  {
+   "id": "temp-stories-892",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-1",
+   "source": "stories",
+   "row": 892,
+   "sha": "7bd4aea639133966"
+  },
+  {
+   "id": "temp-stories-390",
+   "concept": "temperature",
+   "split": "development",
+   "family": "temp-development-0",
+   "source": "stories",
+   "row": 390,
+   "sha": "32018335ebe9fce1"
+  },
+  {
+   "id": "temp-stories-1038",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-0",
+   "source": "stories",
+   "row": 1038,
+   "sha": "ea6fb01f42bab0fd"
+  },
+  {
+   "id": "temp-stories-147",
+   "concept": "temperature",
+   "split": "development",
+   "family": "temp-development-0",
+   "source": "stories",
+   "row": 147,
+   "sha": "0d976ebaceb43a51"
+  },
+  {
+   "id": "temp-stories-914",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-1",
+   "source": "stories",
+   "row": 914,
+   "sha": "31e2055a19128478"
+  },
+  {
+   "id": "temp-stories-1155",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-0",
+   "source": "stories",
+   "row": 1155,
+   "sha": "588f6283ba411a04"
+  },
+  {
+   "id": "temp-stories-1104",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-1",
+   "source": "stories",
+   "row": 1104,
+   "sha": "59d99d83eb4342b4"
+  },
+  {
+   "id": "temp-stories-595",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-0",
+   "source": "stories",
+   "row": 595,
+   "sha": "ea17726de3dbb676"
+  },
+  {
+   "id": "temp-stories-954",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-1",
+   "source": "stories",
+   "row": 954,
+   "sha": "e48e4e06e42668ff"
+  },
+  {
+   "id": "temp-stories-1127",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-0",
+   "source": "stories",
+   "row": 1127,
+   "sha": "4494284205e1d5b8"
+  },
+  {
+   "id": "temp-stories-33",
+   "concept": "temperature",
+   "split": "development",
+   "family": "temp-development-0",
+   "source": "stories",
+   "row": 33,
+   "sha": "c378240e3b862705"
+  },
+  {
+   "id": "temp-stories-212",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-1",
+   "source": "stories",
+   "row": 212,
+   "sha": "7bef5fc6d09a5828"
+  },
+  {
+   "id": "temp-stories-624",
+   "concept": "temperature",
+   "split": "development",
+   "family": "temp-development-0",
+   "source": "stories",
+   "row": 624,
+   "sha": "3240d65c47e50ccf"
+  },
+  {
+   "id": "temp-stories-744",
+   "concept": "temperature",
+   "split": "development",
+   "family": "temp-development-0",
+   "source": "stories",
+   "row": 744,
+   "sha": "58174d9656e00441"
+  },
+  {
+   "id": "temp-stories-164",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-0",
+   "source": "stories",
+   "row": 164,
+   "sha": "eed479f56101d083"
+  },
+  {
+   "id": "temp-stories-908",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-1",
+   "source": "stories",
+   "row": 908,
+   "sha": "0b3814af7f17b1a7"
+  },
+  {
+   "id": "temp-stories-171",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-0",
+   "source": "stories",
+   "row": 171,
+   "sha": "8ba03e7dd736a55a"
+  },
+  {
+   "id": "temp-stories-850",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-1",
+   "source": "stories",
+   "row": 850,
+   "sha": "6500dbec5aa0583d"
+  },
+  {
+   "id": "temp-stories-931",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-0",
+   "source": "stories",
+   "row": 931,
+   "sha": "911d7423b18dc243"
+  },
+  {
+   "id": "temp-stories-657",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-1",
+   "source": "stories",
+   "row": 657,
+   "sha": "d039c75af8b93fd0"
+  },
+  {
+   "id": "temp-stories-461",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-0",
+   "source": "stories",
+   "row": 461,
+   "sha": "9ce4b351d75818ec"
+  },
+  {
+   "id": "temp-stories-1190",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-1",
+   "source": "stories",
+   "row": 1190,
+   "sha": "c1e78fd3097dc9b9"
+  },
+  {
+   "id": "temp-stories-1091",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-0",
+   "source": "stories",
+   "row": 1091,
+   "sha": "d661f476f1390502"
+  },
+  {
+   "id": "temp-stories-39",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-1",
+   "source": "stories",
+   "row": 39,
+   "sha": "c67eaae823af8361"
+  },
+  {
+   "id": "temp-stories-144",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-0",
+   "source": "stories",
+   "row": 144,
+   "sha": "cefdd0aa64011d49"
+  },
+  {
+   "id": "temp-stories-228",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-1",
+   "source": "stories",
+   "row": 228,
+   "sha": "7312fe63f46b40da"
+  },
+  {
+   "id": "temp-stories-1062",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-0",
+   "source": "stories",
+   "row": 1062,
+   "sha": "14f48c1abbdd1b85"
+  },
+  {
+   "id": "temp-stories-957",
+   "concept": "temperature",
+   "split": "fit",
+   "family": "temp-fit-1",
+   "source": "stories",
+   "row": 957,
+   "sha": "54edae1405ffef28"
+  },
+  {
+   "id": "temp-stories-283",
+   "concept": "temperature",
+   "split": "development",
+   "family": "temp-development-0",
+   "source": "stories",
+   "row": 283,
+   "sha": "aedb65e57afd3339"
+  },
+  {
+   "id": "temp-stories-849",
+   "concept": "temperature",
+   "split": "development",
+   "family": "temp-development-0",
+   "source": "stories",
+   "row": 849,
+   "sha": "0a8074254ffd4077"
+  },
+  {
+   "id": "temp-stories-828",
+   "concept": "temperature",
+   "split": "development",
+   "family": "temp-development-0",
+   "source": "stories",
+   "row": 828,
+   "sha": "984d56f6b2d8e912"
+  },
+  {
+   "id": "temp-stories-974",
+   "concept": "temperature",
+   "split": "development",
+   "family": "temp-development-0",
+   "source": "stories",
+   "row": 974,
+   "sha": "f782166fea7572b7"
+  },
+  {
+   "id": "temp-stories-566",
+   "concept": "temperature",
+   "split": "development",
+   "family": "temp-development-0",
+   "source": "stories",
+   "row": 566,
+   "sha": "7da1440f75b12869"
+  },
+  {
+   "id": "temp-stories-370",
+   "concept": "temperature",
+   "split": "development",
+   "family": "temp-development-0",
+   "source": "stories",
+   "row": 370,
+   "sha": "169ceaecab29a009"
+  },
+  {
+   "id": "temp-stories-1151",
+   "concept": "temperature",
+   "split": "development",
+   "family": "temp-development-0",
+   "source": "stories",
+   "row": 1151,
+   "sha": "31c3ab13c4e2bcbe"
+  },
+  {
+   "id": "temp-stories-51",
+   "concept": "temperature",
+   "split": "development",
+   "family": "temp-development-0",
+   "source": "stories",
+   "row": 51,
+   "sha": "0d86acb58c5f6f98"
+  },
+  {
+   "id": "qual-reviews-775",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-0",
+   "source": "reviews",
+   "row": 775,
+   "sha": "57c65311fc78d091"
+  },
+  {
+   "id": "qual-reviews-758",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-1",
+   "source": "reviews",
+   "row": 758,
+   "sha": "e84a2a638a4766bd"
+  },
+  {
+   "id": "qual-reviews-1025",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-0",
+   "source": "reviews",
+   "row": 1025,
+   "sha": "8c06bb3211cfb023"
+  },
+  {
+   "id": "qual-reviews-530",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-1",
+   "source": "reviews",
+   "row": 530,
+   "sha": "004050656cbb2884"
+  },
+  {
+   "id": "qual-reviews-963",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-0",
+   "source": "reviews",
+   "row": 963,
+   "sha": "91b5305f78edbc04"
+  },
+  {
+   "id": "qual-reviews-1002",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-1",
+   "source": "reviews",
+   "row": 1002,
+   "sha": "1bda7239be439cb4"
+  },
+  {
+   "id": "qual-reviews-869",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-0",
+   "source": "reviews",
+   "row": 869,
+   "sha": "3e2b22af017fb2c0"
+  },
+  {
+   "id": "qual-reviews-707",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-1",
+   "source": "reviews",
+   "row": 707,
+   "sha": "70755d7aa033fc34"
+  },
+  {
+   "id": "qual-reviews-960",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-0",
+   "source": "reviews",
+   "row": 960,
+   "sha": "b327541a8e6141a1"
+  },
+  {
+   "id": "qual-reviews-252",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-1",
+   "source": "reviews",
+   "row": 252,
+   "sha": "735dca3127c51bcb"
+  },
+  {
+   "id": "qual-reviews-1103",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-0",
+   "source": "reviews",
+   "row": 1103,
+   "sha": "6fb616326f7c128a"
+  },
+  {
+   "id": "qual-reviews-697",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-1",
+   "source": "reviews",
+   "row": 697,
+   "sha": "76fa2b66b04e6966"
+  },
+  {
+   "id": "qual-reviews-413",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-0",
+   "source": "reviews",
+   "row": 413,
+   "sha": "ae184ceabcc23bc2"
+  },
+  {
+   "id": "qual-reviews-874",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-1",
+   "source": "reviews",
+   "row": 874,
+   "sha": "292e3a0c07bd2351"
+  },
+  {
+   "id": "qual-reviews-1026",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-0",
+   "source": "reviews",
+   "row": 1026,
+   "sha": "1f838ebb3140c5f6"
+  },
+  {
+   "id": "qual-reviews-1158",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-1",
+   "source": "reviews",
+   "row": 1158,
+   "sha": "b815c0a42dc8c67a"
+  },
+  {
+   "id": "qual-reviews-303",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-0",
+   "source": "reviews",
+   "row": 303,
+   "sha": "ad2d6dc5cdfa15c3"
+  },
+  {
+   "id": "qual-reviews-304",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-1",
+   "source": "reviews",
+   "row": 304,
+   "sha": "c12e3d5a62770531"
+  },
+  {
+   "id": "qual-reviews-640",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-0",
+   "source": "reviews",
+   "row": 640,
+   "sha": "e719bad57e2bc5e2"
+  },
+  {
+   "id": "qual-reviews-1031",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-1",
+   "source": "reviews",
+   "row": 1031,
+   "sha": "151e82e2a31f847c"
+  },
+  {
+   "id": "qual-reviews-113",
+   "concept": "quality",
+   "split": "development",
+   "family": "qual-development-0",
+   "source": "reviews",
+   "row": 113,
+   "sha": "afcdd9f624f29654"
+  },
+  {
+   "id": "qual-reviews-307",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-0",
+   "source": "reviews",
+   "row": 307,
+   "sha": "983e9ac448d27b0a"
+  },
+  {
+   "id": "qual-reviews-1123",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-1",
+   "source": "reviews",
+   "row": 1123,
+   "sha": "2a25464819854b06"
+  },
+  {
+   "id": "qual-reviews-423",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-0",
+   "source": "reviews",
+   "row": 423,
+   "sha": "85d32380599949ea"
+  },
+  {
+   "id": "qual-reviews-820",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-1",
+   "source": "reviews",
+   "row": 820,
+   "sha": "79a5b7997029cb9c"
+  },
+  {
+   "id": "qual-reviews-359",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-0",
+   "source": "reviews",
+   "row": 359,
+   "sha": "43f8a6ab57e0e595"
+  },
+  {
+   "id": "qual-reviews-71",
+   "concept": "quality",
+   "split": "development",
+   "family": "qual-development-0",
+   "source": "reviews",
+   "row": 71,
+   "sha": "9ac47e0a107c3274"
+  },
+  {
+   "id": "qual-reviews-516",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-1",
+   "source": "reviews",
+   "row": 516,
+   "sha": "5ab2c8b67fa34040"
+  },
+  {
+   "id": "qual-reviews-446",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-0",
+   "source": "reviews",
+   "row": 446,
+   "sha": "de5bbce89ec57b1d"
+  },
+  {
+   "id": "qual-reviews-97",
+   "concept": "quality",
+   "split": "development",
+   "family": "qual-development-0",
+   "source": "reviews",
+   "row": 97,
+   "sha": "3552ed69e3284691"
+  },
+  {
+   "id": "qual-reviews-368",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-1",
+   "source": "reviews",
+   "row": 368,
+   "sha": "79412a33e5c4acc9"
+  },
+  {
+   "id": "qual-reviews-346",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-0",
+   "source": "reviews",
+   "row": 346,
+   "sha": "d4a75d10445552a2"
+  },
+  {
+   "id": "qual-reviews-1020",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-1",
+   "source": "reviews",
+   "row": 1020,
+   "sha": "20945790f7ea31c4"
+  },
+  {
+   "id": "qual-reviews-332",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-0",
+   "source": "reviews",
+   "row": 332,
+   "sha": "c158b016395b2b13"
+  },
+  {
+   "id": "qual-reviews-215",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-1",
+   "source": "reviews",
+   "row": 215,
+   "sha": "65eaa9f2bae8a7da"
+  },
+  {
+   "id": "qual-reviews-483",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-0",
+   "source": "reviews",
+   "row": 483,
+   "sha": "921fdd8f0aa82435"
+  },
+  {
+   "id": "qual-reviews-865",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-1",
+   "source": "reviews",
+   "row": 865,
+   "sha": "8437b855fc5c0fe8"
+  },
+  {
+   "id": "qual-reviews-1021",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-0",
+   "source": "reviews",
+   "row": 1021,
+   "sha": "664e7db6661216ed"
+  },
+  {
+   "id": "qual-reviews-953",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-1",
+   "source": "reviews",
+   "row": 953,
+   "sha": "00ca793a97db11dd"
+  },
+  {
+   "id": "qual-reviews-896",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-0",
+   "source": "reviews",
+   "row": 896,
+   "sha": "746aa9cf4c28b457"
+  },
+  {
+   "id": "qual-reviews-866",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-1",
+   "source": "reviews",
+   "row": 866,
+   "sha": "59318841af9e9452"
+  },
+  {
+   "id": "qual-reviews-765",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-0",
+   "source": "reviews",
+   "row": 765,
+   "sha": "652051c8d973ca40"
+  },
+  {
+   "id": "qual-reviews-25",
+   "concept": "quality",
+   "split": "development",
+   "family": "qual-development-0",
+   "source": "reviews",
+   "row": 25,
+   "sha": "f5b8b25bf76629ba"
+  },
+  {
+   "id": "qual-reviews-959",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-1",
+   "source": "reviews",
+   "row": 959,
+   "sha": "46eb2aca9526ead0"
+  },
+  {
+   "id": "qual-reviews-558",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-0",
+   "source": "reviews",
+   "row": 558,
+   "sha": "eb7e82383c00a39e"
+  },
+  {
+   "id": "qual-reviews-920",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-1",
+   "source": "reviews",
+   "row": 920,
+   "sha": "09efd0be2534e715"
+  },
+  {
+   "id": "qual-reviews-514",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-0",
+   "source": "reviews",
+   "row": 514,
+   "sha": "99558e2b8ff40ee1"
+  },
+  {
+   "id": "qual-reviews-388",
+   "concept": "quality",
+   "split": "final",
+   "family": "qual-final-1",
+   "source": "reviews",
+   "row": 388,
+   "sha": "4a10215ab083942b"
+  },
+  {
+   "id": "qual-reviews-870",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 870,
+   "sha": "e761d97b07f9ee4c"
+  },
+  {
+   "id": "qual-reviews-80",
+   "concept": "quality",
+   "split": "development",
+   "family": "qual-development-0",
+   "source": "reviews",
+   "row": 80,
+   "sha": "2fdeee27d92b583b"
+  },
+  {
+   "id": "qual-reviews-508",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 508,
+   "sha": "e3b74fcca83f767d"
+  },
+  {
+   "id": "qual-reviews-230",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 230,
+   "sha": "a8f2bc8386d74430"
+  },
+  {
+   "id": "qual-reviews-923",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 923,
+   "sha": "67236409c31e18ec"
+  },
+  {
+   "id": "qual-reviews-692",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 692,
+   "sha": "797bfd54bfd5f676"
+  },
+  {
+   "id": "qual-reviews-628",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 628,
+   "sha": "f7c846f94d707a11"
+  },
+  {
+   "id": "qual-reviews-1039",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 1039,
+   "sha": "37e42846a867b572"
+  },
+  {
+   "id": "qual-reviews-1168",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 1168,
+   "sha": "02ca6c96adffe4d8"
+  },
+  {
+   "id": "qual-reviews-912",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 912,
+   "sha": "603f2efe800647b5"
+  },
+  {
+   "id": "qual-reviews-495",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 495,
+   "sha": "475edae1a498c3e4"
+  },
+  {
+   "id": "qual-reviews-612",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 612,
+   "sha": "641300b26a4212f5"
+  },
+  {
+   "id": "qual-reviews-797",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 797,
+   "sha": "ba77e562d5a88c4b"
+  },
+  {
+   "id": "qual-reviews-416",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 416,
+   "sha": "c2be8dac3b62cdf2"
+  },
+  {
+   "id": "qual-reviews-806",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 806,
+   "sha": "9258423434755518"
+  },
+  {
+   "id": "qual-reviews-428",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 428,
+   "sha": "bbd07da43666fae0"
+  },
+  {
+   "id": "qual-reviews-100",
+   "concept": "quality",
+   "split": "development",
+   "family": "qual-development-0",
+   "source": "reviews",
+   "row": 100,
+   "sha": "f6f9158fe300d5f5"
+  },
+  {
+   "id": "qual-reviews-347",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 347,
+   "sha": "63052ef1d7c7dfff"
+  },
+  {
+   "id": "qual-reviews-848",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 848,
+   "sha": "cfcf2e4aed25a671"
+  },
+  {
+   "id": "qual-reviews-328",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 328,
+   "sha": "8f7e28fe9ba07197"
+  },
+  {
+   "id": "qual-reviews-1165",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 1165,
+   "sha": "67ad49a6e324dfbf"
+  },
+  {
+   "id": "qual-reviews-693",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 693,
+   "sha": "7caca1740317ace9"
+  },
+  {
+   "id": "qual-reviews-339",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 339,
+   "sha": "ec3546aa0191c9d3"
+  },
+  {
+   "id": "qual-reviews-276",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 276,
+   "sha": "a7c220535834d97a"
+  },
+  {
+   "id": "qual-reviews-1141",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 1141,
+   "sha": "1e550dd7f505e711"
+  },
+  {
+   "id": "qual-reviews-805",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 805,
+   "sha": "a436ef6f49f48801"
+  },
+  {
+   "id": "qual-reviews-884",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 884,
+   "sha": "b5b4cde6b8634d3c"
+  },
+  {
+   "id": "qual-reviews-1050",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 1050,
+   "sha": "bf0fdd0ca1a3dc5a"
+  },
+  {
+   "id": "qual-reviews-974",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 974,
+   "sha": "63bb088f4595d4fe"
+  },
+  {
+   "id": "qual-reviews-203",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 203,
+   "sha": "00fbef585495c58b"
+  },
+  {
+   "id": "qual-reviews-675",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 675,
+   "sha": "7a6a1bcfea2ee956"
+  },
+  {
+   "id": "qual-reviews-925",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 925,
+   "sha": "54c510283825a039"
+  },
+  {
+   "id": "qual-reviews-485",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 485,
+   "sha": "dec272380feab540"
+  },
+  {
+   "id": "qual-reviews-277",
+   "concept": "quality",
+   "split": "calibration",
+   "family": "qual-calibration-0",
+   "source": "reviews",
+   "row": 277,
+   "sha": "f88247915d9b0f87"
+  },
+  {
+   "id": "qual-reviews-857",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-0",
+   "source": "reviews",
+   "row": 857,
+   "sha": "4a86f0fe89b0aa8d"
+  },
+  {
+   "id": "qual-reviews-845",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-1",
+   "source": "reviews",
+   "row": 845,
+   "sha": "f4bd1052dde6c867"
+  },
+  {
+   "id": "qual-reviews-343",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-0",
+   "source": "reviews",
+   "row": 343,
+   "sha": "24764a52e1fb8697"
+  },
+  {
+   "id": "qual-reviews-555",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-1",
+   "source": "reviews",
+   "row": 555,
+   "sha": "b9b82ed9357d85e0"
+  },
+  {
+   "id": "qual-reviews-1019",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-0",
+   "source": "reviews",
+   "row": 1019,
+   "sha": "a727ff89c521ac83"
+  },
+  {
+   "id": "qual-reviews-371",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-1",
+   "source": "reviews",
+   "row": 371,
+   "sha": "6bbf96e618d69e3c"
+  },
+  {
+   "id": "qual-reviews-547",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-0",
+   "source": "reviews",
+   "row": 547,
+   "sha": "aee730f86e185eb0"
+  },
+  {
+   "id": "qual-reviews-302",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-1",
+   "source": "reviews",
+   "row": 302,
+   "sha": "a753776fcf3dcb84"
+  },
+  {
+   "id": "qual-reviews-937",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-0",
+   "source": "reviews",
+   "row": 937,
+   "sha": "48eddd5fa2943a5e"
+  },
+  {
+   "id": "qual-reviews-41",
+   "concept": "quality",
+   "split": "development",
+   "family": "qual-development-0",
+   "source": "reviews",
+   "row": 41,
+   "sha": "191e7811e57fd739"
+  },
+  {
+   "id": "qual-reviews-1009",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-1",
+   "source": "reviews",
+   "row": 1009,
+   "sha": "c77252ce96a97dae"
+  },
+  {
+   "id": "qual-reviews-88",
+   "concept": "quality",
+   "split": "development",
+   "family": "qual-development-0",
+   "source": "reviews",
+   "row": 88,
+   "sha": "ec440ce37bcbd675"
+  },
+  {
+   "id": "qual-reviews-427",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-0",
+   "source": "reviews",
+   "row": 427,
+   "sha": "f87a283fb0e68d77"
+  },
+  {
+   "id": "qual-reviews-501",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-1",
+   "source": "reviews",
+   "row": 501,
+   "sha": "0e9056f9b3a1bff4"
+  },
+  {
+   "id": "qual-reviews-1147",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-0",
+   "source": "reviews",
+   "row": 1147,
+   "sha": "d88a7f73f269756d"
+  },
+  {
+   "id": "qual-reviews-200",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-1",
+   "source": "reviews",
+   "row": 200,
+   "sha": "3335382bb153874e"
+  },
+  {
+   "id": "qual-reviews-773",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-0",
+   "source": "reviews",
+   "row": 773,
+   "sha": "ddfd0b0e9e37de75"
+  },
+  {
+   "id": "qual-reviews-922",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-1",
+   "source": "reviews",
+   "row": 922,
+   "sha": "ae8cee1a5a83d926"
+  },
+  {
+   "id": "qual-reviews-93",
+   "concept": "quality",
+   "split": "development",
+   "family": "qual-development-0",
+   "source": "reviews",
+   "row": 93,
+   "sha": "3c193fdf55252a83"
+  },
+  {
+   "id": "qual-reviews-589",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-0",
+   "source": "reviews",
+   "row": 589,
+   "sha": "34dcb6d7fe19c1e0"
+  },
+  {
+   "id": "qual-reviews-64",
+   "concept": "quality",
+   "split": "development",
+   "family": "qual-development-0",
+   "source": "reviews",
+   "row": 64,
+   "sha": "ab66b542928b1041"
+  },
+  {
+   "id": "qual-reviews-649",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-1",
+   "source": "reviews",
+   "row": 649,
+   "sha": "bb08d28d6ad35d39"
+  },
+  {
+   "id": "qual-reviews-522",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-0",
+   "source": "reviews",
+   "row": 522,
+   "sha": "3b989e394551f241"
+  },
+  {
+   "id": "qual-reviews-984",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-1",
+   "source": "reviews",
+   "row": 984,
+   "sha": "d1785ed8a9955d18"
+  },
+  {
+   "id": "qual-reviews-273",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-0",
+   "source": "reviews",
+   "row": 273,
+   "sha": "8ea722adadddc817"
+  },
+  {
+   "id": "qual-reviews-107",
+   "concept": "quality",
+   "split": "development",
+   "family": "qual-development-0",
+   "source": "reviews",
+   "row": 107,
+   "sha": "eead713316459aa6"
+  },
+  {
+   "id": "qual-reviews-279",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-1",
+   "source": "reviews",
+   "row": 279,
+   "sha": "6d3e0ecf074a623a"
+  },
+  {
+   "id": "qual-reviews-256",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-0",
+   "source": "reviews",
+   "row": 256,
+   "sha": "7dce0fa4236e77cd"
+  },
+  {
+   "id": "qual-reviews-750",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-1",
+   "source": "reviews",
+   "row": 750,
+   "sha": "bc23bb31b38316de"
+  },
+  {
+   "id": "qual-reviews-958",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-0",
+   "source": "reviews",
+   "row": 958,
+   "sha": "5fd9100271d652e7"
+  },
+  {
+   "id": "qual-reviews-244",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-1",
+   "source": "reviews",
+   "row": 244,
+   "sha": "f99e32aec09796cf"
+  },
+  {
+   "id": "qual-reviews-1130",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-0",
+   "source": "reviews",
+   "row": 1130,
+   "sha": "1341728483aafc29"
+  },
+  {
+   "id": "qual-reviews-726",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-1",
+   "source": "reviews",
+   "row": 726,
+   "sha": "b99feea945336d6b"
+  },
+  {
+   "id": "qual-reviews-292",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-0",
+   "source": "reviews",
+   "row": 292,
+   "sha": "9a7df703f4849c8d"
+  },
+  {
+   "id": "qual-reviews-813",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-1",
+   "source": "reviews",
+   "row": 813,
+   "sha": "bd3fa6ede823bdac"
+  },
+  {
+   "id": "qual-reviews-509",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-0",
+   "source": "reviews",
+   "row": 509,
+   "sha": "70d762ef115e096d"
+  },
+  {
+   "id": "qual-reviews-823",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-1",
+   "source": "reviews",
+   "row": 823,
+   "sha": "cca418b0ba7ea5c1"
+  },
+  {
+   "id": "qual-reviews-908",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-0",
+   "source": "reviews",
+   "row": 908,
+   "sha": "0134ee92687eb430"
+  },
+  {
+   "id": "qual-reviews-661",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-1",
+   "source": "reviews",
+   "row": 661,
+   "sha": "94c425396d948896"
+  },
+  {
+   "id": "qual-reviews-216",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-0",
+   "source": "reviews",
+   "row": 216,
+   "sha": "db5c0d8e5bb14a7a"
+  },
+  {
+   "id": "qual-reviews-373",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-1",
+   "source": "reviews",
+   "row": 373,
+   "sha": "50314fa18ea652cf"
+  },
+  {
+   "id": "qual-reviews-720",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-0",
+   "source": "reviews",
+   "row": 720,
+   "sha": "d41dd2f7074d8445"
+  },
+  {
+   "id": "qual-reviews-979",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-1",
+   "source": "reviews",
+   "row": 979,
+   "sha": "5493d1ada8801b6f"
+  },
+  {
+   "id": "qual-reviews-246",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-0",
+   "source": "reviews",
+   "row": 246,
+   "sha": "dca2405181705a42"
+  },
+  {
+   "id": "qual-reviews-1172",
+   "concept": "quality",
+   "split": "fit",
+   "family": "qual-fit-1",
+   "source": "reviews",
+   "row": 1172,
+   "sha": "e9e65aba4bd83d8c"
+  },
+  {
+   "id": "qual-reviews-36",
+   "concept": "quality",
+   "split": "development",
+   "family": "qual-development-0",
+   "source": "reviews",
+   "row": 36,
+   "sha": "bf2d634a218e91e6"
+  },
+  {
+   "id": "qual-reviews-354",
+   "concept": "quality",
+   "split": "development",
+   "family": "qual-development-0",
+   "source": "reviews",
+   "row": 354,
+   "sha": "7c28dbdb2fefe4ef"
+  },
+  {
+   "id": "qual-reviews-290",
+   "concept": "quality",
+   "split": "development",
+   "family": "qual-development-0",
+   "source": "reviews",
+   "row": 290,
+   "sha": "92392a8db62f9000"
+  },
+  {
+   "id": "qual-reviews-293",
+   "concept": "quality",
+   "split": "development",
+   "family": "qual-development-0",
+   "source": "reviews",
+   "row": 293,
+   "sha": "b3d3406eb489930e"
+  },
+  {
+   "id": "qual-reviews-438",
+   "concept": "quality",
+   "split": "development",
+   "family": "qual-development-0",
+   "source": "reviews",
+   "row": 438,
+   "sha": "559d315a76fe2c15"
+  },
+  {
+   "id": "qual-reviews-818",
+   "concept": "quality",
+   "split": "development",
+   "family": "qual-development-0",
+   "source": "reviews",
+   "row": 818,
+   "sha": "756afad194ff6f99"
+  },
+  {
+   "id": "qual-reviews-1034",
+   "concept": "quality",
+   "split": "development",
+   "family": "qual-development-0",
+   "source": "reviews",
+   "row": 1034,
+   "sha": "3fe67313af402b15"
+  },
+  {
+   "id": "qual-reviews-962",
+   "concept": "quality",
+   "split": "development",
+   "family": "qual-development-0",
+   "source": "reviews",
+   "row": 962,
+   "sha": "fd1dd15b494e6176"
+  },
+  {
+   "id": "qual-reviews-1046",
+   "concept": "quality",
+   "split": "development",
+   "family": "qual-development-0",
+   "source": "reviews",
+   "row": 1046,
+   "sha": "361f6d723af9d0eb"
+  },
+  {
+   "id": "poli-requests-474",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-0",
+   "source": "requests",
+   "row": 474,
+   "sha": "b099aff663b27bf8"
+  },
+  {
+   "id": "poli-requests-554",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-1",
+   "source": "requests",
+   "row": 554,
+   "sha": "50f9659d12b28167"
+  },
+  {
+   "id": "poli-requests-1776",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-0",
+   "source": "requests",
+   "row": 1776,
+   "sha": "90aa4133628e67c9"
+  },
+  {
+   "id": "poli-requests-1613",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-1",
+   "source": "requests",
+   "row": 1613,
+   "sha": "1081b39b82d18ba0"
+  },
+  {
+   "id": "poli-requests-438",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-0",
+   "source": "requests",
+   "row": 438,
+   "sha": "63331a46e4eca36f"
+  },
+  {
+   "id": "poli-requests-517",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-1",
+   "source": "requests",
+   "row": 517,
+   "sha": "33ab46fb8ba73699"
+  },
+  {
+   "id": "poli-requests-37",
+   "concept": "politeness",
+   "split": "development",
+   "family": "poli-development-0",
+   "source": "requests",
+   "row": 37,
+   "sha": "759084b4206f0d20"
+  },
+  {
+   "id": "poli-requests-1131",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-0",
+   "source": "requests",
+   "row": 1131,
+   "sha": "8c333810cdf0b6be"
+  },
+  {
+   "id": "poli-requests-1172",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-1",
+   "source": "requests",
+   "row": 1172,
+   "sha": "8d2c05ae6e5deecc"
+  },
+  {
+   "id": "poli-requests-1724",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-0",
+   "source": "requests",
+   "row": 1724,
+   "sha": "d725870aa80e85f8"
+  },
+  {
+   "id": "poli-requests-1049",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-1",
+   "source": "requests",
+   "row": 1049,
+   "sha": "0a7b907f6c2b87a3"
+  },
+  {
+   "id": "poli-requests-406",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-0",
+   "source": "requests",
+   "row": 406,
+   "sha": "3f393315146452e8"
+  },
+  {
+   "id": "poli-requests-1113",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-1",
+   "source": "requests",
+   "row": 1113,
+   "sha": "e4da8cd75d372a19"
+  },
+  {
+   "id": "poli-requests-361",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-0",
+   "source": "requests",
+   "row": 361,
+   "sha": "7bb65ead4bfcb00d"
+  },
+  {
+   "id": "poli-requests-100",
+   "concept": "politeness",
+   "split": "development",
+   "family": "poli-development-0",
+   "source": "requests",
+   "row": 100,
+   "sha": "0fdef0719673a40b"
+  },
+  {
+   "id": "poli-requests-835",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-1",
+   "source": "requests",
+   "row": 835,
+   "sha": "92449173f73b72ea"
+  },
+  {
+   "id": "poli-requests-1517",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-0",
+   "source": "requests",
+   "row": 1517,
+   "sha": "487d1ecd14e190c5"
+  },
+  {
+   "id": "poli-requests-1535",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-1",
+   "source": "requests",
+   "row": 1535,
+   "sha": "9497ba2d0b5e858e"
+  },
+  {
+   "id": "poli-requests-1587",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-0",
+   "source": "requests",
+   "row": 1587,
+   "sha": "47e55abadb1c1636"
+  },
+  {
+   "id": "poli-requests-1709",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-1",
+   "source": "requests",
+   "row": 1709,
+   "sha": "bb536904f6ade765"
+  },
+  {
+   "id": "poli-requests-1186",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-0",
+   "source": "requests",
+   "row": 1186,
+   "sha": "59754cd948b15c06"
+  },
+  {
+   "id": "poli-requests-1289",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-1",
+   "source": "requests",
+   "row": 1289,
+   "sha": "411fd54d9359b4ba"
+  },
+  {
+   "id": "poli-requests-373",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-0",
+   "source": "requests",
+   "row": 373,
+   "sha": "2bd675caabb0dff9"
+  },
+  {
+   "id": "poli-requests-722",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-1",
+   "source": "requests",
+   "row": 722,
+   "sha": "88394f0288d71820"
+  },
+  {
+   "id": "poli-requests-1330",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-0",
+   "source": "requests",
+   "row": 1330,
+   "sha": "65d41af10da6d385"
+  },
+  {
+   "id": "poli-requests-56",
+   "concept": "politeness",
+   "split": "development",
+   "family": "poli-development-0",
+   "source": "requests",
+   "row": 56,
+   "sha": "2d9e0cbcca7f0ab2"
+  },
+  {
+   "id": "poli-requests-541",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-1",
+   "source": "requests",
+   "row": 541,
+   "sha": "e0288dd53f0c706c"
+  },
+  {
+   "id": "poli-requests-1348",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-0",
+   "source": "requests",
+   "row": 1348,
+   "sha": "8b820830995915a5"
+  },
+  {
+   "id": "poli-requests-1661",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-1",
+   "source": "requests",
+   "row": 1661,
+   "sha": "9e920267f8a8d4e3"
+  },
+  {
+   "id": "poli-requests-1253",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-0",
+   "source": "requests",
+   "row": 1253,
+   "sha": "7d4eb70b3e838f4c"
+  },
+  {
+   "id": "poli-requests-842",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-1",
+   "source": "requests",
+   "row": 842,
+   "sha": "6551a8e9e891b042"
+  },
+  {
+   "id": "poli-requests-58",
+   "concept": "politeness",
+   "split": "development",
+   "family": "poli-development-0",
+   "source": "requests",
+   "row": 58,
+   "sha": "3dfeafe96ca21e6f"
+  },
+  {
+   "id": "poli-requests-931",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-0",
+   "source": "requests",
+   "row": 931,
+   "sha": "1f6e2744803ddd0e"
+  },
+  {
+   "id": "poli-requests-884",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-1",
+   "source": "requests",
+   "row": 884,
+   "sha": "d491c0bdad19ec54"
+  },
+  {
+   "id": "poli-requests-8",
+   "concept": "politeness",
+   "split": "development",
+   "family": "poli-development-0",
+   "source": "requests",
+   "row": 8,
+   "sha": "d295a3d4495313ce"
+  },
+  {
+   "id": "poli-requests-1165",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-0",
+   "source": "requests",
+   "row": 1165,
+   "sha": "202c6e85a6d87869"
+  },
+  {
+   "id": "poli-requests-495",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-1",
+   "source": "requests",
+   "row": 495,
+   "sha": "534bdb766acb808d"
+  },
+  {
+   "id": "poli-requests-494",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-0",
+   "source": "requests",
+   "row": 494,
+   "sha": "1c7463b00385ced8"
+  },
+  {
+   "id": "poli-requests-503",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-1",
+   "source": "requests",
+   "row": 503,
+   "sha": "7209596e1f711d74"
+  },
+  {
+   "id": "poli-requests-951",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-0",
+   "source": "requests",
+   "row": 951,
+   "sha": "a756418a4026f69c"
+  },
+  {
+   "id": "poli-requests-1265",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-1",
+   "source": "requests",
+   "row": 1265,
+   "sha": "e6b5b819c2ca2372"
+  },
+  {
+   "id": "poli-requests-1513",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-0",
+   "source": "requests",
+   "row": 1513,
+   "sha": "d99c3ebb805e7b82"
+  },
+  {
+   "id": "poli-requests-1559",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-1",
+   "source": "requests",
+   "row": 1559,
+   "sha": "c9390d84f531f24d"
+  },
+  {
+   "id": "poli-requests-1477",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-0",
+   "source": "requests",
+   "row": 1477,
+   "sha": "aed66296db9c0aa6"
+  },
+  {
+   "id": "poli-requests-550",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-1",
+   "source": "requests",
+   "row": 550,
+   "sha": "bbef1dfb0fe0cdcf"
+  },
+  {
+   "id": "poli-requests-1108",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-0",
+   "source": "requests",
+   "row": 1108,
+   "sha": "3560de0fd91ad528"
+  },
+  {
+   "id": "poli-requests-898",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-1",
+   "source": "requests",
+   "row": 898,
+   "sha": "c30c538bfb734f1f"
+  },
+  {
+   "id": "poli-requests-1586",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-0",
+   "source": "requests",
+   "row": 1586,
+   "sha": "df94727b9e77a405"
+  },
+  {
+   "id": "poli-requests-1125",
+   "concept": "politeness",
+   "split": "final",
+   "family": "poli-final-1",
+   "source": "requests",
+   "row": 1125,
+   "sha": "d67f514c1252a74a"
+  },
+  {
+   "id": "poli-requests-375",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 375,
+   "sha": "f2fd213ff5531892"
+  },
+  {
+   "id": "poli-requests-334",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 334,
+   "sha": "54901cd6895c6bf9"
+  },
+  {
+   "id": "poli-requests-1796",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 1796,
+   "sha": "ae6da552e0202715"
+  },
+  {
+   "id": "poli-requests-379",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 379,
+   "sha": "8a6e68ce3918dc21"
+  },
+  {
+   "id": "poli-requests-437",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 437,
+   "sha": "1b30a952eb9743ab"
+  },
+  {
+   "id": "poli-requests-1798",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 1798,
+   "sha": "c9ed830c684722fb"
+  },
+  {
+   "id": "poli-requests-711",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 711,
+   "sha": "b74d2c1e02520c45"
+  },
+  {
+   "id": "poli-requests-1170",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 1170,
+   "sha": "349e2c12f90e3ee9"
+  },
+  {
+   "id": "poli-requests-1783",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 1783,
+   "sha": "77329a847cb50845"
+  },
+  {
+   "id": "poli-requests-1549",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 1549,
+   "sha": "f43dd20bcf795b35"
+  },
+  {
+   "id": "poli-requests-1663",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 1663,
+   "sha": "537270a48e37287e"
+  },
+  {
+   "id": "poli-requests-723",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 723,
+   "sha": "a801b5ebf75a1287"
+  },
+  {
+   "id": "poli-requests-31",
+   "concept": "politeness",
+   "split": "development",
+   "family": "poli-development-0",
+   "source": "requests",
+   "row": 31,
+   "sha": "cacd9856b895197b"
+  },
+  {
+   "id": "poli-requests-1520",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 1520,
+   "sha": "d58fb98757dd2441"
+  },
+  {
+   "id": "poli-requests-1551",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 1551,
+   "sha": "18fcd5d9c95e5414"
+  },
+  {
+   "id": "poli-requests-208",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 208,
+   "sha": "22ab3c6ed8091ff6"
+  },
+  {
+   "id": "poli-requests-1653",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 1653,
+   "sha": "edbeeb62b2d8db53"
+  },
+  {
+   "id": "poli-requests-1226",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 1226,
+   "sha": "f764155996fdd83a"
+  },
+  {
+   "id": "poli-requests-567",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 567,
+   "sha": "6187ab836734ec08"
+  },
+  {
+   "id": "poli-requests-1357",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 1357,
+   "sha": "85d76681d79e04e0"
+  },
+  {
+   "id": "poli-requests-66",
+   "concept": "politeness",
+   "split": "development",
+   "family": "poli-development-0",
+   "source": "requests",
+   "row": 66,
+   "sha": "c7462d05f3c2bac3"
+  },
+  {
+   "id": "poli-requests-1043",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 1043,
+   "sha": "59524d46ac9596e8"
+  },
+  {
+   "id": "poli-requests-173",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 173,
+   "sha": "07b5c26112264bd3"
+  },
+  {
+   "id": "poli-requests-145",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 145,
+   "sha": "9af63418a9fd920b"
+  },
+  {
+   "id": "poli-requests-663",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 663,
+   "sha": "31f843e064765343"
+  },
+  {
+   "id": "poli-requests-160",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 160,
+   "sha": "eff62c32fd48b9df"
+  },
+  {
+   "id": "poli-requests-1230",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 1230,
+   "sha": "d36610c61551614e"
+  },
+  {
+   "id": "poli-requests-317",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 317,
+   "sha": "0ccedd83be6c7168"
+  },
+  {
+   "id": "poli-requests-552",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 552,
+   "sha": "1d87debce9013003"
+  },
+  {
+   "id": "poli-requests-1360",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 1360,
+   "sha": "045e4720776aee8b"
+  },
+  {
+   "id": "poli-requests-185",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 185,
+   "sha": "59ee7c5fd8d374e1"
+  },
+  {
+   "id": "poli-requests-1023",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 1023,
+   "sha": "3ae3718f83f4e67f"
+  },
+  {
+   "id": "poli-requests-614",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 614,
+   "sha": "18a9a9a779da67cd"
+  },
+  {
+   "id": "poli-requests-829",
+   "concept": "politeness",
+   "split": "calibration",
+   "family": "poli-calibration-0",
+   "source": "requests",
+   "row": 829,
+   "sha": "538f35451b523da8"
+  },
+  {
+   "id": "poli-requests-1368",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-0",
+   "source": "requests",
+   "row": 1368,
+   "sha": "42c5d5da608feef8"
+  },
+  {
+   "id": "poli-requests-1711",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-1",
+   "source": "requests",
+   "row": 1711,
+   "sha": "dcd69e399e0485cf"
+  },
+  {
+   "id": "poli-requests-1715",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-0",
+   "source": "requests",
+   "row": 1715,
+   "sha": "f989f61bc477da7a"
+  },
+  {
+   "id": "poli-requests-1742",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-1",
+   "source": "requests",
+   "row": 1742,
+   "sha": "cd4b25365c6a9323"
+  },
+  {
+   "id": "poli-requests-1247",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-0",
+   "source": "requests",
+   "row": 1247,
+   "sha": "730a98872e67e15e"
+  },
+  {
+   "id": "poli-requests-605",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-1",
+   "source": "requests",
+   "row": 605,
+   "sha": "1f8eda8f02c7ee2f"
+  },
+  {
+   "id": "poli-requests-481",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-0",
+   "source": "requests",
+   "row": 481,
+   "sha": "36fc1e49945e8ad3"
+  },
+  {
+   "id": "poli-requests-1511",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-1",
+   "source": "requests",
+   "row": 1511,
+   "sha": "a5ae7d6ba2ba7f6d"
+  },
+  {
+   "id": "poli-requests-1096",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-0",
+   "source": "requests",
+   "row": 1096,
+   "sha": "2f083ca5ef942c63"
+  },
+  {
+   "id": "poli-requests-383",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-1",
+   "source": "requests",
+   "row": 383,
+   "sha": "365abd24680e6471"
+  },
+  {
+   "id": "poli-requests-235",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-0",
+   "source": "requests",
+   "row": 235,
+   "sha": "f3a1f4efdf28637f"
+  },
+  {
+   "id": "poli-requests-850",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-1",
+   "source": "requests",
+   "row": 850,
+   "sha": "eadcf55c60a22e94"
+  },
+  {
+   "id": "poli-requests-634",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-0",
+   "source": "requests",
+   "row": 634,
+   "sha": "79f367cb3539f36c"
+  },
+  {
+   "id": "poli-requests-823",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-1",
+   "source": "requests",
+   "row": 823,
+   "sha": "f4aadb03e581e168"
+  },
+  {
+   "id": "poli-requests-336",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-0",
+   "source": "requests",
+   "row": 336,
+   "sha": "9a1d29d6e03e24b6"
+  },
+  {
+   "id": "poli-requests-498",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-1",
+   "source": "requests",
+   "row": 498,
+   "sha": "bb42c5963ea5ca63"
+  },
+  {
+   "id": "poli-requests-80",
+   "concept": "politeness",
+   "split": "development",
+   "family": "poli-development-0",
+   "source": "requests",
+   "row": 80,
+   "sha": "d636002fedc41bd0"
+  },
+  {
+   "id": "poli-requests-1604",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-0",
+   "source": "requests",
+   "row": 1604,
+   "sha": "a9e8a063aefc5c0e"
+  },
+  {
+   "id": "poli-requests-301",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-1",
+   "source": "requests",
+   "row": 301,
+   "sha": "8beb222b7ce9fa18"
+  },
+  {
+   "id": "poli-requests-1398",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-0",
+   "source": "requests",
+   "row": 1398,
+   "sha": "b769da030336109d"
+  },
+  {
+   "id": "poli-requests-1298",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-1",
+   "source": "requests",
+   "row": 1298,
+   "sha": "c72d5bbb0616793d"
+  },
+  {
+   "id": "poli-requests-181",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-0",
+   "source": "requests",
+   "row": 181,
+   "sha": "b26103e6429fd2c4"
+  },
+  {
+   "id": "poli-requests-882",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-1",
+   "source": "requests",
+   "row": 882,
+   "sha": "0fa7156736dff53b"
+  },
+  {
+   "id": "poli-requests-879",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-0",
+   "source": "requests",
+   "row": 879,
+   "sha": "483a67cf0131cace"
+  },
+  {
+   "id": "poli-requests-1602",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-1",
+   "source": "requests",
+   "row": 1602,
+   "sha": "fca8719f6d88c3ae"
+  },
+  {
+   "id": "poli-requests-875",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-0",
+   "source": "requests",
+   "row": 875,
+   "sha": "7e2d52f5cdcb7fed"
+  },
+  {
+   "id": "poli-requests-1773",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-1",
+   "source": "requests",
+   "row": 1773,
+   "sha": "b1f5ebd266b49e32"
+  },
+  {
+   "id": "poli-requests-357",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-0",
+   "source": "requests",
+   "row": 357,
+   "sha": "703b98fe2315aade"
+  },
+  {
+   "id": "poli-requests-563",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-1",
+   "source": "requests",
+   "row": 563,
+   "sha": "6cd80347db4e0496"
+  },
+  {
+   "id": "poli-requests-740",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-0",
+   "source": "requests",
+   "row": 740,
+   "sha": "967f8ad7c862bb34"
+  },
+  {
+   "id": "poli-requests-129",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-1",
+   "source": "requests",
+   "row": 129,
+   "sha": "f12b5abe751d0cfb"
+  },
+  {
+   "id": "poli-requests-97",
+   "concept": "politeness",
+   "split": "development",
+   "family": "poli-development-0",
+   "source": "requests",
+   "row": 97,
+   "sha": "c8f8dddc84c52f36"
+  },
+  {
+   "id": "poli-requests-76",
+   "concept": "politeness",
+   "split": "development",
+   "family": "poli-development-0",
+   "source": "requests",
+   "row": 76,
+   "sha": "84ad5dbd2f5cbf2b"
+  },
+  {
+   "id": "poli-requests-530",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-0",
+   "source": "requests",
+   "row": 530,
+   "sha": "5c7a7cec93a53307"
+  },
+  {
+   "id": "poli-requests-1633",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-1",
+   "source": "requests",
+   "row": 1633,
+   "sha": "c48a43117e961d0e"
+  },
+  {
+   "id": "poli-requests-1380",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-0",
+   "source": "requests",
+   "row": 1380,
+   "sha": "c35b99cdff8745fd"
+  },
+  {
+   "id": "poli-requests-300",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-1",
+   "source": "requests",
+   "row": 300,
+   "sha": "73e9313b4fe7dbc9"
+  },
+  {
+   "id": "poli-requests-1223",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-0",
+   "source": "requests",
+   "row": 1223,
+   "sha": "2378811289a9b328"
+  },
+  {
+   "id": "poli-requests-1466",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-1",
+   "source": "requests",
+   "row": 1466,
+   "sha": "058eee23739f63a2"
+  },
+  {
+   "id": "poli-requests-316",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-0",
+   "source": "requests",
+   "row": 316,
+   "sha": "431c5b429f3301fa"
+  },
+  {
+   "id": "poli-requests-1716",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-1",
+   "source": "requests",
+   "row": 1716,
+   "sha": "bed02d6278f20f8d"
+  },
+  {
+   "id": "poli-requests-1014",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-0",
+   "source": "requests",
+   "row": 1014,
+   "sha": "2bfb895417a0a429"
+  },
+  {
+   "id": "poli-requests-1457",
+   "concept": "politeness",
+   "split": "fit",
+   "family": "poli-fit-1",
+   "source": "requests",
+   "row": 1457,
+   "sha": "f2134b07c1b883c0"
+  },
+  {
+   "id": "poli-requests-1642",
+   "concept": "politeness",
+   "split": "development",
+   "family": "poli-development-0",
+   "source": "requests",
+   "row": 1642,
+   "sha": "16f82f88910c0d42"
+  },
+  {
+   "id": "poli-requests-878",
+   "concept": "politeness",
+   "split": "development",
+   "family": "poli-development-0",
+   "source": "requests",
+   "row": 878,
+   "sha": "9f62486d3f5113dc"
+  },
+  {
+   "id": "poli-requests-1660",
+   "concept": "politeness",
+   "split": "development",
+   "family": "poli-development-0",
+   "source": "requests",
+   "row": 1660,
+   "sha": "9e14ba4bccfe77ed"
+  },
+  {
+   "id": "poli-requests-990",
+   "concept": "politeness",
+   "split": "development",
+   "family": "poli-development-0",
+   "source": "requests",
+   "row": 990,
+   "sha": "a4ef0c8e80e2052b"
+  },
+  {
+   "id": "poli-requests-476",
+   "concept": "politeness",
+   "split": "development",
+   "family": "poli-development-0",
+   "source": "requests",
+   "row": 476,
+   "sha": "855bb651228021ed"
+  },
+  {
+   "id": "poli-requests-1093",
+   "concept": "politeness",
+   "split": "development",
+   "family": "poli-development-0",
+   "source": "requests",
+   "row": 1093,
+   "sha": "f775874b2eabcf0b"
+  },
+  {
+   "id": "poli-requests-619",
+   "concept": "politeness",
+   "split": "development",
+   "family": "poli-development-0",
+   "source": "requests",
+   "row": 619,
+   "sha": "aeaca98d09ba40c4"
+  },
+  {
+   "id": "poli-requests-1185",
+   "concept": "politeness",
+   "split": "development",
+   "family": "poli-development-0",
+   "source": "requests",
+   "row": 1185,
+   "sha": "9f24d43c4a9b31b9"
+  },
+  {
+   "id": "poli-requests-1618",
+   "concept": "politeness",
+   "split": "development",
+   "family": "poli-development-0",
+   "source": "requests",
+   "row": 1618,
+   "sha": "8ba19f7497a3d80b"
+  },
+  {
+   "id": "poli-requests-72",
+   "concept": "politeness",
+   "split": "development",
+   "family": "poli-development-0",
+   "source": "requests",
+   "row": 72,
+   "sha": "69e2627498cb2b28"
+  }
+ ]
+}

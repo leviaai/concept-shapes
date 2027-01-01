@@ -126,7 +126,7 @@ def report(S, M, L, R, c, gate):
         for n in TEACH: i, s_, t = gate[n]; R["foreign"][n] = dict(foreign=both(s_, i, t, X["foreign"]), says=both(s_, i, t, X["says"]), auc=auc(s_(M[X["says"], i]), s_(M[X["foreign"], i])), auc_all=auc(s_(M[pos_ := torch.cat([S.at("test", k) for k in kinds[:3]]), i]), s_(M[X["foreign"], i])))
         i, lam = L.index(R["detect"]["all"]["layer"]), R["detect"]["all"]["lam"]; un = {}
         for o in sorted(set(S.of) - {""}):
-            ix, y, w, g = teach(S, M[:, i], TEACH["all"], lam, without=o); keep = torch.ones(len(ix), dtype=torch.bool, device=0); s_ = g(keep); held = out_of_fold(S, M[:, i], TEACH["all"], lam, without=o); t = held[y < 0].quantile(.98); sel = torch.tensor([v for v in X["foreign"].tolist() if S.of[v] == o], device=0); un[o] = dict(unmet=both(s_, i, t, sel), met=both(*(lambda g_: (g_[1], g_[0], g_[2]))(gate["all"]), sel), n=len(sel), still_opens=both(s_, i, t, pos_))
+            ix, y, w, g = teach(S, M[:, i], TEACH["all"], lam, without=o); keep = torch.ones(len(ix), dtype=torch.bool, device=0); s_ = g(keep); held = out_of_fold(S, M[:, i], TEACH["all"], lam, without=o); t = held[y < 0].quantile(.98); sel = torch.tensor([v for v in X["foreign"].tolist() if S.of[v] == o], device=0); un[o] = dict(strict=never_met(S, M, L, o), unmet=both(s_, i, t, sel), met=both(*(lambda g_: (g_[1], g_[0], g_[2]))(gate["all"]), sel), n=len(sel), still_opens=both(s_, i, t, pos_))
         R["foreign"]["unmet"] = un; print("  sentences made for other concepts: " + " | ".join(f"{n}: silent ones {r['foreign']:.2f}, telling ones {r['says']:.2f}, auc against the concept's own {r['auc_all']:.2f}" for n, r in R["foreign"].items() if n != "unmet")); print("  a concept it never met: " + ", ".join(f"{o} {r['unmet']:.2f} (met {r['met']:.2f}, n {r['n']}; its own sentences still {r['still_opens']:.2f})" for o, r in un.items()), flush=True)
 
 
@@ -239,7 +239,13 @@ def out_of_fold(S, M, kinds, lam, without=None):
     return p
 
 
-def cv(S, M, kinds, lam): p = out_of_fold(S, M, kinds, lam); y = teach(S, M, kinds, lam)[1]; return auc(p[y > 0], p[y < 0])
+def cv(S, M, kinds, lam, without=None): p = out_of_fold(S, M, kinds, lam, without); y = teach(S, M, kinds, lam, without)[1]; return auc(p[y > 0], p[y < 0])
+
+
+def never_met(S, M, L, o):
+    """opens on silent sentences about concept `o`, when o had no part in anything: not in the layer, the penalty, the examples or the threshold (`unmet` in the files before 2027-01-01 10:28 UTC kept layer and penalty chosen with it)"""
+    k = TEACH["all"]; _, i, lam = max((cv(S, M[:, i], k, lam, o), i, lam) for i in range(len(L)) for lam in LAMS); ix, y, w, g = teach(S, M[:, i], k, lam, without=o); s = g(torch.ones(len(ix), dtype=torch.bool, device=0)); t = out_of_fold(S, M[:, i], k, lam, o)[y < 0].quantile(.98); far = S.at("test", "foreign").tolist(); sel = torch.tensor([v for v in far if S.of[v] == o], device=0)
+    return dict(layer=L[i], lam=lam, opens=float((s(M[sel, i]) > t).double().mean()), own_sentences=float((s(M[S.at("test", *EVERY), i]) > t).double().mean()), n=len(sel))
 
 
 if __name__ == "__main__":

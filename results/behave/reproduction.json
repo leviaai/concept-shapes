@@ -1,0 +1,97 @@
+{
+ "retell, moved %, strengths 1, 1.5, 2": {
+  "happiness": [
+   29.7,
+   78.1,
+   103.0
+  ],
+  "temperature": [
+   46.5,
+   99.6,
+   119.1
+  ],
+  "quality": [
+   33.4,
+   57.1,
+   75.2
+  ],
+  "politeness": [
+   74.1,
+   101.8,
+   107.7
+  ]
+ },
+ "mean": [
+  45.9,
+  84.1,
+  101.2
+ ],
+ "mean |moved - 100|": [
+  54.1,
+  16.8,
+  13.7
+ ],
+ "best strength of each concept, chosen afterwards": 7.5,
+ "generation, gate x2": {
+  "happiness": {
+   "open_scene": 63.7,
+   "same_plain": 11
+  },
+  "temperature": {
+   "open_scene": 24.2,
+   "same_plain": 5
+  },
+  "quality": {
+   "open_scene": 48.8,
+   "same_plain": 2
+  },
+  "politeness": {
+   "open_scene": 33.7,
+   "same_plain": 9
+  }
+ },
+ "generation, other saved fields": [
+  "does",
+  "english",
+  "knob",
+  "layer",
+  "length",
+  "loop",
+  "loop_before",
+  "moved_plain",
+  "moved_scenes",
+  "open_plain",
+  "open_scene",
+  "strange",
+  "untouched_plain",
+  "untouched_scenes"
+ ],
+ "single ratings": {
+  "files": {
+   "free_Qwen2.5-1.5B-Instruct.json": "aggregates only",
+   "free_Qwen2.5-7B-Instruct-held.json": "aggregates only",
+   "free_Qwen2.5-7B-Instruct.json": "aggregates only",
+   "free_texts_Qwen2.5-1.5B-Instruct.json": "texts",
+   "free_texts_Qwen2.5-7B-Instruct-held.json": "texts",
+   "free_texts_Qwen2.5-7B-Instruct.json": "texts",
+   "idea_Mistral-5-Nano.json": "aggregates only",
+   "idea_Qwen2.5-1.5B-Instruct.json": "aggregates only",
+   "idea_Qwen2.5-7B-Instruct.json": "aggregates only",
+   "long_Qwen2.5-7B-Instruct.json": "aggregates only",
+   "long_idea_Qwen2.5-1.5B-Instruct.json": "aggregates only",
+   "long_idea_Qwen2.5-7B-Instruct.json": "aggregates only",
+   "many_Qwen2.5-1.5B-Instruct.json": "aggregates only",
+   "many_Qwen2.5-7B-Instruct.json": "aggregates only",
+   "protect_Mistral-5-Nano.json": "aggregates only",
+   "protect_Qwen2.5-1.5B-Instruct.json": "aggregates only",
+   "protect_Qwen2.5-7B-Instruct.json": "aggregates only",
+   "quality_Qwen2.5-1.5B-Instruct.json": "aggregates only",
+   "quality_Qwen2.5-7B-Instruct.json": "aggregates only",
+   "surgical_Qwen2.5-1.5B-Instruct-v2.json": "aggregates only",
+   "surgical_Qwen2.5-1.5B-Instruct.json": "aggregates only",
+   "surgical_Qwen2.5-7B-Instruct.json": "aggregates only"
+  },
+  "note": "No run before this benchmark saved the judge's single answers. The texts of free_texts_* and the local data/long_*, data/retold_* still exist, so those ratings can be made again; that is a new reading, not a reproduction."
+ },
+ "differences from the brief": []
+}

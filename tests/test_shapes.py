@@ -1,5 +1,6 @@
 """Known shapes, hidden under what is special to each word, have to be found, and nothing where there is nothing.  No model needed."""
 import re
+import pytest
 import numpy as np, torch
 from shapes.geometry import analyse, gram
 from shapes.fields import fit
@@ -64,7 +65,7 @@ def test_along_follows_a_ring_it_has_not_seen_whole():
 
 def test_detector_opens_on_the_value_only():
     import torch
-    if not torch.cuda.is_available(): return
+    if not torch.cuda.is_available(): pytest.skip("needs the card")
     from shapes.quality import detector, gated
     r = np.random.default_rng(0); H = ring_states(r).cuda() + 2 * torch.ones(64).cuda(); o = torch.tensor(r.normal(size=(4000, 64))); open_, seen = detector(H, o[:2000], o[2000:3000]); assert seen > .98 and open_(o[3000:].cuda()).double().mean() < .01
     x = o[3000:].cuda(); e = gated(lambda h: h + 1, open_); assert (e(x) - x).abs().sum(1).gt(0).sum() == open_(x).sum()
@@ -88,7 +89,7 @@ def test_split_edit_moves_one_label_and_not_the_other():
 def test_baked_neurons_are_the_edit():
     """extra neurons = a linear map; with a detector: the map where it opens, exactly nothing far below"""
     import torch
-    if not torch.cuda.is_available(): return
+    if not torch.cuda.is_available(): pytest.skip("needs the card")
     from shapes.bake import Wider, neurons
     g = torch.Generator().manual_seed(0); X = torch.randn(200, 32, generator=g).cuda().double(); M = torch.randn(32, 3, generator=g).cuda().double() @ torch.randn(3, 32, generator=g).cuda().double(); D = X @ M + 1; zero = lambda x: torch.zeros_like(x)
     y = Wider(zero, **neurons(X, D, r=5))(X.float()); assert (y - D).norm() / D.norm() < .05
