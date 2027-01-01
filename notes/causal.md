@@ -34,7 +34,7 @@ Status of each part: **planned** (no code), **written** (code and CPU tests, not
 | N9 | Do two rated examples in the request help? | `asked, examples` in `options.py` | written | Better than asking alone, about equal to asking with calibrated numbers |
 | N10 | Is pushing the first 16 tokens enough? | `early` in `ways.py` | written | Most of the movement at a third of the push; less damage at equal movement |
 | N11 | Do a request and a push add up? | `asked and pushed` in `options.py` | written | The smallest error of all methods at the far targets on 7B, with more damage than asking alone |
-| N12 | Can it be told before writing how far a source can be moved? | `causal/reach.py` (calibration split) | written | Yes in part: the reader's start explains most of it (r about .5 over sources held out), by ceiling and floor; the share of tokens on which the gate opens adds something for politeness only |
+| N12 | Can it be told before writing how far a source can be moved? | `causal/reach.py` (calibration split) | run | Yes in part: the reader's start explains most of it (r about .5 over sources held out), by ceiling and floor; the share of tokens on which the gate opens adds something for politeness only |
 
 N4 to N11 come from a second look at the literature (12:54 UTC), also written down before they were run, except N8; N10 and N11 from a third search, added at 12:56 UTC. The second second half of the predictions (E3, E7 to E10, N1, N3) was added at 12:44 UTC, before any of these parts was run.
 
@@ -64,3 +64,14 @@ Layers, strengths and ranks are chosen on validation items, numbers come from te
 **E9, 1.5B** (calibration split, 32 sources a concept). Wherever a push changes the share of high or low texts by 30 points of a hundred or more, it spends 63 to 121 nats on the answer; a model that changed only that share would need 0.5 to 0.6. So the edits are 100 to 190 times above the bound, more than the ten times expected. What the bound does not say: that an edit of states could get near it. Sampling again until the degree fits does, and pays with texts thrown away (E8). Past the end of the curve more push costs nats and moves nothing (quality at +8.7: 150 nats, fewer high texts than without). In 334 answers the saved text was cut into tokens a little differently than when it was written; the push was spread over them.
 
 **N1, 1.5B** (limits of the pilot, three concepts to fit, the fourth to test). Typical error of the forecast limit: a factor 1.24 to 1.27 from the KL, 1.31 from the vector's length, 1.36 from one strength for all. Within a factor 1.5 as expected, but the lead over doing nothing clever is small, and the curvature at zero does as well as the KL at full size. The forecasts hardly order the limits (r .16 to .34): not a replacement for a pilot.
+
+**N12** (calibration split, every source forecast from the others; skill 0 = no better than the concept's mean, 1 = perfect). Range = mean rating at the three strongest pushes up minus down.
+
+| | 7B | 1.5B |
+|---|---|---|
+| range, from where the source starts | -0.07 (-0.12 to -0.02) | -0.06 (-0.13 to 0.00) |
+| range, from the share of tokens on which the gate opens in one plain answer | **+0.29** (0.15 to 0.41) | **+0.22** (0.07 to 0.35) |
+| where it ends when pushed up, from the start | +0.07 (-0.03 to 0.17) | +0.35 (0.19 to 0.46) |
+| where it ends when pushed down, from the start | +0.15 (0.00 to 0.29) | +0.37 (0.21 to 0.50) |
+
+Not as expected. The start tells where a text ends, more so on 1.5B, but not how far it can be moved. How far follows the gate, above all for politeness on 7B (skill .61; 41 % of its sources move by less than a point) and happiness; for temperature nothing known beforehand helps. Half of the same ratings agree with the other half on the range with r = .13 to .71, so part of what is missing is noise of single texts. The gate decides how much push a text gets at all: this says that the detector, and not the concept, sets the range for many sources. It does not say that opening it more would help: always open, politeness was worse on the final split (3.53 against 2.91), inside narrower limits.

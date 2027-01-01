@@ -1,0 +1,143 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "split": "calibration",
+ "judge": "Mistral-5-Nano",
+ "happiness": {
+  "sources": 32,
+  "range_mean": 2.395833333333333,
+  "range_sd": 2.9145081298375013,
+  "stuck": 0.46875,
+  "limit": 0.580731700054373,
+  "range from start": -0.08369539574121232,
+  "range from gate": 0.2826035373555884,
+  "range from plain answer": 0.24738101841511473,
+  "range from all": 0.13561721495628654,
+  "up from start": 0.4771584876647489,
+  "up from gate": -0.018013730504091274,
+  "up from plain answer": 0.45140671232432117,
+  "up from all": 0.5572362414292127,
+  "down from start": 0.5356705661011419,
+  "down from gate": 0.07225850728092675,
+  "down from plain answer": 0.5544441792610912,
+  "down from all": 0.6189160522364816
+ },
+ "temperature": {
+  "sources": 32,
+  "range_mean": 3.9375,
+  "range_sd": 2.7321866242992994,
+  "stuck": 0.21875,
+  "limit": 0.7137130065101736,
+  "range from start": 0.03001851031180136,
+  "range from gate": 0.13128667106167957,
+  "range from plain answer": 0.09472478567831388,
+  "range from all": 0.1443120399492066,
+  "up from start": 0.0285008911473964,
+  "up from gate": 0.05449256495838628,
+  "up from plain answer": 0.008427920792366761,
+  "up from all": 0.017918506234575027,
+  "down from start": -0.10808688861336968,
+  "down from gate": 0.11238268902070148,
+  "down from plain answer": 0.08713172210913844,
+  "down from all": 0.03997189684014579
+ },
+ "quality": {
+  "sources": 32,
+  "range_mean": 1.9322916666666667,
+  "range_sd": 2.009033148733075,
+  "stuck": 0.375,
+  "limit": 0.13005873805154092,
+  "range from start": -0.1099796847155976,
+  "range from gate": -0.013665185059056562,
+  "range from plain answer": -0.0897043229663923,
+  "range from all": -0.17648366919373348,
+  "up from start": 0.4077804871601196,
+  "up from gate": -0.10468339682580319,
+  "up from plain answer": 0.2636163720963527,
+  "up from all": 0.23375641458572827,
+  "down from start": 0.5188824200640776,
+  "down from gate": -0.08857344650854326,
+  "down from plain answer": 0.37138521130241653,
+  "down from all": 0.36668189826976283
+ },
+ "politeness": {
+  "sources": 32,
+  "range_mean": 3.671875,
+  "range_sd": 3.0608653162749584,
+  "stuck": 0.15625,
+  "limit": 0.6324463257745702,
+  "range from start": -0.08270779118772187,
+  "range from gate": 0.32644513504980344,
+  "range from plain answer": 0.30469591410776853,
+  "range from all": 0.2500654282279656,
+  "up from start": -0.07842606371716743,
+  "up from gate": 0.16097559946536066,
+  "up from plain answer": 0.0735239154220203,
+  "up from all": 0.02001277543587532,
+  "down from start": -0.0788084003009284,
+  "down from gate": 0.16581993548508722,
+  "down from plain answer": 0.13672959885911118,
+  "down from all": 0.07494217580528229
+ },
+ "four concepts": {
+  "range from start": {
+   "skill": -0.058085387108152586,
+   "lo": -0.12547306249606058,
+   "hi": 0.00347415807169455
+  },
+  "range from gate": {
+   "skill": 0.21740148559013261,
+   "lo": 0.07106076065968998,
+   "hi": 0.3521169180552732
+  },
+  "range from plain answer": {
+   "skill": 0.1805268644777065,
+   "lo": 0.02961303401653147,
+   "hi": 0.312362330438411
+  },
+  "range from all": {
+   "skill": 0.1314438822074031,
+   "lo": -0.031133791355696962,
+   "hi": 0.27432450692005145
+  },
+  "up from start": {
+   "skill": 0.34537764077918853,
+   "lo": 0.19499514292134243,
+   "hi": 0.46485254654747454
+  },
+  "up from gate": {
+   "skill": -0.02571171707665898,
+   "lo": -0.10567880420349558,
+   "hi": 0.039110324937559574
+  },
+  "up from plain answer": {
+   "skill": 0.2911026541127283,
+   "lo": 0.12244163992932261,
+   "hi": 0.42783877654806807
+  },
+  "up from all": {
+   "skill": 0.3203865840446639,
+   "lo": 0.10310676348820971,
+   "hi": 0.48091206280298304
+  },
+  "down from start": {
+   "skill": 0.36640432830392977,
+   "lo": 0.2110871963518834,
+   "hi": 0.4950343305816359
+  },
+  "down from gate": {
+   "skill": 0.0348395304304,
+   "lo": -0.07779572872140442,
+   "hi": 0.13288311941824146
+  },
+  "down from plain answer": {
+   "skill": 0.3750539861698917,
+   "lo": 0.21463438718897937,
+   "hi": 0.506724464238629
+  },
+  "down from all": {
+   "skill": 0.382234315188975,
+   "lo": 0.19369053492162186,
+   "hi": 0.5328624701283015
+  }
+ }
+}
