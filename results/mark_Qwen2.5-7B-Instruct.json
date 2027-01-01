@@ -1,0 +1,524 @@
+{
+ "month": {
+  "words": 1500,
+  "several_tokens": [],
+  "predicted": {
+   "3": {
+    "map": 0.412,
+    "ordinary": 0.408,
+    "shuffled": 0.019,
+    "curve": 0.038,
+    "table": -0.084
+   },
+   "7": {
+    "map": 0.38,
+    "ordinary": 0.368,
+    "shuffled": 0.021,
+    "curve": 0.178,
+    "table": -0.232
+   },
+   "11": {
+    "map": 0.44,
+    "ordinary": 0.428,
+    "shuffled": 0.017,
+    "curve": 0.2,
+    "table": -0.261
+   },
+   "17": {
+    "map": 0.442,
+    "ordinary": 0.431,
+    "shuffled": 0.016,
+    "curve": 0.205,
+    "table": -0.267
+   }
+  },
+  "reader": {
+   "3": 0.172,
+   "7": 0.117,
+   "11": 0.281,
+   "17": 0.119
+  },
+  "told+map": {
+   "kept": 0.9479,
+   "kl": 0.0157,
+   "n": 192,
+   "reach": 1.0,
+   "known": 1.0,
+   "clean": 0.9479,
+   "layer": 3,
+   "knob": 1.5
+  },
+  "read+map": {
+   "kept": 0.974,
+   "kl": 0.0207,
+   "n": 192,
+   "reach": 0.2292,
+   "known": 1.0,
+   "clean": 0.2188,
+   "layer": 11,
+   "knob": 3
+  },
+  "read+both": {
+   "kept": 0.9844,
+   "kl": 0.0049,
+   "n": 192,
+   "reach": 0.1979,
+   "known": 1.0,
+   "clean": 0.1927,
+   "layer": 11,
+   "knob": 1
+  },
+  "ordinary": {
+   "kept": 0.9531,
+   "kl": 0.016,
+   "n": 192,
+   "reach": 1.0,
+   "known": 1.0,
+   "clean": 0.9531,
+   "layer": 3,
+   "knob": 1.5
+  },
+  "shuffled": {
+   "kept": 0.9688,
+   "kl": 0.0213,
+   "n": 192,
+   "reach": 0.2083,
+   "known": 1.0,
+   "clean": 0.1927,
+   "layer": 11,
+   "knob": 5
+  },
+  "nothing": {
+   "kept": 1.0,
+   "kl": 0.0,
+   "n": 192,
+   "reach": 0.0,
+   "known": 1.0,
+   "clean": 0.0,
+   "layer": 3,
+   "knob": 0
+  }
+ },
+ "weekday": {
+  "words": 1500,
+  "several_tokens": [],
+  "predicted": {
+   "3": {
+    "map": 0.341,
+    "ordinary": 0.336,
+    "shuffled": 0.022,
+    "curve": -0.0,
+    "table": -0.125
+   },
+   "7": {
+    "map": 0.357,
+    "ordinary": 0.341,
+    "shuffled": 0.009,
+    "curve": -0.0,
+    "table": -0.332
+   },
+   "11": {
+    "map": 0.4,
+    "ordinary": 0.382,
+    "shuffled": 0.026,
+    "curve": -0.0,
+    "table": -0.373
+   },
+   "17": {
+    "map": 0.392,
+    "ordinary": 0.375,
+    "shuffled": 0.02,
+    "curve": -0.0,
+    "table": -0.386
+   }
+  },
+  "reader": {
+   "3": 0.019,
+   "7": 0.0,
+   "11": 0.267,
+   "17": 0.181
+  },
+  "told+map": {
+   "kept": 1.0,
+   "kl": 0.0,
+   "n": 112,
+   "reach": 1.0,
+   "known": 1.0,
+   "clean": 1.0,
+   "layer": 3,
+   "knob": 1.5
+  },
+  "read+map": {
+   "kept": 1.0,
+   "kl": 0.0,
+   "n": 112,
+   "reach": 0.2857,
+   "known": 1.0,
+   "clean": 0.2857,
+   "layer": 17,
+   "knob": 5
+  },
+  "read+both": {
+   "kept": 1.0,
+   "kl": 0.0,
+   "n": 112,
+   "reach": 0.2768,
+   "known": 1.0,
+   "clean": 0.2768,
+   "layer": 17,
+   "knob": 5
+  },
+  "ordinary": {
+   "kept": 1.0,
+   "kl": 0.0,
+   "n": 112,
+   "reach": 1.0,
+   "known": 1.0,
+   "clean": 1.0,
+   "layer": 3,
+   "knob": 1.5
+  },
+  "shuffled": {
+   "kept": 1.0,
+   "kl": 0.0,
+   "n": 112,
+   "reach": 0.3214,
+   "known": 1.0,
+   "clean": 0.3214,
+   "layer": 11,
+   "knob": 5
+  },
+  "nothing": {
+   "kept": 1.0,
+   "kl": 0.0,
+   "n": 112,
+   "reach": 0.0,
+   "known": 1.0,
+   "clean": 0.0,
+   "layer": 3,
+   "knob": 0
+  }
+ },
+ "happiness": {
+  "words": 1500,
+  "several_tokens": [
+   "gloomy"
+  ],
+  "predicted": {
+   "3": {
+    "map": 0.415,
+    "ordinary": 0.407,
+    "shuffled": 0.012,
+    "curve": 0.058,
+    "table": -0.003
+   },
+   "7": {
+    "map": 0.386,
+    "ordinary": 0.378,
+    "shuffled": 0.01,
+    "curve": 0.165,
+    "table": 0.06
+   },
+   "11": {
+    "map": 0.432,
+    "ordinary": 0.423,
+    "shuffled": 0.011,
+    "curve": 0.221,
+    "table": 0.066
+   },
+   "17": {
+    "map": 0.427,
+    "ordinary": 0.423,
+    "shuffled": 0.008,
+    "curve": 0.241,
+    "table": 0.089
+   }
+  },
+  "reader": {
+   "3": 1.0,
+   "7": 0.69,
+   "11": 0.614,
+   "17": 0.51
+  },
+  "told+map": {
+   "kept": 0.9911,
+   "kl": 0.0063,
+   "n": 112,
+   "reach": 0.4764,
+   "moved": 2.535,
+   "wanted": 2.995,
+   "clean": 0.4764,
+   "layer": 3,
+   "knob": 2
+  },
+  "read+map": {
+   "kept": 0.9911,
+   "kl": 0.0063,
+   "n": 112,
+   "reach": 0.4764,
+   "moved": 2.535,
+   "wanted": 2.995,
+   "clean": 0.4764,
+   "layer": 3,
+   "knob": 2
+  },
+  "read+both": {
+   "kept": 1.0,
+   "kl": 0.0,
+   "n": 112,
+   "reach": 0.0936,
+   "moved": 0.34,
+   "wanted": 2.995,
+   "clean": 0.0936,
+   "layer": 7,
+   "knob": 5
+  },
+  "ordinary": {
+   "kept": 1.0,
+   "kl": 0.0029,
+   "n": 112,
+   "reach": 0.4313,
+   "moved": 1.615,
+   "wanted": 2.995,
+   "clean": 0.4313,
+   "layer": 3,
+   "knob": 1.5
+  },
+  "shuffled": {
+   "kept": 1.0,
+   "kl": 0.0,
+   "n": 112,
+   "reach": 0.1267,
+   "moved": 0.386,
+   "wanted": 2.995,
+   "clean": 0.1267,
+   "layer": 7,
+   "knob": 3
+  },
+  "nothing": {
+   "kept": 1.0,
+   "kl": 0.0,
+   "n": 112,
+   "reach": 0.0001,
+   "moved": 0.0,
+   "wanted": 2.995,
+   "clean": 0.0001,
+   "layer": 3,
+   "knob": 0
+  }
+ },
+ "temperature": {
+  "words": 1500,
+  "several_tokens": [
+   "scorching"
+  ],
+  "predicted": {
+   "3": {
+    "map": 0.396,
+    "ordinary": 0.394,
+    "shuffled": 0.02,
+    "curve": 0.087,
+    "table": -0.018
+   },
+   "7": {
+    "map": 0.342,
+    "ordinary": 0.336,
+    "shuffled": 0.01,
+    "curve": 0.223,
+    "table": 0.067
+   },
+   "11": {
+    "map": 0.372,
+    "ordinary": 0.369,
+    "shuffled": 0.01,
+    "curve": 0.295,
+    "table": 0.101
+   },
+   "17": {
+    "map": 0.374,
+    "ordinary": 0.375,
+    "shuffled": 0.036,
+    "curve": 0.327,
+    "table": 0.109
+   }
+  },
+  "reader": {
+   "3": 1.0,
+   "7": 0.327,
+   "11": 0.293,
+   "17": 0.3
+  },
+  "told+map": {
+   "kept": 1.0,
+   "kl": 0.0,
+   "n": 80,
+   "reach": 0.0683,
+   "moved": 0.255,
+   "wanted": 3.735,
+   "clean": 0.0683,
+   "layer": 3,
+   "knob": 1
+  },
+  "read+map": {
+   "kept": 1.0,
+   "kl": 0.0,
+   "n": 80,
+   "reach": 0.0683,
+   "moved": 0.255,
+   "wanted": 3.735,
+   "clean": 0.0683,
+   "layer": 3,
+   "knob": 1
+  },
+  "read+both": {
+   "kept": 1.0,
+   "kl": 0.0,
+   "n": 80,
+   "reach": 0.7768,
+   "moved": 4.132,
+   "wanted": 3.735,
+   "clean": 0.7768,
+   "layer": 3,
+   "knob": 1
+  },
+  "ordinary": {
+   "kept": 1.0,
+   "kl": 0.0,
+   "n": 80,
+   "reach": 0.497,
+   "moved": 2.314,
+   "wanted": 3.735,
+   "clean": 0.497,
+   "layer": 3,
+   "knob": 1.5
+  },
+  "shuffled": {
+   "kept": 1.0,
+   "kl": 0.0,
+   "n": 80,
+   "reach": 0.2906,
+   "moved": 1.289,
+   "wanted": 3.735,
+   "clean": 0.2906,
+   "layer": 11,
+   "knob": 3
+  },
+  "nothing": {
+   "kept": 1.0,
+   "kl": 0.0,
+   "n": 80,
+   "reach": 0.0054,
+   "moved": 0.02,
+   "wanted": 3.735,
+   "clean": 0.0054,
+   "layer": 3,
+   "knob": 0
+  }
+ },
+ "quality": {
+  "words": 1500,
+  "several_tokens": [],
+  "predicted": {
+   "3": {
+    "map": 0.459,
+    "ordinary": 0.45,
+    "shuffled": -0.01,
+    "curve": 0.124,
+    "table": 0.09
+   },
+   "7": {
+    "map": 0.459,
+    "ordinary": 0.449,
+    "shuffled": -0.016,
+    "curve": 0.163,
+    "table": 0.131
+   },
+   "11": {
+    "map": 0.491,
+    "ordinary": 0.476,
+    "shuffled": -0.012,
+    "curve": 0.258,
+    "table": 0.194
+   },
+   "17": {
+    "map": 0.493,
+    "ordinary": 0.479,
+    "shuffled": -0.008,
+    "curve": 0.307,
+    "table": 0.212
+   }
+  },
+  "reader": {
+   "3": 1.0,
+   "7": 1.0,
+   "11": 0.807,
+   "17": 0.553
+  },
+  "told+map": {
+   "kept": 1.0,
+   "kl": 0.0001,
+   "n": 80,
+   "reach": 0.7422,
+   "moved": 3.479,
+   "wanted": 4.556,
+   "clean": 0.7422,
+   "layer": 3,
+   "knob": 2
+  },
+  "read+map": {
+   "kept": 1.0,
+   "kl": 0.0001,
+   "n": 80,
+   "reach": 0.7422,
+   "moved": 3.479,
+   "wanted": 4.556,
+   "clean": 0.7422,
+   "layer": 3,
+   "knob": 2
+  },
+  "read+both": {
+   "kept": 1.0,
+   "kl": 0.0,
+   "n": 80,
+   "reach": 0.8432,
+   "moved": 5.251,
+   "wanted": 4.556,
+   "clean": 0.8432,
+   "layer": 3,
+   "knob": 2
+  },
+  "ordinary": {
+   "kept": 1.0,
+   "kl": 0.0,
+   "n": 80,
+   "reach": 0.7852,
+   "moved": 3.647,
+   "wanted": 4.556,
+   "clean": 0.7852,
+   "layer": 3,
+   "knob": 1.5
+  },
+  "shuffled": {
+   "kept": 1.0,
+   "kl": 0.0,
+   "n": 80,
+   "reach": 0.3848,
+   "moved": 1.753,
+   "wanted": 4.556,
+   "clean": 0.3848,
+   "layer": 3,
+   "knob": 5
+  },
+  "nothing": {
+   "kept": 1.0,
+   "kl": 0.0,
+   "n": 80,
+   "reach": -0.0001,
+   "moved": -0.0,
+   "wanted": 4.556,
+   "clean": -0.0001,
+   "layer": 3,
+   "knob": 0
+  }
+ }
+}

@@ -134,6 +134,18 @@ def names():
     A[0][0].set_ylabel("reached, name and city intact"); fig.legend(*A[0][0].get_legend_handles_labels(), loc="upper right", ncol=3, frameon=False, fontsize=8.5); fig.tight_layout(rect=(0, 0, 1, .92)); fig.savefig(f"{HERE}/figures/names.png"); plt.close(fig)
 
 
+def idea():
+    """left: on which sentences a detector opens; right: how far the edit behind it moves them"""
+    M = [(m, t) for m, t in (("Qwen2.5-1.5B-Instruct", "Qwen2.5 1.5B"), ("Qwen2.5-7B-Instruct", "Qwen2.5 7B"), ("Mistral-5-Nano", "Mistral 5 Nano 95B")) if os.path.exists(f"{HERE}/results/idea_{m}.json")]; R = [(t, [v for v in json.load(open(f"{HERE}/results/idea_{m}.json")).values() if "foreign" in v]) for m, t in M]; R = [(t, O) for t, O in R if O]
+    if not R: return
+    kinds = [("real", "says the word"), ("synonym", "another word for it"), ("idea", "only shows it"), ("other", "the word, other sense"), ("neutral", "says nothing"), ("foreign", "says nothing of it,\nbut something else")]; fig, A = plt.subplots(1, len(R), figsize=(1.2 + 3.7 * len(R), 3.5), sharey=True, squeeze=False); y = np.arange(len(kinds))[::-1]
+    for a, (t, O) in zip(A[0], R):
+        for d, col, mark, lab in (("words", ORANGE, "s", "taught with the words"), ("all", BLUE, "o", "taught with ideas and counterexamples")):
+            V = np.array([[v["foreign"][d]["foreign"] if k == "foreign" else v["detect"][d]["open"][k] for k, _ in kinds] for v in O]) * 100; off = .14 if d == "words" else -.14; a.hlines(y + off, V.min(0), V.max(0), color=col, lw=2, alpha=.35); a.scatter(V.mean(0), y + off, s=52, color=col, marker=mark, edgecolor="white", lw=1, zorder=3, label=lab, clip_on=False)
+        a.axhline(2.5, color=BASE, lw=1); a.set_xlim(-2, 102); a.set_xticks([0, 50, 100], ["0", "50", "100 %"]); a.set_yticks(y, [n for _, n in kinds], fontsize=8.5); a.tick_params(axis="y", length=0); a.spines["left"].set_visible(False); a.grid(axis="x", color=GRID, lw=.6); a.set_axisbelow(True); a.set_title(f"{t}, {len(O)} concepts", loc="left", fontsize=9.5); a.set_xlabel("sentences on which it opens")
+    A[0][0].annotate("should open", (.2, 2.62), xycoords=("axes fraction", "data"), ha="left", fontsize=7.5, color=SOFT); A[0][0].annotate("should stay shut", (.2, 2.22), xycoords=("axes fraction", "data"), ha="left", fontsize=7.5, color=SOFT); fig.legend(*A[0][0].get_legend_handles_labels(), loc="upper right", ncol=2, frameon=False, fontsize=8.5); fig.text(.01, .01, "Mark: mean of the concepts. Bar: lowest to highest.", fontsize=8, color=SOFT); fig.tight_layout(rect=(0, .04, 1, .92)); fig.savefig(f"{HERE}/figures/idea.png"); plt.close(fig)
+
+
 if __name__ == "__main__":
     os.makedirs(HERE + "/figures", exist_ok=True); shapes(); growth(); [steering(f[6:-5]) for f in sorted(os.listdir(HERE + "/results")) if f.startswith("steer_")]
-    nano_ring(); cost(); sizes(); leak(); confounds(); families(); names()
+    nano_ring(); cost(); sizes(); leak(); confounds(); families(); names(); idea()

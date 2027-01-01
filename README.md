@@ -32,8 +32,8 @@ Happiness is not one direction. *Devastated* and *ecstatic* share something that
 
 ![rare words](figures/confounds.png)
 
-- The bends of happiness, temperature, numbers and ages stay. The bend of *never ... always* does not, nor do those of the second word lists for happiness, politeness and quality: **there the bend cannot be told from rare words**. That takes some weight from section 9, which rests on second lists.
-- **Is it strength of feeling?** `shapes/intensity.py`, Qwen INTENSITYMODELS, the last word always the same: *extremely* pushes *sad* and *happy* the same way, and that push lies along the bend of the list for happiness INTENSITYHAPPY. For temperature nearly (INTENSITYTEMP), for quality not.
+- The bends of happiness, temperature, numbers and ages stay, in all four families. The bend of *never ... always* does not, nor do those of the second word lists for happiness, politeness and quality: **there the bend cannot be told from rare words**. That takes some weight from section 9, which rests on second lists.
+- **Is it strength of feeling?** `shapes/intensity.py`, Qwen 1.5B and 7B, the last word always the same: *extremely* pushes *sad* and *happy* the same way (cosine 0.52 and 0.32, where one line would give -1), and that push lies partly along the bend of the list: cosine 0.32 (p = 0.003) and 0.26 (p = 0.009). Temperature 0.37 (p = 0.055) and 0.32 (p = 0.034). Not shown for quality (p = 0.24 and 0.15). What *extremely* does to words without a scale was taken out first.
 - **The emotion ring does not hang on our angles.** Counted again from Russell's (1980) table, they differ by up to 12 degrees (sad is 195, not 207); the ring is read equally well with either, and a ring remains when pleasantness is taken out.
 
 ## 2. Do straight concepts bend as models grow?
@@ -213,6 +213,12 @@ This moves the mood of a text. It does not turn *sad* into *happy* and leave the
 - **Filtering only what is written is not enough**: 1.53 and 0.51 for the affine map with an oblique filter behind it.
 - **Order stops to matter**: feeling and tone edited in both orders differ by 146 and 166 % of the edit for the affine maps, by 0 for the separate ones (when each protects the other).
 - Leakage is not zero as in a simulation: what a linear measurement does not see, the model may still use. Name kept in at least 95 %.
+
+**Four protected traits instead of one** (`shapes.protect`): PROTECTN letters that each say five things at once (feeling, politeness, urgency, formality, certainty), all combinations equally often. Moved: share of the gap between real letters. Leak: mean shift of the other four answers, in points of 9.
+
+PROTECTTABLE
+
+PROTECTTEXT
 
 Not new in its parts: [LEACE](https://arxiv.org/abs/2306.03819) erases with an oblique projection, SPLINCE (Holstege et al. 2025) does so while preserving chosen features, [MidSteer](https://arxiv.org/abs/2605.05220) (ICML 2026) switches a concept with the least change overall, [AlphaSteer](https://arxiv.org/abs/2506.07022) steers in the null space of harmless prompts. Moving a concept while protecting **named** others, with edits that can be swapped, was not found in a short search.
 

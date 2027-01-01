@@ -34,7 +34,7 @@ def go(lab, name):
     B = Bench(lab, name); c, H, src, nxt, V = B.c, B.H, B.src, B.nxt, B.V; W = pool(lab, {*c.values, *(v.lower() for v in c.values)}); ops = {**TASK, **TASK2}[name][0][:5]; E = lab.embeddings(); enc = B.enc; r = random.Random(0); head = enc(lab.head); P = []
     for w, t in W:
         for j in range(SENT): a = head + enc(f"{r.choice(NAMES)} from {r.choice(CITIES)} {ops[r.randrange(5)]}") + [t]; P.append((a + enc(".")[:1], len(a) - 1, range(len(head), len(a)), 0, 0))
-    S = lab.run(P, states=True); S = S.view(len(W), SENT, *S.shape[1:])[:, :, B.layers].mean(1); ew = E[[t for _, t in W]].double(); tv = [enc(" " + v) for v in c.values]; ev = torch.stack([E[t].double().mean(0) for t in tv]); many = [v for v, t in zip(c.values, tv) if len(t) > 1]; C = {l: H[:, :, l].double().mean(0) for l in B.layers}; M = {}; near = {}
+    n = len(P) if hasattr(lab, "many") else 400; S = torch.cat([lab.run(P[i:i + n], states=True)[:, B.layers] for i in range(0, len(P), n)]); S = S.view(len(W), SENT, *S.shape[1:]).mean(1); ew = E[[t for _, t in W]].double(); tv = [enc(" " + v) for v in c.values]; ev = torch.stack([E[t].double().mean(0) for t in tv]); many = [v for v, t in zip(c.values, tv) if len(t) > 1]; C = {l: H[:, :, l].double().mean(0) for l in B.layers}; M = {}; near = {}
 
     def maps(l, out, how):
         """predicted state [values, width], the values in `out` unknown"""

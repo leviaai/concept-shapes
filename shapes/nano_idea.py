@@ -50,7 +50,7 @@ def main(concepts):
         _, T_ = A.states([S.X[i] for i in pick(fitp, 400)], 3); E = {}
         for l in EDIT:
             i = BLOCKS.index(l); hi_, lo_ = high("fit"), low("fit"); d = M[hi_, i].mean(0) - M[lo_, i].mean(0); C = T_[:, i].cuda().double(); C = C - C.mean(0); cov = C.T @ C / len(C); cov = cov + .01 * cov.trace() / len(cov) * torch.eye(len(cov), device=0, dtype=cov.dtype); s = axis["all"][i]; w_ = cov @ s.W; w_ = w_ / (s.W @ w_); r = s(M[:, i])[hi_].mean()
-            E.update({("vector", l, k): (lambda h, w, d=d, k=k: h + k * d) for k in (1, 2, 4)}); E.update({("read+write", l, k): (lambda h, w, s=s, w_=w_, r=r, k=k: h + ((k * 5. + r - s(h))[:, None] * w_).to(h)) for k in (0, 1, 3)})
+            E.update({("vector", l, k): (lambda h, w, d=d, k=k: h + k * d) for k in (2, 4, 8, 16)}); E.update({("read+write", l, k): (lambda h, w, s=s, w_=w_, r=r, k=k: h + ((k * 5. + r - s(h))[:, None] * w_).to(h)) for k in (1, 3, 6, 12)})
         plain = {}; goal = {}
         for k, ix in (("val", high("fit")), ("test", high("test"))): goal[k] = float(say(A.logits(S.asked(lab, pick(ix, 80), 0))[0]).mean())
 

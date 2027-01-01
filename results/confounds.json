@@ -6677,5 +6677,2653 @@
    },
    "bend against frequency": 0.366
   }
+ },
+ "pythia-6.9b": {
+  "emotion wheel": {
+   "from memory": {
+    "ring": {
+     "strength": 1.9243,
+     "read": 0.7057,
+     "p": 0.0005,
+     "p_read": 0.0015
+    }
+   },
+   "recounted": {
+    "ring": {
+     "strength": 1.933,
+     "read": 0.7078,
+     "p": 0.0005,
+     "p_read": 0.0015
+    }
+   },
+   "rated by others": {
+    "ring": {
+     "strength": 1.9189,
+     "read": 0.5882,
+     "p": 0.0005,
+     "p_read": 0.0015
+    }
+   },
+   "recounted, valence taken out": {
+    "ring": {
+     "strength": 1.5308,
+     "read": 0.3148,
+     "p": 0.0005,
+     "p_read": 0.003
+    }
+   },
+   "arousal as a line": {
+    "line": {
+     "strength": 1.7298,
+     "read": 0.3365,
+     "p": 0.007,
+     "p_read": 0.0315
+    },
+    "bend": {
+     "strength": 1.1478,
+     "read": -0.1175,
+     "p": 0.2499,
+     "p_read": 0.3823
+    }
+   },
+   "arousal as a line, valence taken out": {
+    "line": {
+     "strength": 1.703,
+     "read": 0.3045,
+     "p": 0.0065,
+     "p_read": 0.03
+    },
+    "bend": {
+     "strength": 1.0963,
+     "read": -0.0805,
+     "p": 0.2279,
+     "p_read": 0.2579
+    }
+   }
+  },
+  "happiness": {
+   "plain": {
+    "line": {
+     "strength": 1.5729,
+     "read": 0.6336,
+     "p": 0.034,
+     "p_read": 0.0045
+    },
+    "bend": {
+     "strength": 1.6505,
+     "read": 0.6502,
+     "p": 0.0205,
+     "p_read": 0.0045
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.5421,
+     "read": 0.6203,
+     "p": 0.0315,
+     "p_read": 0.0015
+    },
+    "bend": {
+     "strength": 1.6952,
+     "read": 0.6368,
+     "p": 0.013,
+     "p_read": 0.0075
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.3172,
+     "read": 0.6129,
+     "p": 0.1304,
+     "p_read": 0.0165
+    },
+    "bend": {
+     "strength": 0.5575,
+     "read": -1.2383,
+     "p": 0.968,
+     "p_read": 0.9655
+    }
+   },
+   "bend against frequency": -0.241
+  },
+  "anger": {
+   "plain": {
+    "line": {
+     "strength": 1.7276,
+     "read": 0.4238,
+     "p": 0.048,
+     "p_read": 0.0945
+    },
+    "bend": {
+     "strength": 1.3188,
+     "read": -0.2375,
+     "p": 0.2804,
+     "p_read": 0.5472
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.3858,
+     "read": 0.5175,
+     "p": 0.1619,
+     "p_read": 0.048
+    },
+    "bend": {
+     "strength": 1.4583,
+     "read": -0.1785,
+     "p": 0.1209,
+     "p_read": 0.3568
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.2456,
+     "read": 0.3419,
+     "p": 0.3303,
+     "p_read": 0.1319
+    },
+    "bend": {
+     "strength": 0.4157,
+     "read": -0.4369,
+     "p": 0.8461,
+     "p_read": 0.6912
+    }
+   },
+   "bend against frequency": -0.111
+  },
+  "fear": {
+   "plain": {
+    "line": {
+     "strength": 2.0157,
+     "read": 0.6062,
+     "p": 0.0055,
+     "p_read": 0.0255
+    },
+    "bend": {
+     "strength": 1.1021,
+     "read": 0.2181,
+     "p": 0.3573,
+     "p_read": 0.2159
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.9168,
+     "read": 0.5721,
+     "p": 0.0235,
+     "p_read": 0.0555
+    },
+    "bend": {
+     "strength": 1.3072,
+     "read": 0.0827,
+     "p": 0.3063,
+     "p_read": 0.2819
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 0.9622,
+     "read": 0.1877,
+     "p": 0.4653,
+     "p_read": 0.2279
+    },
+    "bend": {
+     "strength": 0.4519,
+     "read": -1.0709,
+     "p": 0.9715,
+     "p_read": 0.9565
+    }
+   },
+   "bend against frequency": -0.426
+  },
+  "quality": {
+   "plain": {
+    "line": {
+     "strength": 1.891,
+     "read": 0.6811,
+     "p": 0.0015,
+     "p_read": 0.0045
+    },
+    "bend": {
+     "strength": 1.2443,
+     "read": 0.3422,
+     "p": 0.1889,
+     "p_read": 0.1274
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.7144,
+     "read": 0.5949,
+     "p": 0.005,
+     "p_read": 0.0075
+    },
+    "bend": {
+     "strength": 1.2521,
+     "read": 0.2814,
+     "p": 0.1509,
+     "p_read": 0.1034
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.2802,
+     "read": 0.5327,
+     "p": 0.1554,
+     "p_read": 0.024
+    },
+    "bend": {
+     "strength": 0.7366,
+     "read": -0.6837,
+     "p": 0.8291,
+     "p_read": 0.7841
+    }
+   },
+   "bend against frequency": -0.217
+  },
+  "temperature": {
+   "plain": {
+    "line": {
+     "strength": 1.9205,
+     "read": 0.6617,
+     "p": 0.002,
+     "p_read": 0.012
+    },
+    "bend": {
+     "strength": 1.8147,
+     "read": 0.6731,
+     "p": 0.0105,
+     "p_read": 0.018
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.9561,
+     "read": 0.7068,
+     "p": 0.0005,
+     "p_read": 0.006
+    },
+    "bend": {
+     "strength": 1.437,
+     "read": 0.4542,
+     "p": 0.0755,
+     "p_read": 0.051
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.2594,
+     "read": 0.3545,
+     "p": 0.2004,
+     "p_read": 0.1019
+    },
+    "bend": {
+     "strength": 1.0222,
+     "read": -0.3467,
+     "p": 0.4323,
+     "p_read": 0.5922
+    }
+   },
+   "bend against frequency": -0.401
+  },
+  "size": {
+   "plain": {
+    "line": {
+     "strength": 1.4346,
+     "read": 0.6585,
+     "p": 0.1709,
+     "p_read": 0.054
+    },
+    "bend": {
+     "strength": 1.2286,
+     "read": 0.477,
+     "p": 0.3458,
+     "p_read": 0.1499
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.3418,
+     "read": 0.5423,
+     "p": 0.3338,
+     "p_read": 0.1049
+    },
+    "bend": {
+     "strength": 2.4523,
+     "read": 0.3923,
+     "p": 0.0225,
+     "p_read": 0.1214
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 0.6323,
+     "read": 0.2545,
+     "p": 0.7121,
+     "p_read": 0.1874
+    },
+    "bend": {
+     "strength": 0.7641,
+     "read": -1.4606,
+     "p": 0.7531,
+     "p_read": 0.8306
+    }
+   },
+   "bend against frequency": -0.662
+  },
+  "frequency": {
+   "plain": {
+    "line": {
+     "strength": 1.7779,
+     "read": 0.6337,
+     "p": 0.037,
+     "p_read": 0.024
+    },
+    "bend": {
+     "strength": 2.0497,
+     "read": 0.7442,
+     "p": 0.0085,
+     "p_read": 0.0135
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.8145,
+     "read": 0.4838,
+     "p": 0.0195,
+     "p_read": 0.054
+    },
+    "bend": {
+     "strength": 1.3808,
+     "read": 0.316,
+     "p": 0.1054,
+     "p_read": 0.1349
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.2275,
+     "read": 0.2321,
+     "p": 0.2459,
+     "p_read": 0.2369
+    },
+    "bend": {
+     "strength": 1.4868,
+     "read": 0.2973,
+     "p": 0.1229,
+     "p_read": 0.1664
+    }
+   },
+   "bend against frequency": 0.585
+  },
+  "certainty": {
+   "plain": {
+    "line": {
+     "strength": 1.616,
+     "read": 0.6212,
+     "p": 0.01,
+     "p_read": 0.015
+    },
+    "bend": {
+     "strength": 0.9396,
+     "read": -0.301,
+     "p": 0.5682,
+     "p_read": 0.6312
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.5512,
+     "read": 0.6183,
+     "p": 0.028,
+     "p_read": 0.012
+    },
+    "bend": {
+     "strength": 0.9235,
+     "read": -0.3539,
+     "p": 0.5942,
+     "p_read": 0.5922
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 0.9267,
+     "read": 0.0499,
+     "p": 0.6002,
+     "p_read": 0.4003
+    },
+    "bend": {
+     "strength": 0.8421,
+     "read": -0.4545,
+     "p": 0.6942,
+     "p_read": 0.6402
+    }
+   },
+   "bend against frequency": 0.128
+  },
+  "number": {
+   "plain": {
+    "line": {
+     "strength": 5.3816,
+     "read": 0.9393,
+     "p": 0.0005,
+     "p_read": 0.0015
+    },
+    "bend": {
+     "strength": 2.5856,
+     "read": 0.7843,
+     "p": 0.005,
+     "p_read": 0.0015
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 2.0412,
+     "read": 0.6096,
+     "p": 0.0005,
+     "p_read": 0.0015
+    },
+    "bend": {
+     "strength": 1.7126,
+     "read": 0.707,
+     "p": 0.0005,
+     "p_read": 0.0015
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 5.6775,
+     "read": 0.9319,
+     "p": 0.0005,
+     "p_read": 0.0015
+    },
+    "bend": {
+     "strength": 2.0564,
+     "read": 0.5629,
+     "p": 0.027,
+     "p_read": 0.0015
+    }
+   },
+   "bend against frequency": 0.305
+  },
+  "age": {
+   "plain": {
+    "line": {
+     "strength": 5.6491,
+     "read": 0.9722,
+     "p": 0.0005,
+     "p_read": 0.0015
+    },
+    "bend": {
+     "strength": 1.7103,
+     "read": 0.7685,
+     "p": 0.0725,
+     "p_read": 0.0015
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 2.0771,
+     "read": 0.81,
+     "p": 0.0005,
+     "p_read": 0.0015
+    },
+    "bend": {
+     "strength": 1.8024,
+     "read": 0.7028,
+     "p": 0.0025,
+     "p_read": 0.0015
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 5.3477,
+     "read": 0.9603,
+     "p": 0.0005,
+     "p_read": 0.0015
+    },
+    "bend": {
+     "strength": 1.6424,
+     "read": 0.6558,
+     "p": 0.079,
+     "p_read": 0.0015
+    }
+   },
+   "bend against frequency": 0.097
+  },
+  "politeness": {
+   "plain": {
+    "line": {
+     "strength": 1.3607,
+     "read": 0.5574,
+     "p": 0.059,
+     "p_read": 0.015
+    },
+    "bend": {
+     "strength": 1.2444,
+     "read": 0.3379,
+     "p": 0.1889,
+     "p_read": 0.1289
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.4253,
+     "read": 0.4154,
+     "p": 0.0675,
+     "p_read": 0.0765
+    },
+    "bend": {
+     "strength": 1.4912,
+     "read": 0.2624,
+     "p": 0.0395,
+     "p_read": 0.1799
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 0.9721,
+     "read": 0.1323,
+     "p": 0.5607,
+     "p_read": 0.3013
+    },
+    "bend": {
+     "strength": 0.759,
+     "read": -0.7093,
+     "p": 0.8251,
+     "p_read": 0.8636
+    }
+   },
+   "bend against frequency": -0.511
+  },
+  "morality": {
+   "plain": {
+    "line": {
+     "strength": 1.2286,
+     "read": 0.3836,
+     "p": 0.1809,
+     "p_read": 0.066
+    },
+    "bend": {
+     "strength": 1.0676,
+     "read": 0.1403,
+     "p": 0.3468,
+     "p_read": 0.2489
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.4182,
+     "read": 0.3898,
+     "p": 0.051,
+     "p_read": 0.066
+    },
+    "bend": {
+     "strength": 0.8124,
+     "read": -0.2349,
+     "p": 0.7831,
+     "p_read": 0.7271
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.1074,
+     "read": -0.0472,
+     "p": 0.2864,
+     "p_read": 0.4273
+    },
+    "bend": {
+     "strength": 1.0912,
+     "read": -0.2463,
+     "p": 0.3303,
+     "p_read": 0.6447
+    }
+   },
+   "bend against frequency": -0.488
+  },
+  "formality": {
+   "plain": {
+    "line": {
+     "strength": 1.4282,
+     "read": 0.4784,
+     "p": 0.001,
+     "p_read": 0.006
+    },
+    "bend": {
+     "strength": 1.1035,
+     "read": 0.0933,
+     "p": 0.2274,
+     "p_read": 0.3088
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.2888,
+     "read": 0.2778,
+     "p": 0.0085,
+     "p_read": 0.042
+    },
+    "bend": {
+     "strength": 1.1095,
+     "read": 0.0481,
+     "p": 0.1699,
+     "p_read": 0.2969
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.1325,
+     "read": 0.1869,
+     "p": 0.1954,
+     "p_read": 0.1334
+    },
+    "bend": {
+     "strength": 0.9062,
+     "read": -0.2459,
+     "p": 0.7541,
+     "p_read": 0.7811
+    }
+   },
+   "bend against frequency": -0.2
+  },
+  "status": {
+   "plain": {
+    "line": {
+     "strength": 1.9043,
+     "read": 0.6374,
+     "p": 0.001,
+     "p_read": 0.006
+    },
+    "bend": {
+     "strength": 0.9842,
+     "read": 0.0353,
+     "p": 0.4293,
+     "p_read": 0.3073
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.7523,
+     "read": 0.478,
+     "p": 0.001,
+     "p_read": 0.015
+    },
+    "bend": {
+     "strength": 0.9546,
+     "read": 0.0513,
+     "p": 0.4158,
+     "p_read": 0.2399
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.192,
+     "read": 0.1558,
+     "p": 0.1794,
+     "p_read": 0.0885
+    },
+    "bend": {
+     "strength": 0.879,
+     "read": -0.139,
+     "p": 0.6697,
+     "p_read": 0.5877
+    }
+   },
+   "bend against frequency": 0.333
+  },
+  "trust": {
+   "plain": {
+    "line": {
+     "strength": 1.3499,
+     "read": 0.4142,
+     "p": 0.0745,
+     "p_read": 0.0615
+    },
+    "bend": {
+     "strength": 0.8767,
+     "read": -0.2516,
+     "p": 0.6822,
+     "p_read": 0.6687
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.3901,
+     "read": 0.4497,
+     "p": 0.043,
+     "p_read": 0.0105
+    },
+    "bend": {
+     "strength": 0.874,
+     "read": -0.236,
+     "p": 0.7066,
+     "p_read": 0.7196
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 0.9598,
+     "read": -0.1376,
+     "p": 0.5972,
+     "p_read": 0.5577
+    },
+    "bend": {
+     "strength": 0.6423,
+     "read": -0.3972,
+     "p": 0.969,
+     "p_read": 0.8111
+    }
+   },
+   "bend against frequency": -0.043
+  },
+  "life stage": {
+   "plain": {
+    "line": {
+     "strength": 1.6645,
+     "read": 0.5333,
+     "p": 0.0085,
+     "p_read": 0.021
+    },
+    "bend": {
+     "strength": 0.8877,
+     "read": -0.0556,
+     "p": 0.6667,
+     "p_read": 0.5142
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.3925,
+     "read": 0.3967,
+     "p": 0.0395,
+     "p_read": 0.0135
+    },
+    "bend": {
+     "strength": 0.9022,
+     "read": 0.0146,
+     "p": 0.4948,
+     "p_read": 0.3088
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.2477,
+     "read": 0.2113,
+     "p": 0.1574,
+     "p_read": 0.1754
+    },
+    "bend": {
+     "strength": 0.8264,
+     "read": -0.169,
+     "p": 0.7866,
+     "p_read": 0.6042
+    }
+   },
+   "bend against frequency": -0.286
+  },
+  "knowledge": {
+   "plain": {
+    "line": {
+     "strength": 2.0522,
+     "read": 0.6808,
+     "p": 0.005,
+     "p_read": 0.0105
+    },
+    "bend": {
+     "strength": 0.911,
+     "read": -0.1142,
+     "p": 0.4778,
+     "p_read": 0.5187
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 2.0769,
+     "read": 0.6966,
+     "p": 0.003,
+     "p_read": 0.0045
+    },
+    "bend": {
+     "strength": 0.8613,
+     "read": -0.1467,
+     "p": 0.5687,
+     "p_read": 0.5427
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 0.9801,
+     "read": 0.0342,
+     "p": 0.4363,
+     "p_read": 0.2939
+    },
+    "bend": {
+     "strength": 1.3107,
+     "read": 0.2516,
+     "p": 0.1619,
+     "p_read": 0.1124
+    }
+   },
+   "bend against frequency": -0.27
+  },
+  "importance": {
+   "plain": {
+    "line": {
+     "strength": 1.829,
+     "read": 0.6762,
+     "p": 0.0355,
+     "p_read": 0.012
+    },
+    "bend": {
+     "strength": 1.1188,
+     "read": 0.1966,
+     "p": 0.3313,
+     "p_read": 0.2024
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.482,
+     "read": 0.4896,
+     "p": 0.1384,
+     "p_read": 0.0375
+    },
+    "bend": {
+     "strength": 1.2232,
+     "read": 0.0735,
+     "p": 0.3133,
+     "p_read": 0.2894
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 0.7763,
+     "read": -0.215,
+     "p": 0.7076,
+     "p_read": 0.5277
+    },
+    "bend": {
+     "strength": 0.5412,
+     "read": -0.8075,
+     "p": 0.9325,
+     "p_read": 0.9295
+    }
+   },
+   "bend against frequency": -0.363
+  },
+  "danger": {
+   "plain": {
+    "line": {
+     "strength": 1.5807,
+     "read": 0.4476,
+     "p": 0.0305,
+     "p_read": 0.0525
+    },
+    "bend": {
+     "strength": 1.3756,
+     "read": 0.3652,
+     "p": 0.1194,
+     "p_read": 0.1259
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.4574,
+     "read": 0.2496,
+     "p": 0.1029,
+     "p_read": 0.2189
+    },
+    "bend": {
+     "strength": 1.4877,
+     "read": 0.4905,
+     "p": 0.0645,
+     "p_read": 0.0315
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 0.7749,
+     "read": -0.3493,
+     "p": 0.7531,
+     "p_read": 0.7121
+    },
+    "bend": {
+     "strength": 0.7117,
+     "read": -0.4907,
+     "p": 0.8211,
+     "p_read": 0.8051
+    }
+   },
+   "bend against frequency": -0.242
+  },
+  "politeness 2": {
+   "plain": {
+    "line": {
+     "strength": 1.1976,
+     "read": 0.3621,
+     "p": 0.1689,
+     "p_read": 0.051
+    },
+    "bend": {
+     "strength": 1.3881,
+     "read": 0.2594,
+     "p": 0.064,
+     "p_read": 0.1184
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.1665,
+     "read": 0.3844,
+     "p": 0.1809,
+     "p_read": 0.027
+    },
+    "bend": {
+     "strength": 1.0012,
+     "read": -0.0721,
+     "p": 0.4108,
+     "p_read": 0.4168
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.116,
+     "read": 0.0127,
+     "p": 0.2449,
+     "p_read": 0.3718
+    },
+    "bend": {
+     "strength": 0.8839,
+     "read": -0.2865,
+     "p": 0.6867,
+     "p_read": 0.7586
+    }
+   },
+   "bend against frequency": -0.624
+  },
+  "morality 2": {
+   "plain": {
+    "line": {
+     "strength": 1.3148,
+     "read": 0.3349,
+     "p": 0.1044,
+     "p_read": 0.1454
+    },
+    "bend": {
+     "strength": 1.336,
+     "read": 0.2738,
+     "p": 0.066,
+     "p_read": 0.1559
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 0.9531,
+     "read": -0.0486,
+     "p": 0.5197,
+     "p_read": 0.4423
+    },
+    "bend": {
+     "strength": 1.3688,
+     "read": 0.34,
+     "p": 0.016,
+     "p_read": 0.066
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.2009,
+     "read": 0.0355,
+     "p": 0.2029,
+     "p_read": 0.4063
+    },
+    "bend": {
+     "strength": 1.0215,
+     "read": 0.0581,
+     "p": 0.4493,
+     "p_read": 0.3478
+    }
+   },
+   "bend against frequency": 0.13
+  },
+  "certainty 2": {
+   "plain": {
+    "line": {
+     "strength": 1.396,
+     "read": 0.3756,
+     "p": 0.017,
+     "p_read": 0.045
+    },
+    "bend": {
+     "strength": 1.0778,
+     "read": -0.0321,
+     "p": 0.3333,
+     "p_read": 0.4753
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.2071,
+     "read": 0.1104,
+     "p": 0.036,
+     "p_read": 0.1139
+    },
+    "bend": {
+     "strength": 1.0036,
+     "read": -0.1213,
+     "p": 0.2844,
+     "p_read": 0.4603
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.3194,
+     "read": 0.3702,
+     "p": 0.0375,
+     "p_read": 0.0225
+    },
+    "bend": {
+     "strength": 0.8896,
+     "read": -0.1361,
+     "p": 0.6972,
+     "p_read": 0.5802
+    }
+   },
+   "bend against frequency": 0.146
+  },
+  "importance 2": {
+   "plain": {
+    "line": {
+     "strength": 1.5775,
+     "read": 0.6785,
+     "p": 0.0105,
+     "p_read": 0.003
+    },
+    "bend": {
+     "strength": 0.9487,
+     "read": 0.0309,
+     "p": 0.5672,
+     "p_read": 0.4408
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.415,
+     "read": 0.3645,
+     "p": 0.059,
+     "p_read": 0.0165
+    },
+    "bend": {
+     "strength": 0.5637,
+     "read": -1.0801,
+     "p": 0.9905,
+     "p_read": 0.9925
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 0.9845,
+     "read": 0.0067,
+     "p": 0.4948,
+     "p_read": 0.4468
+    },
+    "bend": {
+     "strength": 0.9291,
+     "read": 0.1636,
+     "p": 0.5802,
+     "p_read": 0.2474
+    }
+   },
+   "bend against frequency": -0.751
+  },
+  "knowledge 2": {
+   "plain": {
+    "line": {
+     "strength": 1.2337,
+     "read": 0.2624,
+     "p": 0.1424,
+     "p_read": 0.1094
+    },
+    "bend": {
+     "strength": 0.8866,
+     "read": -0.1177,
+     "p": 0.6732,
+     "p_read": 0.5547
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.0421,
+     "read": -0.0303,
+     "p": 0.3308,
+     "p_read": 0.4183
+    },
+    "bend": {
+     "strength": 0.8637,
+     "read": -0.1268,
+     "p": 0.7436,
+     "p_read": 0.6162
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.0154,
+     "read": -0.1236,
+     "p": 0.3948,
+     "p_read": 0.5172
+    },
+    "bend": {
+     "strength": 1.1668,
+     "read": -0.0763,
+     "p": 0.2384,
+     "p_read": 0.5007
+    }
+   },
+   "bend against frequency": -0.216
+  },
+  "quality 2": {
+   "plain": {
+    "line": {
+     "strength": 1.3804,
+     "read": 0.5035,
+     "p": 0.0755,
+     "p_read": 0.021
+    },
+    "bend": {
+     "strength": 1.2197,
+     "read": 0.2797,
+     "p": 0.2104,
+     "p_read": 0.1634
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.3357,
+     "read": 0.4354,
+     "p": 0.0715,
+     "p_read": 0.027
+    },
+    "bend": {
+     "strength": 0.6733,
+     "read": -0.6405,
+     "p": 0.8311,
+     "p_read": 0.9085
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.3724,
+     "read": 0.5861,
+     "p": 0.0735,
+     "p_read": 0.0135
+    },
+    "bend": {
+     "strength": 1.0239,
+     "read": -0.001,
+     "p": 0.4523,
+     "p_read": 0.3628
+    }
+   },
+   "bend against frequency": -0.709
+  },
+  "happiness 2": {
+   "plain": {
+    "line": {
+     "strength": 1.4446,
+     "read": 0.4545,
+     "p": 0.071,
+     "p_read": 0.024
+    },
+    "bend": {
+     "strength": 1.1062,
+     "read": 0.3167,
+     "p": 0.3408,
+     "p_read": 0.069
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.4436,
+     "read": 0.4543,
+     "p": 0.0405,
+     "p_read": 0.036
+    },
+    "bend": {
+     "strength": 0.7901,
+     "read": -0.0901,
+     "p": 0.5632,
+     "p_read": 0.3913
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.8444,
+     "read": 0.2625,
+     "p": 0.021,
+     "p_read": 0.072
+    },
+    "bend": {
+     "strength": 1.2055,
+     "read": -0.0582,
+     "p": 0.2359,
+     "p_read": 0.4318
+    }
+   },
+   "bend against frequency": -0.692
+  },
+  "tools (control)": {
+   "plain": {
+    "line": {
+     "strength": 0.9692,
+     "read": 0.0182,
+     "p": 0.5052,
+     "p_read": 0.3733
+    },
+    "bend": {
+     "strength": 0.8989,
+     "read": -0.1995,
+     "p": 0.7231,
+     "p_read": 0.7496
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 0.9657,
+     "read": 0.0154,
+     "p": 0.5427,
+     "p_read": 0.3613
+    },
+    "bend": {
+     "strength": 0.7776,
+     "read": -0.4229,
+     "p": 0.9945,
+     "p_read": 0.9925
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.0728,
+     "read": 0.0077,
+     "p": 0.2914,
+     "p_read": 0.3553
+    },
+    "bend": {
+     "strength": 0.9225,
+     "read": -0.0582,
+     "p": 0.6767,
+     "p_read": 0.5247
+    }
+   },
+   "bend against frequency": 0.643
+  },
+  "animals (control)": {
+   "plain": {
+    "line": {
+     "strength": 0.7653,
+     "read": -0.4119,
+     "p": 0.9545,
+     "p_read": 0.913
+    },
+    "bend": {
+     "strength": 0.6983,
+     "read": -0.6128,
+     "p": 0.994,
+     "p_read": 0.973
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 0.8547,
+     "read": -0.3528,
+     "p": 0.8081,
+     "p_read": 0.8546
+    },
+    "bend": {
+     "strength": 0.7232,
+     "read": -0.5004,
+     "p": 0.979,
+     "p_read": 0.925
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.0906,
+     "read": 0.0409,
+     "p": 0.3003,
+     "p_read": 0.2744
+    },
+    "bend": {
+     "strength": 0.9587,
+     "read": -0.0385,
+     "p": 0.5587,
+     "p_read": 0.4348
+    }
+   },
+   "bend against frequency": 0.366
+  }
+ },
+ "OLMo-2-1124-7B-Instruct": {
+  "emotion wheel": {
+   "from memory": {
+    "ring": {
+     "strength": 1.8482,
+     "read": 0.7002,
+     "p": 0.0005,
+     "p_read": 0.0015
+    }
+   },
+   "recounted": {
+    "ring": {
+     "strength": 1.8488,
+     "read": 0.6987,
+     "p": 0.0005,
+     "p_read": 0.0015
+    }
+   },
+   "rated by others": {
+    "ring": {
+     "strength": 1.8447,
+     "read": 0.6217,
+     "p": 0.0005,
+     "p_read": 0.0015
+    }
+   },
+   "recounted, valence taken out": {
+    "ring": {
+     "strength": 1.4061,
+     "read": 0.2335,
+     "p": 0.001,
+     "p_read": 0.009
+    }
+   },
+   "arousal as a line": {
+    "line": {
+     "strength": 1.6135,
+     "read": 0.4077,
+     "p": 0.008,
+     "p_read": 0.0135
+    },
+    "bend": {
+     "strength": 1.1435,
+     "read": -0.0711,
+     "p": 0.2144,
+     "p_read": 0.3583
+    }
+   },
+   "arousal as a line, valence taken out": {
+    "line": {
+     "strength": 1.5902,
+     "read": 0.3817,
+     "p": 0.006,
+     "p_read": 0.0135
+    },
+    "bend": {
+     "strength": 0.9672,
+     "read": -0.1037,
+     "p": 0.3998,
+     "p_read": 0.3208
+    }
+   }
+  },
+  "happiness": {
+   "plain": {
+    "line": {
+     "strength": 1.5678,
+     "read": 0.5435,
+     "p": 0.02,
+     "p_read": 0.006
+    },
+    "bend": {
+     "strength": 1.4545,
+     "read": 0.5094,
+     "p": 0.05,
+     "p_read": 0.024
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.5461,
+     "read": 0.526,
+     "p": 0.0255,
+     "p_read": 0.0105
+    },
+    "bend": {
+     "strength": 1.4226,
+     "read": 0.455,
+     "p": 0.0635,
+     "p_read": 0.033
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.2185,
+     "read": 0.4459,
+     "p": 0.1949,
+     "p_read": 0.039
+    },
+    "bend": {
+     "strength": 0.6319,
+     "read": -0.6917,
+     "p": 0.9465,
+     "p_read": 0.8966
+    }
+   },
+   "bend against frequency": -0.241
+  },
+  "anger": {
+   "plain": {
+    "line": {
+     "strength": 1.7776,
+     "read": 0.5061,
+     "p": 0.0055,
+     "p_read": 0.0375
+    },
+    "bend": {
+     "strength": 1.0996,
+     "read": -0.3824,
+     "p": 0.4563,
+     "p_read": 0.7451
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.4631,
+     "read": 0.5311,
+     "p": 0.0495,
+     "p_read": 0.036
+    },
+    "bend": {
+     "strength": 1.1951,
+     "read": -0.324,
+     "p": 0.2504,
+     "p_read": 0.5067
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.2429,
+     "read": 0.3726,
+     "p": 0.2209,
+     "p_read": 0.1214
+    },
+    "bend": {
+     "strength": 0.4662,
+     "read": -0.7541,
+     "p": 0.9265,
+     "p_read": 0.9415
+    }
+   },
+   "bend against frequency": -0.111
+  },
+  "fear": {
+   "plain": {
+    "line": {
+     "strength": 2.0594,
+     "read": 0.6515,
+     "p": 0.0055,
+     "p_read": 0.015
+    },
+    "bend": {
+     "strength": 0.8782,
+     "read": -0.0502,
+     "p": 0.5187,
+     "p_read": 0.4438
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.9544,
+     "read": 0.5245,
+     "p": 0.0175,
+     "p_read": 0.048
+    },
+    "bend": {
+     "strength": 1.1765,
+     "read": 0.0147,
+     "p": 0.3633,
+     "p_read": 0.3253
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 0.9024,
+     "read": 0.0721,
+     "p": 0.5022,
+     "p_read": 0.2849
+    },
+    "bend": {
+     "strength": 0.5001,
+     "read": -0.7242,
+     "p": 0.956,
+     "p_read": 0.8891
+    }
+   },
+   "bend against frequency": -0.426
+  },
+  "quality": {
+   "plain": {
+    "line": {
+     "strength": 1.6098,
+     "read": 0.6507,
+     "p": 0.0065,
+     "p_read": 0.003
+    },
+    "bend": {
+     "strength": 1.3044,
+     "read": 0.3875,
+     "p": 0.1409,
+     "p_read": 0.0945
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.4472,
+     "read": 0.6143,
+     "p": 0.0155,
+     "p_read": 0.0075
+    },
+    "bend": {
+     "strength": 1.3217,
+     "read": 0.321,
+     "p": 0.068,
+     "p_read": 0.084
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.5292,
+     "read": 0.598,
+     "p": 0.0395,
+     "p_read": 0.0165
+    },
+    "bend": {
+     "strength": 0.7629,
+     "read": -0.8445,
+     "p": 0.8111,
+     "p_read": 0.8366
+    }
+   },
+   "bend against frequency": -0.217
+  },
+  "temperature": {
+   "plain": {
+    "line": {
+     "strength": 1.9184,
+     "read": 0.6778,
+     "p": 0.0055,
+     "p_read": 0.012
+    },
+    "bend": {
+     "strength": 1.7659,
+     "read": 0.6865,
+     "p": 0.011,
+     "p_read": 0.015
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.9484,
+     "read": 0.7213,
+     "p": 0.0045,
+     "p_read": 0.0045
+    },
+    "bend": {
+     "strength": 1.5882,
+     "read": 0.5472,
+     "p": 0.0545,
+     "p_read": 0.033
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.039,
+     "read": 0.2576,
+     "p": 0.3918,
+     "p_read": 0.1469
+    },
+    "bend": {
+     "strength": 0.977,
+     "read": -0.2099,
+     "p": 0.4738,
+     "p_read": 0.5112
+    }
+   },
+   "bend against frequency": -0.401
+  },
+  "size": {
+   "plain": {
+    "line": {
+     "strength": 1.4101,
+     "read": 0.6537,
+     "p": 0.1239,
+     "p_read": 0.0435
+    },
+    "bend": {
+     "strength": 1.3018,
+     "read": 0.477,
+     "p": 0.2159,
+     "p_read": 0.1064
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.2147,
+     "read": 0.5194,
+     "p": 0.3233,
+     "p_read": 0.0645
+    },
+    "bend": {
+     "strength": 2.0578,
+     "read": 0.2682,
+     "p": 0.0225,
+     "p_read": 0.1439
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 0.9665,
+     "read": 0.3222,
+     "p": 0.4653,
+     "p_read": 0.1574
+    },
+    "bend": {
+     "strength": 0.7652,
+     "read": -1.0813,
+     "p": 0.7681,
+     "p_read": 0.7871
+    }
+   },
+   "bend against frequency": -0.662
+  },
+  "frequency": {
+   "plain": {
+    "line": {
+     "strength": 1.3831,
+     "read": 0.4348,
+     "p": 0.1129,
+     "p_read": 0.1064
+    },
+    "bend": {
+     "strength": 1.8384,
+     "read": 0.6851,
+     "p": 0.014,
+     "p_read": 0.0165
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.3377,
+     "read": 0.2476,
+     "p": 0.0995,
+     "p_read": 0.1559
+    },
+    "bend": {
+     "strength": 1.2587,
+     "read": 0.1238,
+     "p": 0.1379,
+     "p_read": 0.1949
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.4183,
+     "read": 0.3603,
+     "p": 0.1259,
+     "p_read": 0.1469
+    },
+    "bend": {
+     "strength": 1.2034,
+     "read": 0.1657,
+     "p": 0.2664,
+     "p_read": 0.3193
+    }
+   },
+   "bend against frequency": 0.585
+  },
+  "certainty": {
+   "plain": {
+    "line": {
+     "strength": 1.5679,
+     "read": 0.6023,
+     "p": 0.004,
+     "p_read": 0.03
+    },
+    "bend": {
+     "strength": 0.8972,
+     "read": -0.338,
+     "p": 0.6457,
+     "p_read": 0.6357
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.5344,
+     "read": 0.5919,
+     "p": 0.0115,
+     "p_read": 0.0225
+    },
+    "bend": {
+     "strength": 0.8577,
+     "read": -0.386,
+     "p": 0.6462,
+     "p_read": 0.5907
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.1033,
+     "read": 0.2969,
+     "p": 0.3963,
+     "p_read": 0.2624
+    },
+    "bend": {
+     "strength": 0.7569,
+     "read": -0.4874,
+     "p": 0.7946,
+     "p_read": 0.6447
+    }
+   },
+   "bend against frequency": 0.128
+  },
+  "number": {
+   "plain": {
+    "line": {
+     "strength": 4.736,
+     "read": 0.8904,
+     "p": 0.0005,
+     "p_read": 0.0015
+    },
+    "bend": {
+     "strength": 2.1368,
+     "read": 0.707,
+     "p": 0.012,
+     "p_read": 0.0015
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.7598,
+     "read": 0.5109,
+     "p": 0.0005,
+     "p_read": 0.0015
+    },
+    "bend": {
+     "strength": 1.5028,
+     "read": 0.6125,
+     "p": 0.001,
+     "p_read": 0.0015
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 4.9894,
+     "read": 0.9325,
+     "p": 0.0005,
+     "p_read": 0.0015
+    },
+    "bend": {
+     "strength": 1.7337,
+     "read": 0.4555,
+     "p": 0.058,
+     "p_read": 0.0045
+    }
+   },
+   "bend against frequency": 0.305
+  },
+  "age": {
+   "plain": {
+    "line": {
+     "strength": 4.5949,
+     "read": 0.9508,
+     "p": 0.0005,
+     "p_read": 0.0015
+    },
+    "bend": {
+     "strength": 1.9338,
+     "read": 0.7818,
+     "p": 0.025,
+     "p_read": 0.0015
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 2.2428,
+     "read": 0.8502,
+     "p": 0.0005,
+     "p_read": 0.0015
+    },
+    "bend": {
+     "strength": 1.8601,
+     "read": 0.7166,
+     "p": 0.001,
+     "p_read": 0.0015
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 4.3921,
+     "read": 0.9356,
+     "p": 0.0005,
+     "p_read": 0.0015
+    },
+    "bend": {
+     "strength": 1.9248,
+     "read": 0.7447,
+     "p": 0.016,
+     "p_read": 0.0015
+    }
+   },
+   "bend against frequency": 0.097
+  },
+  "politeness": {
+   "plain": {
+    "line": {
+     "strength": 1.5075,
+     "read": 0.5657,
+     "p": 0.01,
+     "p_read": 0.0135
+    },
+    "bend": {
+     "strength": 1.147,
+     "read": 0.1984,
+     "p": 0.2679,
+     "p_read": 0.2114
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.4585,
+     "read": 0.4073,
+     "p": 0.025,
+     "p_read": 0.06
+    },
+    "bend": {
+     "strength": 1.3485,
+     "read": 0.1978,
+     "p": 0.0875,
+     "p_read": 0.2249
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.0087,
+     "read": 0.1375,
+     "p": 0.5167,
+     "p_read": 0.2729
+    },
+    "bend": {
+     "strength": 0.815,
+     "read": -0.4382,
+     "p": 0.7276,
+     "p_read": 0.7016
+    }
+   },
+   "bend against frequency": -0.511
+  },
+  "morality": {
+   "plain": {
+    "line": {
+     "strength": 1.3395,
+     "read": 0.4521,
+     "p": 0.046,
+     "p_read": 0.009
+    },
+    "bend": {
+     "strength": 1.0008,
+     "read": 0.099,
+     "p": 0.4308,
+     "p_read": 0.2669
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.3851,
+     "read": 0.4394,
+     "p": 0.064,
+     "p_read": 0.027
+    },
+    "bend": {
+     "strength": 0.8989,
+     "read": -0.1401,
+     "p": 0.7366,
+     "p_read": 0.7016
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 0.9398,
+     "read": -0.1991,
+     "p": 0.5952,
+     "p_read": 0.7751
+    },
+    "bend": {
+     "strength": 0.9987,
+     "read": -0.0632,
+     "p": 0.4798,
+     "p_read": 0.4873
+    }
+   },
+   "bend against frequency": -0.488
+  },
+  "formality": {
+   "plain": {
+    "line": {
+     "strength": 1.6235,
+     "read": 0.5074,
+     "p": 0.0025,
+     "p_read": 0.0225
+    },
+    "bend": {
+     "strength": 1.2282,
+     "read": 0.2643,
+     "p": 0.1454,
+     "p_read": 0.1364
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.3938,
+     "read": 0.1999,
+     "p": 0.0015,
+     "p_read": 0.093
+    },
+    "bend": {
+     "strength": 1.2657,
+     "read": 0.2672,
+     "p": 0.017,
+     "p_read": 0.0405
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.237,
+     "read": 0.3095,
+     "p": 0.1549,
+     "p_read": 0.063
+    },
+    "bend": {
+     "strength": 0.8458,
+     "read": -0.3973,
+     "p": 0.7426,
+     "p_read": 0.8141
+    }
+   },
+   "bend against frequency": -0.2
+  },
+  "status": {
+   "plain": {
+    "line": {
+     "strength": 1.7584,
+     "read": 0.5603,
+     "p": 0.0045,
+     "p_read": 0.012
+    },
+    "bend": {
+     "strength": 0.9755,
+     "read": 0.0986,
+     "p": 0.4263,
+     "p_read": 0.2339
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.5337,
+     "read": 0.4163,
+     "p": 0.013,
+     "p_read": 0.0285
+    },
+    "bend": {
+     "strength": 1.0286,
+     "read": 0.1322,
+     "p": 0.2969,
+     "p_read": 0.1709
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.1606,
+     "read": 0.0608,
+     "p": 0.1774,
+     "p_read": 0.2309
+    },
+    "bend": {
+     "strength": 0.9351,
+     "read": -0.0687,
+     "p": 0.5757,
+     "p_read": 0.4303
+    }
+   },
+   "bend against frequency": 0.333
+  },
+  "trust": {
+   "plain": {
+    "line": {
+     "strength": 1.2726,
+     "read": 0.3397,
+     "p": 0.1059,
+     "p_read": 0.1034
+    },
+    "bend": {
+     "strength": 0.9582,
+     "read": -0.1001,
+     "p": 0.5877,
+     "p_read": 0.5577
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.2894,
+     "read": 0.3784,
+     "p": 0.0305,
+     "p_read": 0.009
+    },
+    "bend": {
+     "strength": 0.9647,
+     "read": -0.0783,
+     "p": 0.5142,
+     "p_read": 0.4723
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.0525,
+     "read": -0.1995,
+     "p": 0.4273,
+     "p_read": 0.6537
+    },
+    "bend": {
+     "strength": 0.7761,
+     "read": -0.1281,
+     "p": 0.8776,
+     "p_read": 0.5757
+    }
+   },
+   "bend against frequency": -0.043
+  },
+  "life stage": {
+   "plain": {
+    "line": {
+     "strength": 1.4617,
+     "read": 0.4248,
+     "p": 0.012,
+     "p_read": 0.018
+    },
+    "bend": {
+     "strength": 0.8653,
+     "read": -0.1667,
+     "p": 0.7661,
+     "p_read": 0.6657
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.3203,
+     "read": 0.3208,
+     "p": 0.0565,
+     "p_read": 0.027
+    },
+    "bend": {
+     "strength": 0.8576,
+     "read": -0.0957,
+     "p": 0.6777,
+     "p_read": 0.4903
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.1776,
+     "read": 0.1884,
+     "p": 0.2139,
+     "p_read": 0.1274
+    },
+    "bend": {
+     "strength": 0.8664,
+     "read": -0.1127,
+     "p": 0.7726,
+     "p_read": 0.5817
+    }
+   },
+   "bend against frequency": -0.286
+  },
+  "knowledge": {
+   "plain": {
+    "line": {
+     "strength": 1.8642,
+     "read": 0.5821,
+     "p": 0.0055,
+     "p_read": 0.0135
+    },
+    "bend": {
+     "strength": 1.0145,
+     "read": -0.0264,
+     "p": 0.3713,
+     "p_read": 0.4768
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.8814,
+     "read": 0.598,
+     "p": 0.006,
+     "p_read": 0.0135
+    },
+    "bend": {
+     "strength": 0.947,
+     "read": -0.0769,
+     "p": 0.4758,
+     "p_read": 0.5127
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 0.9524,
+     "read": -0.0808,
+     "p": 0.4678,
+     "p_read": 0.4618
+    },
+    "bend": {
+     "strength": 1.1402,
+     "read": 0.1117,
+     "p": 0.2544,
+     "p_read": 0.2429
+    }
+   },
+   "bend against frequency": -0.27
+  },
+  "importance": {
+   "plain": {
+    "line": {
+     "strength": 1.8485,
+     "read": 0.6995,
+     "p": 0.0225,
+     "p_read": 0.0075
+    },
+    "bend": {
+     "strength": 0.9589,
+     "read": 0.0001,
+     "p": 0.4608,
+     "p_read": 0.3493
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.5038,
+     "read": 0.5385,
+     "p": 0.0905,
+     "p_read": 0.0255
+    },
+    "bend": {
+     "strength": 1.0475,
+     "read": -0.0482,
+     "p": 0.4223,
+     "p_read": 0.3538
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 0.9619,
+     "read": 0.0863,
+     "p": 0.5632,
+     "p_read": 0.2444
+    },
+    "bend": {
+     "strength": 0.573,
+     "read": -0.9217,
+     "p": 0.939,
+     "p_read": 0.961
+    }
+   },
+   "bend against frequency": -0.363
+  },
+  "danger": {
+   "plain": {
+    "line": {
+     "strength": 1.5054,
+     "read": 0.3379,
+     "p": 0.0285,
+     "p_read": 0.0615
+    },
+    "bend": {
+     "strength": 1.2017,
+     "read": 0.2789,
+     "p": 0.1609,
+     "p_read": 0.1139
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.4208,
+     "read": 0.22,
+     "p": 0.0795,
+     "p_read": 0.1424
+    },
+    "bend": {
+     "strength": 1.244,
+     "read": 0.3162,
+     "p": 0.1654,
+     "p_read": 0.045
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 0.919,
+     "read": 0.023,
+     "p": 0.6182,
+     "p_read": 0.3448
+    },
+    "bend": {
+     "strength": 0.7944,
+     "read": -0.4181,
+     "p": 0.8386,
+     "p_read": 0.8546
+    }
+   },
+   "bend against frequency": -0.242
+  },
+  "politeness 2": {
+   "plain": {
+    "line": {
+     "strength": 1.2278,
+     "read": 0.4545,
+     "p": 0.1314,
+     "p_read": 0.0285
+    },
+    "bend": {
+     "strength": 1.2752,
+     "read": 0.3273,
+     "p": 0.1129,
+     "p_read": 0.1049
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.2516,
+     "read": 0.4882,
+     "p": 0.091,
+     "p_read": 0.0135
+    },
+    "bend": {
+     "strength": 0.9473,
+     "read": -0.1333,
+     "p": 0.5052,
+     "p_read": 0.4738
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.0502,
+     "read": -0.0721,
+     "p": 0.3613,
+     "p_read": 0.4453
+    },
+    "bend": {
+     "strength": 0.9669,
+     "read": -0.2491,
+     "p": 0.5372,
+     "p_read": 0.6627
+    }
+   },
+   "bend against frequency": -0.624
+  },
+  "morality 2": {
+   "plain": {
+    "line": {
+     "strength": 1.116,
+     "read": 0.1331,
+     "p": 0.2839,
+     "p_read": 0.3028
+    },
+    "bend": {
+     "strength": 1.3515,
+     "read": 0.3467,
+     "p": 0.056,
+     "p_read": 0.1154
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 0.8721,
+     "read": -0.2663,
+     "p": 0.7301,
+     "p_read": 0.6732
+    },
+    "bend": {
+     "strength": 1.3885,
+     "read": 0.3976,
+     "p": 0.04,
+     "p_read": 0.0585
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.0259,
+     "read": 0.0159,
+     "p": 0.4443,
+     "p_read": 0.4378
+    },
+    "bend": {
+     "strength": 0.933,
+     "read": -0.1042,
+     "p": 0.6047,
+     "p_read": 0.5232
+    }
+   },
+   "bend against frequency": 0.13
+  },
+  "certainty 2": {
+   "plain": {
+    "line": {
+     "strength": 1.2178,
+     "read": 0.3177,
+     "p": 0.1074,
+     "p_read": 0.0735
+    },
+    "bend": {
+     "strength": 1.1261,
+     "read": 0.0589,
+     "p": 0.2244,
+     "p_read": 0.3718
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.099,
+     "read": 0.1064,
+     "p": 0.089,
+     "p_read": 0.1064
+    },
+    "bend": {
+     "strength": 1.0399,
+     "read": -0.0543,
+     "p": 0.1629,
+     "p_read": 0.3673
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.377,
+     "read": 0.3575,
+     "p": 0.026,
+     "p_read": 0.03
+    },
+    "bend": {
+     "strength": 0.8733,
+     "read": -0.1974,
+     "p": 0.7461,
+     "p_read": 0.7271
+    }
+   },
+   "bend against frequency": 0.146
+  },
+  "importance 2": {
+   "plain": {
+    "line": {
+     "strength": 1.6412,
+     "read": 0.647,
+     "p": 0.0025,
+     "p_read": 0.003
+    },
+    "bend": {
+     "strength": 1.0636,
+     "read": 0.1884,
+     "p": 0.3483,
+     "p_read": 0.2234
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.5237,
+     "read": 0.3217,
+     "p": 0.013,
+     "p_read": 0.0435
+    },
+    "bend": {
+     "strength": 0.5979,
+     "read": -0.9867,
+     "p": 0.989,
+     "p_read": 0.9865
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.0357,
+     "read": 0.0503,
+     "p": 0.3763,
+     "p_read": 0.3958
+    },
+    "bend": {
+     "strength": 0.9966,
+     "read": 0.2862,
+     "p": 0.5132,
+     "p_read": 0.1169
+    }
+   },
+   "bend against frequency": -0.751
+  },
+  "knowledge 2": {
+   "plain": {
+    "line": {
+     "strength": 1.3068,
+     "read": 0.248,
+     "p": 0.091,
+     "p_read": 0.1169
+    },
+    "bend": {
+     "strength": 0.8795,
+     "read": -0.139,
+     "p": 0.7201,
+     "p_read": 0.5637
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.0734,
+     "read": -0.0637,
+     "p": 0.2479,
+     "p_read": 0.4633
+    },
+    "bend": {
+     "strength": 0.8498,
+     "read": -0.2035,
+     "p": 0.7871,
+     "p_read": 0.7241
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.0889,
+     "read": 0.0276,
+     "p": 0.2569,
+     "p_read": 0.3208
+    },
+    "bend": {
+     "strength": 1.1303,
+     "read": -0.0044,
+     "p": 0.2854,
+     "p_read": 0.3613
+    }
+   },
+   "bend against frequency": -0.216
+  },
+  "quality 2": {
+   "plain": {
+    "line": {
+     "strength": 1.3052,
+     "read": 0.4148,
+     "p": 0.08,
+     "p_read": 0.0435
+    },
+    "bend": {
+     "strength": 1.3267,
+     "read": 0.2966,
+     "p": 0.078,
+     "p_read": 0.1319
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.1956,
+     "read": 0.3935,
+     "p": 0.0485,
+     "p_read": 0.03
+    },
+    "bend": {
+     "strength": 0.7523,
+     "read": -0.4996,
+     "p": 0.7841,
+     "p_read": 0.8801
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.5726,
+     "read": 0.5626,
+     "p": 0.005,
+     "p_read": 0.009
+    },
+    "bend": {
+     "strength": 1.0762,
+     "read": -0.0023,
+     "p": 0.3603,
+     "p_read": 0.3838
+    }
+   },
+   "bend against frequency": -0.709
+  },
+  "happiness 2": {
+   "plain": {
+    "line": {
+     "strength": 1.73,
+     "read": 0.5619,
+     "p": 0.0055,
+     "p_read": 0.006
+    },
+    "bend": {
+     "strength": 1.1752,
+     "read": 0.3346,
+     "p": 0.2014,
+     "p_read": 0.0615
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.7309,
+     "read": 0.5631,
+     "p": 0.0075,
+     "p_read": 0.009
+    },
+    "bend": {
+     "strength": 0.9955,
+     "read": 0.0673,
+     "p": 0.3823,
+     "p_read": 0.2399
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.2388,
+     "read": 0.2768,
+     "p": 0.1584,
+     "p_read": 0.0645
+    },
+    "bend": {
+     "strength": 1.051,
+     "read": -0.141,
+     "p": 0.3178,
+     "p_read": 0.5802
+    }
+   },
+   "bend against frequency": -0.692
+  },
+  "tools (control)": {
+   "plain": {
+    "line": {
+     "strength": 1.0405,
+     "read": 0.0416,
+     "p": 0.3438,
+     "p_read": 0.3583
+    },
+    "bend": {
+     "strength": 0.9063,
+     "read": -0.1705,
+     "p": 0.7646,
+     "p_read": 0.7631
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 1.038,
+     "read": 0.0375,
+     "p": 0.4163,
+     "p_read": 0.3613
+    },
+    "bend": {
+     "strength": 0.8154,
+     "read": -0.3383,
+     "p": 0.972,
+     "p_read": 0.9535
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 1.0193,
+     "read": 0.0362,
+     "p": 0.3843,
+     "p_read": 0.3088
+    },
+    "bend": {
+     "strength": 0.8716,
+     "read": -0.1603,
+     "p": 0.8876,
+     "p_read": 0.7511
+    }
+   },
+   "bend against frequency": 0.643
+  },
+  "animals (control)": {
+   "plain": {
+    "line": {
+     "strength": 0.8247,
+     "read": -0.3096,
+     "p": 0.957,
+     "p_read": 0.9535
+    },
+    "bend": {
+     "strength": 0.7155,
+     "read": -0.4944,
+     "p": 0.9995,
+     "p_read": 0.997
+    }
+   },
+   "frequency taken out": {
+    "line": {
+     "strength": 0.9026,
+     "read": -0.2664,
+     "p": 0.7701,
+     "p_read": 0.91
+    },
+    "bend": {
+     "strength": 0.7948,
+     "read": -0.377,
+     "p": 0.9755,
+     "p_read": 0.973
+    }
+   },
+   "frequency as the order": {
+    "line": {
+     "strength": 0.9711,
+     "read": 0.006,
+     "p": 0.5462,
+     "p_read": 0.3703
+    },
+    "bend": {
+     "strength": 0.9485,
+     "read": -0.0703,
+     "p": 0.6712,
+     "p_read": 0.5247
+    }
+   },
+   "bend against frequency": 0.366
+  }
  }
 }

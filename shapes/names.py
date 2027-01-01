@@ -26,7 +26,7 @@ class Names:
         self.lab = lab; W = pool(lab, avoid); E = lab.embeddings(); enc = lambda s: lab.tok.encode(s, add_special_tokens=False); head = enc(lab.head); P = []; r = random.Random(seed)
         for w, t in W:
             for f in r.sample(FRAME, 4): a = head + enc(f.format("")) + [t]; P.append((a + enc(".")[:1], len(a) - 1, range(len(head), len(a)), 0, 0))
-        S = lab.run(P, states=True); S = S.view(len(W), 4, *S.shape[1:])[:, :, layers].mean(1).double(); self.f = {}; self.A = {}; self.U = {}; self.m = {}; x = E[[t for _, t in W]].double()
+        n = len(P) if hasattr(lab, "many") else 400; S = torch.cat([lab.run(P[i:i + n], states=True)[:, layers] for i in range(0, len(P), n)]); S = S.view(len(W), 4, *S.shape[1:]).mean(1).double(); self.f = {}; self.A = {}; self.U = {}; self.m = {}; x = E[[t for _, t in W]].double()
         for i, l in enumerate(layers):
             f, _ = solve(x, S[:, i], .1); self.f[l] = f; p = f(x); self.m[l] = p.mean(0); U = torch.linalg.svd(p - p.mean(0), full_matrices=False)[2][:DIM].T; self.U[l] = U; A = torch.cat([(f(E[a:a + 8192].double()) - self.m[l]) @ U for a in range(0, len(E), 8192)]); self.A[l] = (A / A.norm(dim=1, keepdim=True)).float()
 
@@ -115,7 +115,7 @@ def swaps(model, n=300):
         s = score(lo, bv, v)
         if l not in best or s["clean"] > best[l][0]["clean"]: best[l] = (s, k)
     al = list(range(n)); O = dict(n=n, by_layer={}); same = lambda lo: float((lo.cuda().argmax(1) == bo.cuda().argmax(1)).double().mean()); O["input"] = dict(score(lab.run(swapped(PT, table)), bt, al), spared=same(lab.run(swapped(PO, table))))
-    for (l, (_, k)), a, b in zip(best.items(), run([(PT, l, N.edit(l, table, k), "all") for l, (_, k) in best.items()]), run([(PO, l, N.edit(l, table, k), "all") for l, (_, k) in best.items()])): O["by_layer"][l] = dict(score(a, bt, al), knob=k, spared=same(b), read=float((N.word(l, lab.run(PT, states=True)[::3, l]) == torch.tensor(tok, device=0)).double().mean()))
+    for (l, (_, k)), a, b in zip(best.items(), run([(PT, l, N.edit(l, table, k), "all") for l, (_, k) in best.items()]), run([(PO, l, N.edit(l, table, k), "all") for l, (_, k) in best.items()])): O["by_layer"][l] = dict(score(a, bt, al), knob=k, spared=same(b), read=float((N.word(l, lab.run(PT[::3], states=True)[:, l]) == torch.tensor(tok, device=0)).double().mean()))
     l = max(best, key=lambda l: best[l][0]["clean"]); e = N.edit(l, table, best[l][1]); O["chosen"] = l
     if nano: G = NanoCost(lab); a, = lab.many([(G.P, l, e, "all")]); O["cost"] = G.read(a); O["cost of input"] = G.read(lab.run(swapped(G.P, table)))
     else:

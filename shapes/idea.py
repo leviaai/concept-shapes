@@ -181,10 +181,12 @@ def main(model, concepts, detect=False):
         def judge(part, ids, l, e):
             n = ans(ids, l, e); o = b[part]; was, now = say(o[0]), say(n[0]); kept = torch.stack([n[k].argmax(1) == o[k].argmax(1) for k in (1, 2)]).all(0); far = goal[part] - was; g = (now - was); return dict(moved=float(g.sum() / far.sum()), kept=float(kept.double().mean()), clean=float(torch.where(kept, g, g.clamp(max=0)).sum() / far.sum()), rating=[float(was.mean()), float(now.mean())], by={q: float((g[m].sum() / far[m].sum())) for q in every if (m := torch.tensor([S.kind[i] == q for i in ids], device=0)).any()})
         lo_, hi_ = low("fit"), high("fit"); E = {}
+        big = lab.m.config.hidden_size > 2000               # fewer settings for a large model
         for i, l in enumerate(L):
-            d = (M[hi_, i] - M[lo_, i]).mean(0) if len(hi_) == len(lo_) else M[hi_, i].mean(0) - M[lo_, i].mean(0); E["vector", l] = [(k, (lambda h, w, d=d, k=k: h + k * d)) for k in (.5, 1, 1.5, 2, 3, 4)]
-            C = torch.cat([tok[j][i][::4] for j in fitp.tolist()]).cuda().double(); C = C - C.mean(0); cov = C.T @ C / len(C); cov = cov + .01 * cov.trace() / len(cov) * torch.eye(len(cov), device=0, dtype=cov.dtype); s = axis["all"][i]; w_ = cov @ s.W; w_ = w_ / (s.W @ w_); r = s(M[:, i])[hi_].mean(); E["read+write", l] = [((k, p), (lambda h, w, i=i, s=s, w_=w_, r=r, k=k, p=p: h + ((k * 5. + p * (r - s(h)))[:, None] * w_).to(h))) for k in (0, 1, 2, 3) for p in (0, 1) if k + p]
-            E["names", l] = [(k, (lambda h, w, d=nm[i][1], k=k: h + k * d)) for k in (.5, 1, 1.5, 2, 3, 4)]
+            if big and i not in (1, 2, 3): continue
+            d = (M[hi_, i] - M[lo_, i]).mean(0) if len(hi_) == len(lo_) else M[hi_, i].mean(0) - M[lo_, i].mean(0); E["vector", l] = [(k, (lambda h, w, d=d, k=k: h + k * d)) for k in ((1, 2, 4) if big else (.5, 1, 1.5, 2, 3, 4))]
+            C = torch.cat([tok[j][i][::4] for j in fitp.tolist()]).cuda().double(); C = C - C.mean(0); cov = C.T @ C / len(C); cov = cov + .01 * cov.trace() / len(cov) * torch.eye(len(cov), device=0, dtype=cov.dtype); s = axis["all"][i]; w_ = cov @ s.W; w_ = w_ / (s.W @ w_); r = s(M[:, i])[hi_].mean(); E["read+write", l] = [((k, p), (lambda h, w, i=i, s=s, w_=w_, r=r, k=k, p=p: h + ((k * 5. + p * (r - s(h)))[:, None] * w_).to(h))) for k in ((0, 1, 3) if big else (0, 1, 2, 3)) for p in ((1,) if big else (0, 1)) if k + p]
+            E["names", l] = [(k, (lambda h, w, d=nm[i][1], k=k: h + k * d)) for k in ((1, 2, 4) if big else (.5, 1, 1.5, 2, 3, 4))]
             if l in B.layers: a_, b_ = B.H[:, B.src, l].flatten(0, 1), B.H[:, [B.nxt(v) for v in B.src], l].flatten(0, 1); g_ = fit(a_, b_, "affine", 11); E["template", l] = [(k, (lambda h, w, g_=g_, k=k: h + k * (g_(h) - h))) for k in (1, 2, 3, 4)]
         here = {}
         for i, l in enumerate(L): lam = max(LAMS, key=lambda v: cv(S, M[:, i], TEACH["all"], v)); ix, y, w, g = teach(S, M[:, i], TEACH["all"], lam); held = out_of_fold(S, M[:, i], TEACH["all"], lam); here[l] = (i, g(torch.ones(len(ix), dtype=torch.bool, device=0)), held[y < 0].quantile(.98))
@@ -211,8 +213,9 @@ def main(model, concepts, detect=False):
 
             def z(h, w): m = o[w]; r = h.clone(); r[m] = e(h[m], w[m]); return r
             return z
-        for kind in ("template", "names", "vector", "read+write"):
+        for kind in ("names", "vector", "read+write") if big else ("template", "names", "vector", "read+write"):
             for g in ("", "word", "idea", "so far"):
+                if big and g == "word" and kind != "vector": continue
                 tried = [(judge("val", va, l, behind(g, l, e, [S.X[i] for i in va])), l, k, e) for (q, l), K in E.items() if q == kind and (g != "word" or l in word) for k, e in K]; v, l, k, e = max(tried, key=lambda t: t[0]["clean"] if t[0]["clean"] <= 1 else 2 - t[0]["clean"]); r = judge("test", te, l, behind(g, l, e, [S.X[i] for i in te])); N = ans(ne, l, behind(g, l, e, [S.X[i] for i in ne])); dv = (say(N[0]) - say(b["none"][0])).abs(); r["leak"] = float(dv.mean()); r["leak by"] = {q: float(dv[m].mean()) for q in ("other", "neutral", "foreign") if (m := torch.tensor([S.kind[i] == q for i in ne], device=0)).any()}
                 a = run(lab, Q, l, behind(g, l, e, Q))[:, G.abcd].argmax(1); r.update(layer=l, knob=k, mmlu=[float((base_q == right).double().mean()), float((a == right).double().mean())], changed=float((a != base_q).double().mean())); z = behind(g, l, e, T); kl = n = 0
                 for at in range(0, len(T), 8):

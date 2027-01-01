@@ -5294,5 +5294,42 @@
     }
    ]
   }
+ },
+ "natural": {
+  "feeling": {
+   "feeling": 5.857,
+   "tone": -0.649,
+   "hurry": -1.206,
+   "style": -0.686,
+   "certain": -0.606
+  },
+  "tone": {
+   "feeling": 0.402,
+   "tone": 2.75,
+   "hurry": -0.675,
+   "style": 1.417,
+   "certain": 0.358
+  },
+  "hurry": {
+   "feeling": -0.737,
+   "tone": 0.17,
+   "hurry": 5.761,
+   "style": 1.307,
+   "certain": 0.893
+  },
+  "style": {
+   "feeling": 0.708,
+   "tone": -0.923,
+   "hurry": -0.456,
+   "style": 0.876,
+   "certain": -0.982
+  },
+  "certain": {
+   "feeling": -0.321,
+   "tone": 2.288,
+   "hurry": 0.981,
+   "style": 2.122,
+   "certain": 4.714
+  }
  }
 }
