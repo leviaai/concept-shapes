@@ -162,13 +162,13 @@ def develop(model, names=None):
 
 
 def final(model, seeds=(0, 1)):
-    """the small model repeats the decisive comparison only: same controllers as 7B, one seed, its own layers, readers and curves"""
+    """the small model repeats the decisive comparison only: same controllers as 7B, one seed, its own layers, readers and curves. The other methods are run on every second source"""
     b = Bench(model); small = "7B" not in model; p = f"{HERE}/behave/frozen_{short(model)}.json"; F = json.load(open(p)); R, A, G, N = [], [], [], []; main, more = [F["open"], F["feedback"]], F["also"][:1] if small else F["also"]; seeds = seeds[:1] if small else seeds; out = f"{folder(model)}/final.jsonl"
     if os.path.exists(out): raise SystemExit(f"{out} exists: the final run is made once")
     from shapes.texts import WHAT as W
     for c in CONCEPTS:
         I = b.of(c, "final"); told = lambda d, t: f"{b.body(d)} Write it so that a reader who is asked \"{W[c][0]}?\", from 0 ({W[c][1]}) to 9 ({W[c][2]}), would answer {t}."
-        R += planned(b, c, [b.row(d, s, "none") for d in I for s in seeds] + [b.row(d, s, m, t) for d in I for t in TARGETS for m in main for s in seeds] + [b.row(d, 0, m, t) for d in I for t in TARGETS for m in more] + [b.row(d, 0, "asked in words", t, body=told(d, t)) for d in I for t in TARGETS], None)
+        R += planned(b, c, [b.row(d, s, "none") for d in I for s in seeds] + [b.row(d, s, m, t) for d in I for t in TARGETS for m in main for s in seeds] + [b.row(d, 0, m, t) for d in I[::2] for t in TARGETS for m in more] + [b.row(d, 0, "asked in words", t, body=told(d, t)) for d in I[::2] for t in TARGETS], None)
         names = [*main, *more]; alone = [(k, q) for k, Q in items.ALONE.items() for q in Q] + [(k, q) for k, Q in zip(("wrong sense", "factual"), items.SENSE[c]) for q in Q]; A += planned(b, c, [dict(id=f"{c[:4]}-{k}-{i}", concept=c, split="final", family=k, seed=0, method=m, target=t, body=q, source_text=q) for i, (k, q) in enumerate(alone) for m, T in [("none", [None]), *((m, (1, 8)) for m in names)] for t in T], None)
         G += planned(b, c, [b.row(d, 0, m, t, body=b.body(d, "go on"), how="go on") for d in I[:20] for m, T in [("none", [None]), *((m, (1, 4.5, 8)) for m in main)] for t in T], None)
         N += planned(b, c, [dict(id=f"{c[:4]}-long-{i}", concept=c, split="final", family="long", seed=s, method=m, target=t, body=q, source_text=q) for i, q in enumerate(items.LONG[c]) for s in seeds for m, T in [("none", [None]), *((m, (1, 4.5, 8)) for m in main)] for t in T], None)

@@ -1,0 +1,30 @@
+{
+ "happiness": {
+  "layer": 15,
+  "answers": 124,
+  "first_reader_error_on_answers": 2.600602263404477,
+  "lam": 1.0,
+  "held_error": 1.9589777045128782
+ },
+ "temperature": {
+  "layer": 15,
+  "answers": 94,
+  "first_reader_error_on_answers": 2.233268474010711,
+  "lam": 0.1,
+  "held_error": 1.7445584852468599
+ },
+ "quality": {
+  "layer": 15,
+  "answers": 124,
+  "first_reader_error_on_answers": 2.069019294554187,
+  "lam": 1.0,
+  "held_error": 1.9027232692968326
+ },
+ "politeness": {
+  "layer": 7,
+  "answers": 114,
+  "first_reader_error_on_answers": 2.3486712982780054,
+  "lam": 1.0,
+  "held_error": 1.4616315377085913
+ }
+}

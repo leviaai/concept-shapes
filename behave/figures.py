@@ -48,10 +48,10 @@ def where(model):
 
 
 def false(model):
-    P = json.load(open(f"{folder(model, 'results')}/parts.json")); S = json.load(open(f"{HERE}/behave/settings_{short(model)}.json")); f, A = plt.subplots(1, 2, figsize=(9, 3.4)); B = P["bins"]; X = range(len(B)); lab = [f"{a}" if b == a + 1 else f"{a}-{b - 1}" for a, b in zip(B, B[1:])] + [f"{B[-1]}+"]; col = (BLUE, ORANGE, AQUA, INK)
+    P = json.load(open(f"{folder(model, 'results')}/parts.json")); S = json.load(open(f"{HERE}/behave/settings_{short(model)}.json")); f, A = plt.subplots(1, 2, figsize=(10, 3.4)); B = P["bins"]; X = range(len(B)); lab = [f"{a}" if b == a + 1 else f"{a}-{b - 1}" for a, b in zip(B, B[1:])] + [f"{B[-1]}+"]; col = (BLUE, ORANGE, AQUA, INK)
     for c, k in zip(CONCEPTS, col): v = P[c][str(S[c]["layer"])]; A[0].plot(X, [100 * x for x in v["false_by_length"]], color=k, lw=2, marker="o", ms=5, mec="white", label=c); A[1].plot(X, [100 * x for x in v["found_by_length_new"]], color=k, lw=2, marker="o", ms=5, mec="white", label=c)
-    A[0].axhline(2, color=GRAY, ls="--", lw=1); A[0].annotate("meant: 2 %", (len(B) - 1, 2), xytext=(0, 4), textcoords="offset points", ha="right", fontsize=7.5, color=SOFT)
-    for a, t in zip(A, ("One threshold: opens where it should not, %", "Threshold by length (2 % false): finds the concept, %")): a.set_xticks(X, lab); a.set_xlabel("tokens of the sentence read so far", fontsize=8.5); a.set_title(t, loc="left", fontsize=9.5); a.set_ylim(bottom=0); clean(a)
+    A[0].axhline(2, color=GRAY, ls="--", lw=1)
+    for a, t in zip(A, ("One threshold (dashed: 2 % meant): opens where it should not, %", "Threshold by length (2 % false): finds the concept, %")): a.set_xticks(X, lab); a.set_xlabel("tokens of the sentence read so far", fontsize=8.5); a.set_title(t, loc="left", fontsize=9.5); a.set_ylim(bottom=0); clean(a)
     A[0].legend(frameon=False, fontsize=8); save(f, "gate", model, "Sentences of the fit part, settings left out in turn.")
 
 
