@@ -1,0 +1,66 @@
+{
+ "baseline": {
+  "moved": [
+   0.776,
+   0.654,
+   0.909
+  ],
+  "facts": [
+   -20.443,
+   -27.604,
+   -14.323
+  ]
+ },
+ "H1 when: gated against always": {
+  "facts_saved": [
+   13.542,
+   8.073,
+   19.922
+  ],
+  "share": [
+   0.606,
+   0.495,
+   0.749
+  ],
+  "holds": false
+ },
+ "H2 one write: very happy / unhappy": {
+  "facts": [
+   -2.604,
+   -5.078,
+   -0.13
+  ],
+  "share": [
+   0.581,
+   0.436,
+   0.775
+  ],
+  "holds": false
+ },
+ "H3 when, same sentence": {
+  "facts_saved": [
+   13.672,
+   8.333,
+   19.401
+  ],
+  "share_of_early": [
+   0.45,
+   0.368,
+   0.538
+  ],
+  "holds": true
+ },
+ "H4 reason and light edit, gated": {
+  "facts": [
+   -8.594,
+   -14.193,
+   -3.776
+  ],
+  "share": [
+   0.713,
+   0.593,
+   0.845
+  ],
+  "holds": false
+ }
+}

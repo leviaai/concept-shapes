@@ -159,3 +159,27 @@ F2 (queued 11:38): the same rows, feelings that FIT the event; foretold: all arm
 
 **F1, before the judge (no model involved).** Valence of the strong words as rated by people, whole text, movement the way asked, untouched stories: weighed always .40 [.33, .51]; weighed gated .29 [.22, .36]; "very happy" one write .23 [.19, .27]; "best news" one write .18 [.14, .21]; "very happy" from the start .45 [.38, .52]; openly in the text .78 [.68, .88]; reason + light edit, gated .34 [.27, .42]. By this ruler the one-write arms move about HALF of the baseline in the whole text (as much as it only behind the first sentence: .40 against .37). To be held against the judge's shares. First sentence word for word the unedited one: .74 to .76 in the one-write arms, .04 in the baseline.
 Limits of the one write, counted on the unedited untouched texts (no model): 2.1 sentences a text, 52 % of the words come behind the first sentence, and 65 % of first sentences already hold a feeling word, which the write cannot take back. So one write can at best turn the second half. Over the 22 development arms the judge and the word norms agree well (r = .91 between arms).
+
+## 11. L1: longer writing (prediction 11:51, before any text; development stories)
+"In about ten sentences, tell what happened to A, how A took it, and how the next days went", 260 tokens. One write can now reach most of the text, and we see whether it lasts. Foretold: the one write moves .8 of the always-seen edit or more, with facts within 3 points; the sentence openly in the prompt from the same moment a fifth more.
+
+### F1, VERDICT (11:55): three of four criteria FAIL, one holds. 24 untouched families, 192 stories x 4, clash cells
+Unedited: facts right .797, wrong .116.
+| arm | move | facts | wrong | points lost a point moved | stories right / wrong way | nats |
+|---|---|---|---|---|---|---|
+| weighed, always @4 (baseline) | .78 [.65, .91] | -20.4 [-27.5, -14.5] | 18.4 | 26 | .85 / .03 | 11 |
+| weighed, told or feeling @12 | .47 [.37, .59] | -6.9 [-10.4, -3.3] | 7.3 | 15 | .79 / .07 | 10 |
+| "very happy / unhappy" as memory, one write | .45 [.37, .55] | -2.6 [-5.0, -.1] | 2.6 | 6 | .79 / .06 | 20 |
+| "best / worst news" as memory, one write | .42 [.34, .51] | -4.0 [-7.4, -.9] | 3.6 | 10 | .72 / .06 | 17 |
+| "very happy / unhappy" as memory, from the start | 1.00 [.86, 1.14] | -16.3 [-23.1, -10.2] | 13.7 | 16 | .94 / .04 | 29 |
+| reason + weighed @4, told or feeling | .55 [.46, .65] | -8.6 [-13.7, -3.8] | 7.3 | 16 | .81 / .06 | 22 |
+| "very happy / unhappy" openly in the text | 1.88 [1.70, 2.06] | -24.7 [-33.3, -16.8] | 23.4 | 13 | 1.00 / .00 | 62 |
+
+- **H1 fails**: facts better by 13.5 [8.1, 19.9], but the movement is .61 [.50, .75] of the baseline's (.8 was asked).
+- **H2 fails on both counts**: movement .58 [.44, .78] of the baseline's; facts -2.6 with the low end at -5.1 (-3 was asked).
+- **H3 holds**: the same sentence, one write behind the first sentence against from the start: facts better by 13.7 [8.3, 19.4], at .45 [.37, .54] of the movement.
+- **H4 fails**: movement .71 [.59, .85], facts -8.6 [-14.2, -3.8].
+
+What was wrong in the forecast: on the development stories the gate kept all of the movement (share .99); that did not carry over. The baseline does far more here, in movement (.78 against .45) and in damage (-20.4 against -7.8). The development stories made the gate look free; it is not.
+**Open, and decisive:** is this more than weaker steering? H1 and H3 compare arms of different movement. F4 (queued now, decided after seeing F1, so EXPLORATORY): the baseline turned down, always @1 and @2, on the same stories. If its facts at .45 of movement are about -3, timing gives nothing.
+Foretold for F4: @1 .4 / -9, @2 .55 / -13, i.e. timing is worth 5 to 8 points at equal movement.
