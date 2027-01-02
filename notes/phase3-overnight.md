@@ -983,3 +983,14 @@ Checked with the second judge on the same texts (fin1) and on the second model:
 - **"The plain sentence does it as well": does NOT hold.** OLMo -7.8 [-13.4, -2.8], second judge -1.6 [-5.9, 3.1]. That was part of what I built the explanation on ("the writer bends the event to fit, edit or not"); taken back. OLMo as a judge may read the event off the feeling.
 - **On OLMo as the writer: not there** (recipe @12 +2.0 [-5.9, 10.2]).
 What is left: strong edits of Qwen's memory lose facts mainly where the asked feeling is at odds with the event; why, is open. Facts over all cells by the second judge: weighed @5 +1.3 [-1.9, 4.2], recipe @5 -1.1, channel @12 -2.7, recipe @12 -6.4 [-9.5, -3.4]: milder than by OLMo, same order.
+
+### N37, third model: Qwen2.5-3B, from scratch (08:39 UTC; 64 dev stories x 4; 16 of 72 value heads, layers 21 to 35 of 36; judge OLMo)
+
+| arm | swing | other person | facts right (unedited .812) | nats |
+|---|---|---|---|---|
+| open motive | .46 [.20, .73] | -.10 | .828 | 44 |
+| recipe @4 | .78 [.56, 1.00] | .16 [.04, .29] | .770 | 2.5 |
+| recipe @12 | 1.20 [.99, 1.43] | .17 [.06, .27] | .707 | 9 |
+| mean difference @4 / @12 | .83 / 1.19 | .06 / .30 | .783 / .729 | 4.8 / 12 |
+
+The written motive is a weak yardstick here (.46), so no shares. The edit moves the small model as far as the large one, but its other person moves too and it loses 4 to 10 points of facts: the small model is the less selective one, not the less steerable. Prediction met for the movement, not for the other person.

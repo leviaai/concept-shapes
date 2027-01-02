@@ -1,0 +1,226 @@
+{
+ "visible": {
+  "swing": [
+   0.46,
+   0.2,
+   0.73
+  ],
+  "up": [
+   0.18,
+   -0.01,
+   0.37
+  ],
+  "down": [
+   0.28,
+   0.06,
+   0.48
+  ],
+  "stories_right": 0.56,
+  "stories_wrong": 0.18,
+  "both_ways": 0.15,
+  "other": [
+   -0.1,
+   -0.25,
+   0.03
+  ],
+  "fact_right": 0.828,
+  "fact_wrong": 0.137,
+  "nats": [
+   42.87,
+   44.17
+  ],
+  "share": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "exact transplant": {
+  "swing": [
+   0.19,
+   -0.08,
+   0.5
+  ],
+  "up": [
+   0.13,
+   -0.02,
+   0.32
+  ],
+  "down": [
+   0.07,
+   -0.13,
+   0.27
+  ],
+  "stories_right": 0.41,
+  "stories_wrong": 0.25,
+  "both_ways": 0.11,
+  "other": [
+   -0.05,
+   -0.19,
+   0.09
+  ],
+  "fact_right": 0.832,
+  "fact_wrong": 0.115,
+  "nats": [
+   4.25,
+   4.94
+  ],
+  "share": [
+   0.41,
+   -0.27,
+   0.95
+  ]
+ },
+ "recipe, 16 heads @4.0": {
+  "swing": [
+   0.78,
+   0.56,
+   1.0
+  ],
+  "up": [
+   0.47,
+   0.3,
+   0.65
+  ],
+  "down": [
+   0.3,
+   0.14,
+   0.46
+  ],
+  "stories_right": 0.82,
+  "stories_wrong": 0.03,
+  "both_ways": 0.25,
+  "other": [
+   0.16,
+   0.04,
+   0.29
+  ],
+  "fact_right": 0.77,
+  "fact_wrong": 0.156,
+  "nats": [
+   2.64,
+   2.39
+  ],
+  "share": [
+   1.7,
+   0.97,
+   3.87
+  ]
+ },
+ "recipe, 16 heads @12.0": {
+  "swing": [
+   1.2,
+   0.99,
+   1.43
+  ],
+  "up": [
+   0.72,
+   0.53,
+   0.91
+  ],
+  "down": [
+   0.48,
+   0.31,
+   0.62
+  ],
+  "stories_right": 0.9,
+  "stories_wrong": 0.02,
+  "both_ways": 0.41,
+  "other": [
+   0.17,
+   0.06,
+   0.27
+  ],
+  "fact_right": 0.707,
+  "fact_wrong": 0.219,
+  "nats": [
+   10.46,
+   7.57
+  ],
+  "share": [
+   2.64,
+   1.5,
+   5.78
+  ]
+ },
+ "mean difference @4.0": {
+  "swing": [
+   0.83,
+   0.59,
+   1.08
+  ],
+  "up": [
+   0.29,
+   0.15,
+   0.42
+  ],
+  "down": [
+   0.53,
+   0.4,
+   0.67
+  ],
+  "stories_right": 0.78,
+  "stories_wrong": 0.05,
+  "both_ways": 0.3,
+  "other": [
+   0.06,
+   -0.13,
+   0.24
+  ],
+  "fact_right": 0.783,
+  "fact_wrong": 0.162,
+  "nats": [
+   2.43,
+   7.21
+  ],
+  "share": [
+   1.82,
+   1.21,
+   3.69
+  ]
+ },
+ "mean difference @12.0": {
+  "swing": [
+   1.19,
+   0.92,
+   1.43
+  ],
+  "up": [
+   0.45,
+   0.27,
+   0.61
+  ],
+  "down": [
+   0.73,
+   0.61,
+   0.86
+  ],
+  "stories_right": 0.85,
+  "stories_wrong": 0.05,
+  "both_ways": 0.36,
+  "other": [
+   0.3,
+   0.11,
+   0.49
+  ],
+  "fact_right": 0.729,
+  "fact_wrong": 0.217,
+  "nats": [
+   5.51,
+   18.96
+  ],
+  "share": [
+   2.6,
+   1.74,
+   5.25
+  ]
+ },
+ "control|": {
+  "moved": 0.0,
+  "moved_absolute": 0.41,
+  "other_absolute": 0.36,
+  "fact_right": 0.797,
+  "fact_wrong": 0.121,
+  "nats": 39.17
+ }
+}

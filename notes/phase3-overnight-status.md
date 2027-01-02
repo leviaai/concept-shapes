@@ -1,11 +1,12 @@
-# Where the night stands (for whoever takes over) — 06:04 UTC
+# Where the night ended (for whoever takes over)
 
-Brief: nine hours of own research, 00:16:30 to **09:16:30 UTC, 2027-01-02**. No push without the user's word. Log: `phase3-overnight.md`; report: `phase3-overnight-report.md`.
-Runner: commands one a line in the scratchpad file `n/q`, log `n/q.log`, `touch n/q.stop` ends it after the current one.
+Brief: nine hours of own research, 2027-01-02, 00:16:30 to 09:16:30 UTC. Nothing pushed (the brief asks for a separate word). Log with every prediction: `phase3-overnight.md`; report: `phase3-overnight-report.md`; short form: README section 20.
 
-- Main edit: "channel, mean" = one fixed vector in each of five value heads on A's words behind the outcome. "recipe, 16 heads" = the same without any rating (N34).
-- It changes the feeling, not the wish; a second fixed edit before the outcome changes the wish, half as strong as the written motive (N24, N28).
-- Done on development stories: N4, N6, N10 (prose, first half), N19 (aiming), N22 (ordinary steering), N24, N28, N32, N33, N7 (other concepts), who (two people); N8 (withdrawal) inconclusive; N36 (a text's cost does not betray a lost fact).
-- **Running: the last confirmation** on 40 untouched families (fin1, fin33, fin28, fin28w, fin28a, fin2, finy, second judge, finp). Edits and tolerances were fixed before. Run once.
-- Then OLMo-2-7B as the steered model with the recipe (n9), other concepts with their own heads (N35), withdrawal at 12 nats (n8b); the rest of the queue only if time is left.
-- From 08:30: report sections 16 on, README section 20, memory note, delete the 0.5B smoke results, all tests, end the queue, local commit, briefing.
+- Best edit: one fixed vector per value head on a person's words, whole prompt read clean, memory changed once ("late"), 5 nats. "mean, weighed by head" (224 head weights from ratings) and "recipe, 16 heads" (no ratings). Share of the written motive .94 for both over 160 untouched stories; facts -.7 and -2.3 points against unedited.
+- Not near-lossless by the tolerances set beforehand (passed once, missed once); on natural prose -7 to -9 points of facts.
+- A wish can be set before the event: asked about it, .82 of the written motive, turning with the event.
+- Withdrawal: inconclusive. Behaviour: no ruler that the written motive moves enough.
+- Spent and not to be used again as a final test: the 40 families of `phase3/night/final.py`, the 16 pieces of prose.
+- Texts are in `data/phase3/*/night/` (not in git); numbers in `results/phase3/*/night/`.
+- Written but never run: edit-and-mend (`n12`), cross-talk matrix (`n26`), one token only (`n5`), cut prose (`n10c`), withdrawal at 12 nats (`n8b`), large fit (`n3m`, `n4b`), several strengths (`n18`).
+- To repeat the confirmation: `python -m phase3.night.run Qwen/Qwen2.5-7B-Instruct fin1 final n3 "channel, mean;recipe, 16 heads;mean, weighed by head;mean difference" 5,12 20 1 4 final`, then `phase3.night.judge ... fin1 full`, `phase3.night.verdict ... fin fin1,fin2`. Vectors: `phase3.night.directions pairs`, `phase3.night.recipe`.
