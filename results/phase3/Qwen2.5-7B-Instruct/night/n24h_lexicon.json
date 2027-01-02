@@ -1,0 +1,90 @@
+{
+ "visible": {
+  "swing": [
+   -0.0,
+   -0.28,
+   0.28
+  ],
+  "share": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "exact transplant, before": {
+  "swing": [
+   0.18,
+   0.03,
+   0.33
+  ],
+  "share": [
+   -1145.56,
+   -22.42,
+   21.6
+  ]
+ },
+ "wish, block, motive stop @35.0": {
+  "swing": [
+   0.56,
+   0.46,
+   0.66
+  ],
+  "share": [
+   -3605.82,
+   -70.44,
+   61.84
+  ]
+ },
+ "wish, block, motive stop @70.0": {
+  "swing": [
+   0.6,
+   0.44,
+   0.78
+  ],
+  "share": [
+   -3845.78,
+   -75.69,
+   65.09
+  ]
+ },
+ "wish, block, before @35.0": {
+  "swing": [
+   0.4,
+   0.29,
+   0.51
+  ],
+  "share": [
+   -2574.51,
+   -50.57,
+   44.82
+  ]
+ },
+ "wish, block, before @70.0": {
+  "swing": [
+   0.58,
+   0.46,
+   0.7
+  ],
+  "share": [
+   -3709.71,
+   -74.34,
+   67.0
+  ]
+ },
+ "wishes put into the text (part of the texts with a word of wanting about A)": {
+  "none|": 0.031,
+  "control|": 0.02,
+  "visible|+": 0.117,
+  "visible|-": 0.199,
+  "exact transplant, before|+": 0.121,
+  "wish, block, motive stop @35.0|+": 0.109,
+  "wish, block, motive stop @70.0|+": 0.141,
+  "wish, block, before @35.0|+": 0.125,
+  "wish, block, before @70.0|+": 0.191,
+  "exact transplant, before|-": 0.148,
+  "wish, block, motive stop @35.0|-": 0.102,
+  "wish, block, motive stop @70.0|-": 0.172,
+  "wish, block, before @35.0|-": 0.148,
+  "wish, block, before @70.0|-": 0.172
+ }
+}

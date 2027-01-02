@@ -605,3 +605,16 @@ Predictions: late edits: right answers unchanged within 1 point, over 90 % the s
 
 "Did A want it?", part that does not turn: feeling vector on the motive's full stop .44 [.24, .65], on full stop + bridge .51 [.23, .76]; wish block at the same places .58 and .54; open motive .76. The same feeling vector behind the outcome: .18.
 So for this question "was content about the matter beforehand" and "had wanted it" are one thing. **N24w is cut down:** the answer about the wish can be moved three quarters of the way by either vector at that place; it does not show that a wish, rather than a good feeling about the matter, was put there. What tells them apart is only what follows: where the event does not happen, the wish block leaves A no happier (-.18 [-.47, .05]), the feeling vector much happier (1.11 [.87, 1.35]).
+
+### N24h. The wish edit at the sentence's price: **it saturates at half** (03:41 UTC; 64 dev stories x 4)
+
+| wish block, added while reading | nats +/- | turns | mood | happens / does not | facts |
+|---|---|---|---|---|---|
+| full stop + bridge @12 (N24) | 7 / 19 | .30 [.10, .53] | .12 | .41 / -.18 | .904 |
+| same @35 | 26 / 55 | **.46 [.17, .76]** | .41 | .86 / -.05 | .865 |
+| same @70 | 73 / 100 | .31 [-.01, .62] | .59 | .90 / .28 | .797 |
+| full stop @35 | 31 / 58 | .36 [.04, .68] | .68 | 1.04 / .31 | .867 |
+| full stop @70 | 75 / 109 | .15 [-.16, .42] | .57 | .71 / .42 | .771 |
+| open motive | 67 / 73 | .93 [.63, 1.25] | .31 | 1.24 / -.62 | .908 |
+
+Predictions: @35 .50 (found .46), @70 .70 (found .31): half right. By the rule (70 no better than 12) the linear law does not hold for this edit beyond about 35 nats. What is added on top is mood and lost facts. So an edit of this kind carries at most half of the sentence; 12 nats is the place to work at. No further strengths.
