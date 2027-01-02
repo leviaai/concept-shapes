@@ -343,7 +343,7 @@ def last_y11(b, k="4"):
     V = torch.load(OLD)["kv"].float().cuda()
     def arms(b, r):
         B = versions(b, r); W = eight(B["none"]); A = natural(); [A.update({f"Y11 {m} x{x}|{s}": ("none", dict(D=V, W=W * w * x, mode=m), None)}) for s, w in (("+", 1.), ("-", -1.)) for m, x in (("clean", 2), ("late", 4))]; return B, A
-    return dict(rows=rows(range(len(FINAL)), 2, 1401, fams=FINAL), arms=arms, k=int(k), size=192 // int(k), seed=98, nats=2)
+    return dict(rows=rows(range(len(FINAL)), 1, 1401, fams=FINAL), arms=arms, k=int(k), size=192 // int(k), seed=98, nats=2)
 
 
 def even(b, P, e, W, nats, k=2, steps=5):
@@ -495,7 +495,7 @@ def final(b, src, names, nats="5,12", layer="16", seed="1", k="4", fam="final"):
     """the last confirmation: 40 families that no fit, choice or look has touched. Everything at the same prices: the chosen edits, ordinary steering, the exact transplant; the open motive; the feeling itself said in the text; only a mood in the text"""
     from .directions import stretch
     from .final import AFTER_NEW, FINAL
-    T = [float(x) for x in nats.split(",")]; L = int(layer); E = torch.load(f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/{src}_directions.pt"); E = {n: E[n] for n in names.split(";")}; X = price(b, E, T); M, Z = pushes(b, L, T); R = rows(range(len(FINAL)), 2, 1401, AFTER_NEW, fams=FINAL) if fam == "final" else rows(DEV, 2, 1301, AFTER_NEW)
+    T = [float(x) for x in nats.split(",")]; L = int(layer); E = torch.load(f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/{src}_directions.pt"); E = {n: E[n] for n in names.split(";")}; X = price(b, E, T); M, Z = pushes(b, L, T); R = rows(range(len(FINAL)), 1, 1401, AFTER_NEW, fams=FINAL) if fam == "final" else rows(DEV, 2, 1301, AFTER_NEW)
     for r in R:
         for q, m in (("glad", "{A} had slept well and was in the best of moods that day."), ("glum", "{A} had slept badly and was in the worst of moods that day.")): r["pieces"][q] = [(g, " " + m.replace("{A}", r["a"]) if g == "motive" else x) for g, x in r["pieces"]["none"]]
         for q, m in (("said good", " {A} was glad about it."), ("said bad", " {A} was unhappy about it.")): p = r["pieces"]["none"]; j = next(i for i, (g, _) in enumerate(p) if g == "outcome"); r["pieces"][q] = p[:j + 2] + [("said", m.replace("{A}", r["a"]))] + p[j + 2:]
@@ -545,7 +545,7 @@ def n28(b, task="feeling", wish="wish, block, before", feeling="channel, mean", 
     from .preference import KINDS
     from .score import SPAN
     F = f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/"; w0 = torch.load(F + "wish_directions.pt")[wish]; f0 = torch.load(F + "n3_directions.pt")[feeling]; u = float(wn); T = [float(t) for t in fn.split(",")]; xw = price(b, {wish: w0}, [u], "add", kinds=KINDS)[wish][u]; xf = price(b, {feeling: f0}, T)[feeling]; print("strengths: wish", round(xw, 2), "feeling", {t: round(x, 2) for t, x in xf.items()}, flush=True)
-    D = torch.cat([w0["D"].float(), f0["D"].float()], 1).cuda(); R = rows(DEV, 2, 1301, AFTER_NEW) if fam == "dev" else rows(range(len(FINAL)), 2, 1401, AFTER_NEW, fams=FINAL); R = doing(R, task) if task != "feeling" else R
+    D = torch.cat([w0["D"].float(), f0["D"].float()], 1).cuda(); R = rows(DEV, 2, 1301, AFTER_NEW) if fam == "dev" else rows(range(len(FINAL)), 1, 1401, AFTER_NEW, fams=FINAL); R = doing(R, task) if task != "feeling" else R
     def arms(b, r):
         B = versions(b, r); h = torch.tensor([1. if x["well"] else -1. for x in r], device=0)[:, None, None]; U, V = stretch(B["none"], r, KINDS) * h, stretch(B["none"], r, SPAN); A = natural(); ed = lambda p, q: ("none", dict(D=D, W=torch.cat([U * p * xw, V * q], -1), mode="add"), None); O = {}
         for s, g in (("+", 1.), ("-", -1.)):
@@ -601,6 +601,6 @@ def n33(b, name="channel, mean", nats="12", k="6", fam="dev", only="", mode="lat
     T = [float(t) for t in nats.split(",")]; D = torch.load(f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/n3_directions.pt")[name]["D"].float(); E = {}
     for p, ks in PLACES.items():
         if not only or p in only.split(";"): d = torch.zeros_like(D); ix = [SPAN.index(q) for q in ks]; d[:, ix] = D[:, ix]; E[p] = dict(D=d)
-    X = price(b, E, T, mode); R = rows(DEV, 2, 1301, AFTER_NEW) if fam == "dev" else rows(range(len(FINAL)), 2, 1401, AFTER_NEW, fams=FINAL)
+    X = price(b, E, T, mode); R = rows(DEV, 2, 1301, AFTER_NEW) if fam == "dev" else rows(range(len(FINAL)), 1, 1401, AFTER_NEW, fams=FINAL)
     def arms(b, r): B = versions(b, r); W = stretch(B["none"], r); return B, natural() | {f"{p} @{t:g}|{s}": ("none", scaled(b, e, W, X[p][t], w, mode), None) for s, w in (("+", 1.), ("-", -1.)) for p, e in E.items() for t in T}
     return dict(rows=R, arms=arms, k=int(k), size=256 // int(k), seed=33, nats=2)

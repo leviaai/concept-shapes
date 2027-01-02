@@ -136,3 +136,7 @@ The same five vectors on different words of A's, 64 dev stories x 6. On the word
 ## 12. Natural prose (N10, first half)
 
 Eight pieces of free prose x 8 arrangements x 6 retellings, 4 nats. Five heads: 1.04 [.82, 1.27] with the places found by a rule (the last two sentences that name the person), .97 with tagged places; other person .01 and .06; facts 70 to 72 % (unedited 73 %). On the other person's sentences the same edit moves that person (.55) and hardly the first (.12).
+
+## 13. Two people, two dials (run "who")
+
+8 nats each, 64 dev stories x 4. On A's words: A 1.14, B -.01 [-.14, .09]. On B's words: B 1.01, A .07 [-.03, .18]. One up and the other down in the same pass: .93 and -.90. The vectors were found from changes of the first person alone.

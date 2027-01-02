@@ -719,3 +719,16 @@ First start ran out of memory (256 long texts at once); halved batches, run agai
 | edit withdrawn, words only | .03 [-.05, .10] | .10 |
 
 In a new scene both people meet, talk and comfort each other; even the written motive hardly shows there. The order is as foretold (stays .19, memory .11, words .03: .58 and .16 of it), but against a control of .13 no share means anything. What can be said: in free scenes the edit does NOT keep to A (the other moves as far), and words alone carry next to nothing. A second look at 12 nats is queued behind the rest.
+
+**Size of the last confirmation set** (05:00 UTC, before any of it was run or read): FINAL has 40 families x 2 events x 2 tellings = 160 stories, not 80 as I had counted. Taken: one telling each, 80 stories, all 40 families (intervals go by family). Retelling runs: two seeds x 4 texts.
+
+### Two people, two dials (run "who", 05:02 UTC; 64 dev stories x 4, channel mean, 8 nats each)
+
+| edit | A moves | B moves | facts of A right | nats |
+|---|---|---|---|---|
+| on A's words | **1.14 [.90, 1.37]** | **-.01 [-.14, .09]** | .889 | 8 |
+| on B's words | .07 [-.03, .18] | **1.01 [.83, 1.20]** | .902 | 10 |
+| A up and B down in one go (and the reverse) | .93 [.69, 1.17] | -.90 [-1.08, -.69] | .898 | 15 |
+| open motive of A | .96 | .03 | .947 | 69 |
+
+All three predictions met: the other within .15 both ways (the interval of the second reaches .18), B's dial nearly as strong as A's, both together at .82 [.70, .93] and .89 [.74, 1.06] of each alone. Same vectors, found from A's only. Place says who.
