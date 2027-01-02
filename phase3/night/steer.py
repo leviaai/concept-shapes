@@ -31,7 +31,7 @@ class Steer:
         """how happy the person is about to be written, 0 to 9, from the clean memory of the place"""
         K = P.record(); W = P.at(("outcome",)).float()[:, :-1]; W = W / W.sum(1, keepdim=True); z = torch.stack([(K[self.b.parts[p]][:, :, h * 128:(h + 1) * 128].float() @ v * W).sum(1) for p, h, v in self.V], 1); return self.o["weights"][0] + ((z - self.o["mean"]) / self.o["sd"]) @ self.o["weights"][1:]
 
-    def __call__(self, story, name, want=None, task=AGAIN, gain=.3, cap=1.8, k=1, n=120, seed=0):
+    def __call__(self, story, name, want=None, task=AGAIN, gain=1.9, cap=2., k=1, n=120, seed=0):
         """want: '+2', '-2' (points from where it stands) or '=7' (a level). gain: strength a point"""
         P = Prompts(self.b, [split(story, name) + [("task", "\n\n" + task.replace("{A}", name))]]); f = float(self.read(P)[0]); x = 0. if want is None else gain * (float(want[1:]) - f if want[0] == "=" else float(want)); x = float(np.clip(x, -cap, cap)); e = dict(D=self.D, W=P.at(("outcome",)).float()[..., None] * x, mode="late") if x else None; Y = P.write(e, k, n, seed=seed); return dict(read=round(f, 2), strength=round(x, 3), texts=[self.b.tok.decode(y, skip_special_tokens=True).strip() for y in Y.reshape(-1, Y.shape[-1])])
 

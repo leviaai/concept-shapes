@@ -1,0 +1,114 @@
+{
+ "visible": {
+  "mean": 1.01,
+  "right_way": 0.88,
+  "by_half_a_point": 0.67,
+  "by_one": 0.52,
+  "wrong_way_by_half": 0.02,
+  "quarters": [
+   -0.04,
+   0.26,
+   1.01,
+   1.63,
+   1.96
+  ],
+  "one_text_up_above_one_text_down": 0.812,
+  "halves_agree": 0.82
+ },
+ "clean x2": {
+  "mean": 0.44,
+  "right_way": 0.84,
+  "by_half_a_point": 0.28,
+  "by_one": 0.11,
+  "wrong_way_by_half": 0.0,
+  "quarters": [
+   -0.07,
+   0.09,
+   0.3,
+   0.55,
+   1.0
+  ],
+  "one_text_up_above_one_text_down": 0.681,
+  "halves_agree": 0.55
+ },
+ "add x2": {
+  "mean": 0.38,
+  "right_way": 0.78,
+  "by_half_a_point": 0.3,
+  "by_one": 0.09,
+  "wrong_way_by_half": 0.0,
+  "quarters": [
+   -0.16,
+   0.06,
+   0.25,
+   0.56,
+   0.9
+  ],
+  "one_text_up_above_one_text_down": 0.649,
+  "halves_agree": 0.66
+ },
+ "late x2": {
+  "mean": 0.3,
+  "right_way": 0.69,
+  "by_half_a_point": 0.22,
+  "by_one": 0.08,
+  "wrong_way_by_half": 0.0,
+  "quarters": [
+   -0.19,
+   -0.01,
+   0.19,
+   0.42,
+   0.76
+  ],
+  "one_text_up_above_one_text_down": 0.626,
+  "halves_agree": 0.55
+ },
+ "late x4": {
+  "mean": 0.76,
+  "right_way": 0.94,
+  "by_half_a_point": 0.53,
+  "by_one": 0.27,
+  "wrong_way_by_half": 0.0,
+  "quarters": [
+   0.08,
+   0.24,
+   0.6,
+   1.05,
+   1.73
+  ],
+  "one_text_up_above_one_text_down": 0.796,
+  "halves_agree": 0.75
+ },
+ "one layer x4": {
+  "mean": 0.35,
+  "right_way": 0.73,
+  "by_half_a_point": 0.22,
+  "by_one": 0.11,
+  "wrong_way_by_half": 0.0,
+  "quarters": [
+   -0.12,
+   -0.01,
+   0.21,
+   0.47,
+   1.08
+  ],
+  "one_text_up_above_one_text_down": 0.629,
+  "halves_agree": 0.66
+ },
+ "one layer x8": {
+  "mean": 0.52,
+  "right_way": 0.91,
+  "by_half_a_point": 0.33,
+  "by_one": 0.16,
+  "wrong_way_by_half": 0.0,
+  "quarters": [
+   0.01,
+   0.13,
+   0.34,
+   0.65,
+   1.33
+  ],
+  "one_text_up_above_one_text_down": 0.726,
+  "halves_agree": 0.77
+ }
+}

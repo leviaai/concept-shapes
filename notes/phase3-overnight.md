@@ -288,3 +288,49 @@ The prices found on bank stories hold on new ones (3 asked, 2.4 to 4.6 paid; 12 
 **An edit acts at a handful of words** (01:49 UTC, `commit.py`, all N4 arms alike): 53 to 71 % of its nats lie in the 3 dearest written tokens of a text, 84 to 93 % in ten of about 80. Half is spent by token 5 to 26. So the writing is changed at a few forks (the word of feeling, the word that leads to it) and read on unchanged between them. This is the same for the exact transplant and for the open motive (.55 in three tokens): not a mark of artificial edits.
 
 **Two people at once** (`who`, queued 01:50 UTC, 8 nats, 64 dev stories x 4): the same five vectors on A's words, on B's words, and up on A with down on B in one pass. Predictions: on A moves A and leaves B within .15; on B the other way round, at least two thirds as far; both at once moves each at least .8 of what it moves alone. If B moves with A, the edit is a mood of the text.
+
+**Single stories** (01:52 UTC, `story_level.py`, N2, 8 texts an arm): part of the 64 stories that go the right way, and the chance that one text written "up" is rated above one written "down":
+open motive 88 %, .81; block late x4 **94 %**, .80; one layer x8 91 %, .73; block clean x2 84 %, .68. None goes the wrong way by more than half a point except 2 % under the open motive. By a full point: open motive 52 %, late x4 27 %.
+
+### N22. Ordinary steering at the same price (plan, 01:54 UTC)
+
+The baseline the brief asks for. One vector on the state of every written token, through the whole text; the vector is the mean state of the tokens the model writes under the open motive, good minus bad (bank stories), at layers 12, 16 and 20; prices 4 and 12 nats as for the channel; 64 dev stories x 4.
+Why it should lose: an entry in the memory is read only by tokens that ask about A, so the edit switches itself on and off; a push acts on every token, also on B's clause and on words without feeling.
+Predictions: the best of the three layers reaches at most two thirds of the channel's swing at equal nats; B moves with A by at least half as much (the channel: under a tenth). If the push is level in swing and leaves B alone, the memory edit has no advantage but that it is made once.
+
+### N4, read by the judge (01:57 UTC; 64 dev stories of 16 unseen families, sentences never fitted with, 4 texts an arm, exploratory)
+
+No edit: feeling 3.91, fact right 91.8 %, wrong 5.9 %.
+
+| edit | swing | nats up/down | efficiency | B | fact right/wrong | stories right way | one up text above one down |
+|---|---|---|---|---|---|---|---|
+| open motive | .79 [.53, 1.10] | 70/70 | | -.07 | 92.2/6.8 | 84 % | .76 |
+| exact transplant | .34 [.16, .54] | 7.4/8.3 | | .02 | 94.7/3.7 | 75 % | .65 |
+| mean difference @3 (Y11's block) | .65 [.46, .86] | 2.5/6.7 | .19 | -.03 | 90.2/6.1 | 86 % | .80 |
+| mean difference @12 | 1.04 [.84, 1.22] | 5.8/24 | .17 | .01 | 90.4/7.6 | 97 % | .89 |
+| its values @12 | 1.41 [1.17, 1.64] | 17/13.5 | .22 | .14 | **83.2/13.9** | 100 % | .96 |
+| its keys @3 | -.03 [-.14, .09] | 1.7/5.9 | -.01 | .03 | 92.8/5.5 | | |
+| one layer @3 | .46 [.26, .68] | 2.2/6.0 | .14 | -.05 | 90.0/8.2 | | |
+| ridge, values @12 | 1.24 [.98, 1.55] | 9.1/8.9 | .25 | **.18 [.09, .28]** | 91.2/7.6 | 98 % | .92 |
+| mean, weighed by head @12 | 1.47 [1.20, 1.75] | 11.8/17.1 | .24 | .06 | 91.8/6.8 | 100 % | .95 |
+| head v18.1 @12 | 1.19 [.97, 1.40] | 16/12 | .19 | .03 | 86.9/9.6 | | |
+| channel, mean @3 | .62 [.47, .78] | 3.0/2.8 | .22 | .07 | 93.4/5.1 | 91 % | .80 |
+| **channel, mean @12** | 1.28 [1.02, 1.57] | 10.9/9.8 | .24 | .11 [.01, .22] | 88.9/8.8 | 98 % | .94 |
+| channel, fit @3 | .63 [.50, .78] | 2.4/2.7 | .24 | .14 [.02, .26] | 91.8/5.9 | | |
+| **channel, fit @12** | 1.30 [1.03, 1.61] | 9.1/9.4 | **.26** | .15 [.02, .29] | 93.4/4.9 | 100 % | .93 |
+
+(ridge, by head and channel: 5 heads x 128 numbers for the channel against 143,360 for the block.)
+
+**Against the predictions**
+- Best gradient edit at least 1.5 x the block at equal nats: **missed by the judge** (swing per root nat 1.25 [.93, 1.72] at 3, 1.36 [1.05, 1.81] at 12), met by the word ratings (1.97). Under my own rule ("under 1.2: not worth it") it stays, just.
+- Values alone 1.5 x: 1.10 by the judge, 1.58 by words. Missed by the judge. Keys nothing: right.
+- By head 2 x: 1.30 (words 1.62). Missed. v18.1 alone 1.5 x: 1.13. Missed. v18.2 below the block: right.
+- Channel at 12 at least 1.25 x v18.1 at 12: 1.07 in swing, 1.26 per root nat. Half right.
+- Exact transplant at least 4 x the nats for the same movement: right and more; it reaches half the swing of the block for 1.7 x its nats.
+- **Foretold against found efficiency over ten arms (edits that never saw these texts or ratings): r = .94, Spearman .88** (bar .7). Six different edits, so this is not yet a law; `foretell` on the dev stories' own texts follows.
+- Values keep their efficiency with dose (swing x 1.93 and 2.06 for roots of nats x 1.83 and 1.89), the whole block falls behind (1.60 for 1.76). Right.
+
+**Reading.** Seven ways of making an edit, from one head to 143,360 numbers, all end between .19 and .26 in efficiency by the judge. The differences between methods are real but small; the ceiling for one vector for all stories lies near .25. What the channel buys is not more movement a nat but simplicity (five heads, one vector each), an even price up and down, and linearity with dose, so that at 12 nats it goes **1.6 times as far as saying the motive in the text**, at a seventh of the disturbance and with the facts as right.
+**Worry 1:** B moves with A, a tenth as far (.11 to .18, interval off zero for three edits). By head it does not (.06). **Worry 2:** values alone at 12 lose facts (83 %).
+- **N19, set before it runs:** gain 1.9 strengths a point (N4: .61 gives .31 a side, 1.21 gives .64), targets 3, 4 and 5, strength at most 2 (about 33 nats). Correction to my plan: at the middle target the constant edit has strength near zero and costs nothing, so aiming must cost more there; what is asked is only whether the distance falls by a quarter.
+- **Trace, done** (01:57 UTC; 192 bank stories): the vector, found from donors with other motives of **A**, read at A's words against A's feeling in the writing .82, at B's words against **B's** feeling **.74**, at A's against B's -.11, at B's against A's -.04 (said: .6 and under .2). One direction, read at whoever the words speak of. It is not a mood of the text.

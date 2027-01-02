@@ -364,7 +364,7 @@ def n18(b, src, name, nats, k="6", fam="dev"):
     return dict(rows=R, arms=arms, k=int(k), size=max(1, 256 // int(k)), seed=5, nats=2)
 
 
-def n19(b, src, name, gain, targets="2.5,4,6", cap="1.6", fam="dev", k="6"):
+def n19(b, src, name, gain, targets="3,4,5", cap="2", fam="dev", k="4"):
     """aim: strength = gain x (target - where the story stands), against the same strength for all stories with the same mean target. gain: strength a point"""
     from .aim import level
     from .directions import stretch
@@ -408,3 +408,27 @@ def n20(b, k="6", fam="dev"):
             K = moved(B["none"], B[q], on); A |= {f"{n}|{s}": ("none", dict(swap=(v, on)), None) for n, v in (("everything", K), ("channel only", part_of(K, c, CHANNEL)), ("all but the channel", part_of(K, c, CHANNEL, False)), ("five other heads", part_of(K, c, OTHERS)))}
         return B, A
     return dict(rows=R, arms=arms, k=int(k), size=32, seed=20, nats=2)
+
+
+def n22(b, src, name, nats="4,12", layers="12,16,20", k="4", fam="dev"):
+    """ordinary steering at the same price: one vector on the state of every written token, all through the text. The vector: mean state of the written tokens under the open motive, good minus bad, on bank stories"""
+    from .directions import stretch
+    from .final import AFTER_FIT, AFTER_NEW, FINAL
+    T = [float(t) for t in nats.split(",")]; LL = [int(l) for l in layers.split(",")]; e, x = best(b, src, name, T); Q = [r for r in rows(BANK, 1, 77, AFTER_FIT) if r["i"] // 2 % 2 == 0]; M = {l: 0. for l in LL}
+    for s, q in ((1., "good"), (-1., "bad")):
+        P = Prompts(b, [r["pieces"][q] for r in Q]); Y = P.write(None, 4, 80, seed=11); S = {}; H = [b.L[l].register_forward_hook(lambda _, __, o, l=l: S.__setitem__(l, (o[0] if isinstance(o, tuple) else o).detach())) for l in LL]; P.states(None, Y); [h.remove() for h in H]; a = P.alive(Y)
+        for l in LL: M[l] = M[l] + s * (S[l].float() * a[..., None]).sum((0, 1)) / a.sum()
+    P = Prompts(b, [r["pieces"]["none"] for r in Q]); Y = P.write(None, 1, 80, seed=7); base = P.states(None, Y); Z = {}
+    for l in LL:
+        at = lambda z: sum(float(P.nats(P.states(None, Y, push=(l, s * z * M[l].expand(P.n, -1))), base, Y)[0].sum(1).mean()) for s in (1, -1)) / 2; z = 1.
+        for t in T:
+            for _ in range(12):
+                q = at(z)
+                if abs(np.log(q / t)) < .07: break
+                z *= min(3., max(1 / 3, (t / max(q, 1e-3)) ** .5))
+            Z[l, t] = z; print("price, push at layer", l, t, "nats: strength", round(z, 3), "found", round(q, 2), flush=True)
+    def arms(b, r):
+        B = versions(b, r); W = stretch(B["none"], r); A = natural(); n = len(r)
+        for s, w in (("+", 1.), ("-", -1.)): A |= {f"{name} @{t}|{s}": ("none", scaled(b, e, W, x[t], w), None) for t in T} | {f"push, layer {l} @{t}|{s}": ("none", None, (l, w * Z[l, t] * M[l].expand(n, -1))) for l in LL for t in T}
+        return B, A
+    return dict(rows=rows(DEV, 2, 401, AFTER_NEW) if fam == "dev" else rows(range(len(FINAL)), 2, 1401, AFTER_NEW, fams=FINAL), arms=arms, k=int(k), size=256 // int(k), seed=22, nats=2)

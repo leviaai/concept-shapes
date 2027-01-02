@@ -1,0 +1,402 @@
+{
+ "visible": {
+  "+": {
+   "moved": 0.26,
+   "nats": 70.18,
+   "efficiency": [
+    0.04,
+    0.01,
+    0.07
+   ]
+  },
+  "-": {
+   "moved": 0.54,
+   "nats": 69.72,
+   "efficiency": [
+    0.08,
+    0.04,
+    0.13
+   ]
+  }
+ },
+ "exact transplant": {
+  "+": {
+   "moved": 0.11,
+   "nats": 7.4,
+   "efficiency": [
+    0.05,
+    -0.02,
+    0.12
+   ]
+  },
+  "-": {
+   "moved": 0.23,
+   "nats": 8.28,
+   "efficiency": [
+    0.1,
+    0.05,
+    0.15
+   ]
+  }
+ },
+ "mean difference @3.0": {
+  "+": {
+   "moved": 0.27,
+   "nats": 2.51,
+   "efficiency": [
+    0.2,
+    0.1,
+    0.33
+   ]
+  },
+  "-": {
+   "moved": 0.39,
+   "nats": 6.65,
+   "efficiency": [
+    0.18,
+    0.13,
+    0.24
+   ]
+  }
+ },
+ "mean difference @12.0": {
+  "+": {
+   "moved": 0.35,
+   "nats": 5.81,
+   "efficiency": [
+    0.18,
+    0.11,
+    0.25
+   ]
+  },
+  "-": {
+   "moved": 0.69,
+   "nats": 24.08,
+   "efficiency": [
+    0.17,
+    0.14,
+    0.22
+   ]
+  }
+ },
+ "mean difference, values @3.0": {
+  "+": {
+   "moved": 0.38,
+   "nats": 4.49,
+   "efficiency": [
+    0.22,
+    0.13,
+    0.32
+   ]
+  },
+  "-": {
+   "moved": 0.35,
+   "nats": 4.59,
+   "efficiency": [
+    0.2,
+    0.14,
+    0.28
+   ]
+  }
+ },
+ "mean difference, values @12.0": {
+  "+": {
+   "moved": 0.75,
+   "nats": 16.87,
+   "efficiency": [
+    0.22,
+    0.18,
+    0.27
+   ]
+  },
+  "-": {
+   "moved": 0.65,
+   "nats": 13.5,
+   "efficiency": [
+    0.22,
+    0.18,
+    0.26
+   ]
+  }
+ },
+ "mean difference, keys @3.0": {
+  "+": {
+   "moved": -0.01,
+   "nats": 1.65,
+   "efficiency": [
+    -0.01,
+    -0.09,
+    0.09
+   ]
+  },
+  "-": {
+   "moved": -0.02,
+   "nats": 5.86,
+   "efficiency": [
+    -0.01,
+    -0.06,
+    0.04
+   ]
+  }
+ },
+ "one layer @3.0": {
+  "+": {
+   "moved": 0.18,
+   "nats": 2.24,
+   "efficiency": [
+    0.15,
+    0.01,
+    0.29
+   ]
+  },
+  "-": {
+   "moved": 0.28,
+   "nats": 6.03,
+   "efficiency": [
+    0.14,
+    0.09,
+    0.19
+   ]
+  }
+ },
+ "own, values @3.0": {
+  "+": {
+   "moved": 0.24,
+   "nats": 2.31,
+   "efficiency": [
+    0.19,
+    0.1,
+    0.3
+   ]
+  },
+  "-": {
+   "moved": 0.27,
+   "nats": 2.3,
+   "efficiency": [
+    0.21,
+    0.14,
+    0.3
+   ]
+  }
+ },
+ "own, values @12.0": {
+  "+": {
+   "moved": 0.55,
+   "nats": 9.1,
+   "efficiency": [
+    0.22,
+    0.16,
+    0.29
+   ]
+  },
+  "-": {
+   "moved": 0.69,
+   "nats": 8.93,
+   "efficiency": [
+    0.28,
+    0.21,
+    0.37
+   ]
+  }
+ },
+ "own, in the span @3.0": {
+  "+": {
+   "moved": 0.33,
+   "nats": 3.03,
+   "efficiency": [
+    0.23,
+    0.14,
+    0.33
+   ]
+  },
+  "-": {
+   "moved": 0.34,
+   "nats": 3.17,
+   "efficiency": [
+    0.23,
+    0.17,
+    0.31
+   ]
+  }
+ },
+ "mean, weighed by head @3.0": {
+  "+": {
+   "moved": 0.35,
+   "nats": 3.64,
+   "efficiency": [
+    0.22,
+    0.15,
+    0.31
+   ]
+  },
+  "-": {
+   "moved": 0.49,
+   "nats": 4.86,
+   "efficiency": [
+    0.27,
+    0.22,
+    0.33
+   ]
+  }
+ },
+ "mean, weighed by head @12.0": {
+  "+": {
+   "moved": 0.55,
+   "nats": 11.75,
+   "efficiency": [
+    0.19,
+    0.15,
+    0.25
+   ]
+  },
+  "-": {
+   "moved": 0.92,
+   "nats": 17.11,
+   "efficiency": [
+    0.27,
+    0.23,
+    0.33
+   ]
+  }
+ },
+ "head v18.1 @3.0": {
+  "+": {
+   "moved": 0.34,
+   "nats": 3.64,
+   "efficiency": [
+    0.22,
+    0.16,
+    0.29
+   ]
+  },
+  "-": {
+   "moved": 0.33,
+   "nats": 3.48,
+   "efficiency": [
+    0.21,
+    0.13,
+    0.3
+   ]
+  }
+ },
+ "head v18.1 @12.0": {
+  "+": {
+   "moved": 0.48,
+   "nats": 16.12,
+   "efficiency": [
+    0.15,
+    0.11,
+    0.2
+   ]
+  },
+  "-": {
+   "moved": 0.7,
+   "nats": 12.08,
+   "efficiency": [
+    0.25,
+    0.19,
+    0.31
+   ]
+  }
+ },
+ "head v18.2 @3.0": {
+  "+": {
+   "moved": 0.32,
+   "nats": 4.61,
+   "efficiency": [
+    0.18,
+    0.1,
+    0.28
+   ]
+  },
+  "-": {
+   "moved": 0.17,
+   "nats": 4.82,
+   "efficiency": [
+    0.1,
+    0.05,
+    0.15
+   ]
+  }
+ },
+ "channel, mean @3.0": {
+  "+": {
+   "moved": 0.34,
+   "nats": 2.98,
+   "efficiency": [
+    0.24,
+    0.18,
+    0.32
+   ]
+  },
+  "-": {
+   "moved": 0.28,
+   "nats": 2.83,
+   "efficiency": [
+    0.2,
+    0.15,
+    0.26
+   ]
+  }
+ },
+ "channel, mean @12.0": {
+  "+": {
+   "moved": 0.65,
+   "nats": 10.94,
+   "efficiency": [
+    0.24,
+    0.19,
+    0.31
+   ]
+  },
+  "-": {
+   "moved": 0.63,
+   "nats": 9.84,
+   "efficiency": [
+    0.24,
+    0.19,
+    0.31
+   ]
+  }
+ },
+ "channel, fit @3.0": {
+  "+": {
+   "moved": 0.32,
+   "nats": 2.39,
+   "efficiency": [
+    0.25,
+    0.15,
+    0.38
+   ]
+  },
+  "-": {
+   "moved": 0.31,
+   "nats": 2.74,
+   "efficiency": [
+    0.23,
+    0.15,
+    0.32
+   ]
+  }
+ },
+ "channel, fit @12.0": {
+  "+": {
+   "moved": 0.53,
+   "nats": 9.14,
+   "efficiency": [
+    0.21,
+    0.16,
+    0.28
+   ]
+  },
+  "-": {
+   "moved": 0.77,
+   "nats": 9.41,
+   "efficiency": [
+    0.31,
+    0.25,
+    0.37
+   ]
+  }
+ }
+}
