@@ -467,7 +467,7 @@ Last confirmation: 40 families of events that no fit or choice had seen, told tw
 |---|---|---|---|---|
 | **heads weighed by ratings** | **.94 [.74, 1.22]** | .02 [-.04, .07] | **-.7 [-2.3, .9]** | 6 |
 | **recipe**: 16 value heads, no ratings | **.94 [.74, 1.21]** | -.04 [-.10, .01] | -2.3 [-4.1, -.6] | 5 |
-| Y11, strongest form | .60 [.46, .78] | .01 | (-4.8 against the open motive) | 4 |
+| Y11, strongest form | .60 [.46, .78] | .01 | -3.7 [-7.2, -.5] | 4 |
 | ordinary steering (layer 20, every written token) | .44 [.35, .58] | **.29 [.22, .36]** | +.2 [-1.3, 1.8] | 5 |
 
 The tolerances were written down first: other person within .15, facts at most 3 points under the open motive (90 % interval), share at least .8. The first edit passed once and missed the facts once (low end -3.1 over everything), so **near-lossless is not shown, only nearly**. At 12 nats the edits move A 1.3 to 1.4 times as far as the open motive and lose 4 to 8 points of facts.
