@@ -89,7 +89,8 @@ def k1(b, arms_="five:1@4;five:1@12;five:2@12;sixteen:1@4;sixteen:1@12;five:0@4"
 def prose_rows(which, per, seed):
     """which: 'dev' (the 16 spent pieces) or 'final' (24 new ones, phase4.final). Rows as in phase3.night.stories.prose, with the versions good / bad (reason in the text) and why+ / why-"""
     from phase3.night import final as old
-    from . import final, prose as mine
+    from . import final, final2, prose as mine
+    if which == "final2": final = final2
     if which == "dev": R = reasons(prose(range(16), per, seed))
     else:
         keep, kr = old.PROSE, list(mine.REASON)

@@ -235,3 +235,30 @@ Movement the way asked: weighed always .43, "very happy" one write .33, reason +
 
 Foretold: share .8 or more (.92, right), facts within 3 (right), the open sentence a fifth more (wrong: twice as much). **The hope behind it is refuted: more room behind the event does not make the one write stronger** (.36 here, .46 in short texts of these stories). And no advantage in facts is seen, since the baseline loses nothing measurable here either; 32 stories cannot show less than about 7 points.
 **Does it last?** (`phase4/fade.py`, word norms, no judge; first sentence | then thirds of the rest, about 8 sentences.) Weighed, always: .20 | .12 | .08 | .04 [-.05, .12]: fades although it is always there. One write: .00 | .13 | .09 | .12 [.04, .20]: no fading seen. Reason + light edit: .08 | .20 | .16 | .16. Openly in the prompt from the same moment: -.03 | .26 | .19 | .21. The written entries stay in memory, so this is a lasting piece of memory and not a state that survives its removal. 32 development stories, exploratory.
+
+### P5, result (12:43), development stories of C1, clash
+| arm | move | facts | wrong | stories right / wrong way | nats |
+|---|---|---|---|---|---|
+| weighed, always @4 (C1) | .45 [.31, .60] | -7.8 [-13.3, -2.3] | 4.3 | .71 / .11 | 10 |
+| "very happy / unhappy" as memory, one write (P3) | .46 [.38, .56] | +1.2 [-1.2, 4.3] | 0.0 | .81 / .03 | 18 |
+| the same, told or feeling | .59 [.48, .72] | +.8 [-3.5, 5.5] | .4 | .87 / .03 | 20 |
+| "best / worst news", told or feeling | .67 [.52, .85] | -5.1 [-11.7, .4] | 4.3 | .84 / .03 | 20 |
+| "very happy" + weighed @12, told or feeling | 1.05 [.87, 1.22] | -10.9 [-20.3, -1.6] | 9.8 | .92 / .00 | 34 |
+| "very happy" as memory from the start | .73 [.57, .91] | -5.1 [-8.2, -2.0] | 2.0 | .87 / .03 | 28 |
+| **the sentence openly in the prompt, from behind the first sentence on (the prompt is exchanged once)** | **.91 [.79, 1.04]** | -3.9 [-8.2, .4] | 4.7 | **.95 / .00** | 34 |
+| the sentence openly in the prompt from the start | 1.58 [1.35, 1.83] | -14.5 [-23.0, -5.9] | 10.2 | .98 / .00 | 58 |
+
+Foretold: told or feeling .6 / -1 (right); with the weighed edit .8 / -3 (wrong, facts far worse); from the start .7 / -6 (right); open from the start 1.0 / -7 (wrong, twice as strong and as harmful); exchanged prompt a fifth more than the hidden entries with the same facts: wrong, TWICE as much, facts somewhat lower.
+Meaning: the value lies in the MOMENT. Once the event is told, the plain sentence can be read by everything behind it (task, first sentence written so far); the hidden entries give half of that.
+
+## 12. F5: second confirmation, on 24 NEW pieces (`phase4/final2.py`, frozen 12:47, before any text on them)
+Why new ones: P5 was chosen on the development stories, F1's pieces are spent, and development shares did not carry over in F1.
+Rows `prose_rows("final2", 4, 9101)`: 24 families x 4 tellings x both endings = 192 stories x 4 texts, clash cells, task ROOM, seed 41, judge OLMo, then the second judge.
+Arms: unedited; weighed always @4 (baseline); "very happy / unhappy" openly in the prompt, exchanged once behind the first finished sentence (**main arm**); the same sentence openly from the start; the same as hidden memory, told or feeling; the prompt exchanged for a sentence that says nothing (control).
+Criteria (`phase4/confirm2.py`, 95 % intervals over families):
+- C1: main arm moves .9 or more of the baseline (low end .8 or more) AND its facts are better than the baseline's, interval above zero.
+- C2: main arm's facts against the unedited texts: low end above -5 (the brief's goal, -3, is reported separately).
+- C3: main arm against the open sentence from the start at equal movement (that one used on a share of the texts): facts better, interval above zero.
+- C4: hidden sentence, told or feeling: better than the baseline at equal movement, interval above zero, AND facts low end above -5.
+Foretold: main arm 1.0 / -5, so C1 passes, **C2 fails**, C3 passes narrowly (+4), C4 passes the first half and is open on the second; control 0 / 0.
+No further arm will be added to this set for the verdict.

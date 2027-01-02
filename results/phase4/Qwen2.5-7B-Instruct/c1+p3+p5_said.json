@@ -1,0 +1,47 @@
+{
+ "share_told": 0.617,
+ "glad openly in the prompt, told": {
+  "move_told": [
+   0.852,
+   0.695,
+   1.02
+  ],
+  "move_open": [
+   0.967,
+   0.82,
+   1.113
+  ],
+  "facts_told": [
+   -4.43,
+   -9.421,
+   0.0
+  ],
+  "facts_open": [
+   -3.061,
+   -9.574,
+   2.97
+  ]
+ },
+ "glad as memory (own), told": {
+  "move_told": [
+   0.414,
+   0.346,
+   0.51
+  ],
+  "move_open": [
+   0.489,
+   0.344,
+   0.657
+  ],
+  "facts_told": [
+   0.0,
+   -3.876,
+   3.922
+  ],
+  "facts_open": [
+   3.061,
+   -1.266,
+   6.668
+  ]
+ }
+}
