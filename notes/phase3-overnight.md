@@ -732,3 +732,9 @@ In a new scene both people meet, talk and comfort each other; even the written m
 | open motive of A | .96 | .03 | .947 | 69 |
 
 All three predictions met: the other within .15 both ways (the interval of the second reaches .18), B's dial nearly as strong as A's, both together at .82 [.70, .93] and .89 [.74, 1.06] of each alone. Same vectors, found from A's only. Place says who.
+
+### N34. The recipe without ratings and without gradients (05:04 UTC)
+
+The five heads of the channel were chosen with ratings. Chosen instead by agreement of donors between families alone, each head's mean donor in units of the donors' own size there. Foretold efficiency from unedited texts (donors of other families): 1 head .06, 4 heads .14, **8 heads .186, 16 heads .189**, 32 heads .18; channel .208; the whole mean difference .096. So everything needed is 192 pairs of stories with and without a sentence and two forward passes each: no judge, no gradient, no written text. (By gradients too the number of heads was seen; 16 is taken because it is in the middle of the flat part.)
+Goes, untested in writing, into the last confirmation beside the channel. For **OLMo-2-7B as the model that is steered** the long way (own texts, ratings, gradients: 30 minutes) is dropped; the recipe is the stricter test. OLMo has 32 value heads a layer instead of 4: 16 and 64 heads, 4 and 12 nats, judge Qwen2.5-7B.
+Predictions: Qwen final: recipe at least .8 of the channel's swing at equal nats. OLMo: 64 heads at 12 nats at least .8 of its open motive, more than the mean difference, other person within .15.
