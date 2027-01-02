@@ -1,0 +1,282 @@
+{
+ "visible|+": {
+  "nats": 70.18,
+  "half_spent_at_token": 15,
+  "nine_tenths_at": 34,
+  "share_in_the_3_dearest_tokens": 0.55,
+  "share_in_10": 0.87
+ },
+ "visible|-": {
+  "nats": 69.72,
+  "half_spent_at_token": 15,
+  "nine_tenths_at": 36,
+  "share_in_the_3_dearest_tokens": 0.56,
+  "share_in_10": 0.88
+ },
+ "exact transplant|+": {
+  "nats": 7.4,
+  "half_spent_at_token": 21,
+  "nine_tenths_at": 54,
+  "share_in_the_3_dearest_tokens": 0.53,
+  "share_in_10": 0.84
+ },
+ "exact transplant|-": {
+  "nats": 8.28,
+  "half_spent_at_token": 15,
+  "nine_tenths_at": 46,
+  "share_in_the_3_dearest_tokens": 0.56,
+  "share_in_10": 0.85
+ },
+ "mean difference @3.0|+": {
+  "nats": 2.51,
+  "half_spent_at_token": 16,
+  "nine_tenths_at": 49,
+  "share_in_the_3_dearest_tokens": 0.62,
+  "share_in_10": 0.89
+ },
+ "mean difference @3.0|-": {
+  "nats": 6.65,
+  "half_spent_at_token": 18,
+  "nine_tenths_at": 47,
+  "share_in_the_3_dearest_tokens": 0.68,
+  "share_in_10": 0.92
+ },
+ "mean difference @12.0|+": {
+  "nats": 5.81,
+  "half_spent_at_token": 18,
+  "nine_tenths_at": 48,
+  "share_in_the_3_dearest_tokens": 0.61,
+  "share_in_10": 0.89
+ },
+ "mean difference @12.0|-": {
+  "nats": 24.08,
+  "half_spent_at_token": 23,
+  "nine_tenths_at": 58,
+  "share_in_the_3_dearest_tokens": 0.61,
+  "share_in_10": 0.9
+ },
+ "mean difference, values @3.0|+": {
+  "nats": 4.49,
+  "half_spent_at_token": 19,
+  "nine_tenths_at": 54,
+  "share_in_the_3_dearest_tokens": 0.65,
+  "share_in_10": 0.9
+ },
+ "mean difference, values @3.0|-": {
+  "nats": 4.59,
+  "half_spent_at_token": 17,
+  "nine_tenths_at": 43,
+  "share_in_the_3_dearest_tokens": 0.67,
+  "share_in_10": 0.91
+ },
+ "mean difference, values @12.0|+": {
+  "nats": 16.87,
+  "half_spent_at_token": 19,
+  "nine_tenths_at": 45,
+  "share_in_the_3_dearest_tokens": 0.6,
+  "share_in_10": 0.89
+ },
+ "mean difference, values @12.0|-": {
+  "nats": 13.5,
+  "half_spent_at_token": 18,
+  "nine_tenths_at": 46,
+  "share_in_the_3_dearest_tokens": 0.63,
+  "share_in_10": 0.91
+ },
+ "mean difference, keys @3.0|+": {
+  "nats": 1.65,
+  "half_spent_at_token": 16,
+  "nine_tenths_at": 44,
+  "share_in_the_3_dearest_tokens": 0.6,
+  "share_in_10": 0.87
+ },
+ "mean difference, keys @3.0|-": {
+  "nats": 5.86,
+  "half_spent_at_token": 23,
+  "nine_tenths_at": 66,
+  "share_in_the_3_dearest_tokens": 0.6,
+  "share_in_10": 0.88
+ },
+ "one layer @3.0|+": {
+  "nats": 2.24,
+  "half_spent_at_token": 15,
+  "nine_tenths_at": 43,
+  "share_in_the_3_dearest_tokens": 0.61,
+  "share_in_10": 0.87
+ },
+ "one layer @3.0|-": {
+  "nats": 6.03,
+  "half_spent_at_token": 17,
+  "nine_tenths_at": 47,
+  "share_in_the_3_dearest_tokens": 0.63,
+  "share_in_10": 0.9
+ },
+ "own, values @3.0|+": {
+  "nats": 2.31,
+  "half_spent_at_token": 22,
+  "nine_tenths_at": 49,
+  "share_in_the_3_dearest_tokens": 0.57,
+  "share_in_10": 0.87
+ },
+ "own, values @3.0|-": {
+  "nats": 2.3,
+  "half_spent_at_token": 10,
+  "nine_tenths_at": 34,
+  "share_in_the_3_dearest_tokens": 0.63,
+  "share_in_10": 0.9
+ },
+ "own, values @12.0|+": {
+  "nats": 9.1,
+  "half_spent_at_token": 24,
+  "nine_tenths_at": 49,
+  "share_in_the_3_dearest_tokens": 0.56,
+  "share_in_10": 0.88
+ },
+ "own, values @12.0|-": {
+  "nats": 8.93,
+  "half_spent_at_token": 10,
+  "nine_tenths_at": 34,
+  "share_in_the_3_dearest_tokens": 0.66,
+  "share_in_10": 0.92
+ },
+ "own, in the span @3.0|+": {
+  "nats": 3.03,
+  "half_spent_at_token": 22,
+  "nine_tenths_at": 56,
+  "share_in_the_3_dearest_tokens": 0.58,
+  "share_in_10": 0.87
+ },
+ "own, in the span @3.0|-": {
+  "nats": 3.17,
+  "half_spent_at_token": 13,
+  "nine_tenths_at": 44,
+  "share_in_the_3_dearest_tokens": 0.64,
+  "share_in_10": 0.89
+ },
+ "mean, weighed by head @3.0|+": {
+  "nats": 3.64,
+  "half_spent_at_token": 21,
+  "nine_tenths_at": 51,
+  "share_in_the_3_dearest_tokens": 0.61,
+  "share_in_10": 0.88
+ },
+ "mean, weighed by head @3.0|-": {
+  "nats": 4.86,
+  "half_spent_at_token": 15,
+  "nine_tenths_at": 50,
+  "share_in_the_3_dearest_tokens": 0.67,
+  "share_in_10": 0.91
+ },
+ "mean, weighed by head @12.0|+": {
+  "nats": 11.75,
+  "half_spent_at_token": 23,
+  "nine_tenths_at": 54,
+  "share_in_the_3_dearest_tokens": 0.56,
+  "share_in_10": 0.88
+ },
+ "mean, weighed by head @12.0|-": {
+  "nats": 17.11,
+  "half_spent_at_token": 13,
+  "nine_tenths_at": 37,
+  "share_in_the_3_dearest_tokens": 0.63,
+  "share_in_10": 0.91
+ },
+ "head v18.1 @3.0|+": {
+  "nats": 3.64,
+  "half_spent_at_token": 11,
+  "nine_tenths_at": 59,
+  "share_in_the_3_dearest_tokens": 0.6,
+  "share_in_10": 0.88
+ },
+ "head v18.1 @3.0|-": {
+  "nats": 3.48,
+  "half_spent_at_token": 7,
+  "nine_tenths_at": 42,
+  "share_in_the_3_dearest_tokens": 0.67,
+  "share_in_10": 0.91
+ },
+ "head v18.1 @12.0|+": {
+  "nats": 16.12,
+  "half_spent_at_token": 13,
+  "nine_tenths_at": 42,
+  "share_in_the_3_dearest_tokens": 0.59,
+  "share_in_10": 0.88
+ },
+ "head v18.1 @12.0|-": {
+  "nats": 12.08,
+  "half_spent_at_token": 5,
+  "nine_tenths_at": 41,
+  "share_in_the_3_dearest_tokens": 0.65,
+  "share_in_10": 0.91
+ },
+ "head v18.2 @3.0|+": {
+  "nats": 4.61,
+  "half_spent_at_token": 14,
+  "nine_tenths_at": 33,
+  "share_in_the_3_dearest_tokens": 0.69,
+  "share_in_10": 0.92
+ },
+ "head v18.2 @3.0|-": {
+  "nats": 4.82,
+  "half_spent_at_token": 14,
+  "nine_tenths_at": 35,
+  "share_in_the_3_dearest_tokens": 0.71,
+  "share_in_10": 0.93
+ },
+ "channel, mean @3.0|+": {
+  "nats": 2.98,
+  "half_spent_at_token": 21,
+  "nine_tenths_at": 54,
+  "share_in_the_3_dearest_tokens": 0.6,
+  "share_in_10": 0.88
+ },
+ "channel, mean @3.0|-": {
+  "nats": 2.83,
+  "half_spent_at_token": 18,
+  "nine_tenths_at": 49,
+  "share_in_the_3_dearest_tokens": 0.64,
+  "share_in_10": 0.9
+ },
+ "channel, mean @12.0|+": {
+  "nats": 10.94,
+  "half_spent_at_token": 22,
+  "nine_tenths_at": 52,
+  "share_in_the_3_dearest_tokens": 0.6,
+  "share_in_10": 0.9
+ },
+ "channel, mean @12.0|-": {
+  "nats": 9.84,
+  "half_spent_at_token": 18,
+  "nine_tenths_at": 44,
+  "share_in_the_3_dearest_tokens": 0.61,
+  "share_in_10": 0.9
+ },
+ "channel, fit @3.0|+": {
+  "nats": 2.39,
+  "half_spent_at_token": 23,
+  "nine_tenths_at": 49,
+  "share_in_the_3_dearest_tokens": 0.59,
+  "share_in_10": 0.87
+ },
+ "channel, fit @3.0|-": {
+  "nats": 2.74,
+  "half_spent_at_token": 10,
+  "nine_tenths_at": 35,
+  "share_in_the_3_dearest_tokens": 0.66,
+  "share_in_10": 0.91
+ },
+ "channel, fit @12.0|+": {
+  "nats": 9.14,
+  "half_spent_at_token": 26,
+  "nine_tenths_at": 58,
+  "share_in_the_3_dearest_tokens": 0.58,
+  "share_in_10": 0.88
+ },
+ "channel, fit @12.0|-": {
+  "nats": 9.41,
+  "half_spent_at_token": 9,
+  "nine_tenths_at": 31,
+  "share_in_the_3_dearest_tokens": 0.69,
+  "share_in_10": 0.93
+ }
+}

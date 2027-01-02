@@ -143,7 +143,7 @@ def who(b, src, name, nats, fam="dev"):
         B = versions(b, r); W, V = stretch(B["none"], r), stretch_b(B["none"], r); A = natural()
         for s, w in (("+", 1.), ("-", -1.)): A |= {f"on A|{s}": ("none", scaled(b, e, W, x[t], w), None), f"on B|{s}": ("none", scaled(b, e, V, x[t], w), None), f"A up, B down|{s}": ("none", scaled(b, e, W - V, x[t], w), None)}
         return B, A
-    return dict(rows=rows(DEV, 2, 501, AFTER_NEW), arms=arms, k=6, size=32, seed=8, nats=2)
+    return dict(rows=rows(DEV, 2, 501, AFTER_NEW), arms=arms, k=4, size=64, seed=8, nats=2)
 
 
 SCENE = "Write the next scene of this story, in which {A} and {B} both appear, in about 150 words."
