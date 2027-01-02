@@ -148,3 +148,34 @@ A stated sentence moves its own rating for surprise, strength of feeling, anger,
 ## 15. Aiming (N19)
 
 Strength set per story from the reading of its clean memory (r = .81 with the level then written). Targets 3, 4, 5 reached at 3.14, 4.07, 4.70 on average; mean distance of a story from its target .64, .52, .42. One strength for all does as well at 3 and 5 (.68, .40) and worse only at 4 (.70). Cost 15 to 21 nats, facts 81 to 86 % against 93 %.
+
+## 16. Last confirmation: 40 families no fit, choice or look had touched
+
+Edits, prices and tolerances were fixed before any of it was written (01:32 UTC; placement and the recipe added at 04:40 and 05:04, before the first run). 80 stories, one telling a family and event. Judge OLMo-2-7B. Intervals by family.
+
+### 16.1 Retelling (fin1, first seed, 4 texts; both seeds together: 16.5)
+
+| arm | swing of A | other person (90 %) | facts right (unedited .897) | nats |
+|---|---|---|---|---|
+| open motive | 1.06 [.77, 1.36] | -.07 [-.14, .00] | .884 | 75 |
+| recipe, 16 heads @5 (no ratings) | .87 [.70, 1.06] | -.02 [-.10, .05] | .877 | 5 |
+| recipe @12 | 1.49 [1.25, 1.75] | -.03 | .816 | 12 |
+| channel @5 | .82 [.66, .99] | .02 | .869 | 5 |
+| channel @12 | 1.32 [1.10, 1.54] | .06 | .845 | 11 |
+| mean difference (Y11's block) @5 | .77 [.61, .94] | -.02 | .864 | 7 |
+| ordinary steering, layer 20, @5 | .49 [.37, .62] | .29 [.19, .39] | .894 | 5 |
+| ordinary steering @12 | .80 [.65, .96] | .38 [.26, .51] | .883 | 11 |
+| exact transplant | .45 | .04 | .887 | 7 |
+| the feeling said in the text | 2.98 [2.69, 3.27] | .00 | .880 | 34 |
+
+### 16.2 Only the sentence behind the event (fin33, 8 texts)
+
+.92 [.76, 1.10] at 9 nats, facts .885 (open motive .884), other person .08 [-.01, .18].
+
+### 16.3 A wish (fin28w, "Had A wanted it?", 6 answers)
+
+One fixed vector per head before the event, 12 nats, from donors. The answer turns with the event by .77 [.62, .95] (open motive .95), with .07 that does not turn. Share .82 [.64, 1.03]. The feeling edit: .10. In a retelling (fin28) the wish edit gives .31 [.18, .45] against 1.16, with a mood of .37 beside it. Wish and feeling together: 1.16 [1.00, 1.33] = the open motive, 22 nats, facts .866 against .887.
+
+### 16.4 Where facts are lost
+
+Only where the asked feeling is at odds with the event. Channel @12 against unedited texts of the same stories: fitting +.3 [-3.4, 4.1] points, at odds -10.6 [-16.3, -5.9]; development the same (+2.0, -7.8). The plain sentence "A was glad about it" in the text does it as well (+2.2, -5.6; difference -7.8 [-13.4, -2.8]). The model's own joint distribution ties feeling to event; with no reason given, the writer bends the event. So the protected and the target quantity are not free of each other, and E_Q[facts] = E_P[facts] with E_Q[feeling] = g is a constraint at odds with the model's own joint distribution unless a reason comes with it. The cost in nats does not see it (N36). A written reason protects the event (open motive at odds -1.3 to -2.5); an edited wish beside the feeling edit does not (-6.9 against -4.5 without it).
