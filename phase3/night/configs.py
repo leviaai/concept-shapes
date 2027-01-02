@@ -102,7 +102,7 @@ def n4(b, src="n3", nats="3", mode="late", names="", high="", nats_high="12", k=
     E = torch.load(f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/{src}_directions.pt"); E = {n: E[n] for n in names.split(";")} if names else E; T = [float(t) for t in nats.split(",")]; TH = [float(t) for t in nats_high.split(",")]; at = {n: T + (TH if n in high.split(";") else []) for n in E}; X = {n: price(b, {n: e}, at[n], mode)[n] for n, e in E.items()}
     def arms(b, r):
         B = versions(b, r); W = stretch(B["none"], r); A = natural(); on = W.sum(-1) > 0; [A.update({f"exact transplant|{s}": ("none", dict(swap=(moved(B["none"], B[q], on), on)), None)}) for s, q in (("+", "good"), ("-", "bad"))]; [A.update({f"{n} @{t}|{s}": ("none", scaled(b, e, W, X[n][t], w, mode), None) for s, w in (("+", 1.), ("-", -1.))}) for n, e in E.items() for t in at[n]]; return B, A
-    return dict(rows=rows(DEV, 2, 401 + int(other), AFTER_NEW), arms=arms, k=int(k), size=256 // int(k) if b.d <= 1024 else 4, seed=5 + int(other), nats=int(paid))
+    return dict(rows=rows(DEV, 2, 401 + int(other), AFTER_NEW), arms=arms, k=int(k), size=256 // int(k) if b.d <= 1024 else 40, seed=5 + int(other), nats=int(paid))
 
 
 def best(b, src, name, nats, mode="late", kinds=None):

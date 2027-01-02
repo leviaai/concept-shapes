@@ -178,7 +178,9 @@ One fixed vector per head before the event, 12 nats, from donors. The answer tur
 
 ### 16.4 Where facts are lost
 
-Only where the asked feeling is at odds with the event. Channel @12 against unedited texts of the same stories: fitting +.3 [-3.4, 4.1] points, at odds -10.6 [-16.3, -5.9]; development the same (+2.0, -7.8). The plain sentence "A was glad about it" in the text does it as well (+2.2, -5.6; difference -7.8 [-13.4, -2.8]). The model's own joint distribution ties feeling to event; with no reason given, the writer bends the event. So the protected and the target quantity are not free of each other, and E_Q[facts] = E_P[facts] with E_Q[feeling] = g is a constraint at odds with the model's own joint distribution unless a reason comes with it. The cost in nats does not see it (N36). A written reason protects the event (open motive at odds -1.3 to -2.5); an edited wish beside the feeling edit does not (-6.9 against -4.5 without it).
+Strong edits on Qwen lose facts mainly where the asked feeling is at odds with the event, by both judges. Against unedited texts of the same stories: channel @12 fitting +.3 [-3.4, 4.1] points, at odds -10.6 [-16.3, -5.9] (second judge +.6, -5.9 [-10.9, -1.3]); recipe @12 +.9 and -17.2 (second judge .0, -12.8 [-17.8, -8.1]). The second seed, foretold: +3.1 and -10.0 for the channel. At 5 nats the split is small, and the edit weighed by heads does not show it. A written motive does not lose facts there; an edited wish beside the feeling edit does not help (-6.9 against -4.5 without it).
+
+Not general: OLMo-2-7B as the writer does not show it (+2.0 [-5.9, 10.2]). And **a plain sentence "A was glad about it" loses facts there by the first judge only** (difference -7.8 [-13.4, -2.8]; second judge -1.6 [-5.9, 3.1]), so the explanation first written here, that the writer bends the event to the feeling whatever brings the feeling about, is withdrawn. The cost in nats does not see the loss (N36).
 
 ### 16.5 Both seeds together (fin1 + fin2, 80 stories x 8 texts)
 
@@ -229,3 +231,7 @@ Whether a donor edit will work can be read beforehand from unedited texts and th
 ## 19. Directions to leave
 
 Local maps and weights by context for this task (at best 10 % more); the story's own donor or own gradient; guards against the other person or the facts inside the edit; a wish learnt from ratings; keys; single strengths above 5 nats; choosing the cheaper of two edited texts; KL alone as the measure of damage; one vector for two places.
+
+## 20. A second model family (N37)
+
+OLMo-2-7B as the writer, the recipe from scratch (64 of its 1024 value heads, layers 14 to 31), judge Qwen2.5-7B, 64 development stories x 4. At 12 nats 3.66 [3.11, 4.20] = 1.42 of its open motive (2.57), facts -.6 points [-4.7, 3.5] against unedited; at 4 nats 1.91 (.74), facts +1.6. The plain mean difference does as well (.87 at 4, 1.37 at 12), so choosing heads brings nothing there. Other person by this judge -.2 to -.5, as under the open motive (-.51); by words .03.

@@ -959,3 +959,27 @@ The recipe asked for the heads in which donors of different families agree. For 
 Technical: OLMo-7B ran out of memory at once (entries eight times as wide); smaller batches, queued again; the edit with 16 of its 1024 heads is dropped for time. Lost: 2 minutes of card time there, 6 here.
 
 **The forecast would have told N7 beforehand** (08:12 UTC, CPU; slopes at the unedited texts, 192 stories x 16, ratings of the concept itself): donors' edit for strength of feeling r = .15 with its own rating and at most .05 with the other three; for surprise r = .03. In writing: strength .92 spreads and selective, surprise .04. Two more edits, of other concepts, in line with the law of section 3 (anger, guilt and tiredness were not rated on the unedited texts). So whether a donor edit for a new concept will work can be checked before anything is steered.
+- Technical (08:16 UTC): OLMo-7B was started with one story a batch (run.py already divides batches by eight for it, and I had cut them as well): stopped after one story (own process), now five stories a batch, 12 minutes instead of 45. Lost: 3 minutes. Qwen-3B stopped at once for a missing folder; queued again behind it.
+
+### N37. The recipe on OLMo-2-7B, from scratch (08:32 UTC; 64 dev stories x 4; 64 of 1024 value heads, layers 14 to 31; judge Qwen2.5-7B)
+
+| arm | swing | share of its open motive | facts right (unedited .871) | against unedited | nats |
+|---|---|---|---|---|---|
+| open motive | 2.57 [1.78, 3.37] | 1 | .932 | +6.1 [.8, 11.7] | 63 |
+| recipe @4 | 1.91 [1.54, 2.27] | .74 | .887 | +1.6 [-.8, 4.1] | 4.7 |
+| **recipe @12** | **3.66 [3.11, 4.20]** | **1.42** | .865 | -.6 [-4.7, 3.5] | 12 |
+| mean difference @4 | 2.23 | .87 | .895 | +2.3 | 7.4 |
+| mean difference @12 | 3.51 | 1.37 | .852 | -2.0 [-8.8, 4.9] | 16 |
+| exact transplant | 1.26 | .49 | .928 | | 10 |
+
+Words about A agree (recipe @12 2.05 of the open motive, @4 1.19). Other person by this judge: -.2 to -.5 under the edits and -.51 under the open motive itself (the contrast this judge makes); by words nothing (.03 to .04 for the recipe).
+Predictions: recipe @12 at least .8 of the open motive: **met** (1.42). More than the mean difference at the same price: **not met** (equal per nat, .74 against .87 at 4). Other person within .15: **not met by the judge**, met by words, same as the open motive.
+So one fixed edit without ratings works on a second family of models, trained by others, with another memory layout. The gain of choosing heads does not: there the plain mean difference is as good.
+
+### CORRECTION: facts lost where feeling and event are at odds (08:32 UTC)
+
+Checked with the second judge on the same texts (fin1) and on the second model:
+- **Strong edits on Qwen: holds by both judges.** At odds minus fitting, recipe @12: OLMo -18.1 [-25.0, -11.3], second judge -12.8 [-18.1, -7.5]; channel @12: -10.9 and -6.6 [-11.6, -1.6].
+- **"The plain sentence does it as well": does NOT hold.** OLMo -7.8 [-13.4, -2.8], second judge -1.6 [-5.9, 3.1]. That was part of what I built the explanation on ("the writer bends the event to fit, edit or not"); taken back. OLMo as a judge may read the event off the feeling.
+- **On OLMo as the writer: not there** (recipe @12 +2.0 [-5.9, 10.2]).
+What is left: strong edits of Qwen's memory lose facts mainly where the asked feeling is at odds with the event; why, is open. Facts over all cells by the second judge: weighed @5 +1.3 [-1.9, 4.2], recipe @5 -1.1, channel @12 -2.7, recipe @12 -6.4 [-9.5, -3.4]: milder than by OLMo, same order.

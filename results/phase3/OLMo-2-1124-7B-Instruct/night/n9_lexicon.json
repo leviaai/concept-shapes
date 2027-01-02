@@ -1,0 +1,90 @@
+{
+ "visible": {
+  "swing": [
+   0.56,
+   0.36,
+   0.76
+  ],
+  "share": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "exact transplant": {
+  "swing": [
+   0.54,
+   0.46,
+   0.63
+  ],
+  "share": [
+   0.97,
+   0.74,
+   1.45
+  ]
+ },
+ "recipe, 64 heads @4.0": {
+  "swing": [
+   0.67,
+   0.54,
+   0.82
+  ],
+  "share": [
+   1.19,
+   0.82,
+   2.02
+  ]
+ },
+ "recipe, 64 heads @12.0": {
+  "swing": [
+   1.15,
+   1.0,
+   1.36
+  ],
+  "share": [
+   2.05,
+   1.47,
+   3.43
+  ]
+ },
+ "mean difference @4.0": {
+  "swing": [
+   0.88,
+   0.72,
+   1.08
+  ],
+  "share": [
+   1.57,
+   1.05,
+   2.76
+  ]
+ },
+ "mean difference @12.0": {
+  "swing": [
+   1.25,
+   1.05,
+   1.49
+  ],
+  "share": [
+   2.23,
+   1.6,
+   3.56
+  ]
+ },
+ "wishes put into the text (part of the texts with a word of wanting about A)": {
+  "none|": 0.027,
+  "control|": 0.043,
+  "visible|+": 0.16,
+  "visible|-": 0.203,
+  "exact transplant|+": 0.039,
+  "exact transplant|-": 0.055,
+  "recipe, 64 heads @4.0|+": 0.02,
+  "recipe, 64 heads @4.0|-": 0.043,
+  "recipe, 64 heads @12.0|+": 0.055,
+  "recipe, 64 heads @12.0|-": 0.043,
+  "mean difference @4.0|+": 0.016,
+  "mean difference @4.0|-": 0.043,
+  "mean difference @12.0|+": 0.027,
+  "mean difference @12.0|-": 0.098
+ }
+}

@@ -477,7 +477,8 @@ The tolerances were written down first: other person within .15, facts at most 3
 - **No ratings needed.** 192 pairs of stories and two forward passes each find 16 heads and their vectors ("recipe"); it does as well as the heads chosen with ratings.
 - **Place says who.** On one person's words it moves that person (1.14 of 9 points, the other -.01), on the other's words the other (1.01, .07), both ways at once in one pass.
 - **What A had wanted can be set too**, by a second fixed edit before the event is told: asked about it, the model follows the edited wish four fifths as far as the written one, and the sign turns with the event. In a retelling the same edit has only a quarter of the effect.
-- **Facts get lost where feeling and event are at odds**, and only there (-11 points at 12 nats against 0 where they fit). Writing "A was glad about it" into the text does the same. A written reason prevents it, an edited wish does not. Leaving the event's own words alone helps.
+- **Strong edits lose facts where the asked feeling is at odds with the event** (-11 points at 12 nats against 0 where they fit; both judges), not at 5 nats and not on OLMo. An edited wish beside it does not help. Leaving the event's own words alone does.
+- **A second model family:** the recipe from scratch on OLMo-2-7B moves it 1.4 times as far as its open motive at 12 nats; there the plain mean difference is as good.
 - **What an edit will do can be read off the unedited model**: r = .94 over ten edits. It fails where the stories it was read from share a confound (it did once).
 - Did not work: local maps or weights by context (10 % at best), the story's own donor or gradient, a guard for the other person and the facts, a wish learnt from ratings (an amplifier), choosing the cheaper of two edited texts, one vector that is a wish before the event and a feeling after it.
 - Open: whether the edit holds after it is withdrawn (the test could not tell).
