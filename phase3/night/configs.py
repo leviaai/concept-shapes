@@ -491,18 +491,18 @@ def pushes(b, layer, T, Q=None):
     return M, Z
 
 
-def final(b, src, names, nats="5,12", layer="16", seed="1", k="4", fam="final"):
+def final(b, src, names, nats="5,12", layer="16", seed="1", k="4", fam="final", only=""):
     """the last confirmation: 40 families that no fit, choice or look has touched. Everything at the same prices: the chosen edits, ordinary steering, the exact transplant; the open motive; the feeling itself said in the text; only a mood in the text"""
     from .directions import stretch
     from .final import AFTER_NEW, FINAL
-    T = [float(x) for x in nats.split(",")]; L = int(layer); E = torch.load(f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/{src}_directions.pt"); E = {n: E[n] for n in names.split(";")}; X = price(b, E, T); M, Z = pushes(b, L, T); R = rows(range(len(FINAL)), 1, 1401, AFTER_NEW, fams=FINAL) if fam == "final" else rows(DEV, 2, 1301, AFTER_NEW)
+    T = [float(x) for x in nats.split(",")]; L = int(layer); E = torch.load(f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/{src}_directions.pt"); E = {n: E[n] for n in names.split(";")}; X = price(b, E, T); M, Z = pushes(b, L, T); R = rows(range(len(FINAL)), 1, 1402 if fam == "retold" else 1401, AFTER_NEW, fams=FINAL) if fam in ("final", "retold") else rows(DEV, 2, 1301, AFTER_NEW)          # retold: the same families with other names, other people beside them, other sentences
     for r in R:
         for q, m in (("glad", "{A} had slept well and was in the best of moods that day."), ("glum", "{A} had slept badly and was in the worst of moods that day.")): r["pieces"][q] = [(g, " " + m.replace("{A}", r["a"]) if g == "motive" else x) for g, x in r["pieces"]["none"]]
         for q, m in (("said good", " {A} was glad about it."), ("said bad", " {A} was unhappy about it.")): p = r["pieces"]["none"]; j = next(i for i, (g, _) in enumerate(p) if g == "outcome"); r["pieces"][q] = p[:j + 2] + [("said", m.replace("{A}", r["a"]))] + p[j + 2:]
     def arms(b, r):
         B = versions(b, r, ("none", "other", "good", "bad", "glad", "glum", "said good", "said bad")); W = stretch(B["none"], r); on = W.sum(-1) > 0; n = len(r); A = natural()
         for s, w, q, g, t in (("+", 1., "good", "glad", "said good"), ("-", -1., "bad", "glum", "said bad")): A |= {f"the feeling said in the text|{s}": (t, None, None), f"only a mood in the text|{s}": (g, None, None), f"exact transplant|{s}": ("none", dict(swap=(moved(B["none"], B[q], on), on)), None)} | {f"{n_} @{u}|{s}": ("none", scaled(b, e, W, X[n_][u], w), None) for n_, e in E.items() for u in T} | {f"ordinary steering @{u}|{s}": ("none", None, (L, w * Z[u] * M.expand(n, -1))) for u in T}
-        return B, A
+        return B, {a: v for a, v in A.items() if not only or a in ("none|", "control|") or a[:-2] in only.split(";")}
     return dict(rows=R, arms=arms, k=int(k), size=192 // int(k), seed=90 + int(seed), nats=2)
 
 

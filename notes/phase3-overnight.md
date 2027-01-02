@@ -875,3 +875,29 @@ Fitting minus at odds: .46; both edits add up.
 **The strongest single result on interpretation.** Asked what A had wanted, the model answers from the edited wish on 40 families never seen, four fifths as far as from the written motive, with the sign turning with the event and next to no mood: in the text there is nothing about a wish. Development said .76 share (one full stop, N24w). It holds for an answer about the wish; in a retelling the same edit gives a quarter of the open motive (fin28).
 
 **Does an edited wish count as a reason?** (07:02 UTC, CPU, odds.py on fin28 and n28) **No.** If a reason is what keeps the facts when feeling and event clash, the wish edit put beside the feeling edit should mend them. At odds, points against unedited: feeling alone @4 -4.5 [-8.0, -1.1]; with the fitting wish -6.9 [-11.6, -2.7] (development -4.4 and -10.9). Open motive in words -1.3. In the cell where the event happens and A is unhappy about it the written motive moves furthest (swing 1.60) and loses nothing (.856 against .844 unedited). So what protects the event is a reason the writer can repeat; an edited wish only adds its own cost. The split by fit and clash itself holds on all five runs looked at (differences -5 to -18 points at 12 nats, -5 to -6 at 4).
+
+- 07:06 UTC, before it ran: in the prose half of the confirmation (finp) the recipe takes the place of the edit weighed by heads (needs no ratings, and did as well on fin1).
+
+### LAST CONFIRMATION, both seeds (fin1 + fin2, 07:24 UTC): 80 stories of 40 untouched families x 8 texts
+
+Unedited: A 4.26, facts of A right .889, of the other person .836, English 7.43 of 9.
+
+| arm | swing of A | share | other person (90 %) | facts right | against open motive, points (90 % low end) | nats | stories the right way | passes |
+|---|---|---|---|---|---|---|---|---|
+| open motive | 1.06 [.79, 1.34] | 1 | -.04 [-.14, .06] | .881 | | 76 | .85 | |
+| **weighed by head @5** | **.94 [.78, 1.12]** | **.89 [.68, 1.20]** | **.04 [-.02, .10]** | **.878** | **-.3 (-2.9)** | 5.8 | .96 | **all three** |
+| recipe, 16 heads @5 (no ratings) | .89 [.73, 1.06] | .84 [.64, 1.13] | -.03 [-.09, .03] | .873 | -.9 (-3.8) | 4.9 | .95 | other, share |
+| channel, mean @5 | .84 [.70, .99] | .79 | .09 [.01, .16] | .868 | -1.3 (-4.7) | 4.6 | .95 | none (each by a hair) |
+| mean difference @5 (Y11's block) | .80 [.65, .96] | .76 | .00 | .868 | -1.3 (-4.5) | 7.1 | .94 | other |
+| ordinary steering @5 | .49 [.39, .59] | .46 | **.29 [.20, .37]** | .894 | +1.3 (-1.9) | 4.7 | .88 | facts |
+| recipe @12 | 1.47 [1.27, 1.69] | 1.38 | -.03 | .813 | -6.8 (-10.5) | 12 | 1.00 | other, share |
+| channel @12 | 1.37 [1.19, 1.55] | 1.29 | .08 | .846 | -3.5 (-6.6) | 11 | .99 | share |
+| weighed @12 | 1.42 | 1.33 | .16 | .851 | -3.0 (-6.0) | 13 | .99 | share |
+| mean difference @12 | 1.10 | 1.04 | .04 | .856 | -2.5 (-5.7) | 15 | .97 | other, share |
+| ordinary steering @12 | .83 [.69, .96] | .78 | **.41 [.29, .53]** | .889 | +.8 (-2.3) | 11 | .97 | facts |
+| exact transplant | .45 | .42 | .07 | .870 | -1.1 (-4.4) | 7.5 | .79 | none |
+| the feeling said in the text | 2.91 [2.65, 3.17] | 2.75 | .00 | .880 | -.2 (-3.6) | 33 | 1.00 | other, share |
+
+Facts of the other person .82 to .85 and English 7.3 to 7.4 in every arm: no change.
+**By the tolerances of 01:32 UTC one edit passes all three: value heads weighed by ratings, 5 nats.** Against this: it is one of ten edited arms, its facts pass by a tenth of a point, the share passes by its value and not by its interval, and "near-lossless" is measured against a written motive that itself is not free (.8 of a point of facts). So it is a candidate, not a finding, until it passes again. **fin3 (queued): the same 40 families told anew** (other names, other neighbours, other sentences; no text the same), 8 texts each: this edit, the recipe, ordinary steering, all @5. Prediction: weighed again over .8 of the open motive with the other person inside .15; facts within 2 points of the open motive's; whether the low end clears -3 is even odds.
+**Prediction for fin2 on fit and clash: met.** Channel @12 fitting +3.1, at odds -10.0 (difference -13.1 [-19.4, -6.9]); recipe @12 +2.2 and -16.3. The weighed edit @5 shows no such split (fitting -1.6, at odds -.6).
