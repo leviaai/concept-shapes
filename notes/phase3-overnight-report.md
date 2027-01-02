@@ -80,3 +80,15 @@ The clean memory projected on the edit's own vector, averaged over the five head
 ## 6. Mediation (N20)
 
 Natural entries of the story that says the motive, put into these five heads only, bring .37 [.12, .74] of what all 224 heads bring, for a fifth of the nats; five other value heads of the same layers .04; everything but the five .40.
+
+## 7. What is changed: a feeling, not a wish (N6b, N6c, N24)
+
+**7.1 A test that mood cannot pass.** Take stories in which the event happens and stories in which it does not. A changed mood moves the writing the same way in both. A changed wish moves it in opposite ways. Half the difference is called the part that *turns*.
+
+**7.2 The feeling edit fails it.** Asked "Did A want it?", the open motive turns the answer by .68 [.52, .85], the five-head edit at 12 nats by .02 [-.03, .08]; it raises every answer a little (.18), like the sentence "A was in the best of moods". It does change what A says about the outcome ("Is this what you wanted?": .51 against .39 under the open motive), because content people say yes. First written down as changed interpretation, then cut down to this.
+
+**7.3 Why: two directions at right angles.** Donors behind the outcome carry a feeling part (.15 of their squared length in the five heads) and a wish part (.08), cosine .07. Averaging "better - worse" over both outcomes keeps the first and cancels the second.
+
+**7.4 An edit of the wish, before the outcome, passes it.** Mean of "had wanted - had not wanted" over 192 other stories, put on the full stop of a neutral sentence and the bridge behind it, added while the prompt is read, at 12 nats: turns .30 [.10, .53], mood .12 [-.04, .29], a third of the open motive (.93), three quarters of the exact transplant at the same places (.40). One token alone: .25 [.10, .45].
+
+**7.5 The model then remembers another wish.** Asked "Did A want it?", it moves by .58 [.36, .80] under the edit of that one full stop, .76 of the open motive's .76 [.58, .92]; the feeling edits and a plain mood move the same answer by .18 to .36 only.

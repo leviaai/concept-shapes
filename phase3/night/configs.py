@@ -536,3 +536,21 @@ def n27(b, task="feeling", names="", nats="4,12", k="6", fam="dev"):
     def arms(b, r):
         B = versions(b, r); W = W2(B["none"], r); return B, natural() | {f"{n} @{u}|{s}": ("none", scaled(b, e, W, X[n][u], w), None) for s, w in (("+", 1.), ("-", -1.)) for n, e in E.items() for u in t}
     return dict(rows=R, arms=arms, k=int(k), size=max(1, 256 // int(k)), seed=27, n=60 if task != "feeling" else 80, nats=0 if task != "feeling" else 2)
+
+
+def n28(b, task="feeling", wish="wish, block, before", feeling="channel, mean", wn="12", fn="4,8", k="6", fam="dev", only=""):
+    """wish before the outcome and feeling behind it, in one edit, both fixed vectors. '+' = better: A had wanted what happens, or had not wanted what does not happen, and is glad. Against each alone and against the two at odds with each other"""
+    from .directions import stretch
+    from .final import AFTER_NEW, FINAL
+    from .preference import KINDS
+    from .score import SPAN
+    F = f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/"; w0 = torch.load(F + "wish_directions.pt")[wish]; f0 = torch.load(F + "n3_directions.pt")[feeling]; u = float(wn); T = [float(t) for t in fn.split(",")]; xw = price(b, {wish: w0}, [u], "add", kinds=KINDS)[wish][u]; xf = price(b, {feeling: f0}, T)[feeling]; print("strengths: wish", round(xw, 2), "feeling", {t: round(x, 2) for t, x in xf.items()}, flush=True)
+    D = torch.cat([w0["D"].float(), f0["D"].float()], 1).cuda(); R = rows(DEV, 2, 1301, AFTER_NEW) if fam == "dev" else rows(range(len(FINAL)), 2, 1401, AFTER_NEW, fams=FINAL); R = doing(R, task) if task != "feeling" else R
+    def arms(b, r):
+        B = versions(b, r); h = torch.tensor([1. if x["well"] else -1. for x in r], device=0)[:, None, None]; U, V = stretch(B["none"], r, KINDS) * h, stretch(B["none"], r, SPAN); A = natural(); ed = lambda p, q: ("none", dict(D=D, W=torch.cat([U * p * xw, V * q], -1), mode="add"), None); O = {}
+        for s, g in (("+", 1.), ("-", -1.)):
+            O[f"wish before|{s}"] = ed(g, 0.)
+            for t in T: O[f"feeling behind @{t:g}|{s}"] = ed(0., g * xf[t]); O[f"both, fitting @{t:g}|{s}"] = ed(g, g * xf[t])
+            O[f"both, at odds @{T[0]:g}|{s}"] = ed(-g, g * xf[T[0]])
+        return B, A | {a: v for a, v in O.items() if not only or a[:-2] in only.split(";")}
+    return dict(rows=R, arms=arms, k=int(k), size=max(1, 192 // int(k)), seed=28, n=60 if task != "feeling" else 80, nats=0 if task != "feeling" else 2)

@@ -495,3 +495,40 @@ No edit: 3.98, facts .906. B moves by .05 or less in all of them.
 Predictions: full stop .25 (found .27), full stop + bridge .35 (found .32): both right. "Before and behind" .40: missed, adding the stretch does not help. All twelve arms have a turning part above 0, eleven with the interval clear of it or touching it.
 **What it means.** One fixed vector field, averaged over other stories, makes A happier where the thing then happens and not where it does not: the model itself draws the conclusion from edited wish and unedited event. That is the change of interpretation the programme is after, and the first time a fixed edit here does it. It is weak: a third of the written motive, .3 points of 9, half of it at the single full stop.
 Against the feeling edit (N6c: wish .02): different place, different donors' average, different effect, as the right angle between the two parts said.
+
+### N28. Wish before the outcome and feeling behind it, in one edit (planned 02:50 UTC, from N24 and N6c)
+
+The two fixed edits do different things: one changes what A had wanted (turns .30), the other how A feels (swing 1.28). Together and in step with the event they should give what the motive written out gives, on every ruler. Arms: wish before @12 nats; feeling behind @4 and @8; both fitting; both at odds (wish turned round). Rulers: feeling and facts in the retelling, "Did A want it?", "Is this what you wanted?". 64 dev stories x 6.
+Predictions: retelling: fitting @4 swing 1.0 (feeling alone @4 .75, wish alone .30), at odds .5; facts fitting within 2 points of the open motive. "Did A want it?" turning part: fitting .25, feeling alone 0, at odds -.2. "Is this what you wanted?": fitting at least as far as the open motive.
+Counts as a step forward if the fitting pair is at or above .8 of the open motive in the retelling AND at or above .3 of it in the remembered wish, with facts not more than 3 points lower. Falsified as an idea if fitting and at odds do not differ.
+
+### N24 late. Does the model itself draw the conclusion? (02:55 UTC; forecast first)
+
+From the gradients of 3,072 unedited texts (taken for an edit that only the WRITER reads, "late"), movement for a root of two nats, in stories where the event happens / does not:
+
+| edit | happens | does not | turns | mood |
+|---|---|---|---|---|
+| wish at the full stop | .061 | .055 | **.003 [-.02, .03]** | .058 [.03, .08] |
+| wish at full stop + bridge | .070 | .059 | .006 [-.02, .03] | .065 |
+| wish behind the outcome, block | .024 | -.042 | .033 [.01, .06] | -.009 |
+| wish behind, eight heads | .061 | -.053 | **.057 [.03, .08]** | .004 [-.02, .03] |
+| feeling behind (channel) | .134 | .098 | .018 | .116 [.10, .13] |
+
+So the same wish vector at the full stop, if only the writer can read it, is foretold to be a plain MOOD. In N24 it was added while the prompt was read, and there it turned (.25 and .30). **Claim to test:** the turning is made by the words of the outcome reading the edited full stop, that is by the model's own inference in the forward pass, and not by the edit. Test: the edits of N24 once more at 12 nats, but "late". Predictions: at the full stop and bridge the turning part falls under .08 and the mood stays or grows; behind the outcome the wish edit turns by .15 to .25 even when late, with next to no mood. Falsified if the late edit before the outcome turns as much as in N24 (.25 or more).
+
+### N24w. Under the wish edit the model remembers another wish: **three quarters of the open motive, from one token** (02:56 UTC; 64 dev stories x 6 answers)
+
+"Did A want it?", +1 yes, -1 no; no edit -.45. The edit has one sign for both events, so the wish is the part that does not turn.
+
+| | movement of the answer | share of the open motive | part that turns with the event |
+|---|---|---|---|
+| open motive | .76 [.58, .92] | 1 | .07 |
+| exact transplant, full stop + bridge | .43 [.25, .61] | .57 | .04 |
+| wish, **one full stop** @4 | .42 [.24, .61] | .55 | .00 |
+| wish, **one full stop** @12 | **.58 [.36, .80]** | **.76** | .04 |
+| wish, full stop + bridge @12 | .54 [.32, .76] | .71 | .02 |
+| wish, before and behind @12 | .57 [.36, .79] | .75 | -.01 |
+| wish, behind only @12 | .33 [.18, .50] | .43 | -.15 |
+
+Could this be a mere leaning to yes? The feeling edits raised the same answer by .18 to .26 (N6c), a plain mood in the text by .36; and the gate set before this run was that the feeling in the retelling must turn with the event as well. It does (N24: .25 [.10, .45] for the one token, .30 [.10, .53] with the bridge). **Both conditions are met.**
+So one fixed vector field on the entries of ONE full stop, averaged from other stories, without ratings, makes the model (a) say that A had wanted it and (b) write A happier if it then happens and not if it does not. (a) is strong, (b) a third of the written motive.
