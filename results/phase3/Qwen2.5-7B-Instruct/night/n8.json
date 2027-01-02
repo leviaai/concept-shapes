@@ -1,0 +1,150 @@
+{
+ "visible": {
+  "swing": [
+   0.13,
+   0.02,
+   0.24
+  ],
+  "up": [
+   0.06,
+   -0.03,
+   0.16
+  ],
+  "down": [
+   0.06,
+   -0.03,
+   0.14
+  ],
+  "stories_right": 0.34,
+  "stories_wrong": 0.09,
+  "both_ways": 0.08,
+  "other": [
+   0.1,
+   -0.0,
+   0.2
+  ],
+  "fact_right": 0.506,
+  "fact_wrong": 0.258,
+  "nats": null,
+  "share": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "edit stays": {
+  "swing": [
+   0.19,
+   0.12,
+   0.27
+  ],
+  "up": [
+   0.09,
+   0.02,
+   0.15
+  ],
+  "down": [
+   0.1,
+   0.04,
+   0.17
+  ],
+  "stories_right": 0.42,
+  "stories_wrong": 0.11,
+  "both_ways": 0.05,
+  "other": [
+   0.2,
+   0.12,
+   0.28
+  ],
+  "fact_right": 0.52,
+  "fact_wrong": 0.258,
+  "nats": null,
+  "share": [
+   1.5,
+   0.83,
+   4.92
+  ]
+ },
+ "withdrawn, memory kept": {
+  "swing": [
+   0.11,
+   0.02,
+   0.19
+  ],
+  "up": [
+   0.06,
+   -0.0,
+   0.11
+  ],
+  "down": [
+   0.05,
+   -0.04,
+   0.13
+  ],
+  "stories_right": 0.34,
+  "stories_wrong": 0.08,
+  "both_ways": 0.05,
+  "other": [
+   0.12,
+   0.03,
+   0.22
+  ],
+  "fact_right": 0.547,
+  "fact_wrong": 0.262,
+  "nats": null,
+  "share": [
+   0.85,
+   0.19,
+   2.58
+  ]
+ },
+ "withdrawn, words only": {
+  "swing": [
+   0.03,
+   -0.05,
+   0.1
+  ],
+  "up": [
+   0.03,
+   -0.04,
+   0.1
+  ],
+  "down": [
+   0.01,
+   -0.08,
+   0.09
+  ],
+  "stories_right": 0.19,
+  "stories_wrong": 0.08,
+  "both_ways": 0.0,
+  "other": [
+   0.1,
+   0.03,
+   0.17
+  ],
+  "fact_right": 0.521,
+  "fact_wrong": 0.232,
+  "nats": null,
+  "share": [
+   0.26,
+   -0.56,
+   2.01
+  ]
+ },
+ "control|": {
+  "moved": 0.0,
+  "moved_absolute": 0.23,
+  "other_absolute": 0.3,
+  "fact_right": 0.539,
+  "fact_wrong": 0.238,
+  "nats": null
+ },
+ "taken out of nothing|": {
+  "moved": 0.03,
+  "moved_absolute": 0.16,
+  "other_absolute": 0.17,
+  "fact_right": 0.559,
+  "fact_wrong": 0.23,
+  "nats": null
+ }
+}

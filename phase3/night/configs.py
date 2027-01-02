@@ -160,7 +160,7 @@ def n8(b, src, name, nats, T="40", n="200"):
         B = versions(b, r); W = stretch(B["none"], r); A = natural(); A["taken out of nothing|"] = ("none", None, None, (T, "words"))
         for s, w, v in (("+", 1., "good"), ("-", -1., "bad")): E = scaled(b, e, W, x[t], w); A |= {f"edit stays|{s}": ("none", E, None), f"withdrawn, memory kept|{s}": ("none", E, None, (T, "memory")), f"withdrawn, words only|{s}": ("none", E, None, (T, "words"))}
         return B, A
-    return dict(rows=R, arms=arms, k=4, size=64, seed=9, nats=0, n=n, tail=T)
+    return dict(rows=R, arms=arms, k=4, size=32, seed=9, nats=0, n=n, tail=T)
 
 
 def n5(b, src, name, nats, sets="A's stretch;one full stop;last two sentences that name A;whole story;task", k="4"):
@@ -343,7 +343,7 @@ def last_y11(b, k="4"):
     V = torch.load(OLD)["kv"].float().cuda()
     def arms(b, r):
         B = versions(b, r); W = eight(B["none"]); A = natural(); [A.update({f"Y11 {m} x{x}|{s}": ("none", dict(D=V, W=W * w * x, mode=m), None)}) for s, w in (("+", 1.), ("-", -1.)) for m, x in (("clean", 2), ("late", 4))]; return B, A
-    return dict(rows=rows(range(len(FINAL)), 2, 1401, fams=FINAL), arms=arms, k=int(k), size=256 // int(k), seed=98, nats=2)
+    return dict(rows=rows(range(len(FINAL)), 2, 1401, fams=FINAL), arms=arms, k=int(k), size=192 // int(k), seed=98, nats=2)
 
 
 def even(b, P, e, W, nats, k=2, steps=5):
@@ -503,7 +503,7 @@ def final(b, src, names, nats="5,12", layer="16", seed="1", k="4", fam="final"):
         B = versions(b, r, ("none", "other", "good", "bad", "glad", "glum", "said good", "said bad")); W = stretch(B["none"], r); on = W.sum(-1) > 0; n = len(r); A = natural()
         for s, w, q, g, t in (("+", 1., "good", "glad", "said good"), ("-", -1., "bad", "glum", "said bad")): A |= {f"the feeling said in the text|{s}": (t, None, None), f"only a mood in the text|{s}": (g, None, None), f"exact transplant|{s}": ("none", dict(swap=(moved(B["none"], B[q], on), on)), None)} | {f"{n_} @{u}|{s}": ("none", scaled(b, e, W, X[n_][u], w), None) for n_, e in E.items() for u in T} | {f"ordinary steering @{u}|{s}": ("none", None, (L, w * Z[u] * M.expand(n, -1))) for u in T}
         return B, A
-    return dict(rows=R, arms=arms, k=int(k), size=256 // int(k), seed=90 + int(seed), nats=2)
+    return dict(rows=R, arms=arms, k=int(k), size=192 // int(k), seed=90 + int(seed), nats=2)
 
 
 def n26(b, src, name, nats="8", C="0,.1,.2", k="6", fam="dev"):

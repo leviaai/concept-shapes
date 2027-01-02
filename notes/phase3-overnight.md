@@ -706,3 +706,16 @@ Facts, behind the event minus on it: +8.2 points [4.8, 11.8]; minus on all: +3.5
 Facts minus no edit: -1.7 points [-6.1, 1.8], by rule -3.3 [-10.6, 1.8]: too few texts (8) to call them kept. Predictions all met: at least half as far as on the made stories (there .74 at 4 nats: here further), other person within .15, facts within 5 points. So the vectors, averaged on stories made from one frame, work on free prose, and no tag in the text is needed.
 **The tool** (`steer.py`, channel.json of 6.6 kB) on two texts of my own, written tonight: retellings and continuations go the asked way for three of four people; "made unhappy" turns a contract renewed for two years into news that "was clearly unwelcome". Strength +1 and the goal =7 both hit the cap, so levels were not tested there. Examples in `data/` only.
 
+
+### N8. Taking the edit away after 40 written tokens: **inconclusive, the positive control is too weak** (04:56 UTC; 64 dev stories x 4 scenes of 200 tokens; read is only what comes after token 40)
+
+First start ran out of memory (256 long texts at once); halved batches, run again.
+
+| channel @4 | A after token 40 | the other person |
+|---|---|---|
+| open motive | **.13 [.02, .24]** | .10 |
+| edit stays | .19 [.12, .27] | .20 [.12, .28] |
+| edit withdrawn, memory kept as written | .11 [.02, .19] | .12 |
+| edit withdrawn, words only | .03 [-.05, .10] | .10 |
+
+In a new scene both people meet, talk and comfort each other; even the written motive hardly shows there. The order is as foretold (stays .19, memory .11, words .03: .58 and .16 of it), but against a control of .13 no share means anything. What can be said: in free scenes the edit does NOT keep to A (the other moves as far), and words alone carry next to nothing. A second look at 12 nats is queued behind the rest.
