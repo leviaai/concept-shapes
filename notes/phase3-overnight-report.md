@@ -193,3 +193,5 @@ Only where the asked feeling is at odds with the event. Channel @12 against uned
 Tolerances of 01:32 UTC: other person's 90 % interval inside .15, facts at most 3 points under the open motive (low end), share at least .8. At 12 nats no edit of memory keeps the facts. One of ten edited arms passes, by a tenth of a point: repeated on the same families told anew (16.6).
 
 The original Y11 edits on the same stories (finy): clean x2 .34 (share .30), facts -4.2 (-8.3) against the open motive; late x4 .68 (share .60), facts -4.8 (-9.1), other person clean in both.
+
+Second judge (Qwen2.5-7B as reader, fin1): shares .94 (weighed), .84 (recipe), .76 (channel), .68 (mean difference), .32 (ordinary steering) at 5 nats: the order holds. It sees the other person move a little the opposite way (recipe -.29, weighed -.08) but also under the open motive (-.23) and under a plain sentence about A (-.81); words about the other person do not move under any edit of memory (.04 to .08, both seeds), and do under ordinary steering (.31, .49). Read as a contrast made by that judge.

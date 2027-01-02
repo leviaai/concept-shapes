@@ -912,3 +912,17 @@ Facts of the other person .82 to .85 and English 7.3 to 7.4 in every arm: no cha
 | recipe @5 (from fin) | .89 | .84 | -.03 | .873 | -.9 (-3.8) | 4.9 |
 
 Against the baseline of the brief: 1.4 times the strongest Y11 at about the same price (3 times the clean one), with 3 to 4 points more of the facts.
+
+**Three rulers on the confirmation** (07:39 UTC). Share of the open motive, fin1: OLMo / Qwen as second judge / words of the person's own clauses (the word ruler is weak for the open motive, .32, so its shares are inflated; read its order only)
+
+| arm | OLMo | second judge | words |
+|---|---|---|---|
+| weighed @5 | .89 | .94 [.71, 1.29] | 2.1 |
+| recipe @5 | .83 | .84 [.61, 1.16] | 1.5 |
+| recipe @12 | 1.41 | 1.46 | 2.8 |
+| channel @5 | .78 | .76 | 1.7 |
+| mean difference @5 | .73 | .68 | 1.2 |
+| ordinary steering @5 / @12 | .47 / .76 | **.32 / .48** | 1.1 / 1.8 |
+
+**The other person: the rulers disagree a little.** OLMo sees nothing (within .09). The second judge, whose scale is 1.7 times as wide, sees the other person move the OPPOSITE way: recipe -.29 [-.47, -.11], channel -.30, weighed -.08 [-.25, .06], but also open motive -.23 and the plain sentence about A -.81. Words about the other person do not move (both seeds: weighed .04 [-.04, .13], recipe .05 [-.01, .11], open motive .02, sentence .06), and there the sentence about A, which touches nothing of the other, is a clean control. Most likely this judge reads one person against the other. Ordinary steering moves the other person by all three (words .31 and .49, as much as A).
+So: "the other person stays" rests on OLMo and the words; by the strict second judge the recipe does it no worse than a sentence in the text.
