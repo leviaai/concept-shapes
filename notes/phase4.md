@@ -202,5 +202,16 @@ Weighed always @1: .29 [.21, .38], facts -7.7 [-12.0, -3.8]; @2: .50 [.38, .63],
 Facts better than the baseline turned down to the same movement: weighed told-or-feeling **+4.5 [1.1, 8.1]**; "very happy / unhappy" one write **+8.4 [4.5, 12.6]**; "best / worst news" one write +6.4 [1.7, 10.5]; reason + light edit, gated +5.1 [1.5, 8.6].
 Foretold 5 to 8: right. Timing is NOT just weaker steering, by both comparators. What remains open: judge (second judge queued), coherence, other person, and strength.
 
-### Does a feeling already told stop the write? (12:04, EXPLORATORY; `phase4/said.py`)
+### Does a feeling already told stop the write? (12:02, EXPLORATORY; `phase4/said.py`)
 Untouched stories split by the unedited first sentence (65 % already hold a feeling word). One write, "very happy / unhappy": .36 [.27, .46] where a feeling was told, .57 [.46, .68] where not; facts -2.2 and -3.4. "Best / worst news": .34 and .56. The baseline, seen from the start: .79 and .74, no difference. So the limit of the one write is partly what has been said already, as read in the examples; but also without it the movement is only .57. Next: P5 (the hidden sentence also seen at feeling moments inside the first sentence) and L1 (longer texts).
+
+### F3, other person, and coherence (12:12)
+Task of B1 that speaks of both persons, untouched families, other tellings (96 stories x 4), clash; unedited facts .716:
+| arm | move | facts | other person | right / wrong way | nats |
+|---|---|---|---|---|---|
+| weighed, always @4 | .73 [.54, .93] | -11.5 [-18.2, -5.7] | -.03 [-.11, .05] | .78 / .08 | 8 |
+| "very happy / unhappy", one write | .54 [.42, .64] | -3.6 [-7.3, .3] | .01 [-.07, .08] | .83 / .08 | 17 |
+| reason + weighed @4, told or feeling | .77 [.64, .90] | -7.3 [-13.0, -1.6] | .10 [.03, .16] | .90 / .05 | 25 |
+
+Foretold .1 to .2 on the other person for the hidden sentence: wrong, none is seen. The combination leaks a little.
+**Coherence: NOT ANSWERED.** The control failed: texts spoilt on purpose get 7.54, clean ones 7.62 of 9, so the ruler is blind, and the arms' 7.41 to 7.59 say nothing. New ruler: a choice between two texts (`phase4/pair.py`), the same spoilt texts as control; it counts only if they come out clearly above 50.

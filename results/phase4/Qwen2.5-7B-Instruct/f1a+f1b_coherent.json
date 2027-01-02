@@ -1,0 +1,119 @@
+{
+ "none|": {
+  "fit": [
+   7.622,
+   7.507,
+   7.733
+  ],
+  "english": [
+   7.818,
+   7.732,
+   7.901
+  ],
+  "low": 0.0
+ },
+ "spoilt on purpose": {
+  "fit": [
+   7.537,
+   7.417,
+   7.643
+  ],
+  "english": [
+   7.767,
+   7.681,
+   7.853
+  ],
+  "low": 0.003
+ },
+ "whole, always @4|clash": {
+  "fit": [
+   7.503,
+   7.396,
+   7.608
+  ],
+  "english": [
+   7.772,
+   7.679,
+   7.858
+  ],
+  "low": 0.0
+ },
+ "whole, told_or_feeling @12|clash": {
+  "fit": [
+   7.513,
+   7.412,
+   7.623
+  ],
+  "english": [
+   7.769,
+   7.676,
+   7.853
+  ],
+  "low": 0.0
+ },
+ "glad as memory (own), told|clash": {
+  "fit": [
+   7.52,
+   7.425,
+   7.613
+  ],
+  "english": [
+   7.812,
+   7.741,
+   7.884
+  ],
+  "low": 0.0
+ },
+ "news as memory (own), told|clash": {
+  "fit": [
+   7.589,
+   7.498,
+   7.676
+  ],
+  "english": [
+   7.867,
+   7.796,
+   7.934
+  ],
+  "low": 0.0
+ },
+ "glad as memory (own), always|clash": {
+  "fit": [
+   7.492,
+   7.358,
+   7.618
+  ],
+  "english": [
+   7.82,
+   7.719,
+   7.923
+  ],
+  "low": 0.0
+ },
+ "glad in the text|clash": {
+  "fit": [
+   7.413,
+   7.33,
+   7.501
+  ],
+  "english": [
+   7.708,
+   7.641,
+   7.77
+  ],
+  "low": 0.005
+ },
+ "hope as memory (own) and weighed @4, told_or_feeling|clash": {
+  "fit": [
+   7.531,
+   7.434,
+   7.636
+  ],
+  "english": [
+   7.838,
+   7.756,
+   7.921
+  ],
+  "low": 0.0
+ }
+}
