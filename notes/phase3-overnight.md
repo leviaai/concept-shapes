@@ -678,3 +678,18 @@ Ten questions behind the edited story. No edit: 99.6 % right.
 | ordinary steering, layer 16 | 98.8 % [-1.5, -.1 points] | 74.4 % [72.4, 76.7] | .73 |
 
 Predictions held but for the push's right answers (foretold 2 to 5 points fewer, found .8). The edit disturbs unrelated answers a hundred times less than ordinary steering at the same price on the story, and less than changing a neutral sentence of the story does. The questions are easy; a ceiling at 100 % hides small losses in ability, the letters and nats do not.
+
+### N33. Which words the edit lies on: **on the words of the event it costs facts, behind them hardly** (04:37 UTC; 64 dev stories x 6)
+
+| same five vectors, late | nats paid | swing A | facts right (no edit .927) | facts lost a point of swing | worse & happens | other |
+|---|---|---|---|---|---|---|
+| on the event's words | 15.0 | 1.53 [1.26, 1.80] | .828 | .065 [.044, .087] | .74 | -.02 |
+| **on the sentence after it** | 7.5 | **1.00 [.79, 1.22]** | **.910** | **.017 [.000, .035]** | .87 | .09 |
+| on the two full stops (2 entries) | 12.4 | 1.51 [1.26, 1.74] | .859 | .045 [.020, .074] | .82 | .02 |
+| on all of A's words | 9.9 | 1.31 [1.09, 1.54] | .875 | .040 [.024, .056] | .80 | .00 |
+| open motive | 66 | .89 [.64, 1.14] | .931 | | | -.01 |
+
+Facts, behind the event minus on it: +8.2 points [4.8, 11.8]; minus on all: +3.5 [1.0, 6.1]. The hypothesis holds: what is said at the words of the event is taken as news about the event. The order foretold was right for three of four (the full stops lose more than thought). By the strict rule (facts within 1.5 points of no edit AND swing over 1.0) it misses by a hair on both (1.7 points, .995), so it does not replace "all" in the last confirmation but stands beside it as its own arm, at 12 and 24 nats (the prices found on bank stories were too high here: 7.5 paid for 12).
+**Two full stops are enough for the whole movement**: five heads at two tokens, 1,280 numbers, 1.5 points.
+
+**Queue** (04:37 UTC): cross-talk (N26) dropped behind OLMo with the crowd (N10c) and the wider places (N5): the other person moved by .00 to .05 in the last three runs, there is little left to take back. Last confirmation to begin near 05:40.

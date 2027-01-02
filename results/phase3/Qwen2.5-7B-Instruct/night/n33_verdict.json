@@ -1,0 +1,377 @@
+{
+ "visible": {
+  "swing": [
+   0.888,
+   0.637,
+   1.141,
+   0.678,
+   1.104
+  ],
+  "share": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "up": [
+   0.232,
+   0.092,
+   0.385,
+   0.113,
+   0.361
+  ],
+  "down": [
+   0.657,
+   0.462,
+   0.88,
+   0.487,
+   0.841
+  ],
+  "other": [
+   -0.014,
+   -0.096,
+   0.072,
+   -0.084,
+   0.058
+  ],
+  "facts_right": 0.931,
+  "facts_against_open": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "facts_against_none": [
+   0.004,
+   -0.035,
+   0.046,
+   -0.03,
+   0.039
+  ],
+  "nats": [
+   65.41,
+   66.26
+  ],
+  "silent": 0.02,
+  "stories_right": 0.89,
+  "stories_clear": 0.77,
+  "stories_wrong": 0.08,
+  "one_text_right": 0.792,
+  "words_share": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "wishes_invented": 0.137,
+  "passes": {
+   "other": true,
+   "facts": true,
+   "share": true,
+   "near_lossless": true
+  }
+ },
+ "on the event's words @12": {
+  "swing": [
+   1.53,
+   1.264,
+   1.797,
+   1.304,
+   1.753
+  ],
+  "share": [
+   1.723,
+   1.35,
+   2.365,
+   1.394,
+   2.233
+  ],
+  "up": [
+   0.766,
+   0.581,
+   0.949,
+   0.609,
+   0.916
+  ],
+  "down": [
+   0.764,
+   0.641,
+   0.899,
+   0.659,
+   0.876
+  ],
+  "other": [
+   -0.02,
+   -0.097,
+   0.046,
+   -0.084,
+   0.035
+  ],
+  "facts_right": 0.828,
+  "facts_against_open": [
+   -0.103,
+   -0.165,
+   -0.046,
+   -0.154,
+   -0.055
+  ],
+  "facts_against_none": [
+   -0.099,
+   -0.135,
+   -0.065,
+   -0.129,
+   -0.07
+  ],
+  "nats": [
+   16.52,
+   13.56
+  ],
+  "silent": 0.044,
+  "stories_right": 0.98,
+  "stories_clear": 0.98,
+  "stories_wrong": 0.0,
+  "one_text_right": 0.941,
+  "words_share": [
+   3.061,
+   1.932,
+   8.015,
+   2.027,
+   6.388
+  ],
+  "wishes_invented": 0.029,
+  "passes": {
+   "other": true,
+   "facts": false,
+   "share": true,
+   "near_lossless": false
+  }
+ },
+ "on the sentence after it @12": {
+  "swing": [
+   0.995,
+   0.788,
+   1.215,
+   0.818,
+   1.176
+  ],
+  "share": [
+   1.121,
+   0.849,
+   1.539,
+   0.884,
+   1.453
+  ],
+  "up": [
+   0.472,
+   0.366,
+   0.583,
+   0.382,
+   0.565
+  ],
+  "down": [
+   0.524,
+   0.374,
+   0.667,
+   0.401,
+   0.647
+  ],
+  "other": [
+   0.085,
+   -0.033,
+   0.209,
+   -0.015,
+   0.188
+  ],
+  "facts_right": 0.91,
+  "facts_against_open": [
+   -0.021,
+   -0.064,
+   0.016,
+   -0.056,
+   0.012
+  ],
+  "facts_against_none": [
+   -0.017,
+   -0.033,
+   0.0,
+   -0.03,
+   -0.003
+  ],
+  "nats": [
+   7.54,
+   7.53
+  ],
+  "silent": 0.039,
+  "stories_right": 0.97,
+  "stories_clear": 0.89,
+  "stories_wrong": 0.02,
+  "one_text_right": 0.869,
+  "words_share": [
+   1.864,
+   1.196,
+   4.724,
+   1.263,
+   3.729
+  ],
+  "wishes_invented": 0.031,
+  "passes": {
+   "other": false,
+   "facts": false,
+   "share": true,
+   "near_lossless": false
+  }
+ },
+ "on the two full stops @12": {
+  "swing": [
+   1.505,
+   1.262,
+   1.739,
+   1.301,
+   1.702
+  ],
+  "share": [
+   1.694,
+   1.358,
+   2.25,
+   1.397,
+   2.151
+  ],
+  "up": [
+   0.723,
+   0.561,
+   0.881,
+   0.586,
+   0.858
+  ],
+  "down": [
+   0.781,
+   0.642,
+   0.917,
+   0.666,
+   0.897
+  ],
+  "other": [
+   0.018,
+   -0.084,
+   0.112,
+   -0.068,
+   0.099
+  ],
+  "facts_right": 0.859,
+  "facts_against_open": [
+   -0.072,
+   -0.129,
+   -0.02,
+   -0.117,
+   -0.027
+  ],
+  "facts_against_none": [
+   -0.068,
+   -0.108,
+   -0.031,
+   -0.1,
+   -0.036
+  ],
+  "nats": [
+   14.05,
+   10.73
+  ],
+  "silent": 0.035,
+  "stories_right": 1.0,
+  "stories_clear": 0.98,
+  "stories_wrong": 0.0,
+  "one_text_right": 0.958,
+  "words_share": [
+   3.098,
+   1.984,
+   8.268,
+   2.078,
+   6.497
+  ],
+  "wishes_invented": 0.018,
+  "passes": {
+   "other": true,
+   "facts": false,
+   "share": true,
+   "near_lossless": false
+  }
+ },
+ "on all of A's words @12": {
+  "swing": [
+   1.307,
+   1.094,
+   1.541,
+   1.124,
+   1.499
+  ],
+  "share": [
+   1.471,
+   1.142,
+   2.029,
+   1.179,
+   1.895
+  ],
+  "up": [
+   0.659,
+   0.532,
+   0.796,
+   0.549,
+   0.767
+  ],
+  "down": [
+   0.648,
+   0.521,
+   0.781,
+   0.54,
+   0.756
+  ],
+  "other": [
+   0.002,
+   -0.115,
+   0.107,
+   -0.095,
+   0.093
+  ],
+  "facts_right": 0.875,
+  "facts_against_open": [
+   -0.056,
+   -0.103,
+   -0.01,
+   -0.096,
+   -0.017
+  ],
+  "facts_against_none": [
+   -0.052,
+   -0.073,
+   -0.031,
+   -0.069,
+   -0.035
+  ],
+  "nats": [
+   10.3,
+   9.47
+  ],
+  "silent": 0.043,
+  "stories_right": 1.0,
+  "stories_clear": 0.97,
+  "stories_wrong": 0.0,
+  "one_text_right": 0.929,
+  "words_share": [
+   2.606,
+   1.7,
+   6.285,
+   1.798,
+   5.016
+  ],
+  "wishes_invented": 0.031,
+  "passes": {
+   "other": true,
+   "facts": false,
+   "share": true,
+   "near_lossless": false
+  }
+ }
+}

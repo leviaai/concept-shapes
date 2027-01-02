@@ -128,3 +128,7 @@ The edit knows whom it is about; the push does not. The push leaves the facts al
 ## 10. Unrelated work (N32)
 
 Ten easy questions asked behind the edited story (sums, facts, a translation, a line of code), edits at the strength that costs 12 nats on a retelling. Right answers stay at 99.5 to 99.7 % (no edit 99.6). 95 % of the answers are the same to the letter under the edit, 74 % under ordinary steering, 90 % when one neutral sentence of the story is another one. Cost here: .007 nats, ordinary steering .73. An edit of memory is paid only where that memory is read.
+
+## 11. Where the facts get lost (N33)
+
+The same five vectors on different words of A's, 64 dev stories x 6. On the words that state the event the edit moves most (1.53) and costs .065 of the facts for a point of movement; on the sentence behind them .017 [.000, .035]. "Good for A" written onto the event is read as news about the event; written behind it, as a feeling. Nearly all of the loss is one case: the event happened and A is made unhappy. Two tokens (the full stops behind the event and behind the next sentence) are enough for 1.5 points.
