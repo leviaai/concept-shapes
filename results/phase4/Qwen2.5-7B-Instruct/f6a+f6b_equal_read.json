@@ -1,0 +1,24 @@
+{
+ "baselines": [
+  "whole, always @4"
+ ],
+ "arms": {
+  "glad openly in the prompt, told": {
+   "move": [
+    0.772,
+    0.605,
+    0.957
+   ],
+   "facts": [
+    -8.073,
+    -13.021,
+    -3.385
+   ],
+   "coin": [
+    4.845,
+    -1.647,
+    11.562
+   ]
+  }
+ }
+}

@@ -1,0 +1,200 @@
+{
+ "glad openly in the prompt, told": {
+  "swing": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "up": [
+   0.664,
+   0.448,
+   0.891
+  ],
+  "down": [
+   0.881,
+   0.674,
+   1.103
+  ],
+  "move fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "move clash": [
+   0.772,
+   0.601,
+   0.958
+  ],
+  "right fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "right clash": [
+   -8.073,
+   -12.76,
+   -3.639
+  ],
+  "wrong fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "wrong clash": [
+   5.469,
+   2.604,
+   8.6
+  ],
+  "left out fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "left out clash": [
+   2.604,
+   -0.781,
+   5.99
+  ],
+  "facts": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "other": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "other fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "other clash": [
+   0.137,
+   0.072,
+   0.197
+  ],
+  "other facts": [
+   -42.839,
+   -46.748,
+   -38.538
+  ],
+  "english": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "nats fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "nats clash": [
+   29.858,
+   25.077,
+   34.839
+  ],
+  "stories right": 0.833,
+  "stories wrong": 0.062
+ },
+ "whole, always @4": {
+  "swing": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "up": [
+   0.739,
+   0.55,
+   0.919
+  ],
+  "down": [
+   1.068,
+   0.777,
+   1.37
+  ],
+  "move fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "move clash": [
+   0.903,
+   0.715,
+   1.102
+  ],
+  "right fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "right clash": [
+   -15.104,
+   -23.177,
+   -6.771
+  ],
+  "wrong fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "wrong clash": [
+   14.583,
+   8.073,
+   21.094
+  ],
+  "left out fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "left out clash": [
+   0.521,
+   -3.646,
+   4.427
+  ],
+  "facts": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "other": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "other fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "other clash": [
+   0.029,
+   -0.053,
+   0.112
+  ],
+  "other facts": [
+   -41.536,
+   -45.833,
+   -36.849
+  ],
+  "english": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "nats fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "nats clash": [
+   9.121,
+   7.769,
+   10.547
+  ],
+  "stories right": 0.885,
+  "stories wrong": 0.021
+ }
+}

@@ -316,3 +316,25 @@ So the exchanged prompt does not invent more than the unedited model does (2 and
 F6: other person. Task of B1 that speaks of both, pieces of final2, other tellings (2, seed 9102), clash, full judging, with the baseline. Foretold: other person within .15 of zero, movement .9, facts -5.
 F7: feelings that fit the event, rows of F5. Foretold: +.4, facts +1 to +3.
 The second judge on B1 and G1 is dropped: superseded by F1 and F5.
+
+### F6, F7, Q1: results (13:26)
+**F6, task that speaks of both persons** (96 stories x 4, final2 pieces, other tellings, clash; unedited facts .805): exchanged prompt .77 [.60, .96], facts -8.1 [-12.8, -3.6], **other person .14 [.07, .20]**, .83 / .06 of the stories the right / wrong way; baseline .90, -15.1 [-23.2, -6.8], .03 [-.05, .11], .89 / .02. In pairs: facts +7.0 [-1.0, 15.1], wrong facts -9.1 [-16.4, -1.6]; at equal movement +4.8 [-1.6, 11.6]. So here the gain in facts is not certain, and the sentence leaks a little to the other person (foretold within .15: just). The hidden entries did not leak (F3: .01).
+**F7, feelings that fit** (rows of F5): exchanged prompt +.59, facts +4.0 [1.4, 6.9]. Foretold +.4 and +1 to +3.
+**Q1, other concepts**, one hidden sentence behind the first sentence, + against -, development stories, in spreads inside a story: guilt 1.8 (.57 points), anger 1.6 (1.17), tiredness 1.1 (.29), strength of feeling .8 (.37), **surprise .3 (.06): fails**. Facts +1.2 to +2.9, none below zero. Not clean: the guilt sentence moves anger as much as guilt (+.57), anger lowers happiness by .46. Foretold one spread or more for all: wrong for surprise and strength.
+
+## 14. Where phase 4 stands (13:27)
+Clash cells unless said; facts in points against the unedited text; 95 % intervals; "stories right / wrong way" = mean of 4 texts. F1, F5 = untouched pieces with frozen criteria.
+| method | movement | facts, fits | facts, clash | other person | stories right / wrong way | nats fits / clash | extra cost | status |
+|---|---|---|---|---|---|---|---|---|
+| weighed vector edit, always (best of the night) | .78, .83 | +10.9 | -20.4, **-27.3** | -.03, .03 | .85, .86 / .03, .04 | 5 / 11, 13 | none | baseline; does not carry over to prose |
+| **sentence in the prompt, exchanged once behind the first sentence** | **.86** [.77, .97] | +4.0 | **-5.3** [-10.4, -1.4]; second judge -.7 [-2.5, 1.2]; read blind -.5 [-7.3, 7.7] | .14 [.07, .20] | **.93 / .01** | 26 / 41 | one more pass over the prompt | **confirmed: as strong as the baseline, 22 points fewer facts lost, better than the same sentence from the start**; "near-lossless" not confirmed |
+| the same sentence as hidden memory, one write | .45 [.37, .55] | +1.8 | -2.6 [-5.0, -.1] | .01 | .79 / .06 | 10 / 20 | one more pass | frozen criterion failed (too weak) |
+| the same, told or feeling | .49 [.39, .59] | - | -4.2 [-8.3, -1.0]; second +.5 | - | .82 / .06 | - / 24 | one more pass, a rule at every token | frozen criterion failed |
+| weighed edit, told or feeling @12 | .47 [.37, .59] | - | -6.9 [-10.4, -3.3] | - | .79 / .07 | - / 10 | a rule at every token | frozen criterion failed |
+| the sentence openly from the start | 1.62 [1.40, 1.84] | - | -21.0 [-28.4, -13.8] | - | .98 / .01 | - / 62 | none | strongest, as harmful as the baseline |
+
+**Answer to the central question.** Yes, in good part: what the event means can be changed while what happened stays, if the change comes AFTER the model has committed itself to the event in words. WHEN matters more than HOW: the same content loses 21 points from the start and 5 behind the first sentence; a vector, hidden entries and an open sentence all gain from waiting (4.5 to 5.8 points at equal movement).
+**Not a breakthrough in memory editing.** The best method is an open sentence at the right moment. It needs no donor, no vector and no continuous push, but a sentence in words. The hidden form keeps facts and the other person better and is half as strong.
+**Open:** (1) whether the loss is inside 3 points: judges differ, needs a better judge or human readers; (2) task with two persons: gain in facts not certain, small leak; (3) "the first finished sentence" is a rule for short retellings; tasks that do not tell the event first have no such moment; (4) one model, one task family, mostly one concept; (5) coherence rests on my blind reading (48 and 96 texts) only.
+**To be dropped:** stronger or cleverer constant vectors on prose; the guard by gradients; the sentence read by itself; longer texts as a way to more strength.
+**Next, by what it teaches per GPU hour:** (1) a behaviour test: after the exchange, do decisions and answers about the person follow the new meaning while answers about the event stay? (2) the same on a second model family, unchanged; (3) the exchange with the sentence bound to one person, against the leak; (4) decide the 3 points with human readers on about 300 pairs.

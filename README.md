@@ -483,6 +483,26 @@ The tolerances were written down first: other person within .15, facts at most 3
 - Did not work: local maps or weights by context (10 % at best), the story's own donor or gradient, a guard for the other person and the facts, a wish learnt from ratings (an amplifier), choosing the cheaper of two edited texts, one vector that is a wish before the event and a feeling after it.
 - Open: whether the edit holds after it is withdrawn (the test could not tell).
 
+## 21. Changing the meaning, keeping the event (phase 4)
+
+Can we change what an event means to a person in the story while the model still tells what happened? Hard case: the asked feeling is at odds with the event. Qwen2.5-7B, natural prose, log with every prediction and failure: [`notes/phase4.md`](notes/phase4.md); code: `phase4/`.
+
+Confirmation with frozen criteria on 24 prose families that nothing had seen (192 stories, 4 texts each; 95 % intervals over families):
+
+| method | moves the feeling (points of 9) | facts against the unedited text (points) | stories moved the right / wrong way |
+|---|---|---|---|
+| best vector edit of section 20, always seen | .83 [.69, .99] | -27.3 [-36.5, -18.8] | .86 / .04 |
+| **"It made A very happy" put into the prompt once, when the first sentence is finished** | **.86 [.77, .97]** | **-5.3 [-10.4, -1.4]** | **.93 / .01** |
+| the same sentence in the prompt from the start | 1.62 [1.40, 1.84] | -21.0 [-28.4, -13.8] | .98 / .01 |
+| the same sentence as hidden memory entries | .49 [.39, .59] | -4.2 [-8.3, -1.0] | .82 / .06 |
+
+- **When matters more than how.** Waiting until the event has been told saves about 5 to 6 points of facts at equal movement, for the vector, the hidden entries and the open sentence alike.
+- **The best method is not a memory edit** but a plain sentence at the right moment. It costs one more pass over the prompt.
+- **Near-lossless is not confirmed.** The judge that the criterion was tied to says -5.3, a second one -.7 [-2.5, 1.2], blind reading of 248 texts -.5 [-7.3, 7.7]. Much of the first judge's loss is a feeling taken for a fact.
+- **The vector edit of section 20 does not carry over** to unfamiliar prose: at equal movement it loses about 10 points more facts than the open sentence from the start.
+- In a task about both persons the exchanged prompt leaks a little to the other one (.14 [.07, .20]) and its gain in facts is not certain (+7.0 [-1.0, 15.1]); hidden entries do not leak (.01).
+- Did not work: turning the vector down (the same loss for every point moved), the sentence read on its own, longer texts for more strength, surprise as a concept (guilt, anger and tiredness move).
+
 ## Pick up on a new machine
 
 The recordings (39 GB, not in git) are in a private Hugging Face dataset. With `gh auth login` and `hf auth login` done:
