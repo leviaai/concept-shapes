@@ -91,13 +91,13 @@ def price(b, E, nats, mode="late", R=None, kinds=None, weight=None):
     return O
 
 
-def n4(b, src="n3", nats="1.2,4", mode="late"):
-    """all candidates at equal cost, on dev families with sentences never fitted with"""
+def n4(b, src="n3", nats="3", mode="late", names="", high="", nats_high="12"):
+    """candidates at equal cost, on dev families with sentences never fitted with; names, high: entries apart by ";", high: these also at nats_high"""
     from .directions import stretch
     from .final import AFTER_NEW
-    E = torch.load(f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/{src}_directions.pt"); T = [float(t) for t in nats.split(",")]; X = price(b, E, T, mode)
+    E = torch.load(f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/{src}_directions.pt"); E = {n: E[n] for n in names.split(";")} if names else E; T = [float(t) for t in nats.split(",")]; TH = [float(t) for t in nats_high.split(",")]; at = {n: T + (TH if n in high.split(";") else []) for n in E}; X = {n: price(b, {n: e}, at[n], mode)[n] for n, e in E.items()}
     def arms(b, r):
-        B = versions(b, r); W = stretch(B["none"], r); A = natural(); on = W.sum(-1) > 0; [A.update({f"exact transplant|{s}": ("none", dict(swap=(moved(B["none"], B[q], on), on)), None)}) for s, q in (("+", "good"), ("-", "bad"))]; [A.update({f"{n} @{t}|{s}": ("none", scaled(b, e, W, X[n][t], w, mode), None) for s, w in (("+", 1.), ("-", -1.))}) for n, e in E.items() for t in T]; return B, A
+        B = versions(b, r); W = stretch(B["none"], r); A = natural(); on = W.sum(-1) > 0; [A.update({f"exact transplant|{s}": ("none", dict(swap=(moved(B["none"], B[q], on), on)), None)}) for s, q in (("+", "good"), ("-", "bad"))]; [A.update({f"{n} @{t}|{s}": ("none", scaled(b, e, W, X[n][t], w, mode), None) for s, w in (("+", 1.), ("-", -1.))}) for n, e in E.items() for t in at[n]]; return B, A
     return dict(rows=rows(DEV, 2, 401, AFTER_NEW), arms=arms, k=6, size=32, seed=5, nats=2)
 
 
@@ -213,3 +213,18 @@ def n7(b, src, names, nats, fam="dev"):
     def arms(b, r):
         B = versions(b, r, ("none",)); W = stretch(B["none"], r); A = {"none|": ("none", None, None)}; [A.update({f"{n}|{s}": ("none", scaled(b, e, W, X[n][t], w), None) for s, w in (("+", 1.), ("-", -1.))}) for n, e in E.items()]; return B, A
     return dict(rows=rows(DEV, 2, 701, AFTER_NEW) if fam == "dev" else rows(range(len(FINAL)), 2, 702, AFTER_NEW, fams=FINAL), arms=arms, k=6, size=32, seed=17, nats=2)
+
+
+def n6p(b, task):
+    """what the unedited model lets a person do: 192 bank stories, 16 texts each, one task about deeds"""
+    from .final import AFTER_FIT
+    return dict(rows=doing(rows(BANK, 4, 301, (*AFTER_FIT, None)), task), arms=lambda b, r: (versions(b, r, ("none",)), {"none|": ("none", None, None)}), k=16, seed=61, n=60, nats=0)
+
+
+def n3b(b, src, name, nats, k="8"):
+    """second round: bank stories written under an edit, to measure the gradient where the edit already is"""
+    from .directions import stretch
+    from .final import AFTER_FIT
+    t = float(nats); e, X = best(b, src, name, [t]); print("STRENGTH", X[t], flush=True)
+    def arms(b, r): B = versions(b, r, ("none",)); W = stretch(B["none"], r); return B, {"none|": ("none", None, None), **{f"{name} @{t}|{s}": ("none", scaled(b, e, W, X[t], w), None) for s, w in (("+", 1.), ("-", -1.))}}
+    return dict(rows=rows(BANK, 4, 302, (*AFTER_FIT, None)), arms=arms, k=int(k), seed=31, nats=0)

@@ -46,7 +46,7 @@ def pairs(model, out, conf="n3p"):
 
 def natural(model, out):
     """-> differences [stories, parts, kinds, width], their root mean square for every part [parts, 1, 1]"""
-    Z = torch.load(f"{HERE}/data/phase3/{short(model)}/night/{out}_pairs.pt"); D = Z["each"].float(); return Z, D, D.pow(2).mean((0, 2, 3), keepdim=True)[0].sqrt().clamp(min=1e-4)
+    Z = torch.load(f"{HERE}/data/phase3/{short(model)}/night/{out.split('+')[0]}_pairs.pt"); D = Z["each"].float(); return Z, D, D.pow(2).mean((0, 2, 3), keepdim=True)[0].sqrt().clamp(min=1e-4)
 
 
 def solve(S, f, lam, scale=None):

@@ -7,12 +7,19 @@ from phase2.emotion import short
 from .score import ROLES, SPAN
 
 
-def load(model, out): return torch.load(f"{HERE}/data/phase3/{short(model)}/night/{out}_scores.pt", weights_only=False)
+def load(model, out):
+    """several score files joined by "+": stories and arms stay apart, every edited arm counts like texts of the unedited model (gradients taken at the edit, ratings around the mean of the arm)"""
+    O = None
+    for n, o in enumerate(out.split("+")):
+        Z = torch.load(f"{HERE}/data/phase3/{short(model)}/night/{o}_scores.pt", weights_only=False)
+        if O is None: O = Z; continue
+        m = len(O["rows"]); O["S"] = torch.cat([O["S"], Z["S"]]); O["jobs"] += [dict(j, i=j["i"] + m, arm="none|" if "@" in j["arm"] or j["arm"] == "none|" else j["arm"], own=j["arm"]) for j in Z["jobs"]]; O["rows"] += Z["rows"]; O["count"] = torch.cat([O["count"], Z["count"]])
+    return O
 
 
 def centred(Z, arms=("none|",), q=0):
     """texts of these arms, rating and gradient around the mean of their own story (and arm): -> index, story, family, f, S (on the card)"""
-    J = Z["jobs"]; ix = [j for j, t in enumerate(J) if t["arm"] in arms and np.isfinite(t["f"][q])]; key = {}; g = torch.tensor([key.setdefault((J[j]["i"], J[j]["arm"]), len(key)) for j in ix]); f = torch.tensor([J[j]["f"][q] for j in ix]).float(); S = Z["S"][ix].float(); n = torch.zeros(len(key)).index_add_(0, g, torch.ones(len(ix))); mf = torch.zeros(len(key)).index_add_(0, g, f) / n; mS = torch.zeros(len(key), *S.shape[1:]).index_add_(0, g, S) / n.view(-1, 1, 1, 1); story = torch.tensor([J[j]["i"] for j in ix]); return ix, story, torch.tensor([Z["rows"][i]["k"] for i in story.tolist()]), f - mf[g], S - mS[g], n[g]
+    J = Z["jobs"]; ix = [j for j, t in enumerate(J) if t["arm"] in arms and np.isfinite(t["f"][q])]; key = {}; g = torch.tensor([key.setdefault((J[j]["i"], J[j].get("own", J[j]["arm"])), len(key)) for j in ix]); f = torch.tensor([J[j]["f"][q] for j in ix]).float(); S = Z["S"][ix].float(); n = torch.zeros(len(key)).index_add_(0, g, torch.ones(len(ix))); mf = torch.zeros(len(key)).index_add_(0, g, f) / n; mS = torch.zeros(len(key), *S.shape[1:]).index_add_(0, g, S) / n.view(-1, 1, 1, 1); story = torch.tensor([J[j]["i"] for j in ix]); return ix, story, torch.tensor([Z["rows"][i]["k"] for i in story.tolist()]), f - mf[g], S - mS[g], n[g]
 
 
 def by_family(k, X): u = torch.unique(k); return torch.stack([X[k == v].mean(0) for v in u])
@@ -47,6 +54,15 @@ def main(model, out):
             for i in range(6): te = fo == i; p[te] = ridge(K, f, ~te, te, lam)
             r[lam] = round(float(torch.corrcoef(torch.stack([p, f]))[0, 1]), 3)
         O["foretold"][n] = r; print("foretold", f"{n:24s}", r, flush=True)
+    x = sets["stretch, five kinds"].flatten(1); K = x @ x.T; O["learning curve"] = {}; gen = torch.Generator(device=0).manual_seed(0)           # would more texts help?
+    for part in (.125, .25, .5, 1.):
+        v = []
+        for lam in (.1, 1., 10.):
+            p = torch.zeros_like(f); keep = torch.rand(len(f), generator=gen, device=0) < part
+            for i in range(6): te = fo == i; p[te] = ridge(K, f, (~te) & keep, te, lam)
+            v.append(float(torch.corrcoef(torch.stack([p, f]))[0, 1]))
+        O["learning curve"][part] = round(max(v), 3)
+    print("learning curve", O["learning curve"], flush=True)
     X = features(S[:, sp], D); dk = torch.tensor(Pa["k"], device=0); r = {}            # combinations of natural differences; those of the families that are foretold are left out
     for lam in (.01, .1, 1., 10., 1e4):
         p = torch.zeros_like(f)

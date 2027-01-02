@@ -57,6 +57,11 @@ def test_gradient_is_the_slope(b, made, mode):
     R, P, W, D, Y = made; g, l = grads(b, P, Y, W, mode); assert torch.allclose(l, logp(P, None, Y), atol=1e-2); u = 2e-4 if "Olmo" in type(b.m).__name__ else 2e-2; slope = (logp(P, dict(D=D * u, W=W, mode=mode), Y) - logp(P, dict(D=-D * u, W=W, mode=mode), Y)) / (2 * u); mine = torch.einsum("nrpd,prd->n", g, D); assert torch.allclose(slope, mine, atol=.03 * float(mine.abs().max()) + 1e-3), (slope, mine)
 
 
+
+def test_gradient_at_an_edit_already_there(b, made):
+    from phase3.night.score import grads
+    R, P, W, D, Y = made; olmo = "Olmo" in type(b.m).__name__; x, u = (2e-4, 1e-4) if olmo else (.3, 1e-2); base = [D[q][None].expand(P.n, -1, -1) * x for q in range(len(b.parts))]; g, l = grads(b, P, Y, W, "late", base); assert torch.allclose(l, logp(P, dict(D=D * x, W=W, mode="late"), Y), atol=1e-2); slope = (logp(P, dict(D=D * (x + u), W=W, mode="late"), Y) - logp(P, dict(D=D * (x - u), W=W, mode="late"), Y)) / (2 * u); mine = torch.einsum("nrpd,prd->n", g, D); assert torch.allclose(slope, mine, atol=.05 * float(mine.abs().max()) + 1e-3), (slope, mine)
+
 def test_cost_is_kl(b, made):
     """the exact cost a token is never negative, and its mean over many own texts is the mean log-ratio"""
     R, P, W, D, _ = made; e = dict(D=D * 2, W=W); Y = P.write(e, 200, 10, seed=1); K, q, p = P.nats(P.states(e, Y), P.states(None, Y), Y); assert K.min() > -1e-4; a, c = K.sum(1).mean(), (q - p).mean(); assert abs(a - c) < 4 * (q - p).std() / len(q) ** .5 + 1e-3

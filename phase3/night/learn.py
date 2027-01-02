@@ -16,7 +16,7 @@ def main(model, out, name, src, steps=400, lam=1.5, init="", size=24, rate=.03, 
     from .engine import Model
     t0 = time.time(); steps, lam, size, rate, q = int(steps), float(lam), int(size), float(rate), int(q); b = Model(model); F0 = f"{HERE}/data/phase3/{short(model)}/night/"; _, _, sc = natural(model, out); sc = sc.cuda(); E = torch.load(F0 + f"{out}_directions.pt"); th = (torch.zeros(len(b.parts), len(SPAN), b.d, device=0) if not init else E[init.split("@")[0]]["D"].cuda().float() * float(init.split("@")[1]) / sc).requires_grad_(True); ST = []
     for s in src.split(","):
-        n, c = s.rstrip("+").split(":"); F = json.load(open(F0 + n + ".json")); G = np.load(f"{HERE}/results/phase3/{short(model)}/night/{n}_read.npz"); R = getattr(configs, c)(b)["rows"]; R = [R[r["i"]] for r in F["rows"]]
+        n, c = s.rstrip("+").split(":"); F = json.load(open(F0 + n + ".json")); G = np.load(f"{HERE}/results/phase3/{short(model)}/night/{n}_read.npz"); R = getattr(configs, c.split("@")[0])(b, *c.split("@")[1:])["rows"]; R = [R[r["i"]] for r in F["rows"]]
         for i, r in enumerate(R):
             T = [(t, float(G[a][i, j, q])) for a in F["texts"] if s.endswith("+") or a == "none|" for j, t in enumerate(F["texts"][a][i]) if np.isfinite(G[a][i, j, q])]; f = np.array([v for _, v in T])
             if len(T) > (1 if os.environ.get("SMALL") else 3) and f.std() > .15: ST.append((r, [t for t, _ in T], [np.exp(w * lam * (f - f.mean())) / np.exp(w * lam * (f - f.mean())).sum() for w in (1, -1)], f))

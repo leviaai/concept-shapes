@@ -23,7 +23,9 @@ class Fast(Reader):
     def ask(self, T, Q, tokens=22000):
         """T: texts; Q: for each the same number of (question, options) -> [texts, questions, 11], chances among the options. One sequence: the text, then every question; a question sees the text and itself, and counts its places from the end of the text"""
         U = {}; ix = [U.setdefault((t, tuple((a, tuple(o)) for a, o in q)), len(U)) for t, q in zip(T, Q)]; K = list(U); head, tail = self.prompt("\u241f").split("\u241f"); E = lambda s: self.tok.encode(s, add_special_tokens=False); first = {}; opt = lambda o: first.setdefault(o, E(o)[0]); nq = len(K[0][1]); P = [E(f"{head}Text: {t}\n\n") for t, _ in K]; A = [[E(a + tail) for a, _ in q] for _, q in K]; L = [len(p) + sum(map(len, a)) for p, a in zip(P, A)]; out = np.zeros((len(K), nq, 11)); order = sorted(range(len(K)), key=lambda i: L[i]); at = 0; z = lambda v: torch.tensor(v, device=0)
+        t0 = time.time(); said = 0
         while at < len(order):
+            if at >= said + 1500: print("   judged", at, "of", len(order), round(time.time() - t0), "s", flush=True); said = at
             n = at
             while n < len(order) and (n == at or L[order[n]] * (n + 1 - at) <= tokens): n += 1
             b = order[at:n]; at = n; w = max(L[i] for i in b); x = z([P[i] + sum(A[i], []) + [self.pad] * (w - L[i]) for i in b]); g = z([[0] * len(P[i]) + [q + 1 for q in range(nq) for _ in A[i][q]] + [99] * (w - L[i]) for i in b]); pos = z([[*range(len(P[i]))] + [len(P[i]) + t for q in range(nq) for t in range(len(A[i][q]))] + [0] * (w - L[i]) for i in b])
