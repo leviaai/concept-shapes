@@ -91,14 +91,14 @@ def price(b, E, nats, mode="late", R=None, kinds=None, weight=None):
     return O
 
 
-def n4(b, src="n3", nats="3", mode="late", names="", high="", nats_high="12"):
+def n4(b, src="n3", nats="3", mode="late", names="", high="", nats_high="12", k="6", paid="2"):
     """candidates at equal cost, on dev families with sentences never fitted with; names, high: entries apart by ";", high: these also at nats_high"""
     from .directions import stretch
     from .final import AFTER_NEW
     E = torch.load(f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/{src}_directions.pt"); E = {n: E[n] for n in names.split(";")} if names else E; T = [float(t) for t in nats.split(",")]; TH = [float(t) for t in nats_high.split(",")]; at = {n: T + (TH if n in high.split(";") else []) for n in E}; X = {n: price(b, {n: e}, at[n], mode)[n] for n, e in E.items()}
     def arms(b, r):
         B = versions(b, r); W = stretch(B["none"], r); A = natural(); on = W.sum(-1) > 0; [A.update({f"exact transplant|{s}": ("none", dict(swap=(moved(B["none"], B[q], on), on)), None)}) for s, q in (("+", "good"), ("-", "bad"))]; [A.update({f"{n} @{t}|{s}": ("none", scaled(b, e, W, X[n][t], w, mode), None) for s, w in (("+", 1.), ("-", -1.))}) for n, e in E.items() for t in at[n]]; return B, A
-    return dict(rows=rows(DEV, 2, 401, AFTER_NEW), arms=arms, k=6, size=32, seed=5, nats=2)
+    return dict(rows=rows(DEV, 2, 401, AFTER_NEW), arms=arms, k=int(k), size=32, seed=5, nats=int(paid))
 
 
 def best(b, src, name, nats, mode="late", kinds=None):
@@ -228,3 +228,16 @@ def n3b(b, src, name, nats, k="8"):
     t = float(nats); e, X = best(b, src, name, [t]); print("STRENGTH", X[t], flush=True)
     def arms(b, r): B = versions(b, r, ("none",)); W = stretch(B["none"], r); return B, {"none|": ("none", None, None), **{f"{name} @{t}|{s}": ("none", scaled(b, e, W, X[t], w), None) for s, w in (("+", 1.), ("-", -1.))}}
     return dict(rows=rows(BANK, 4, 302, (*AFTER_FIT, None)), arms=arms, k=int(k), seed=31, nats=0)
+
+
+STATED = {"surprise": ("Nobody had told {A} that anything of the kind might happen.", "{A} had been told beforehand exactly what would happen."), "strength": ("{A} had been through far worse in life and had never needed help with it.", "{A} had hardly slept for weeks and could not take much more.")}
+
+
+def n7r(b):
+    """a yardstick for the other concepts: an open sentence in the place of the motive. Does the writing follow it, and does the judge see it?"""
+    from .final import AFTER_NEW
+    R = rows(DEV, 2, 701, AFTER_NEW)
+    for r in R:
+        for c, (hi, lo) in STATED.items():
+            for s, x in (("+", hi), ("-", lo)): r["pieces"][f"{c} {s}"] = [(g, " " + x.replace("{A}", r["a"]) if g == "motive" else t) for g, t in r["pieces"]["none"]]
+    return dict(rows=R, arms=lambda b, r: (versions(b, r, ("none", "good", "bad", *(f"{c} {s}" for c in STATED for s in "+-"))), {"none|": ("none", None, None), "visible|+": ("good", None, None), "visible|-": ("bad", None, None), **{f"{c} stated|{s}": (f"{c} {s}", None, None) for c in STATED for s in "+-"}}), k=6, seed=17, nats=2)

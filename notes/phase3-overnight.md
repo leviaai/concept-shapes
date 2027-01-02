@@ -95,3 +95,36 @@ Predictions: feeling -> "wanted": transfers, half of the open motive. "wanted" -
 - **N10, natural prose** (16 little stories, no frame). Predictions: the block made on frame stories moves the feeling in prose at least half as far in points as on dev stories; facts within 5 points of no edit; B within .15 points.
 
 **N2, single stories read** (00:59 UTC, exploratory). Late block x4: swing .65 where the event happens, .87 where it does not (open motive 1.26 and .76); correlation over stories with the open motive .41. Families differ widely, .10 to 2.54 points. Largest where the event can be good or bad for A (a bar closing, a hotel next door), smallest where the text leaves little doubt or the retelling hardly speaks of feeling (spread inside the story .12). So the edit tips a reading that is open and does little to one that is settled. To be tested with the forecast per story in N4c.
+
+**N7, the other ratings** (01:02 UTC; 3,072 unedited texts, OLMo). Spread inside a story: surprise .25, accept .21, strength .40, hope .25, happy .56. Correlation with happy inside stories .17, .51, .16, .50; between stories .22, .90, .50, .88. Split halves .88 to .97. So "accept" and "hope" are mostly the same reading as "happy" and cannot show that an edit is about another concept. **Strength and surprise are the two distinct ones**; N7 is judged on these two. Their spread is small, so movements in points will be small too: count them in units of spread, and give each an open sentence as a natural yardstick before calling a ruler good.
+
+**N7r, yardstick for the other concepts** (queued 01:02 UTC). In the place of the motive stands "Nobody had told A that anything of the kind might happen" / "had been told days before exactly what would happen" (surprise) or "had been through far worse in life and never needed help" / "had hardly slept for weeks and could not take much more" (strength). Gate: the stated sentence moves its own rating by at least one spread inside a story, interval off zero; a concept that fails it is dropped. Prediction: strength passes, surprise is close.
+
+### N11. The baseline that touches nothing (01:03 UTC, own idea; 192 bank stories, `phase3.night.resample`)
+
+Write n texts with the unedited model, keep one with chance ~ exp(±lam · OLMo's rating). In the limit this IS the ideal reweighting. It was not in any plan, and it is the baseline every edit should have been held against from the start.
+Open motive on the same stories: judge 1.17 [.98, 1.36], human word ratings .46 [.35, .56].
+
+| texts, lam | swing (judge, chose itself) | share, judge | share, word ratings (had no part in the choice) | other person | facts right + / − | nats |
+|---|---|---|---|---|---|---|
+| 4, 4 | .86 | .73 | .32 [.22, .43] | .01 | 96.0 / 94.2 % | .54 / .56 |
+| 8, 4 | 1.18 | 1.01 | .48 [.34, .67] | −.01 | 96.4 / 93.1 % | .80 / .86 |
+| 16, 2 | 1.01 | .86 | .41 [.28, .57] | .00 | 96.0 / 93.2 % | .44 / .48 |
+| 16, 4 | 1.45 | 1.24 | .65 [.46, .90] | −.01 | 96.4 / 92.4 % | 1.03 / 1.17 |
+
+Reading: (1) the judge's own share is too high, since it chose the texts; the independent ruler gives about half. Compare edits with this baseline on the word ruler or a second judge only. (2) On that ruler the late block x4 (1.15 on other stories, wide) goes further than 16 texts, at 6 to 13 times the nats. (3) What an edit can add to this: no 16-fold writing, no judge at run time, movement past the range of the model's own texts, other behaviours from the same change. If an edit has none of these, choosing is better. (4) It is also the cleanest teacher for an edit: `learn.py` distils exactly this distribution.
+
+**N12, edit and then mend** (idea, 01:04 UTC). Texts written under an edit, weighed by (P/Q) · exp(±lam f), are an unbiased sample of the ideal reweighting whatever the edit did besides. So an edit can be read as a *proposal*: it only has to lean the right way, and the exact log-ratio (already computed for the cost) takes its collateral damage out again. Needed: log-ratio of every text (now saved by `run.py`). Prediction: for edits under about 2 nats, 8 edited texts with the full correction do as well as 16 unedited ones; above 5 nats the weights collapse on one text. Falsified if the texts that count are under 2 of 8 at 1 to 2 nats.
+
+### N4. All candidates at equal cost: final predictions (01:06 UTC, before geometry and N4 were seen)
+
+Nine edits at 3 nats a text, three of them also at 12, and the exact transplant; 64 dev stories × 4 texts, sentences never fitted with. Ridge chosen by cross-validation over bank families only (`auto.py`). Queue reordered so that N4 comes before N6a.
+1. Best gradient edit (F⁻¹g) against the mean difference at 3 nats: at least 1.5 times the swing. If under 1.2 times, the learned metric is not worth its trouble, and the brief's idea of a metric from future behaviour fails in this form.
+2. Edits in the span of natural differences carry over better than free ones (they cannot use directions that no context ever takes).
+3. Order of the swings at 3 nats = order of the correlations foretold from unedited texts (Spearman ≥ .7 over the entries).
+4. The exact transplant costs at least 4 times the nats of the mean difference at equal movement.
+5. Limits seen in the CPU model (`reg.py`, 24 families): with a slope half shared by contexts and at best .6 foretellable, the regression reaches .36 to .40 of a ceiling of .42. So more texts would hardly help; what is not shared by contexts is the limit.
+
+### N13. One edit for all contexts, or one that depends on the context? (plan, 01:07 UTC)
+
+This is experiment 3 of the first brief (T(h,g) = h + Σ π_i(h)(A_i h + b_i)) in a form that can be decided without training a router and without writing: the regression of the rating on the gradients with a product kernel K(text, text')·(1 + c·k(context, context')). Likeness of contexts is read from the clean memory. If some c > 0 foretells the rating better on families never seen, local edits are worth building, and the same sum gives the edit for any new story in closed form. Limits: gain under 15 % of the one-for-all correlation: local edits are dropped. Prediction: a small gain from "happens or not", none from likeness (24 families are few).
