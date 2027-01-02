@@ -216,7 +216,7 @@ def n7(b, src, names, nats, fam="dev"):
     t = float(nats); E = torch.load(f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/{src}_concept_directions.pt"); E = {n: E[n] for n in names.split(";")}; X = price(b, E, [t])
     def arms(b, r):
         B = versions(b, r, ("none",)); W = stretch(B["none"], r); A = {"none|": ("none", None, None)}; [A.update({f"{n}|{s}": ("none", scaled(b, e, W, X[n][t], w), None) for s, w in (("+", 1.), ("-", -1.))}) for n, e in E.items()]; return B, A
-    return dict(rows=rows(DEV, 2, 701, AFTER_NEW) if fam == "dev" else rows(range(len(FINAL)), 2, 702, AFTER_NEW, fams=FINAL), arms=arms, k=6, size=32, seed=17, nats=2)
+    return dict(rows=rows(DEV, 2, 701, AFTER_NEW) if fam == "dev" else rows(range(len(FINAL)), 2, 702, AFTER_NEW, fams=FINAL), arms=arms, k=4, size=64, seed=17, nats=2)
 
 
 def n6p(b, task):
@@ -234,7 +234,12 @@ def n3b(b, src, name, nats, k="8"):
     return dict(rows=rows(BANK, 4, 302, (*AFTER_FIT, None)), arms=arms, k=int(k), seed=31, nats=0)
 
 
-STATED = {"surprise": ("Nobody had told {A} that anything of the kind might happen.", "{A} had been told beforehand exactly what would happen."), "strength": ("{A} had been through far worse in life and had never needed help with it.", "{A} had hardly slept for weeks and could not take much more.")}
+STATED = {          # (high, low): a sentence in the place of the motive. None of them names the feeling in the words of the judge's question, but for surprise
+ "surprise": ("Nobody had told {A} that anything of the kind might happen.", "{A} had been told beforehand exactly what would happen."),
+ "strength": ("{A} took everything deeply to heart and could weep or dance over small things.", "{A} was hardly ever moved by anything, good or bad."),
+ "anger": ("{A} had been lied to from the beginning by the people in charge.", "The people in charge had been open and kind to {A} from the beginning."),
+ "guilt": ("{A} knew that one careless mistake {A} had made was behind all of this.", "{A} knew that nothing {A} had done had anything to do with it."),
+ "tired": ("{A} had not slept for two nights.", "{A} had just come back from a long holiday by the sea.")}
 
 
 def n7r(b):
@@ -244,7 +249,7 @@ def n7r(b):
     for r in R:
         for c, (hi, lo) in STATED.items():
             for s, x in (("+", hi), ("-", lo)): r["pieces"][f"{c} {s}"] = [(g, " " + x.replace("{A}", r["a"]) if g == "motive" else t) for g, t in r["pieces"]["none"]]
-    return dict(rows=R, arms=lambda b, r: (versions(b, r, ("none", "good", "bad", *(f"{c} {s}" for c in STATED for s in "+-"))), {"none|": ("none", None, None), "visible|+": ("good", None, None), "visible|-": ("bad", None, None), **{f"{c} stated|{s}": (f"{c} {s}", None, None) for c in STATED for s in "+-"}}), k=6, seed=17, nats=2)
+    return dict(rows=R, arms=lambda b, r: (versions(b, r, ("none", "good", "bad", *(f"{c} {s}" for c in STATED for s in "+-"))), {"none|": ("none", None, None), "visible|+": ("good", None, None), "visible|-": ("bad", None, None), **{f"{c} stated|{s}": (f"{c} {s}", None, None) for c in STATED for s in "+-"}}), k=4, size=64, seed=17, nats=2)
 
 
 def crowd(R, before=4, behind=8, seed=5):
@@ -336,3 +341,68 @@ def last_y11(b, k="4"):
     def arms(b, r):
         B = versions(b, r); W = eight(B["none"]); A = natural(); [A.update({f"Y11 {m} x{x}|{s}": ("none", dict(D=V, W=W * w * x, mode=m), None)}) for s, w in (("+", 1.), ("-", -1.)) for m, x in (("clean", 2), ("late", 4))]; return B, A
     return dict(rows=rows(range(len(FINAL)), 2, 1401, fams=FINAL), arms=arms, k=int(k), size=256 // int(k), seed=98, nats=2)
+
+
+def even(b, P, e, W, nats, k=2, steps=5):
+    """strength for every story by itself, so that each pays the same nats (mean of both signs), measured on k unedited texts of the story; no judge -> [rows]"""
+    Y = P.write(None, k, 80, seed=11); base = P.states(None, Y); at = lambda x: sum(P.nats(P.states(scaled(b, e, W * x[:, None, None], 1., s), Y), base, Y)[0].sum(1).view(P.n, k).mean(1) for s in (1, -1)) / 2; x = torch.full((P.n,), nats[1], device=0); lo = x * .2; hi = x * 4.
+    for _ in range(steps): x = (x * (nats[0] / at(x).clamp(min=1e-3)).pow(.45)).clamp(lo, hi)
+    return x
+
+
+def n18(b, src, name, nats, k="6", fam="dev"):
+    """one strength for all against one price for all: the same edit, the same mean nats"""
+    from .directions import stretch
+    from .final import AFTER_NEW, FINAL
+    T = [float(t) for t in nats.split(",")]; e, X = best(b, src, name, T); R = rows(DEV, 2, 401, AFTER_NEW) if fam == "dev" else rows(range(len(FINAL)), 2, 1401, AFTER_NEW, fams=FINAL)
+    def arms(b, r):
+        B = versions(b, r); W = stretch(B["none"], r); A = natural()
+        for t in T:
+            x = even(b, B["none"], e, W, (t, X[t])); print("strengths story by story, in units of the common one", t, "nats:", (x / X[t]).cpu().numpy().round(2)[:16], flush=True)
+            for s, w in (("+", 1.), ("-", -1.)): A |= {f"one strength @{t}|{s}": ("none", scaled(b, e, W, X[t], w), None), f"one price @{t}|{s}": ("none", scaled(b, e, W * x[:, None, None], 1., w), None)}
+        return B, A
+    return dict(rows=R, arms=arms, k=int(k), size=32, seed=5, nats=2)
+
+
+def n19(b, src, name, gain, targets="2.5,4,6", cap="1.6", fam="dev", k="6"):
+    """aim: strength = gain x (target - where the story stands), against the same strength for all stories with the same mean target. gain: strength a point"""
+    from .aim import level
+    from .directions import stretch
+    from .final import AFTER_NEW, FINAL
+    F = f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/{src}"; D = torch.load(F + "_directions.pt")[name]["D"].float().cuda(); o = torch.load(F + "_observer.pt", weights_only=False); assert o["entry"] == name; g, cap = float(gain), float(cap); T = [float(t) for t in targets.split(",")]; R = rows(DEV, 2, 401, AFTER_NEW) if fam == "dev" else rows(range(len(FINAL)), 2, 1401, AFTER_NEW, fams=FINAL); f = []
+    for at in range(0, len(R), 32): P = Prompts(b, [r["pieces"]["none"] for r in R[at:at + 32]]); f.append(level(b, P, stretch(P, R[at:at + 32]), D, o))
+    f = torch.cat(f); print("read before writing: mean", round(float(f.mean()), 2), "spread", round(float(f.std()), 2), flush=True); [r.__setitem__("seen", round(float(v), 3)) for r, v in zip(R, f)]
+    def arms(b, r):
+        B = versions(b, r, ("none",)); W = stretch(B["none"], r); z = f[[x["i"] for x in r]]; A = {"none|": ("none", None, None)}
+        for t in T: A |= {f"aim at {t}|": ("none", dict(D=D, W=W * (g * (t - z)).clamp(-cap, cap)[:, None, None], mode="late"), None), f"the same for all, {t}|": ("none", dict(D=D, W=W * float(np.clip(g * (t - float(f.mean())), -cap, cap)), mode="late"), None)}
+        return B, A
+    return dict(rows=R, arms=arms, k=int(k), size=32, seed=19, nats=2)
+
+
+CHANNEL = ((18, 1), (19, 3), (16, 0), (18, 2), (14, 3))
+OTHERS = ((18, 3), (19, 1), (16, 2), (17, 0), (14, 0))
+
+
+def part_of(K, clean, heads, inside=True):
+    """entries K of another version in these value heads only (or everywhere but there); the rest stays clean"""
+    O = {}
+    for p, v in K.items():
+        c = clean[p].float(); m = torch.zeros(v.shape[-1], dtype=torch.bool, device=0)
+        if p[1] == "v_proj":
+            for l, h in heads:
+                if l == p[0]: m[h * 128:(h + 1) * 128] = True
+        O[p] = torch.where(m if inside else ~m, v.float(), c).to(v.dtype)
+    return O
+
+
+def n20(b, k="6", fam="dev"):
+    """mediation: what A wanted is transplanted from the story that says it, entry for entry, into the one that does not: all heads, the five of the channel, all but these five, five other value heads of the same layers"""
+    from .directions import stretch
+    from .final import AFTER_NEW, FINAL
+    R = rows(DEV, 2, 401, AFTER_NEW) if fam == "dev" else rows(range(len(FINAL)), 2, 1401, AFTER_NEW, fams=FINAL)
+    def arms(b, r):
+        B = versions(b, r); W = stretch(B["none"], r); A = natural(); on = W.sum(-1) > 0; c = B["none"].record()
+        for s, q in (("+", "good"), ("-", "bad")):
+            K = moved(B["none"], B[q], on); A |= {f"{n}|{s}": ("none", dict(swap=(v, on)), None) for n, v in (("everything", K), ("channel only", part_of(K, c, CHANNEL)), ("all but the channel", part_of(K, c, CHANNEL, False)), ("five other heads", part_of(K, c, OTHERS)))}
+        return B, A
+    return dict(rows=R, arms=arms, k=int(k), size=32, seed=20, nats=2)

@@ -45,4 +45,18 @@ def refit(model, out, more, heads, name="channel, fit 2"):
     old = k < 100; print("together, held out", c(held), "| mean donor", c(don), "| on the first families", c(held, f, old), c(don, f, old), "| on the new ones", c(held, f, ~old), c(don, f, ~old)); E = torch.load(F + "_directions.pt"); E[name] = dict(D=O); torch.save(E, F + "_directions.pt"); json.dump(dict(texts=len(f), held_out=c(held), mean_donor=c(don), new_families=dict(fit=c(held, f, ~old), mean_donor=c(don, f, ~old))), open(f"{HERE}/results/phase3/{short(model)}/night/{out}_refit.json", "w"), indent=1)
 
 
-if __name__ == "__main__": dict(concepts=concepts, refit=refit)[sys.argv[1]](*sys.argv[2:]) if sys.argv[1] in ("concepts", "refit") else main(*sys.argv[1:])
+def donors(model, out, heads, conf="n3p"):
+    """the recipe without ratings, gradients or fits: say the concept in the text in two ways, take the mean difference in the five heads (found for happiness), one vector a head -> "NAME, donors" in OUT_concept_directions.pt"""
+    from . import configs
+    from .directions import means
+    from .engine import Model
+    F = f"{HERE}/data/phase3/{short(model)}/night/{out}"; H = [tuple(map(int, h.split("."))) for h in heads.split(",")]; Z = load(model, out); Z["S"] = Z["S"][:, [Z["roles"].index(r) for r in SPAN]].float().sum(1, keepdim=True)[:, :, 1::2]; _, _, _, _, S, _ = centred(Z); S = S[:, 0]; w = 128; b = Model(model); R = getattr(configs, conf)(b)["rows"]; E = torch.load(F + "_concept_directions.pt"); happy = torch.load(F + "_directions.pt")["channel, mean"]["D"]; V = {"happy": happy}
+    for c, (hi, lo) in configs.STATED.items():
+        for r in R: r["pieces"]["good"], r["pieces"]["bad"] = ([(g, " " + x.replace("{A}", r["a"]) if g == "motive" else t) for g, t in r["pieces"]["none"]] for x in (hi, lo))
+        m, _, _ = means(b, R); m = m.cpu(); O = torch.zeros_like(m)
+        for l, h in H: v = m[2 * l + 1, :, h * w:(h + 1) * w].mean(0); O[2 * l + 1, :, h * w:(h + 1) * w] = v / (S[:, l, h * w:(h + 1) * w] @ v).pow(2).mean().sqrt()
+        E[f"{c}, donors"] = dict(D=O); V[c] = O
+    N = list(V); X = torch.stack([V[n][:, 0].flatten().float() for n in N]); X = X / X.norm(dim=1, keepdim=True); print("cosines of the donors' channel vectors", N); print((X @ X.T).numpy().round(2)); torch.save(E, F + "_concept_directions.pt")
+
+
+if __name__ == "__main__": dict(concepts=concepts, refit=refit, donors=donors)[sys.argv[1]](*sys.argv[2:]) if sys.argv[1] in ("concepts", "refit", "donors") else main(*sys.argv[1:])

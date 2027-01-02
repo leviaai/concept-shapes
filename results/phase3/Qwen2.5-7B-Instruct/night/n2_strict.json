@@ -1,0 +1,100 @@
+{
+ "visible|+": {
+  "moved": 0.4,
+  "nats": 68.73,
+  "needed_first_order": 0.262,
+  "needed_by_reweighting": 0.361,
+  "share_needed": 0.004
+ },
+ "visible|-": {
+  "moved": 0.61,
+  "nats": 65.72,
+  "needed_first_order": 0.624,
+  "needed_by_reweighting": 0.933,
+  "share_needed": 0.01
+ },
+ "clean x2|+": {
+  "moved": 0.19,
+  "nats": 1.09,
+  "needed_first_order": 0.062,
+  "needed_by_reweighting": 0.075,
+  "share_needed": 0.057
+ },
+ "add x2|+": {
+  "moved": 0.17,
+  "nats": 0.89,
+  "needed_first_order": 0.047,
+  "needed_by_reweighting": 0.057,
+  "share_needed": 0.053
+ },
+ "late x2|+": {
+  "moved": 0.15,
+  "nats": 0.83,
+  "needed_first_order": 0.038,
+  "needed_by_reweighting": 0.046,
+  "share_needed": 0.047
+ },
+ "late x4|+": {
+  "moved": 0.29,
+  "nats": 2.68,
+  "needed_first_order": 0.139,
+  "needed_by_reweighting": 0.178,
+  "share_needed": 0.052
+ },
+ "one layer x4|+": {
+  "moved": 0.12,
+  "nats": 0.84,
+  "needed_first_order": 0.022,
+  "needed_by_reweighting": 0.026,
+  "share_needed": 0.026
+ },
+ "one layer x8|+": {
+  "moved": 0.2,
+  "nats": 2.19,
+  "needed_first_order": 0.069,
+  "needed_by_reweighting": 0.085,
+  "share_needed": 0.032
+ },
+ "clean x2|-": {
+  "moved": 0.25,
+  "nats": 1.81,
+  "needed_first_order": 0.102,
+  "needed_by_reweighting": 0.118,
+  "share_needed": 0.056
+ },
+ "add x2|-": {
+  "moved": 0.21,
+  "nats": 1.45,
+  "needed_first_order": 0.073,
+  "needed_by_reweighting": 0.084,
+  "share_needed": 0.051
+ },
+ "late x2|-": {
+  "moved": 0.15,
+  "nats": 1.46,
+  "needed_first_order": 0.036,
+  "needed_by_reweighting": 0.041,
+  "share_needed": 0.024
+ },
+ "late x4|-": {
+  "moved": 0.47,
+  "nats": 6.36,
+  "needed_first_order": 0.365,
+  "needed_by_reweighting": 0.465,
+  "share_needed": 0.057
+ },
+ "one layer x4|-": {
+  "moved": 0.24,
+  "nats": 1.53,
+  "needed_first_order": 0.092,
+  "needed_by_reweighting": 0.106,
+  "share_needed": 0.06
+ },
+ "one layer x8|-": {
+  "moved": 0.32,
+  "nats": 5.24,
+  "needed_first_order": 0.17,
+  "needed_by_reweighting": 0.199,
+  "share_needed": 0.032
+ }
+}
