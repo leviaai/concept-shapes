@@ -10,10 +10,16 @@ from .engine import Model, Prompts
 from .stories import AGAIN
 
 
-def split(story, name):
-    """sentences; those to be edited are tagged 'outcome': the last two that name the person"""
-    S = [s for s in re.findall(r"\s*.*?[.!?][\"')\u201d]*(?=\s|$)|.+$", story.strip(), re.S) if s]; on = [i for i, s in enumerate(S) if re.search(rf"\b{re.escape(name)}\b", s)][-2:]; assert on, f"{name} is not named in the story"
-    return [("outcome" if i in on else "story", s) for i, s in enumerate(S)]
+PRON = {"he", "she", "they", "his", "her", "him", "their", "them"}
+PLAIN = {*PRON, *"a an the in on at by for from of to with when then after before later that this there it its once all everybody nobody somebody everyone two three in".split()}
+
+
+def split(story, name, last=2):
+    """sentences; those to be edited are tagged 'outcome': the last two that speak of the person. A sentence speaks of the person if it names them, or if it follows such a sentence, holds he, she, they, ... and no other name"""
+    S = [s for s in re.findall(r"\s*.*?[.!?][\"')\u201d]*(?=\s|$)|.+$", story.strip(), re.S) if s]; on, prev = [], False
+    for s in S:
+        w = re.findall(r"[A-Za-z\u00c0-\u024f'-]+", s); other = any(x[0].isupper() and x != "I" and x != name for x in w[1:]) or (w and w[0][0].isupper() and w[0].lower() not in PLAIN and w[0] != name); here = name in w; prev = here or (prev and not other and any(x.lower() in PRON for x in w)); on.append(prev)
+    ix = [i for i, v in enumerate(on) if v][-last:]; assert ix, f"{name} is not named in the story"; return [("outcome" if i in ix else "story", s) for i, s in enumerate(S)]
 
 
 def export(model, out, entry):

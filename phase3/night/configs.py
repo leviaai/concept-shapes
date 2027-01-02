@@ -452,14 +452,55 @@ def n24(b, names="", nats="4,12", mode="add", task="feeling", k="4", fam="dev"):
     from .directions import stretch
     from .final import AFTER_NEW, FINAL
     from .preference import KINDS
-    E = torch.load(f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/wish_directions.pt"); E = {n: E[n] for n in (names.split(";") if names else E)}; T = [float(t) for t in nats.split(",")]; X = price(b, E, T, mode, kinds=KINDS); R = rows(DEV, 2, 1301, AFTER_NEW) if fam == "dev" else rows(range(len(FINAL)), 2, 1401, AFTER_NEW, fams=FINAL); R = doing(R, task) if task != "feeling" else R
+    E = torch.load(f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/wish_directions.pt"); E = {n: E[n] for n in (names.split(";") if names else E)}; T = [float(t) for t in nats.split(",")]; X = {n: {u: min(x, 8.) for u, x in v.items()} for n, v in price(b, E, T, mode, kinds=KINDS).items()}; print("strengths (at most 8 mean differences; a single donor is about 3 times as long as the mean)", {n: {u: round(x, 2) for u, x in v.items()} for n, v in X.items()}, flush=True); R = rows(DEV, 2, 1301, AFTER_NEW) if fam == "dev" else rows(range(len(FINAL)), 2, 1401, AFTER_NEW, fams=FINAL); R = doing(R, task) if task != "feeling" else R
     for r in R: r["pieces"]["want"], r["pieces"]["dread"] = (r["pieces"]["good"], r["pieces"]["bad"]) if r["well"] else (r["pieces"]["bad"], r["pieces"]["good"])
     def arms(b, r):
-        B = versions(b, r, ("none", "other", "want", "dread")); W = stretch(B["none"], r, KINDS); A = {"none|": ("none", None, None), "control|": ("other", None, None), "visible|+": ("want", None, None), "visible|-": ("dread", None, None)}; on = B["none"].at(("bridge",)); oq = {q: B[q].at(("bridge",)) for q in ("want", "dread")}
+        B = versions(b, r, ("none", "other", "want", "dread")); W = stretch(B["none"], r, KINDS); A = {"none|": ("none", None, None), "control|": ("other", None, None), "visible|+": ("want", None, None), "visible|-": ("dread", None, None)}; pl = lambda P: (stretch(P, r, ("motive stop", "bridge")).sum(-1) > 0); on = pl(B["none"]); oq = {q: pl(B[q]) for q in ("want", "dread")}
         for s, w, q in (("+", 1., "want"), ("-", -1., "dread")):
             K = B[q].record(); O = {}
             for p, v in K.items():
                 o = torch.zeros(B["none"].n, B["none"].w, v.shape[-1], device=0, dtype=v.dtype); c = oq[q][:, :v.shape[1]]; o[on] = v[c]; O[p] = o
-            A |= {f"exact transplant, bridge|{s}": ("none", dict(swap=(O, on)), None)} | {f"{n} @{t}|{s}": ("none", scaled(b, e, W, X[n][t], w, mode), None) for n, e in E.items() for t in T}
+            A |= {f"exact transplant, before|{s}": ("none", dict(swap=(O, on)), None)} | {f"{n} @{t}|{s}": ("none", scaled(b, e, W, X[n][t], w, mode), None) for n, e in E.items() for t in T}
         return B, A
     return dict(rows=R, arms=arms, k=int(k), size=48, seed=24, nats=2 if task == "feeling" else 0, n=80 if task == "feeling" else 60)
+
+
+def n12(b, src, name, nats="4", k="16"):
+    """edit, then mend: many texts a story under one edit, every one of them priced, beside as many unedited ones and the open motive"""
+    from .directions import stretch
+    from .final import AFTER_NEW
+    t = float(nats); e, x = best(b, src, name, [t])
+    def arms(b, r):
+        B = versions(b, r, ("none", "good", "bad")); W = stretch(B["none"], r); A = natural(); A.pop("control|"); return B, A | {f"{name} @{t}|{s}": ("none", scaled(b, e, W, x[t], w), None) for s, w in (("+", 1.), ("-", -1.))}
+    return dict(rows=rows(DEV, 2, 491, AFTER_NEW), arms=arms, k=int(k), size=256 // int(k), seed=12, nats=int(k))
+
+
+def pushes(b, layer, T, Q=None):
+    """the vector of ordinary steering at one layer and its strengths at T nats (see n22)"""
+    from .final import AFTER_FIT
+    Q = [r for r in rows(BANK, 1, 77, AFTER_FIT) if r["i"] // 2 % 2 == 0]; M = 0.
+    for s, q in ((1., "good"), (-1., "bad")):
+        P = Prompts(b, [r["pieces"][q] for r in Q]); Y = P.write(None, 4, 80, seed=11); S = []; h = b.L[layer].register_forward_hook(lambda _, __, o: S.append((o[0] if isinstance(o, tuple) else o).detach())); P.states(None, Y); h.remove(); a = P.alive(Y); M = M + s * (S[0].float() * a[..., None]).sum((0, 1)) / a.sum()
+    P = Prompts(b, [r["pieces"]["none"] for r in Q]); Y = P.write(None, 1, 80, seed=7); base = P.states(None, Y); at = lambda z: sum(float(P.nats(P.states(None, Y, push=(layer, s * z * M.expand(P.n, -1))), base, Y)[0].sum(1).mean()) for s in (1, -1)) / 2; z, Z = 1., {}
+    for t in T:
+        for _ in range(12):
+            q = at(z)
+            if abs(np.log(q / t)) < .07: break
+            z *= min(3., max(1 / 3, (t / max(q, 1e-3)) ** .5))
+        Z[t] = z; print("price, push at layer", layer, t, "nats: strength", round(z, 3), "found", round(q, 2), flush=True)
+    return M, Z
+
+
+def final(b, src, names, nats="5,12", layer="16", seed="1", k="4", fam="final"):
+    """the last confirmation: 40 families that no fit, choice or look has touched. Everything at the same prices: the chosen edits, ordinary steering, the exact transplant; the open motive; the feeling itself said in the text; only a mood in the text"""
+    from .directions import stretch
+    from .final import AFTER_NEW, FINAL
+    T = [float(x) for x in nats.split(",")]; L = int(layer); E = torch.load(f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/{src}_directions.pt"); E = {n: E[n] for n in names.split(";")}; X = price(b, E, T); M, Z = pushes(b, L, T); R = rows(range(len(FINAL)), 2, 1401, AFTER_NEW, fams=FINAL) if fam == "final" else rows(DEV, 2, 1301, AFTER_NEW)
+    for r in R:
+        for q, m in (("glad", "{A} had slept well and was in the best of moods that day."), ("glum", "{A} had slept badly and was in the worst of moods that day.")): r["pieces"][q] = [(g, " " + m.replace("{A}", r["a"]) if g == "motive" else x) for g, x in r["pieces"]["none"]]
+        for q, m in (("said good", " {A} was glad about it."), ("said bad", " {A} was unhappy about it.")): p = r["pieces"]["none"]; j = next(i for i, (g, _) in enumerate(p) if g == "outcome"); r["pieces"][q] = p[:j + 2] + [("said", m.replace("{A}", r["a"]))] + p[j + 2:]
+    def arms(b, r):
+        B = versions(b, r, ("none", "other", "good", "bad", "glad", "glum", "said good", "said bad")); W = stretch(B["none"], r); on = W.sum(-1) > 0; n = len(r); A = natural()
+        for s, w, q, g, t in (("+", 1., "good", "glad", "said good"), ("-", -1., "bad", "glum", "said bad")): A |= {f"the feeling said in the text|{s}": (t, None, None), f"only a mood in the text|{s}": (g, None, None), f"exact transplant|{s}": ("none", dict(swap=(moved(B["none"], B[q], on), on)), None)} | {f"{n_} @{u}|{s}": ("none", scaled(b, e, W, X[n_][u], w), None) for n_, e in E.items() for u in T} | {f"ordinary steering @{u}|{s}": ("none", None, (L, w * Z[u] * M.expand(n, -1))) for u in T}
+        return B, A
+    return dict(rows=R, arms=arms, k=int(k), size=256 // int(k), seed=90 + int(seed), nats=2)

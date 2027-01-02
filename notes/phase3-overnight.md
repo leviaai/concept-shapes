@@ -370,7 +370,7 @@ Reading: 2 % of the value numbers carry about a third of the natural transfer; w
 **Forecast for more texts** (`forecast.py`): at 154, 308, 616, 1232, 2465 texts the held-out correlation is .16, .15, .20, .20, .22 (values) and .14, .19, .16, .22, .24 (channel), all above what a direction at random in natural units would give (.07 to .19): the direction lies where slopes vary most. Registered for n3 + n3m (about 7,700 texts to learn from, 72 families): values .25, channel .255; the formula of genetics said .29 and .275.
 - **Heads chosen by likelihood** (`ard.py`, 02:11 UTC, one variance a value head, 112 at once): 31 heads keep more than a thousandth; the first fourteen hold all five of the channel (v18.1, v16.0, v18.2, v14.3, v19.3) and v21.3, v18.0, v20.3, v12.0, v12.1, which stand in all six folds. But the forecast on left-out families is **worse** (.191 against .22 for one variance and .235 for the channel): with 2,465 texts the choice itself costs more than it brings. To be repeated with n3m.
 
-### N6b, what A answers: **the fixed edit changes it as much as the motive written out** (02:14 UTC; 64 dev stories x 6 answers)
+### N6b, what A answers: **the fixed edit changes it as much as the motive written out** (cut down by N6c below: this is contentment, not a changed wish) (02:14 UTC; 64 dev stories x 6 answers)
 
 "A neighbour asks A: is this what you wanted? Write only what A answers." Scale: +1 every answer says yes, -1 every answer says no. No edited text holds the motive.
 
@@ -420,3 +420,35 @@ Edit: the mean wish difference of 192 bank stories at the sentence between motiv
 Measure: the swing of the feeling where the event happens minus where it does not, halved (turns with the event), beside the part that does not turn (a mood).
 Known from the reconnaissance: the exact transplant of these 13 entries carried .13 of the open motive, and a wish had not been found as something that moves on average. New: agreement picks the heads, price sets the strength.
 Predictions: exact transplant .10 to .20 of the open motive; mean wish on the bridge at 12 nats .30, with the part that does not turn under a third of it; bridge and stretch .40. Falsified (the wish is not a direction that one can push) if no edit's turning part has an interval off zero.
+
+### N6c, wish against mood: **the fixed edit does not change the wish** (02:24 UTC; 64 dev stories x 6 answers)
+
+"Did A want the solo?" asked of a friend who was there from the start. Answers from +1 (yes) to -1 (no); "turns" = (happens - does not) / 2.
+
+| | turns with the event (the wish) | does not turn (a mood, a leaning to yes) | share of the open motive's wish |
+|---|---|---|---|
+| open motive | **.68 [.52, .85]** | .09 [-.05, .23] | 1 |
+| only a mood in the text | .16 [.05, .27] | **.36 [.13, .58]** | .23 |
+| exact transplant behind the outcome | .16 [.07, .25] | .04 [-.06, .14] | **.23 [.11, .38]** |
+| channel, mean @4 / @12 | .01 / **.02 [-.03, .08]** | .09 / .18 [.09, .28] | .02 / .04 [-.05, .12] |
+| mean difference @4 / @12 | -.01 / .01 [-.07, .09] | .12 / .26 [.15, .36] | -.02 / .02 |
+
+The ruler works (the open motive turns it fully). Prediction for the channel at 12 (a third): **missed, it is nothing.** The edits act like the sentence "A was in the best of moods": everything leans to yes.
+**The claim made after N6b is cut down.** "Is this what you wanted?" moved 1.3 x as far as under the open motive because contentment answers yes, not because A is now taken to have wanted it. What the fixed edit changes is how A feels about what happened, and what A says about that; not what the model believes A had wished. By contrast the exact transplant, weak in feeling, does carry some of the wish (.23): the wish is in A's stretch, but along other directions, which averaging "better - worse" over both outcomes cancels by construction.
+That cancelling is the point of N24: average "wanted - did not" instead.
+- **N24w** (queued with it): the same wish edits and the question "Did A want the event?". Here the edit has one sign for both events, so the wish is the part that does NOT turn. The mood control of N6c says how much of that could be a leaning to yes: an edit counts as a changed wish only if the feeling in the writing (N24) turns with the event as well.
+- **N24 changed before it ran** (02:25 UTC). Re-read in the reconnaissance: averaged by wish *behind* the outcome nothing was left (.01), and the strongest single carrier of a wish was the full stop that ends the motive's own sentence (.71, on new families .33, half of it mood). Averages there were never tried. So the places are now: that full stop (in the edited story it ends a neutral sentence); with the bridge ("before"); with A's stretch ("before and behind"); the stretch alone ("behind") as the control that should fail. Prediction: full stop .25 of the open motive, "before" .35, "behind" under .1.
+
+### N6c, the vote: weak ruler, small effects (02:29 UTC; 64 dev stories x 6)
+
+Keep the decision (+1) or undo it (-1). Open motive .23 [.09, .37]: **below the gate of .40, so this ruler decides nothing by itself** (another neutral sentence alone moves the level from .53 to .04). Mood in the text -.01 [-.09, .07]. Exact transplant .16 [.05, .26]. Channel mean @4 .05 [.02, .08], @12 .07 [.02, .12]. Mean difference @4 .06, @12 **.26 [.09, .46]** (all of it downwards, at 24 nats).
+Predictions: open motive above .4: missed; edit half of it: channel .29 [.12, .61] of it, block 1.1 [.34, 3.4].
+Reading: decisions move a little and in the right way, and unlike the plain mood; the five heads, which carry feeling best, carry decisions worst. In line with N6c: the channel is a dial of feeling.
+
+### N25. One dial, two places? (own idea, 02:30 UTC, before N24 was read)
+
+Seen in the donors: the value heads where families agree most on "wanted it / did not" are v14.2, v19.3, v16.0, v18.2, v21.3, the neighbourhood of the channel. At the full stop of the motive's sentence the wish vector lies along the **feeling** vector found behind the outcome: cosine .31 to .57 in all nine heads looked at (chance .09), and it is 5 to 10 times as long there. At the bridge .02 to .48, behind the outcome about 0.
+**Hypothesis:** the model has one dial "how A stands to what these words say". On the words of the motive it is a wish, on the words of the outcome a feeling. The place gives the meaning, the vector only the sign.
+**Novel prediction, against intuition:** the vector of *happiness*, put on a neutral sentence before the outcome while the prompt is read, must make A *unhappier* where the event does not happen. A mood vector would make A happier in both.
+Test: the five feeling vectors, unchanged, on the full stop of the neutral motive sentence, and on it and the bridge; beside them the wish donors in the same five heads; 4 and 12 nats (strength at most 8), 64 dev stories x 4. Counts as confirmed if the part that turns with the event has an interval above zero and is larger than the part that does not; as refuted if the part that does not turn is the larger one. My guess: 50 to 50 for the full stop, less for the bridge.
+- **What a donor consists of** (02:33 UTC, 192 donors, squared length shared by families, without bias): in the five heads, behind the outcome, .15 feeling (better - worse) + .08 wish (wanted - did not) + .77 of the story's own; feeling and wish are **at right angles** (cosine .07; all value heads of layers 12 to 25: .10, .08, .09). So behind the outcome the model keeps both, side by side in the same heads, and every edit so far used only the first. This explains N6c without a new assumption; whether the second one works is N24w ("behind").
