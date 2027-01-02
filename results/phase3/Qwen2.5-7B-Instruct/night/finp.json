@@ -1,0 +1,200 @@
+{
+ "recipe, 16 heads @4.0": {
+  "swing": [
+   1.22,
+   1.0,
+   1.48
+  ],
+  "up": [
+   0.56,
+   0.43,
+   0.71
+  ],
+  "down": [
+   0.68,
+   0.53,
+   0.85
+  ],
+  "stories_right": 0.94,
+  "stories_wrong": 0.0,
+  "both_ways": 0.58,
+  "other": [
+   0.05,
+   -0.03,
+   0.12
+  ],
+  "fact_right": 0.691,
+  "fact_wrong": 0.109,
+  "nats": [
+   7.0,
+   7.95
+  ],
+  "other_fact_right": 0.486,
+  "english": 7.34
+ },
+ "recipe, 16 heads @12.0": {
+  "swing": [
+   1.97,
+   1.66,
+   2.25
+  ],
+  "up": [
+   0.82,
+   0.63,
+   1.01
+  ],
+  "down": [
+   1.16,
+   0.94,
+   1.35
+  ],
+  "stories_right": 1.0,
+  "stories_wrong": 0.0,
+  "both_ways": 0.69,
+  "other": [
+   0.13,
+   0.01,
+   0.25
+  ],
+  "fact_right": 0.591,
+  "fact_wrong": 0.21,
+  "nats": [
+   19.38,
+   22.13
+  ],
+  "other_fact_right": 0.508,
+  "english": 7.33
+ },
+ "channel, mean @4.0": {
+  "swing": [
+   1.18,
+   0.94,
+   1.43
+  ],
+  "up": [
+   0.54,
+   0.37,
+   0.73
+  ],
+  "down": [
+   0.64,
+   0.5,
+   0.79
+  ],
+  "stories_right": 0.9,
+  "stories_wrong": 0.0,
+  "both_ways": 0.43,
+  "other": [
+   0.08,
+   -0.02,
+   0.17
+  ],
+  "fact_right": 0.71,
+  "fact_wrong": 0.105,
+  "nats": [
+   6.32,
+   7.05
+  ],
+  "other_fact_right": 0.504,
+  "english": 7.36
+ },
+ "channel, mean @12.0": {
+  "swing": [
+   1.89,
+   1.65,
+   2.11
+  ],
+  "up": [
+   0.72,
+   0.53,
+   0.92
+  ],
+  "down": [
+   1.17,
+   1.03,
+   1.3
+  ],
+  "stories_right": 1.0,
+  "stories_wrong": 0.0,
+  "both_ways": 0.61,
+  "other": [
+   0.09,
+   0.02,
+   0.17
+  ],
+  "fact_right": 0.604,
+  "fact_wrong": 0.176,
+  "nats": [
+   15.79,
+   17.98
+  ],
+  "other_fact_right": 0.488,
+  "english": 7.32
+ },
+ "recipe, 16 heads @12.0, on B": {
+  "swing": [
+   0.02,
+   -0.07,
+   0.12
+  ],
+  "up": [
+   0.02,
+   -0.04,
+   0.09
+  ],
+  "down": [
+   0.0,
+   -0.1,
+   0.12
+  ],
+  "stories_right": 0.22,
+  "stories_wrong": 0.19,
+  "both_ways": 0.0,
+  "other": [
+   1.02,
+   0.82,
+   1.22
+  ],
+  "fact_right": 0.766,
+  "fact_wrong": 0.062,
+  "nats": [
+   11.81,
+   10.11
+  ],
+  "other_fact_right": 0.443,
+  "english": 7.34
+ },
+ "recipe, 16 heads @12.0, places by rule": {
+  "swing": [
+   1.56,
+   1.23,
+   1.95
+  ],
+  "up": [
+   0.64,
+   0.45,
+   0.86
+  ],
+  "down": [
+   0.89,
+   0.68,
+   1.11
+  ],
+  "stories_right": 0.95,
+  "stories_wrong": 0.0,
+  "both_ways": 0.62,
+  "other": [
+   -0.02,
+   -0.12,
+   0.07
+  ],
+  "fact_right": 0.69,
+  "fact_wrong": 0.118,
+  "nats": [
+   15.4,
+   16.06
+  ],
+  "other_fact_right": 0.484,
+  "english": 7.35
+ }
+}

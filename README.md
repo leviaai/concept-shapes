@@ -472,6 +472,7 @@ Last confirmation: 40 families of events that no fit or choice had seen, told tw
 
 The tolerances were written down first: other person within .15, facts at most 3 points under the open motive (90 % interval), share at least .8. The first edit passed once and missed the facts once (low end -3.1 over everything), so **near-lossless is not shown, only nearly**. At 12 nats the edits move A 1.3 to 1.4 times as far as the open motive and lose 4 to 8 points of facts.
 
+- **Natural prose:** it moves the right person there too (1.2 points, the other .05; places found by a simple rule), but it loses 7 to 9 points of facts (8 unseen pieces).
 - **It is a narrow channel.** Five value heads (18.1, 19.3, 16.0, 18.2, 14.3), one vector of 128 numbers each. Keys do nothing. The same five numbers, read from the clean memory, foretell how happy the model is about to write each person (r = .82).
 - **No ratings needed.** 192 pairs of stories and two forward passes each find 16 heads and their vectors ("recipe"); it does as well as the heads chosen with ratings.
 - **Place says who.** On one person's words it moves that person (1.14 of 9 points, the other -.01), on the other's words the other (1.01, .07), both ways at once in one pass.

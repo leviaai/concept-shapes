@@ -902,7 +902,7 @@ Facts of the other person .82 to .85 and English 7.3 to 7.4 in every arm: no cha
 **By the tolerances of 01:32 UTC one edit passes all three: value heads weighed by ratings, 5 nats.** Against this: it is one of ten edited arms, its facts pass by a tenth of a point, the share passes by its value and not by its interval, and "near-lossless" is measured against a written motive that itself is not free (.8 of a point of facts). So it is a candidate, not a finding, until it passes again. **fin3 (queued): the same 40 families told anew** (other names, other neighbours, other sentences; no text the same), 8 texts each: this edit, the recipe, ordinary steering, all @5. Prediction: weighed again over .8 of the open motive with the other person inside .15; facts within 2 points of the open motive's; whether the low end clears -3 is even odds.
 **Prediction for fin2 on fit and clash: met.** Channel @12 fitting +3.1, at odds -10.0 (difference -13.1 [-19.4, -6.9]); recipe @12 +2.2 and -16.3. The weighed edit @5 shows no such split (fitting -1.6, at odds -.6).
 
-**The original Y11 edits on the same new stories** (finy, 07:28 UTC, 8 texts each, open motive 1.13 in this run):
+**The original Y11 edits on the same new families** (their block was made for one fixed sentence behind the event, so the stories carry that sentence; finy, 07:28 UTC, 8 texts each, open motive 1.13 in this run):
 
 | edit | swing | share | other person | facts right | against open motive (90 % low end) | nats |
 |---|---|---|---|---|---|---|
@@ -939,3 +939,16 @@ So: "the other person stays" rests on OLMo and the words; by the strict second j
 All three runs together (160 stories, 40 families; putting them together was decided afterwards): weighed: share .94 [.74, 1.22], other person .02 [-.04, .07], facts against the open motive -.4 (low end **-3.1**, limit -3.0), **against the unedited text -.7 [-2.3, .9]**, facts of the other person +.8 [-.9, 2.4]. Recipe: share .94 [.74, 1.21], other person -.04, facts against unedited **-2.3 [-4.1, -.6]**: a real loss. Ordinary steering: share .44, other person .29 [.22, .36], facts +.2.
 
 **Verdict by the rule written at 01:32 UTC: not near-lossless.** The weighed edit passed once and missed once; over everything it misses by a tenth of a point. Part of that is the yardstick: the open motive's own facts scatter more over families than the edit's (its interval against unedited is [-3.9, 3.2]), so the unedited text would have been the better reference, and there the edit is inside 3 points with room (low end -2.3). That reference was not the one chosen beforehand, so it is said as an observation. Fit and clash: the weighed edit shows no split again (+2.2 [-2.3, 6.9]), the recipe's is not clear at 5 nats here (-2.3 [-7.7, 3.1]).
+
+### LAST CONFIRMATION, natural prose (finp, 08:08 UTC; the other 8 pieces x 8 arrangements x 6 texts; priced on bank stories, so prose pays more)
+
+| arm | swing of A | other person | facts right (unedited .779) | against unedited, points | nats |
+|---|---|---|---|---|---|
+| recipe @4 | **1.22 [1.00, 1.48]** | .05 | .691 | **-8.7 [-12.2, -5.3]** | 7.5 |
+| channel @4 | 1.18 [.94, 1.43] | .08 | .710 | -6.9 [-11.5, -2.3] | 6.7 |
+| recipe @12 | 1.97 [1.66, 2.25] | .13 | .591 | -18.8 [-27.0, -11.6] | 21 |
+| channel @12 | 1.89 | .09 | .604 | -17.4 | 17 |
+| recipe @12, places by rule (last two sentences that name A) | 1.56 [1.23, 1.95] | -.02 | .690 | -8.9 [-12.9, -4.9] | 16 |
+| recipe @12, on the other person | .02 [-.07, .12] | **1.02 [.82, 1.22]** | .766 | -1.3 | 11 |
+
+The movement holds (further than on made stories), and so does the choice of person. **The prediction on facts (within 5 points) is refuted on this half**: -7 to -9 at the weakest dose, twice as many facts said wrong. The first half had shown -1.7 [-6.1, 1.8] with 4.9 nats. So on free prose the edit is NOT near-lossless; it is stronger and harsher there at the same strength, as the stretch is longer. Two sentences by rule at three times the strength move further (1.56) for the same loss (-8.9) than all of A's sentences at the weak one: laying the edit on less text is the cheaper way, in line with N33.
