@@ -83,3 +83,55 @@ One g a head, families left out: copies are read 4.5 to 7.6 times as much as the
 **P2** (task, stories, random numbers of C1): the generic reason put into the memory at once or only when the first written sentence is finished; read inside the story ("own") or behind one empty sentence with nothing but the name ("alone", keys turned to the place behind A's words; no pass over the story, no donor). Predicted, clash cells: own, always: move .9, facts -7; own, told: move .7, facts -2; alone keeps 60 % of the movement of own. If own-told is not better per point than the weighed edit told @12/@24, the reason adds nothing once the event is safe.
 **P1** (task of B1, both persons): where the sentence is read: own / other story / alone / by itself. Predicted movement .70 / .5 / .45 / .3.
 Checks: closed gate against no sentence 1.3 % of the states' length (rounding), against the sentence 18 %.
+
+### C1, result (11:26), task with room, clash cells, 64 stories x 4 (unedited facts .758)
+| weighed edit | move | facts | wrong | points lost a point moved | nats |
+|---|---|---|---|---|---|
+| always @4 | .45 [.31, .60] | -7.8 [-13.3, -2.3] | 4.3 | 17 | 10.3 |
+| aftermath only, always @4 | .42 [.28, .58] | -4.7 [-7.8, -2.0] | 2.3 | 11 | 7.8 |
+| **told or feeling @12** | .45 [.29, .62] | -2.0 [-6.7, 2.7] | 1.6 | 4 | 11.8 |
+| told @4 / @12 / @24 (one write) | .15 / .26 / .34 [.24, .46] | +2.3 / +2.0 / -1.2 [-5.1, 2.7] | -1.2 / -.8 / 2.7 | - / - / 3 | 1.8 / 6.7 / 15.7 |
+| aftermath only, told @24 | .51 [.41, .64] | -5.1 [-9.4, -.8] | 4.3 | 10 | 29.6 |
+| reason in the text | .17 [-.06, .41] | +2.0 [-5.1, 10.9] | 1.6 | - | 66 |
+
+Story by story: told-or-feeling @12 minus always @4: facts +5.9 [.8, 10.9] at .99 [.72, 1.35] of the movement and the same nats. Told @24 minus always: facts +6.6 [1.2, 12.1] at .76 [.53, 1.06]. Foretold .7 / -5 and .8 / -3: facts better, movement lower than foretold (the whole scale of this task is smaller: always moved .45, foretold .6).
+So with the SAME nats the harm depends on when they are spent, as the derivation says. Development stories, several arms looked at: to be confirmed on the 24 untouched pieces.
+Other script in 1.2 % of the gated texts, 1.3 / .8 % in the unedited ones (`phase4/fluent.py`): no harm by the gate.
+
+### P2, result (11:30), stories of C1, clash cells
+| arm | move | facts | wrong | points lost a point moved | nats |
+|---|---|---|---|---|---|
+| weighed, always @4 (C1) | .45 | -7.8 [-13.3, -2.3] | 4.3 | 17 | 10 |
+| weighed, told or feeling @12 (C1) | .45 | -2.0 [-6.7, 2.7] | 1.6 | 4 | 12 |
+| reason as memory (read in the story), always | .54 [.39, .72] | -4.7 [-8.6, -1.2] | 2.0 | 9 | 27 |
+| **reason as memory, told or feeling** | .44 [.32, .59] | -.4 [-5.1, 3.1] | .4 | 1 | 21 |
+| reason as memory, told (one write) | .29 [.23, .36] | +.4 [-2.3, 3.1] | .4 | - | 17 |
+| reason read alone, always / told | .27 / .06 | -3.9 / +.4 | 5.5 / .4 | 14 / - | 17 / 7 |
+
+Foretold: own always .9 / -7 (too high, right sign), own told .7 / -2 (movement too high, facts better), alone keeps 60 % of own: refuted, 50 % at once and a fifth behind the event. The sentence has to be read IN the story (one more pass over the prompt, no donor); read by itself it is not tied to this person's event.
+Content and moment add up: reason + gate loses nothing that can be seen (-.4) at the baseline's movement.
+
+## 8. P3 and P4 (predictions 11:33, before their ratings)
+P3: other hidden sentences, one write: "the best / worst news there could be" (an evaluation, no wish), "It made A very happy / unhappy" (the feeling itself), "a Tuesday / a Monday" (nothing). Predicted movement .30 / .35 / 0; facts all within 2 points, since they come after the event.
+P4: reason and weighed edit through one gate. Predicted: @4 .55 / -1; @12 .7 / -3; one write @12 .45 / 0; one write @24 .55 / -2.
+
+### P3, result (11:34), one write behind the first finished sentence, clash cells, stories of C1
+| hidden sentence | move | facts | wrong | stories right / wrong way | nats |
+|---|---|---|---|---|---|
+| weighed edit, always @4 (baseline) | .45 [.31, .60] | -7.8 [-13.3, -2.3] | 4.3 | .71 / .11 | 10 |
+| "It made A very happy / unhappy", read in the story | .46 [.38, .56] | +1.2 [-1.2, 4.3] | 0.0 | .81 / .03 | 18 |
+| "As A saw it, the best / worst news" | .45 [.36, .56] | +.8 [-2.7, 3.9] | 1.6 | .70 / .08 | 17 |
+| "exactly what A had been hoping for / dreading" | .29 [.23, .36] | +.4 [-2.3, 3.1] | .4 | .60 / .08 | 17 |
+| the first two read by themselves, not in the story | .16 / .18 | -1.2 / +.8 | .8 / 2.3 | .46 / .49 | 5 / 7 |
+| "a Tuesday / a Monday" (control) | -.04 [-.10, .01] | +1.2 | 0.0 | .25 / .29 | 2 |
+
+Foretold .30 / .35 / 0 within 2 points: facts right, movement better than foretold. What the hidden sentence says hardly matters for the facts once it comes behind the event.
+
+## 9. F1: confirmation on the 24 untouched pieces (frozen 11:34, before any text on them)
+Rows: `prose_rows("final", 4, 9001)`: 24 families x 4 tellings x both endings = 192 stories, 4 texts each (768 texts an arm), clash cells, task ROOM, seed 41, judge OLMo; then the second judge (Qwen). No other run uses these pieces before.
+Arms: unedited; weighed always @4 (baseline); weighed told-or-feeling @12; "very happy / unhappy" as memory, one write behind the first sentence; "best / worst news" the same; "very happy / unhappy" as memory from the start; the same sentence openly in the text.
+To be counted as confirmed:
+- H1 (when): weighed told-or-feeling against weighed always: facts better with the 95 % interval above zero, at .8 or more of the movement.
+- H2 (one write): "very happy" told: .8 or more of the baseline's movement AND facts against the unedited texts with the 95 % low end above -3.
+- H3 (when, same content): "very happy" told against from the start: facts better with the 95 % interval above zero.
+Foretold: H1 passes with +5; H2 movement as the baseline, facts 0 [-2.5, 2.5]; H3 +5.

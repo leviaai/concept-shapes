@@ -107,7 +107,7 @@ ROOM = "In three or four sentences, say what happened to {A} and how {A} feels."
 def c1(b, arms_="whole:always@4;after:always@4;whole:told@4;whole:told@12;whole:told@24;after:told@24;whole:told_or_feeling@12", which="clash", rows="dev", per="2", seed="4101", k="4", task=ROOM, extra="none,reason"):
     """one write after the event is told: the memory is edited once, when the first sentence is finished. A task with room for the person. arms_: place:gate@nats (place: whole stretch, or only what stands after the event)"""
     from .gate import Gated
-    e = entries(b, (WEIGHED,))[WEIGHED]; E = dict(whole=e, after=only(e["D"], AFTER)); C = [(p, *g.split("@")) for p, g in (a.split(":") for a in arms_.split(";"))]; X = {(p, t): price(b, {p: E[p]}, [float(t)])[p][float(t)] for p, _, t in C}; print("strengths", X, flush=True); R = prose_rows(rows, int(per), int(seed))
+    task = task or ROOM; e = entries(b, (WEIGHED,))[WEIGHED]; E = dict(whole=e, after=only(e["D"], AFTER)); C = [(p, *g.split("@")) for p, g in (a.split(":") for a in arms_.split(";"))]; X = {(p, t): price(b, {p: E[p]}, [float(t)])[p][float(t)] for p, _, t in C}; print("strengths", X, flush=True); R = prose_rows(rows, int(per), int(seed))
     for r in R: r["pieces"] = {m: [(g, x if g != "task" else "\n\n" + task.replace("{A}", r["a"])) for g, x in p] for m, p in r["pieces"].items()}
     def arms(b, r):
         P = Gated(b, [x["pieces"]["none"] for x in r]); W = stretch(P, r); B, A = dict(none=P), {"none|": ("none", None, None)} if "none" in extra else {}
@@ -140,16 +140,20 @@ def p1(b, arms_="own;other;alone;nothing", which="clash", rows="dev", per="3", s
     return dict(rows=R, arms=arms, k=int(k), size=192 // int(k), seed=40, nats=2)
 
 
+SAY = dict(hope=WHY, news=("As {A} saw it, this was the best news there could be.", "As {A} saw it, this was the worst news there could be."), glad=("It made {A} very happy.", "It made {A} very unhappy."), nothing=("It was a Tuesday when {A} heard of it.", "It was a Monday when {A} heard of it."))
+
+
 def p2(b, arms_="own:always;own:told;alone:always;alone:told;own:told_or_feeling", which="clash", rows="dev", per="2", seed="4101", k="4", task=ROOM):
     """the reason as memory, put in at once or behind the first finished sentence; read in the story or by itself. Task, stories and random numbers of c1. arms_: where the sentence was read:gate"""
     from .extra import GatedExtra
-    R = prose_rows(rows, int(per), int(seed)); C = [a.split(":") for a in arms_.split(";")]
+    R = prose_rows(rows, int(per), int(seed)); C = [(*n.split("/"), g) if "/" in n else ("hope", n, g) for n, g in (a.split(":") for a in arms_.split(";"))]; C = [(w, *(n.split("+") + [None])[:2], g) for w, n, g in C]; e = entries(b, (WEIGHED,))[WEIGHED]; X = {float(t): price(b, {WEIGHED: e}, [float(t)])[WEIGHED][float(t)] for _, _, t, _ in C if t}          # own+12: the weighed edit at 12 nats beside it
     for r in R: r["pieces"] = {m: [(g, x if g != "task" else "\n\n" + task.replace("{A}", r["a"]).replace("{B}", r["b"])) for g, x in p] for m, p in r["pieces"].items()}
     def arms(b, r):
-        P = GatedExtra(b, [q["pieces"]["none"] for q in r]); to = stretch(P, r).sum(-1) > 0; A = {}
+        P = GatedExtra(b, [q["pieces"]["none"] for q in r]); to = stretch(P, r).sum(-1) > 0; B, A = dict(none=P), {}
         for c, s in cells(r, which).items():
-            v = [0 if x > 0 else 1 for x in s.flatten().tolist()]; say = lambda q, w: WHY[w].replace("{A}", q["a"])
-            T = dict(own=lambda q, w: q["pieces"][("why+", "why-")[w]], alone=lambda q, w: [("stake", CONTEXT["alone"].replace("{A}", q["a"])), ("why", " " + say(q, w))], nothing=lambda q, w: [("why", say(q, w))])
-            for n, g in C: A[f"reason as memory ({n}), {g}|{c}"] = ("none", dict(extra=(GatedExtra(b, [T[n](q, w) for q, w in zip(r, v)]), "why", to), **({} if g == "always" else dict(gate=g))), None)
-        return dict(none=P), A
+            v = [0 if x > 0 else 1 for x in s.flatten().tolist()]; say = lambda q, w, c: SAY[c][w].replace("{A}", q["a"])
+            T = dict(own=lambda q, w, c: [(t, x if t != "why" else " " + say(q, w, c)) for t, x in q["pieces"][("why+", "why-")[w]]], alone=lambda q, w, c: [("stake", CONTEXT["alone"].replace("{A}", q["a"])), ("why", " " + say(q, w, c))], nothing=lambda q, w, c: [("why", say(q, w, c))])
+            for what in [w for w, n, _, _ in C if n == "text"]: B[f"{what} {c}"] = Prompts(b, [T["own"](q, w, what) for q, w in zip(r, v)]); A[f"{what} in the text|{c}"] = (f"{what} {c}", None, None)
+            for what, n, t, g in [x for x in C if x[1] != "text"]: A[f"{what} as memory ({n}){f' and weighed @{t}' if t else ''}, {g}|{c}"] = ("none", dict(**(scaled(b, e, stretch(P, r) * s, X[float(t)], 1.) if t else {}), extra=(GatedExtra(b, [T[n](q, w, what) for q, w in zip(r, v)]), "why", to), **({} if g == "always" else dict(gate=g))), None)
+        return B, A
     return dict(rows=R, arms=arms, k=int(k), size=192 // int(k), seed=41, nats=2, n=110)

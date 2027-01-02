@@ -31,7 +31,9 @@ class Extra(Keyed):
 
 
 class GatedExtra(Gated, Extra):
-    """the sentence is put into the memory when the gate opens (gate "told": once, when the first written sentence is finished)"""
+    """the sentence is put into the memory when the gate opens (gate "told": once, when the first written sentence is finished); an edit D beside it comes in at the same moment"""
     def parts(self, e):
         if "extra" not in e: return super().parts(e)
-        A = [(x.keys, x.values) for x in self.fill(None).layers]; w = self.w - 1; C = self.longer({q: v for q, v in e.items() if q != "gate"}); return A, [(x.keys[:, :, w:], x.values[:, :, w:]) for x in C.layers], torch.zeros_like(self.mask[:, :-1], dtype=torch.bool), self.wide > 0
+        w = self.w - 1; C = self.longer(dict(extra=e["extra"])); real = self.wide > 0; S = [(x.keys[:, :, w:], x.values[:, :, w:]) for x in C.layers]
+        if e.get("D") is None: return [(x.keys, x.values) for x in self.fill(None).layers], S, torch.zeros_like(self.mask[:, :-1], dtype=torch.bool), real
+        A, B, hide, on = super().parts({q: v for q, v in e.items() if q != "extra"}); return A, [(torch.cat([x[0], y[0]], 2), torch.cat([x[1], y[1]], 2)) for x, y in zip(B, S)], hide, torch.cat([on, real], 1)

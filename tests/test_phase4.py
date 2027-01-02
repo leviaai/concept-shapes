@@ -80,3 +80,11 @@ def test_gated_sentence(b):
     S = ("why", " It was exactly what everybody had been dreading."); A, T = ("outcome", "The rain had stopped. The guests came out."), ("task", "\n\nWhat happened, and how did they feel?"); P, Q = GatedExtra(b, [[A, T]] * 2), GatedExtra(b, [[A, S, T]] * 2); w = lambda e: P.write(e, 3, 24, seed=3); e = dict(extra=(Q, "why")); assert agree(w(dict(e, gate="always")), w(e)) > .9 and P.mask.shape[1] == P.w
     def off(h, q, y): s = P.states(q, y).float(); ok = P.alive(y)[..., None]; return float(((h.float() - s) * ok).norm() / (s * ok).norm())
     y = w(dict(e, gate="never")); h = P.hq.clone(); assert off(h, None, y) < .05 < .1 < off(h, e, y); print("never against no sentence", off(h, None, y), "against the sentence", off(h, e, y))
+
+
+def test_sentence_and_edit_together_through_the_gate(b):
+    from phase3.night.directions import stretch
+    from phase3.night.stories import prose
+    from phase4.extra import GatedExtra
+    R = prose(range(3), 1, 5); S = ("why", " It was exactly what everybody had been dreading."); P, Q = (GatedExtra(b, [[*r["pieces"]["none"][:4], *x, *r["pieces"]["none"][4:]] for r in R]) for x in ([], [S])); W = stretch(P, R); g = torch.Generator(device=0).manual_seed(0); D = torch.zeros(len(b.parts), W.shape[-1], b.d, device=0); D[1::2] = .6 * torch.randn(D[1::2].shape, generator=g, device=0); e = dict(D=D, W=W, mode="late", extra=(Q, "why")); y = P.write(dict(e, gate="always"), 2, 24, seed=3); h = P.hq.clone(); ok = P.alive(y)[..., None]; off = lambda q: float(((h.float() - P.states(q, y).float()) * ok).norm() / (h.float() * ok).norm())
+    both, one, two = off(e), off(dict(extra=(Q, "why"))), off(dict(D=D, W=W, mode="late")); print("together", both, "sentence alone", one, "edit alone", two); assert both < .4 * min(one, two)          # both are there, as without a gate
