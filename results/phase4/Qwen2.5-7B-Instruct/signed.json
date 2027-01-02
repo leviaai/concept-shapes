@@ -1,0 +1,120 @@
+{
+ "ratings inside a story": {
+  "feeling_and_told_good": 0.104,
+  "feeling_and_right": 0.072,
+  "right_when_event_was_good": 0.132,
+  "right_when_it_was_bad": -0.057
+ },
+ "mean difference": {
+  "feeling": 0.173,
+  "told_good": 0.065,
+  "right": 0.056,
+  "other": 0.02,
+  "right_event_good": 0.093,
+  "right_event_bad": -0.034
+ },
+ "channel, mean": {
+  "feeling": 0.205,
+  "told_good": 0.093,
+  "right": 0.087,
+  "other": 0.017,
+  "right_event_good": 0.129,
+  "right_event_bad": -0.027
+ },
+ "recipe, 16 heads": {
+  "feeling": 0.191,
+  "told_good": 0.073,
+  "right": 0.069,
+  "other": 0.013,
+  "right_event_good": 0.103,
+  "right_event_bad": -0.023
+ },
+ "mean, weighed by head": {
+  "feeling": 0.219,
+  "told_good": 0.08,
+  "right": 0.074,
+  "other": 0.021,
+  "right_event_good": 0.117,
+  "right_event_bad": -0.025
+ },
+ "heads, both, ridge 1.0, plain": {
+  "feeling": 0.192,
+  "told_good": 0.078,
+  "other": 0.01
+ },
+ "heads, both, ridge 1.0, guarded": {
+  "feeling": 0.172,
+  "told_good": 0.057,
+  "other": 0.002
+ },
+ "heads, both, ridge 10.0, plain": {
+  "feeling": 0.205,
+  "told_good": 0.072,
+  "other": 0.017
+ },
+ "heads, both, ridge 10.0, guarded": {
+  "feeling": 0.187,
+  "told_good": 0.056,
+  "other": 0.012
+ },
+ "heads, event words, ridge 1.0, plain": {
+  "feeling": 0.156,
+  "told_good": 0.074,
+  "other": 0.0
+ },
+ "heads, event words, ridge 1.0, guarded": {
+  "feeling": 0.129,
+  "told_good": 0.058,
+  "other": -0.007
+ },
+ "heads, event words, ridge 10.0, plain": {
+  "feeling": 0.163,
+  "told_good": 0.078,
+  "other": 0.004
+ },
+ "heads, event words, ridge 10.0, guarded": {
+  "feeling": 0.133,
+  "told_good": 0.063,
+  "other": -0.003
+ },
+ "heads, behind, ridge 1.0, plain": {
+  "feeling": 0.194,
+  "told_good": 0.072,
+  "other": 0.016
+ },
+ "heads, behind, ridge 1.0, guarded": {
+  "feeling": 0.176,
+  "told_good": 0.054,
+  "other": 0.013
+ },
+ "heads, behind, ridge 10.0, plain": {
+  "feeling": 0.203,
+  "told_good": 0.062,
+  "other": 0.022
+ },
+ "heads, behind, ridge 10.0, guarded": {
+  "feeling": 0.189,
+  "told_good": 0.048,
+  "other": 0.021
+ },
+ "heads, both, free, ridge 1.0, plain": {
+  "feeling": 0.193,
+  "told_good": 0.081,
+  "other": 0.008
+ },
+ "heads, both, free, ridge 1.0, guarded": {
+  "feeling": 0.173,
+  "told_good": 0.063,
+  "other": 0.004
+ },
+ "heads, both, free, ridge 10.0, plain": {
+  "feeling": 0.207,
+  "told_good": 0.073,
+  "other": 0.018
+ },
+ "heads, both, free, ridge 10.0, guarded": {
+  "feeling": 0.19,
+  "told_good": 0.057,
+  "other": 0.016
+ }
+}
