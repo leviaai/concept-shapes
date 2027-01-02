@@ -778,3 +778,30 @@ The reading before a word is written goes with the level written at r = .81 over
 | 5, same for all | 4.77 | .48 | .40 | 25 | .840 |
 
 Prediction was a quarter less distance than one strength for all: only at the middle target (26 % less, .18 [.05, .32] nearer), 6 % at 3, none at 5. At the ends one strength is as good, because stories stop moving at the ends of what they can carry (N23). So: **levels are hit on average within .3 of a point, single stories within about half a point, and reading first helps only in the middle.** It costs 15 to 25 nats and 7 to 11 points of facts: not near-lossless.
+
+### N36. Does a text's own cost betray a lost fact? **No** (05:52 UTC, CPU, saved dev runs, `phase3.night.mend`)
+
+Idea: the exact cost of every text is known without a judge. If texts that lose a fact were the dear ones, writing twice and keeping the cheaper would mend the facts for nothing. Inside a story the cost goes with the fact being right at r = -.04 (KL over the steps) and -.05 (log-ratio of the text), 9216 texts of five runs; between stories -.13; keeping the cheaper of two changes facts by between -2 and +2 points in every arm but one. Dropped: the KL is spent on the feeling's words, and a lost fact costs little. **So KL to the original is the wrong measure of losslessness by itself**, which is what the brief's formula minimises: the facts must be a constraint of their own, measured.
+
+### LAST CONFIRMATION, first seed (run fin1, judged 06:14 UTC): 40 families never touched, 80 stories x 4 texts
+
+Unedited: A 4.25, facts right .897.
+
+| arm | swing of A | share | other person | facts right | nats | a + text above a - text |
+|---|---|---|---|---|---|---|
+| open motive | 1.06 [.77, 1.36] | 1 | -.07 | .884 | 75 | .77 |
+| the feeling itself said in the text | 2.98 [2.69, 3.27] | 2.82 | .00 | .880 | 34 | .99 |
+| only a mood in the text | 2.31 | 2.19 | -.08 | .839 | 106 | .95 |
+| exact transplant (the story's own donor) | .45 | .42 | .04 | .887 | 7 | .65 |
+| **channel, mean @5** | **.82 [.66, .99]** | .78 | .02 | .869 | 4.6 | .81 |
+| channel, mean @12 | 1.32 [1.10, 1.54] | 1.25 | .06 | .845 | 11 | .90 |
+| **recipe, 16 heads @5** (no ratings at all) | **.87 [.70, 1.06]** | .83 | -.02 | .877 | 4.9 | .82 |
+| recipe, 16 heads @12 | 1.49 [1.25, 1.75] | 1.41 | -.03 | .816 | 12 | .93 |
+| weighed by head @5 | .94 [.76, 1.13] | .89 | .06 | .877 | 6 | .85 |
+| weighed by head @12 | 1.33 | 1.26 | .16 | .848 | 13 | .89 |
+| mean difference (Y11's block) @5 | .77 | .73 | -.02 | .864 | 7 | .82 |
+| mean difference @12 | 1.15 | 1.09 | -.02 | .861 | 15 | .90 |
+| ordinary steering, layer 20, @5 | .49 [.37, .62] | .47 | **.29 [.19, .39]** | .894 | 4.8 | .72 |
+| ordinary steering @12 | .80 [.65, .96] | .76 | **.38 [.26, .51]** | .883 | 11 | .83 |
+
+(other person: 90 % intervals.) The order of the development stories holds on new families. The recipe's forecast (at least .8 of the channel) is met: 1.06 and 1.13 of it. At 5 nats the recipe passes other person and share; facts are .8 of a point under the open motive, but the 90 % interval reaches -3.9: the tolerance (-3) is missed on this seed. At 12 nats facts fail clearly for every edit of memory. The verdict goes by both seeds together.
