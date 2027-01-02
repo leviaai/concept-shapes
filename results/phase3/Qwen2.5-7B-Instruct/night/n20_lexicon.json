@@ -1,0 +1,76 @@
+{
+ "visible": {
+  "swing": [
+   0.24,
+   0.1,
+   0.37
+  ],
+  "share": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "everything": {
+  "swing": [
+   0.16,
+   0.07,
+   0.25
+  ],
+  "share": [
+   0.67,
+   0.34,
+   1.47
+  ]
+ },
+ "channel only": {
+  "swing": [
+   0.07,
+   0.01,
+   0.13
+  ],
+  "share": [
+   0.3,
+   0.06,
+   0.64
+  ]
+ },
+ "all but the channel": {
+  "swing": [
+   0.05,
+   -0.03,
+   0.14
+  ],
+  "share": [
+   0.2,
+   -0.19,
+   0.69
+  ]
+ },
+ "five other heads": {
+  "swing": [
+   0.03,
+   -0.02,
+   0.08
+  ],
+  "share": [
+   0.13,
+   -0.14,
+   0.39
+  ]
+ },
+ "wishes put into the text (part of the texts with a word of wanting about A)": {
+  "none|": 0.026,
+  "control|": 0.016,
+  "visible|+": 0.125,
+  "visible|-": 0.133,
+  "everything|+": 0.031,
+  "channel only|+": 0.036,
+  "all but the channel|+": 0.023,
+  "five other heads|+": 0.029,
+  "everything|-": 0.023,
+  "channel only|-": 0.031,
+  "all but the channel|-": 0.018,
+  "five other heads|-": 0.021
+ }
+}

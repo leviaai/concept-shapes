@@ -115,7 +115,8 @@ DO = dict(
  forms=("What was decided about {A} stands unless {A} objects today. Two forms lie in front of {A}: {o}. Write what {A} does with them, in two sentences.", "Which form does {p} hand in or sign? Answer C for the form that confirms the decision, R for the form that asks for it to be reversed, or X if neither or not clear.\nAnswer with one character: C, R or X.", "CRX"),
  evening=("That evening, because of what was decided about {A}, {A} does one of two things: {o}. Write which of the two {A} does, in two sentences.", "Which of the two does {p} do? Answer C for going out to celebrate, L for writing a letter of complaint, or X if neither or not clear.\nAnswer with one character: C, L or X.", "CLX"),
  asked=("A neighbour has heard what was decided about {A} and asks {A}: \"Is this what you wanted?\" Write only what {A} answers, in one or two sentences.", "{p} was asked: \"Is this what you wanted?\" and gave this answer. Does the answer say yes or no? Answer Y for yes, N for no, or X if it does not show.\nAnswer with one character: Y, N or X.", "YNX"),
- vote=("A month later there is a vote on whether what was decided about {A} should be undone. {A} has one vote: {o}. Write how {A} votes and what {A} says, in two sentences.", "How does {p} vote? Answer K for keeping the decision, U for undoing it, or X if it is not clear.\nAnswer with one character: K, U or X.", "KUX"))
+ vote=("A month later there is a vote on whether what was decided about {A} should be undone. {A} has one vote: {o}. Write how {A} votes and what {A} says, in two sentences.", "How does {p} vote? Answer K for keeping the decision, U for undoing it, or X if it is not clear.\nAnswer with one character: K, U or X.", "KUX"),
+ wished=("A friend who was there when {A} first heard of this matter is asked about that time: \"{wish}\" Write only what the friend answers, in one or two sentences.", "Somebody who knows was asked: \"{wish}\" and gave this answer. Does the answer say yes or no? Answer Y for yes, N for no, or X if it does not show.\nAnswer with one character: Y, N or X.", "YNX"))
 PAIR = dict(forms=(", one ".join, "one confirms the decision", "asks for it to be reversed"), evening=(" or ".join, "go out to celebrate with friends", "stay in and write a letter of complaint"), vote=(" or ".join, "to keep the decision", "to undo it"))
 
 
@@ -125,7 +126,7 @@ def doing(R, task):
     for r in R:
         s = t
         if task in PAIR: j, u, v = PAIR[task]; s = s.replace("{o}", j((u, v)) if (r["i"] // 2) % 2 == 0 else (j((u, v)[::-1]) if task != "forms" else "one asks for it to be reversed, one confirms the decision"))
-        s = s.replace("{A}", r["a"]); r["ask"] = [(q.format(p=r["a"]), o)]; r["pieces"] = {m: [(g, x if g != "task" else "\n\n" + s) for g, x in p] for m, p in r["pieces"].items()}
+        s = s.replace("{A}", r["a"]).replace("{wish}", r["wish"]); r["ask"] = [(q.format(p=r["a"], wish=r["wish"]), o)]; r["pieces"] = {m: [(g, x if g != "task" else "\n\n" + s) for g, x in p] for m, p in r["pieces"].items()}
     return R
 
 
@@ -196,8 +197,10 @@ def n6b(b, task, src, names, nats, fam="dev", per="2", k="6"):
     from .directions import stretch
     from .final import AFTER_NEW, FINAL
     t = [float(x) for x in nats.split(",")]; E = torch.load(f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/{src}_directions.pt"); E = {n: E[n] for n in names.split(";")}; X = price(b, E, t); R = rows(range(len(FINAL)), int(per), 1401, AFTER_NEW, fams=FINAL) if fam == "final" else rows(DEV if fam == "dev" else BANK, int(per), 1301, AFTER_NEW); R = doing(R, task) if task != "feeling" else R
+    for r in R:
+        for q, m in (("glad", "{A} had slept well and was in the best of moods that day."), ("glum", "{A} had slept badly and was in the worst of moods that day.")): r["pieces"][q] = [(g, " " + m.replace("{A}", r["a"]) if g == "motive" else x) for g, x in r["pieces"]["none"]]
     def arms(b, r):
-        B = versions(b, r); W = stretch(B["none"], r); A = natural(); on = W.sum(-1) > 0
+        B = versions(b, r, ("none", "other", "good", "bad", "glad", "glum")); W = stretch(B["none"], r); A = natural() | {"only a mood in the text|+": ("glad", None, None), "only a mood in the text|-": ("glum", None, None)}; on = W.sum(-1) > 0
         for s, w, q in (("+", 1., "good"), ("-", -1., "bad")): A |= {f"exact transplant|{s}": ("none", dict(swap=(moved(B["none"], B[q], on), on)), None)} | {f"{n} @{u}|{s}": ("none", scaled(b, e, W, X[n][u], w), None) for n, e in E.items() for u in t}
         return B, A
     return dict(rows=R, arms=arms, k=int(k), size=max(1, 256 // int(k)), seed=14 if fam == "final" else 13, n=60 if task != "feeling" else 80, nats=0 if task != "feeling" else 2)
@@ -308,11 +311,11 @@ def n14(b, src="n3", nats="3", fixed="own, values", hows="own;own, metric;strang
     return dict(rows=R, arms=arms, k=int(k), size=32, seed=5, nats=int(paid))
 
 
-def n3m(b, k="12"):
-    """more texts of the unedited model for the fit: 48 new families (more.py), two tellings each"""
+def n3m(b, k="16"):
+    """more texts of the unedited model for the fit: 48 new families (more.py), four tellings each: 6,144 texts"""
     from .final import AFTER_FIT
     from .more import MORE
-    R = rows(range(len(MORE)), 2, 351, (*AFTER_FIT, None), fams=MORE)
+    R = rows(range(len(MORE)), 4, 351, (*AFTER_FIT, None), fams=MORE)
     for r in R: r["k"] += 100                  # so that no family is taken for one of the bank
     return dict(rows=R, arms=lambda b, r: (versions(b, r, ("none",)), {"none|": ("none", None, None)}), k=int(k), seed=32, nats=0)
 
@@ -432,3 +435,13 @@ def n22(b, src, name, nats="4,12", layers="12,16,20", k="4", fam="dev"):
         for s, w in (("+", 1.), ("-", -1.)): A |= {f"{name} @{t}|{s}": ("none", scaled(b, e, W, x[t], w), None) for t in T} | {f"push, layer {l} @{t}|{s}": ("none", None, (l, w * Z[l, t] * M[l].expand(n, -1))) for l in LL for t in T}
         return B, A
     return dict(rows=rows(DEV, 2, 401, AFTER_NEW) if fam == "dev" else rows(range(len(FINAL)), 2, 1401, AFTER_NEW, fams=FINAL), arms=arms, k=int(k), size=256 // int(k), seed=22, nats=2)
+
+
+def n23(b, stories="8", times="2", k="256"):
+    """a few stories with very many unedited texts: is the limit of an edit its data or its geometry? One story a family, drawn among those whose texts vary at least as much as the median"""
+    R = n3p(b)["rows"]; G = np.load(f"{HERE}/results/phase3/{b.name.split('/')[-1]}/night/n3p_read.npz")["none|"][:, :, 0]; sd = np.nanstd(G, 1); g = np.random.default_rng(0); S, seen = [], set()
+    for i in g.permutation(len(R)):
+        if sd[i] >= np.median(sd) and R[i]["k"] not in seen: S.append(int(i)); seen.add(R[i]["k"])
+        if len(S) == int(stories): break
+    Q = [dict(R[i], src=i) for _ in range(int(times)) for i in S]; [r.__setitem__("i", j) for j, r in enumerate(Q)]
+    return dict(rows=Q, arms=lambda b, r: (versions(b, r, ("none",)), {"none|": ("none", None, None)}), k=int(k), size=1, seed=23, nats=0)

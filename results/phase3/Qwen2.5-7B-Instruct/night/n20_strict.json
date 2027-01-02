@@ -1,0 +1,72 @@
+{
+ "visible|+": {
+  "moved": 0.26,
+  "nats": 68.29,
+  "needed_first_order": 0.107,
+  "needed_by_reweighting": null,
+  "share_needed": 0.002
+ },
+ "visible|-": {
+  "moved": 0.6,
+  "nats": 70.58,
+  "needed_first_order": 0.556,
+  "needed_by_reweighting": null,
+  "share_needed": 0.008
+ },
+ "everything|+": {
+  "moved": 0.06,
+  "nats": 6.99,
+  "needed_first_order": 0.006,
+  "needed_by_reweighting": null,
+  "share_needed": 0.001
+ },
+ "channel only|+": {
+  "moved": 0.07,
+  "nats": 1.48,
+  "needed_first_order": 0.008,
+  "needed_by_reweighting": null,
+  "share_needed": 0.005
+ },
+ "all but the channel|+": {
+  "moved": 0.04,
+  "nats": 4.34,
+  "needed_first_order": 0.003,
+  "needed_by_reweighting": null,
+  "share_needed": 0.001
+ },
+ "five other heads|+": {
+  "moved": -0.01,
+  "nats": 0.26,
+  "needed_first_order": 0.0,
+  "needed_by_reweighting": null,
+  "share_needed": 0.0
+ },
+ "everything|-": {
+  "moved": 0.22,
+  "nats": 9.32,
+  "needed_first_order": 0.076,
+  "needed_by_reweighting": null,
+  "share_needed": 0.008
+ },
+ "channel only|-": {
+  "moved": 0.03,
+  "nats": 1.67,
+  "needed_first_order": 0.002,
+  "needed_by_reweighting": null,
+  "share_needed": 0.001
+ },
+ "all but the channel|-": {
+  "moved": 0.07,
+  "nats": 5.0,
+  "needed_first_order": 0.008,
+  "needed_by_reweighting": null,
+  "share_needed": 0.002
+ },
+ "five other heads|-": {
+  "moved": 0.02,
+  "nats": 0.24,
+  "needed_first_order": 0.001,
+  "needed_by_reweighting": null,
+  "share_needed": 0.003
+ }
+}

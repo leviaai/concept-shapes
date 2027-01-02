@@ -1,0 +1,82 @@
+{
+ "visible": {
+  "mean": 0.87,
+  "right_way": 0.81,
+  "by_half_a_point": 0.67,
+  "by_one": 0.47,
+  "wrong_way_by_half": 0.08,
+  "quarters": [
+   -0.32,
+   0.26,
+   0.89,
+   1.49,
+   1.98
+  ],
+  "one_text_up_above_one_text_down": 0.764,
+  "halves_agree": 0.67
+ },
+ "everything": {
+  "mean": 0.29,
+  "right_way": 0.66,
+  "by_half_a_point": 0.28,
+  "by_one": 0.09,
+  "wrong_way_by_half": 0.05,
+  "quarters": [
+   -0.25,
+   -0.05,
+   0.17,
+   0.56,
+   0.9
+  ],
+  "one_text_up_above_one_text_down": 0.606,
+  "halves_agree": 0.54
+ },
+ "channel only": {
+  "mean": 0.11,
+  "right_way": 0.62,
+  "by_half_a_point": 0.08,
+  "by_one": 0.03,
+  "wrong_way_by_half": 0.02,
+  "quarters": [
+   -0.2,
+   -0.08,
+   0.08,
+   0.22,
+   0.37
+  ],
+  "one_text_up_above_one_text_down": 0.557,
+  "halves_agree": 0.28
+ },
+ "all but the channel": {
+  "mean": 0.12,
+  "right_way": 0.45,
+  "by_half_a_point": 0.16,
+  "by_one": 0.05,
+  "wrong_way_by_half": 0.05,
+  "quarters": [
+   -0.33,
+   -0.17,
+   -0.02,
+   0.33,
+   0.66
+  ],
+  "one_text_up_above_one_text_down": 0.543,
+  "halves_agree": 0.62
+ },
+ "five other heads": {
+  "mean": 0.01,
+  "right_way": 0.55,
+  "by_half_a_point": 0.02,
+  "by_one": 0.0,
+  "wrong_way_by_half": 0.02,
+  "quarters": [
+   -0.17,
+   -0.09,
+   0.01,
+   0.11,
+   0.27
+  ],
+  "one_text_up_above_one_text_down": 0.512,
+  "halves_agree": 0.21
+ }
+}

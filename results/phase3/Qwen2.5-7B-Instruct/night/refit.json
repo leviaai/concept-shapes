@@ -1,0 +1,166 @@
+{
+ "texts": 3072,
+ "stories": 192,
+ "families": 24,
+ "agreement": {
+  "words / judge": 0.191,
+  "second judge / judge": 0.395,
+  "second judge / words": 0.105
+ },
+ "values": {
+  "fitted to judge": {
+   "ridge": 30.0,
+   "left_out": {
+    "judge": 0.234,
+    "words": 0.183,
+    "second judge": 0.145,
+    "judges": 0.228,
+    "all rulers": 0.264
+   }
+  },
+  "fitted to words": {
+   "ridge": 10.0,
+   "left_out": {
+    "judge": 0.172,
+    "words": 0.263,
+    "second judge": 0.099,
+    "judges": 0.163,
+    "all rulers": 0.283
+   }
+  },
+  "fitted to second judge": {
+   "ridge": 30.0,
+   "left_out": {
+    "judge": 0.22,
+    "words": 0.156,
+    "second judge": 0.137,
+    "judges": 0.215,
+    "all rulers": 0.237
+   }
+  },
+  "fitted to judges": {
+   "ridge": 30.0,
+   "left_out": {
+    "judge": 0.239,
+    "words": 0.18,
+    "second judge": 0.149,
+    "judges": 0.233,
+    "all rulers": 0.265
+   }
+  },
+  "fitted to all rulers": {
+   "ridge": 10.0,
+   "left_out": {
+    "judge": 0.224,
+    "words": 0.247,
+    "second judge": 0.137,
+    "judges": 0.217,
+    "all rulers": 0.303
+   }
+  }
+ },
+ "channel": {
+  "fitted to judge": {
+   "ridge": 30.0,
+   "left_out": {
+    "judge": 0.241,
+    "words": 0.199,
+    "second judge": 0.158,
+    "judges": 0.24,
+    "all rulers": 0.282
+   }
+  },
+  "fitted to words": {
+   "ridge": 10.0,
+   "left_out": {
+    "judge": 0.177,
+    "words": 0.259,
+    "second judge": 0.095,
+    "judges": 0.164,
+    "all rulers": 0.281
+   }
+  },
+  "fitted to second judge": {
+   "ridge": 30.0,
+   "left_out": {
+    "judge": 0.23,
+    "words": 0.154,
+    "second judge": 0.147,
+    "judges": 0.226,
+    "all rulers": 0.242
+   }
+  },
+  "fitted to judges": {
+   "ridge": 30.0,
+   "left_out": {
+    "judge": 0.246,
+    "words": 0.188,
+    "second judge": 0.16,
+    "judges": 0.244,
+    "all rulers": 0.276
+   }
+  },
+  "fitted to all rulers": {
+   "ridge": 10.0,
+   "left_out": {
+    "judge": 0.231,
+    "words": 0.247,
+    "second judge": 0.141,
+    "judges": 0.224,
+    "all rulers": 0.307
+   }
+  }
+ },
+ "values, layers 12 to 21": {
+  "fitted to judge": {
+   "ridge": 30.0,
+   "left_out": {
+    "judge": 0.234,
+    "words": 0.184,
+    "second judge": 0.146,
+    "judges": 0.229,
+    "all rulers": 0.264
+   }
+  },
+  "fitted to words": {
+   "ridge": 10.0,
+   "left_out": {
+    "judge": 0.172,
+    "words": 0.263,
+    "second judge": 0.101,
+    "judges": 0.164,
+    "all rulers": 0.284
+   }
+  },
+  "fitted to second judge": {
+   "ridge": 30.0,
+   "left_out": {
+    "judge": 0.22,
+    "words": 0.157,
+    "second judge": 0.139,
+    "judges": 0.216,
+    "all rulers": 0.238
+   }
+  },
+  "fitted to judges": {
+   "ridge": 30.0,
+   "left_out": {
+    "judge": 0.24,
+    "words": 0.181,
+    "second judge": 0.15,
+    "judges": 0.234,
+    "all rulers": 0.266
+   }
+  },
+  "fitted to all rulers": {
+   "ridge": 10.0,
+   "left_out": {
+    "judge": 0.224,
+    "words": 0.248,
+    "second judge": 0.139,
+    "judges": 0.218,
+    "all rulers": 0.304
+   }
+  }
+ }
+}

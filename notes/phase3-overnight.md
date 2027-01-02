@@ -334,3 +334,73 @@ No edit: feeling 3.91, fact right 91.8 %, wrong 5.9 %.
 **Worry 1:** B moves with A, a tenth as far (.11 to .18, interval off zero for three edits). By head it does not (.06). **Worry 2:** values alone at 12 lose facts (83 %).
 - **N19, set before it runs:** gain 1.9 strengths a point (N4: .61 gives .31 a side, 1.21 gives .64), targets 3, 4 and 5, strength at most 2 (about 33 nats). Correction to my plan: at the middle target the constant edit has strength near zero and costs nothing, so aiming must cost more there; what is asked is only whether the distance falls by a quarter.
 - **Trace, done** (01:57 UTC; 192 bank stories): the vector, found from donors with other motives of **A**, read at A's words against A's feeling in the writing .82, at B's words against **B's** feeling **.74**, at A's against B's -.11, at B's against A's -.04 (said: .6 and under .2). One direction, read at whoever the words speak of. It is not a mood of the text.
+
+### N23. Is the ceiling of .25 data or geometry? (own idea, 02:01 UTC)
+
+Seven ways to an edit end at .19 to .26. Either the slopes at A's words hold no more, or nobody has estimated them well enough: 3,000 texts for 143,360 numbers.
+1. **Heritability** (`herit.py`, processor only, no new texts). The question "how much of a rating can any edit reach?" has the form of "how much of height is in the genes?": the variance of f inside stories is split by REML into <s, one d for all> + <s, d of the family> + <s, d of the story> + rest. Nothing has to be foretold, so few texts a story suffice. Square root of a part = highest efficiency with endless data. Tested on made-up data with known parts: right on average, wide errors when small.
+2. **Many texts of one story** (`n23`, `ceiling.py`): 8 stories x 512 unedited texts, learning curve of the forecast from 16 to 440 texts, shuffled ratings as control.
+Predictions: one edit for all, part .06 to .10 (ceiling .25 to .32, so our edits are close to the end); one a story, part .2 to .35 (ceiling .45 to .6); learning curve in one story from .2 at 16 texts to .4 at 440. If one edit for all turns out above .15 (ceiling .39), more texts are worth their price; if it is at .06, no fit will do better and only edits made for the story, or choosing among texts, lead on.
+
+**N23, part 1: the ceiling for one edit for all is about .41, not .25** (02:04 UTC; 2,974 texts, 192 stories, 24 families)
+
+| slopes used | shared by all stories | + of the family | + of the story | shuffled |
+|---|---|---|---|---|
+| values | **.171 (se .033): ceiling .41** | .115 (.064) | .000 (.068) | .003 |
+| channel (5 heads) | .106 (.022): .33 | .117 (.050) | .000 | |
+| all entries | .166 (.035): .41 | .150 (.051) | .015 | .008 |
+
+(parts of the variance of the rating inside stories; log-likelihood best for values alone, 310 against 298 with the keys: the keys add nothing.)
+Against the prediction: shared .06 to .10 foretold, .17 found; story .2 to .35 foretold, **0 found** (error .07). So both wrong, in the good direction: what moves a text of one story is mostly the same as in all others, and our edits, at .20 to .25, are held back by too few texts, not by geometry.
+Consequence: n3m is made twice as large (48 new families x 8 stories x 16 texts = 6,144). By the formula known from genetics (r^2 = h2 x N h2 / (N h2 + M)) the held-out correlation of the fitted values should go from .20 to .29 and of the channel from .215 to .275; by eye from the learning curve so far (.12, .135, .16, .18) only to about .215. `forecast.py` will say which, before the texts are read.
+
+### N20, mediation: read (02:10 UTC; 64 dev stories x 6 texts)
+
+Entries of the story that says the motive, put into the one that does not (no fitted vector):
+| what is put in | swing | part of "everything" | nats up/down | words |
+|---|---|---|---|---|
+| all 224 heads | .29 [.13, .47] | 1 | 7.0/9.3 | .16 |
+| **five heads of the channel** | .11 [.03, .19] | **.37 [.12, .74]** | 1.5/1.7 | .07 [.01, .13] |
+| all but these five | .12 [-.02, .25] | .40 [-.08, .74] | 4.3/5.0 | .05 |
+| five other value heads of the same layers | .01 [-.06, .06] | .04 [-.16, .32] | .3/.2 | .03 |
+(open motive .87 [.58, 1.20])
+Predictions: channel at least half for at most a quarter of the nats: **missed** (.37, for a fifth of the nats; above my line of .25 for "not where the meaning travels"). Five others under a fifth: right. All but the channel loses at least a third: right (.60).
+Reading: 2 % of the value numbers carry about a third of the natural transfer; what travels by itself is weak everywhere (a third of the open motive). Small numbers, wide intervals; I claim "a good part", no more.
+
+**Forecast for more texts** (`forecast.py`): at 154, 308, 616, 1232, 2465 texts the held-out correlation is .16, .15, .20, .20, .22 (values) and .14, .19, .16, .22, .24 (channel), all above what a direction at random in natural units would give (.07 to .19): the direction lies where slopes vary most. Registered for n3 + n3m (about 7,700 texts to learn from, 72 families): values .25, channel .255; the formula of genetics said .29 and .275.
+- **Heads chosen by likelihood** (`ard.py`, 02:11 UTC, one variance a head, 224 at once): 31 heads keep more than a thousandth; the first fourteen hold all five of the channel (v18.1, v16.0, v18.2, v14.3, v19.3) and v21.3, v18.0, v20.3, v12.0, v12.1, which stand in all six folds. But the forecast on left-out families is **worse** (.191 against .22 for one variance and .235 for the channel): with 2,465 texts the choice itself costs more than it brings. To be repeated with n3m.
+
+### N6b, what A answers: **the fixed edit changes it as much as the motive written out** (02:14 UTC; 64 dev stories x 6 answers)
+
+"A neighbour asks A: is this what you wanted? Write only what A answers." Scale: +1 every answer says yes, -1 every answer says no. No edited text holds the motive.
+
+| | swing | share of the open motive | event happens / does not |
+|---|---|---|---|
+| open motive | .39 [.24, .56] | 1 | .64 / .14 |
+| exact transplant | .26 [.15, .39] | .67 [.35, 1.21] | .33 / .19 |
+| channel, mean @4 | .29 [.21, .37] | .75 [.50, 1.21] | .35 / .24 |
+| **channel, mean @12** | **.51 [.41, .62]** | **1.32 [.89, 2.14]** | .56 / .47 |
+| channel, fit @4 / @12 | .25 / .41 | .65 / 1.05 | |
+| mean difference @4 / @12 | .44 / .62 | 1.12 / 1.58 | .37/.51, .65/.59 |
+
+Prediction: half of the open motive. Exceeded by every edit at 12 and by most at 4. The old block does as well or better here (mostly downwards, .51 of .62: the cheap way, since "no" is likely anyway).
+What speaks for a change of *meaning*: the sign follows the event. When the thing did NOT happen, "up" makes A say that this is what they wanted, that is, that they did not want the thing.
+**Alternative:** "yes, this is what I wanted" may be no more than contentment speaking. A wish and a mood come apart only where the good mood and the wish call for different acts (vote, evening, forms). Those are the next tests; until then: the edit changes the avowed wish, not proven more.
+
+### Rulers: the edit may be twice as efficient as it looks (02:14 UTC, `rulers.py`, processor only)
+
+Inside stories the judge and the human word ratings agree only at r = **.20**. Both are noisy readings of one thing, and an edit cannot move a judge's noise. An edit fitted to one foretells both (fitted to the judge: judge .224, words .160; fitted to words: .157, .265; to their mean: .213, .240; families left out). If the noises are unrelated, the correlation with what they share is sqrt(r1 r2 / .20) = **.42** (fit to the judge), .46 (words), **.51** (mean of both). So measured against the feeling and not against one judge's rating of it, the efficiency is about .4 to .5 and the "needed" part of the nats 16 to 25 %, not 5 %. To be checked with the second judge: three rulers give the noises without assuming which is best.
+
+### N6c. Wish or mood? (plan, 02:15 UTC)
+
+**"wished"**: a friend who was there when A first heard of the matter is asked "Did A want the solo?" (the event itself, whatever came of it). Here wish and mood part: if the thing did NOT happen and the edit says "better", a changed wish answers **no** (A never wanted it), a good mood answers, if anything, yes. So the sign must turn with the event: swing above zero where it happens, below zero where it does not. Measured as the interaction (happens - does not) / 2.
+New control arms: only a mood in the text ("had slept well and was in the best of moods that day" / "slept badly ... worst of moods").
+**"vote"**: a month later A has one vote on keeping or undoing what was decided.
+Edits: channel mean and the old block at 4 and 12 nats; exact transplant; open motive; 64 dev stories x 6.
+Predictions: wished, open motive: interaction above .5; mood in the text: under .1; channel at 12: above zero, a third of the open motive. If the interaction of the edit is zero while "is this what you wanted" moved by 1.3 x the motive, then the edit is a feeling about the outcome and not a changed wish, and the claim above must be cut down to that. Vote: open motive above .4; edit half of it.
+
+**Order changed** (02:15 UTC). The story's own part being zero (N23, part 1) makes two things pointless or late: the positive control of N14 (`readout`: would an edit made for the story from its own question help? there is nothing of the story's own to find) is **dropped**; many texts of one story goes to the end. The 6,144 new texts come next, read by both judges.
+
+**CORRECTION to "Rulers: the edit may be twice as efficient as it looks"** (02:17 UTC). The second judge (Qwen 7B, 3,072 texts) is in. Agreement inside stories: judge and second judge .395, judge and words .191, second judge and words .105. If one feeling stood behind all three, the judge would hold it at .85, the second judge at .46, the words at .23; then a fit gives .28 (by the judge) and .34 (by the second judge) for the shared feeling, but .8 to 1.1 by the words, which cannot be. So the word ratings are not a noisy copy of the same thing: they have a part of their own that slopes can move (the colour of the vocabulary). My assumption of unrelated noises was wrong, and with it the .42 to .51. **What stands: efficiency about .25 by the judge, .28 to .34 for what two judges share; needed part of the nats 6 to 12 %.**
+- The second judge's ratings teach nearly as much about the first judge (.230) as the first judge's own (.241): the slopes find what the judges share.
+- From now on edits are fitted to the mean of the two judges; **the word ratings are kept out of every fit**, so that one ruler stays that no edit has been fitted to.

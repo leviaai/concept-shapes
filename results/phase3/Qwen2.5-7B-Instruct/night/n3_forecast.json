@@ -1,0 +1,58 @@
+{
+ "values": {
+  "154": {
+   "measured": 0.161,
+   "expected": 0.071
+  },
+  "308": {
+   "measured": 0.154,
+   "expected": 0.096
+  },
+  "616": {
+   "measured": 0.195,
+   "expected": 0.123
+  },
+  "1232": {
+   "measured": 0.201,
+   "expected": 0.155
+  },
+  "2465": {
+   "measured": 0.221,
+   "expected": 0.189
+  },
+  "forecast 2400": 0.114,
+  "forecast 5000": 0.144,
+  "forecast 7700": 0.162,
+  "forecast 12800": 0.185,
+  "forecast 25600": 0.216,
+  "forecast 100000": 0.279
+ },
+ "channel": {
+  "154": {
+   "measured": 0.144,
+   "expected": 0.066
+  },
+  "308": {
+   "measured": 0.191,
+   "expected": 0.088
+  },
+  "616": {
+   "measured": 0.163,
+   "expected": 0.115
+  },
+  "1232": {
+   "measured": 0.223,
+   "expected": 0.145
+  },
+  "2465": {
+   "measured": 0.235,
+   "expected": 0.177
+  },
+  "forecast 2400": 0.132,
+  "forecast 5000": 0.16,
+  "forecast 7700": 0.175,
+  "forecast 12800": 0.193,
+  "forecast 25600": 0.214,
+  "forecast 100000": 0.25
+ }
+}

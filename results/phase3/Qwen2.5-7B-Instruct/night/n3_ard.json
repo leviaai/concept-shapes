@@ -1,0 +1,108 @@
+{
+ "held out": 0.191,
+ "loglik": 350.0,
+ "ceiling": 0.505,
+ "heads": [
+  {
+   "head": "v21.3",
+   "part": 0.0244,
+   "in_folds": 6
+  },
+  {
+   "head": "v18.0",
+   "part": 0.0208,
+   "in_folds": 6
+  },
+  {
+   "head": "v20.3",
+   "part": 0.0195,
+   "in_folds": 6
+  },
+  {
+   "head": "v16.0",
+   "part": 0.0178,
+   "in_folds": 6
+  },
+  {
+   "head": "v18.1",
+   "part": 0.0146,
+   "in_folds": 6
+  },
+  {
+   "head": "v12.0",
+   "part": 0.0136,
+   "in_folds": 6
+  },
+  {
+   "head": "v27.0",
+   "part": 0.0136,
+   "in_folds": 5
+  },
+  {
+   "head": "v12.1",
+   "part": 0.0129,
+   "in_folds": 6
+  },
+  {
+   "head": "v18.2",
+   "part": 0.012,
+   "in_folds": 6
+  },
+  {
+   "head": "v4.0",
+   "part": 0.0112,
+   "in_folds": 6
+  },
+  {
+   "head": "v7.1",
+   "part": 0.0104,
+   "in_folds": 6
+  },
+  {
+   "head": "v5.3",
+   "part": 0.0095,
+   "in_folds": 4
+  },
+  {
+   "head": "v14.3",
+   "part": 0.0093,
+   "in_folds": 5
+  },
+  {
+   "head": "v19.3",
+   "part": 0.0089,
+   "in_folds": 6
+  },
+  {
+   "head": "v27.2",
+   "part": 0.0074,
+   "in_folds": 5
+  },
+  {
+   "head": "v24.2",
+   "part": 0.0052,
+   "in_folds": 4
+  },
+  {
+   "head": "v24.0",
+   "part": 0.0046,
+   "in_folds": 3
+  },
+  {
+   "head": "v25.1",
+   "part": 0.0042,
+   "in_folds": 5
+  },
+  {
+   "head": "v25.0",
+   "part": 0.004,
+   "in_folds": 4
+  },
+  {
+   "head": "v11.3",
+   "part": 0.0031,
+   "in_folds": 4
+  }
+ ],
+ "heads_above_a_thousandth": 31
+}

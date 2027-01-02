@@ -1,0 +1,90 @@
+{
+ "texts": 2963,
+ "agreement": {
+  "judge": {
+   "judge": 1.0,
+   "words": 0.2,
+   "judge and words": 0.77
+  },
+  "words": {
+   "judge": 0.2,
+   "words": 1.0,
+   "judge and words": 0.77
+  },
+  "judge and words": {
+   "judge": 0.77,
+   "words": 0.77,
+   "judge and words": 1.0
+  }
+ },
+ "values": {
+  "judge": {
+   "part": 0.122,
+   "se": 0.025,
+   "ceiling": 0.35,
+   "family": 0.173,
+   "foretells": {
+    "judge": 0.224,
+    "words": 0.16,
+    "judge and words": 0.248
+   }
+  },
+  "words": {
+   "part": 0.209,
+   "se": 0.033,
+   "ceiling": 0.46,
+   "family": 0.246,
+   "foretells": {
+    "judge": 0.157,
+    "words": 0.265,
+    "judge and words": 0.273
+   }
+  },
+  "judge and words": {
+   "part": 0.176,
+   "se": 0.03,
+   "ceiling": 0.42,
+   "family": 0.211,
+   "foretells": {
+    "judge": 0.213,
+    "words": 0.24,
+    "judge and words": 0.293
+   }
+  }
+ },
+ "channel": {
+  "judge": {
+   "part": 0.08,
+   "se": 0.018,
+   "ceiling": 0.28,
+   "family": 0.139,
+   "foretells": {
+    "judge": 0.23,
+    "words": 0.171,
+    "judge and words": 0.259
+   }
+  },
+  "words": {
+   "part": 0.12,
+   "se": 0.023,
+   "ceiling": 0.35,
+   "family": 0.203,
+   "foretells": {
+    "judge": 0.164,
+    "words": 0.257,
+    "judge and words": 0.273
+   }
+  },
+  "judge and words": {
+   "part": 0.111,
+   "se": 0.021,
+   "ceiling": 0.33,
+   "family": 0.154,
+   "foretells": {
+    "judge": 0.221,
+    "words": 0.243,
+    "judge and words": 0.3
+   }
+  }
+ }
+}
