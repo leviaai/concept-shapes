@@ -95,14 +95,14 @@ def price(b, E, nats, mode="late", R=None, kinds=None, weight=None):
     return O
 
 
-def n4(b, src="n3", nats="3", mode="late", names="", high="", nats_high="12", k="6", paid="2"):
+def n4(b, src="n3", nats="3", mode="late", names="", high="", nats_high="12", k="6", paid="2", other="0"):
     """candidates at equal cost, on dev families with sentences never fitted with; names, high: entries apart by ";", high: these also at nats_high"""
     from .directions import stretch
     from .final import AFTER_NEW
     E = torch.load(f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/{src}_directions.pt"); E = {n: E[n] for n in names.split(";")} if names else E; T = [float(t) for t in nats.split(",")]; TH = [float(t) for t in nats_high.split(",")]; at = {n: T + (TH if n in high.split(";") else []) for n in E}; X = {n: price(b, {n: e}, at[n], mode)[n] for n, e in E.items()}
     def arms(b, r):
         B = versions(b, r); W = stretch(B["none"], r); A = natural(); on = W.sum(-1) > 0; [A.update({f"exact transplant|{s}": ("none", dict(swap=(moved(B["none"], B[q], on), on)), None)}) for s, q in (("+", "good"), ("-", "bad"))]; [A.update({f"{n} @{t}|{s}": ("none", scaled(b, e, W, X[n][t], w, mode), None) for s, w in (("+", 1.), ("-", -1.))}) for n, e in E.items() for t in at[n]]; return B, A
-    return dict(rows=rows(DEV, 2, 401, AFTER_NEW), arms=arms, k=int(k), size=256 // int(k), seed=5, nats=int(paid))
+    return dict(rows=rows(DEV, 2, 401 + int(other), AFTER_NEW), arms=arms, k=int(k), size=256 // int(k), seed=5 + int(other), nats=int(paid))
 
 
 def best(b, src, name, nats, mode="late", kinds=None):
@@ -445,3 +445,21 @@ def n23(b, stories="8", times="2", k="256"):
         if len(S) == int(stories): break
     Q = [dict(R[i], src=i) for _ in range(int(times)) for i in S]; [r.__setitem__("i", j) for j, r in enumerate(Q)]
     return dict(rows=Q, arms=lambda b, r: (versions(b, r, ("none",)), {"none|": ("none", None, None)}), k=int(k), size=1, seed=23, nats=0)
+
+
+def n24(b, names="", nats="4,12", mode="add", task="feeling", k="4", fam="dev"):
+    """an edit of the wish, added while the prompt is read, so that what comes behind it is understood in its light. The same sign for both events: the writing must turn with the event. Beside it the exact transplant of the same places"""
+    from .directions import stretch
+    from .final import AFTER_NEW, FINAL
+    from .preference import KINDS
+    E = torch.load(f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/wish_directions.pt"); E = {n: E[n] for n in (names.split(";") if names else E)}; T = [float(t) for t in nats.split(",")]; X = price(b, E, T, mode, kinds=KINDS); R = rows(DEV, 2, 1301, AFTER_NEW) if fam == "dev" else rows(range(len(FINAL)), 2, 1401, AFTER_NEW, fams=FINAL); R = doing(R, task) if task != "feeling" else R
+    for r in R: r["pieces"]["want"], r["pieces"]["dread"] = (r["pieces"]["good"], r["pieces"]["bad"]) if r["well"] else (r["pieces"]["bad"], r["pieces"]["good"])
+    def arms(b, r):
+        B = versions(b, r, ("none", "other", "want", "dread")); W = stretch(B["none"], r, KINDS); A = {"none|": ("none", None, None), "control|": ("other", None, None), "visible|+": ("want", None, None), "visible|-": ("dread", None, None)}; on = B["none"].at(("bridge",)); oq = {q: B[q].at(("bridge",)) for q in ("want", "dread")}
+        for s, w, q in (("+", 1., "want"), ("-", -1., "dread")):
+            K = B[q].record(); O = {}
+            for p, v in K.items():
+                o = torch.zeros(B["none"].n, B["none"].w, v.shape[-1], device=0, dtype=v.dtype); c = oq[q][:, :v.shape[1]]; o[on] = v[c]; O[p] = o
+            A |= {f"exact transplant, bridge|{s}": ("none", dict(swap=(O, on)), None)} | {f"{n} @{t}|{s}": ("none", scaled(b, e, W, X[n][t], w, mode), None) for n, e in E.items() for t in T}
+        return B, A
+    return dict(rows=R, arms=arms, k=int(k), size=48, seed=24, nats=2 if task == "feeling" else 0, n=80 if task == "feeling" else 60)

@@ -59,3 +59,24 @@ Yardstick in every table: the open motive, a sentence in the text that says what
 **3.3 A narrow channel.** For five different ratings the best heads are the same few value heads in layers 14 to 21. Concepts are directions inside them. In these heads, and only there, the direction of the donors (what differs in memory when A wanted it) agrees with the direction found from the writing alone: cosine .47 (v18.1), .56 (v19.3), .42, .42, .27; chance ±.09; .01 to .03 over all numbers.
 
 **3.4 Place says who, vector says what.** One vector on a single token of A's (the outcome's full stop) has .17, on any of A's other tokens .12 to .16, on B's tokens .03 to .07. Places do not add up.
+
+**3.5 The ceiling for one edit for all.** The share of a rating's variance inside stories that *any* one change of these entries could reach can be estimated without finding the change, by the variance components used for heritability (REML; slopes as genes, ratings as the trait). Values: .171 (se .033) shared by all stories, .115 (.064) of the family, .000 (.068) of the story itself; shuffled ratings .003. Ceiling sqrt(.171) = .41. The likelihood prefers values over values and keys (310 against 298) and one vector a head for all of A's words over one a kind of word (322). So: there is nothing to gain from edits made for a single story, and fits on 3,000 texts (.20 to .25) are about half way to what one fixed edit could do.
+
+**3.6 Rulers inside stories.** Judge and second judge .395, judge and human word ratings .191, second judge and words .105. No single hidden feeling explains all three: an edit fitted to the words foretells words at .26 and the judge at .17. Word ratings have a colour of their own. They are therefore kept out of every later fit and serve as the ruler no edit was made for.
+
+## 4. Edits at equal price, in writing (N4)
+
+64 stories of 16 unseen families, sentences never fitted with, 4 texts an arm. Table in the log. In short:
+- seven ways to make an edit, from 128 to 143,360 numbers, end at an efficiency of .19 to .26; keys alone do nothing; an exact transplant (.06) pays for what belongs to its own story;
+- the efficiency foretold from unedited texts alone agrees with the one found in the writing, r = .94 over ten arms (six different edits);
+- values keep their efficiency from 3 to 12 nats, a block with keys falls behind;
+- **five value heads with one vector each, at 12 nats: 1.28 points [1.02, 1.57], 1.6 times the open motive, 98 % of the stories the right way**, facts 89 to 93 % right (unedited 92 %), B moved by .11 to .15;
+- 53 to 71 % of an edit's nats fall on three written tokens of a text: the writing is changed at a few forks.
+
+## 5. Reading in the same heads (N19, trace)
+
+The clean memory projected on the edit's own vector, averaged over the five heads, foretells how happy the unedited model will write A: .82 over stories; at B's words it foretells **B's** feeling (.74) and not A's (-.04), though it was found from changes of A alone. So the vector is a dial at whomever the words speak of. A detector that reads the finished memory before a late edit is blind to the edit by construction: nothing in the prompt is computed again.
+
+## 6. Mediation (N20)
+
+Natural entries of the story that says the motive, put into these five heads only, bring .37 [.12, .74] of what all 224 heads bring, for a fifth of the nats; five other value heads of the same layers .04; everything but the five .40.

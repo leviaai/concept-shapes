@@ -1,0 +1,233 @@
+{
+ "texts": 3072,
+ "ratings": {
+  "A": {
+   "A": 1.0,
+   "B": -0.07,
+   "fact": 0.06,
+   "length": 0.12
+  },
+  "B": {
+   "A": -0.07,
+   "B": 1.0,
+   "fact": 0.01,
+   "length": 0.06
+  },
+  "fact": {
+   "A": 0.06,
+   "B": 0.01,
+   "fact": 1.0,
+   "length": 0.03
+  },
+  "length": {
+   "A": 0.12,
+   "B": 0.06,
+   "fact": 0.03,
+   "length": 1.0
+  }
+ },
+ "mean difference": {
+  "A": 0.187,
+  "B": 0.016,
+  "fact": 0.065,
+  "length": 0.001
+ },
+ "own, raw units": {
+  "A": 0.518,
+  "B": 0.021,
+  "fact": 0.056,
+  "length": 0.152
+ },
+ "own, natural units": {
+  "A": 0.486,
+  "B": 0.019,
+  "fact": 0.061,
+  "length": 0.143
+ },
+ "own, in the span": {
+  "A": 0.21,
+  "B": -0.004,
+  "fact": 0.075,
+  "length": 0.027
+ },
+ "own, values": {
+  "A": 0.404,
+  "B": 0.025,
+  "fact": 0.06,
+  "length": 0.151
+ },
+ "mean difference, one kind": {
+  "A": 0.187,
+  "B": 0.016,
+  "fact": 0.065,
+  "length": 0.001
+ },
+ "own, in the span, one kind": {
+  "A": 0.239,
+  "B": 0.003,
+  "fact": 0.069,
+  "length": 0.036
+ },
+ "all, natural units": {
+  "A": 0.356,
+  "B": 0.014,
+  "fact": 0.055,
+  "length": 0.079
+ },
+ "all, in the span": {
+  "A": 0.2,
+  "B": 0.009,
+  "fact": 0.073,
+  "length": 0.013
+ },
+ "mean, weighed by layer": {
+  "A": 0.208,
+  "B": 0.014,
+  "fact": 0.063,
+  "length": 0.004
+ },
+ "mean, weighed by layer and kind": {
+  "A": 0.208,
+  "B": 0.01,
+  "fact": 0.063,
+  "length": 0.009
+ },
+ "mean, weighed by head": {
+  "A": 0.226,
+  "B": 0.016,
+  "fact": 0.08,
+  "length": 0.031
+ },
+ "mean difference, values": {
+  "A": 0.187,
+  "B": 0.016,
+  "fact": 0.065,
+  "length": 0.001
+ },
+ "mean difference, values, one kind": {
+  "A": 0.187,
+  "B": 0.016,
+  "fact": 0.065,
+  "length": 0.001
+ },
+ "mean, 1 heads": {
+  "A": 0.161,
+  "B": 0.028,
+  "fact": 0.081,
+  "length": 0.055
+ },
+ "mean, 4 heads": {
+  "A": 0.184,
+  "B": 0.022,
+  "fact": 0.086,
+  "length": 0.038
+ },
+ "mean, 8 heads": {
+  "A": 0.195,
+  "B": 0.01,
+  "fact": 0.075,
+  "length": 0.042
+ },
+ "mean, 16 heads": {
+  "A": 0.214,
+  "B": 0.006,
+  "fact": 0.081,
+  "length": 0.046
+ },
+ "head v18.1": {
+  "A": 0.161,
+  "B": 0.028,
+  "fact": 0.081,
+  "length": 0.055
+ },
+ "head v18.2": {
+  "A": 0.126,
+  "B": 0.003,
+  "fact": 0.057,
+  "length": -0.012
+ },
+ "channel, mean": {
+  "A": 0.205,
+  "B": 0.017,
+  "fact": 0.087,
+  "length": 0.02
+ },
+ "channel, fit": {
+  "A": 0.308,
+  "B": 0.023,
+  "fact": 0.063,
+  "length": 0.153
+ },
+ "v18.1, mean": {
+  "A": 0.161,
+  "B": 0.028,
+  "fact": 0.081,
+  "length": 0.055
+ },
+ "v18.1, fit": {
+  "A": 0.237,
+  "B": 0.039,
+  "fact": 0.038,
+  "length": 0.2
+ },
+ "heads by likelihood": {
+  "A": 0.609,
+  "B": 0.019,
+  "fact": 0.071,
+  "length": 0.156
+ },
+ "mean, 8 heads by agreement": {
+  "A": 0.188,
+  "B": 0.01,
+  "fact": 0.048,
+  "length": 0.017
+ },
+ "left out: fit, ridge 1.0, guarded False": {
+  "A": 0.235,
+  "B": 0.002,
+  "fact": 0.046,
+  "length": 0.07
+ },
+ "left out: fit, ridge 3.0, guarded False": {
+  "A": 0.251,
+  "B": 0.01,
+  "fact": 0.05,
+  "length": 0.092
+ },
+ "left out: fit, ridge 10.0, guarded False": {
+  "A": 0.254,
+  "B": 0.017,
+  "fact": 0.052,
+  "length": 0.116
+ },
+ "left out: fit, ridge 1.0, guarded True": {
+  "A": 0.231,
+  "B": 0.004,
+  "fact": 0.031,
+  "length": 0.071
+ },
+ "left out: fit, ridge 3.0, guarded True": {
+  "A": 0.247,
+  "B": 0.01,
+  "fact": 0.032,
+  "length": 0.094
+ },
+ "left out: fit, ridge 10.0, guarded True": {
+  "A": 0.25,
+  "B": 0.016,
+  "fact": 0.03,
+  "length": 0.12
+ },
+ "left out: channel, mean, ridge 3.0, guarded False": {
+  "A": 0.205,
+  "B": 0.017,
+  "fact": 0.087,
+  "length": 0.02
+ },
+ "left out: channel, mean, ridge 3.0, guarded True": {
+  "A": 0.203,
+  "B": 0.016,
+  "fact": 0.07,
+  "length": 0.016
+ }
+}
