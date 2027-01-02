@@ -1,0 +1,447 @@
+{
+ "glad in the text": {
+  "swing": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "up": [
+   1.635,
+   1.324,
+   1.932
+  ],
+  "down": [
+   1.602,
+   1.409,
+   1.837
+  ],
+  "move fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "move clash": [
+   1.618,
+   1.403,
+   1.836
+  ],
+  "right fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "right clash": [
+   -20.964,
+   -27.474,
+   -13.802
+  ],
+  "wrong fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "wrong clash": [
+   17.188,
+   10.413,
+   23.701
+  ],
+  "left out fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "left out clash": [
+   3.776,
+   0.391,
+   7.552
+  ],
+  "facts": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "other": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "other fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "other clash": [
+   0.494,
+   -0.857,
+   1.194
+  ],
+  "nats fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "nats clash": [
+   61.847,
+   57.441,
+   65.789
+  ],
+  "stories right": 0.984,
+  "stories wrong": 0.01
+ },
+ "whole, always @4": {
+  "swing": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "up": [
+   0.606,
+   0.45,
+   0.769
+  ],
+  "down": [
+   1.051,
+   0.817,
+   1.333
+  ],
+  "move fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "move clash": [
+   0.831,
+   0.68,
+   0.986
+  ],
+  "right fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "right clash": [
+   -27.344,
+   -36.855,
+   -18.747
+  ],
+  "wrong fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "wrong clash": [
+   22.396,
+   14.193,
+   31.38
+  ],
+  "left out fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "left out clash": [
+   4.948,
+   1.953,
+   8.206
+  ],
+  "facts": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "other": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "other fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "other clash": [
+   0.192,
+   -0.352,
+   0.745
+  ],
+  "nats fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "nats clash": [
+   12.467,
+   11.194,
+   13.663
+  ],
+  "stories right": 0.863,
+  "stories wrong": 0.037
+ },
+ "glad as memory (own), told_or_feeling": {
+  "swing": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "up": [
+   0.488,
+   0.346,
+   0.633
+  ],
+  "down": [
+   0.484,
+   0.394,
+   0.569
+  ],
+  "move fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "move clash": [
+   0.486,
+   0.391,
+   0.573
+  ],
+  "right fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "right clash": [
+   -4.167,
+   -8.464,
+   -1.172
+  ],
+  "wrong fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "wrong clash": [
+   2.474,
+   0.911,
+   4.04
+  ],
+  "left out fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "left out clash": [
+   1.693,
+   -1.302,
+   6.12
+  ],
+  "facts": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "other": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "other fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "other clash": [
+   0.264,
+   -0.059,
+   0.512
+  ],
+  "nats fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "nats clash": [
+   23.823,
+   20.584,
+   27.092
+  ],
+  "stories right": 0.821,
+  "stories wrong": 0.058
+ },
+ "glad openly in the prompt, told": {
+  "swing": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "up": [
+   0.773,
+   0.598,
+   0.977
+  ],
+  "down": [
+   0.95,
+   0.837,
+   1.08
+  ],
+  "move fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "move clash": [
+   0.862,
+   0.768,
+   0.973
+  ],
+  "right fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "right clash": [
+   -5.339,
+   -10.807,
+   -1.302
+  ],
+  "wrong fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "wrong clash": [
+   3.255,
+   1.172,
+   5.599
+  ],
+  "left out fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "left out clash": [
+   2.083,
+   -0.911,
+   6.641
+  ],
+  "facts": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "other": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "other fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "other clash": [
+   0.261,
+   -0.139,
+   0.742
+  ],
+  "nats fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "nats clash": [
+   41.339,
+   37.743,
+   44.636
+  ],
+  "stories right": 0.932,
+  "stories wrong": 0.005
+ },
+ "nothing openly in the prompt, told": {
+  "swing": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "up": [
+   -0.025,
+   -0.115,
+   0.055
+  ],
+  "down": [
+   0.055,
+   -0.047,
+   0.144
+  ],
+  "move fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "move clash": [
+   0.015,
+   -0.05,
+   0.077
+  ],
+  "right fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "right clash": [
+   0.651,
+   -1.042,
+   2.344
+  ],
+  "wrong fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "wrong clash": [
+   -1.042,
+   -2.734,
+   0.391
+  ],
+  "left out fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "left out clash": [
+   0.391,
+   -1.172,
+   2.083
+  ],
+  "facts": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "other": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "other fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "other clash": [
+   -0.036,
+   -0.219,
+   0.157
+  ],
+  "nats fits": [
+   NaN,
+   NaN,
+   NaN
+  ],
+  "nats clash": [
+   8.521,
+   6.741,
+   10.569
+  ],
+  "stories right": 0.33,
+  "stories wrong": 0.251
+ }
+}

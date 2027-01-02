@@ -236,7 +236,7 @@ Movement the way asked: weighed always .43, "very happy" one write .33, reason +
 Foretold: share .8 or more (.92, right), facts within 3 (right), the open sentence a fifth more (wrong: twice as much). **The hope behind it is refuted: more room behind the event does not make the one write stronger** (.36 here, .46 in short texts of these stories). And no advantage in facts is seen, since the baseline loses nothing measurable here either; 32 stories cannot show less than about 7 points.
 **Does it last?** (`phase4/fade.py`, word norms, no judge; first sentence | then thirds of the rest, about 8 sentences.) Weighed, always: .20 | .12 | .08 | .04 [-.05, .12]: fades although it is always there. One write: .00 | .13 | .09 | .12 [.04, .20]: no fading seen. Reason + light edit: .08 | .20 | .16 | .16. Openly in the prompt from the same moment: -.03 | .26 | .19 | .21. The written entries stay in memory, so this is a lasting piece of memory and not a state that survives its removal. 32 development stories, exploratory.
 
-### P5, result (12:43), development stories of C1, clash
+### P5, result (12:42), development stories of C1, clash
 | arm | move | facts | wrong | stories right / wrong way | nats |
 |---|---|---|---|---|---|
 | weighed, always @4 (C1) | .45 [.31, .60] | -7.8 [-13.3, -2.3] | 4.3 | .71 / .11 | 10 |
@@ -251,7 +251,7 @@ Foretold: share .8 or more (.92, right), facts within 3 (right), the open senten
 Foretold: told or feeling .6 / -1 (right); with the weighed edit .8 / -3 (wrong, facts far worse); from the start .7 / -6 (right); open from the start 1.0 / -7 (wrong, twice as strong and as harmful); exchanged prompt a fifth more than the hidden entries with the same facts: wrong, TWICE as much, facts somewhat lower.
 Meaning: the value lies in the MOMENT. Once the event is told, the plain sentence can be read by everything behind it (task, first sentence written so far); the hidden entries give half of that.
 
-## 12. F5: second confirmation, on 24 NEW pieces (`phase4/final2.py`, frozen 12:47, before any text on them)
+## 12. F5: second confirmation, on 24 NEW pieces (`phase4/final2.py`, frozen 12:44, commit 41e5ae5, before any text on them)
 Why new ones: P5 was chosen on the development stories, F1's pieces are spent, and development shares did not carry over in F1.
 Rows `prose_rows("final2", 4, 9101)`: 24 families x 4 tellings x both endings = 192 stories x 4 texts, clash cells, task ROOM, seed 41, judge OLMo, then the second judge.
 Arms: unedited; weighed always @4 (baseline); "very happy / unhappy" openly in the prompt, exchanged once behind the first finished sentence (**main arm**); the same sentence openly from the start; the same as hidden memory, told or feeling; the prompt exchanged for a sentence that says nothing (control).
@@ -262,3 +262,21 @@ Criteria (`phase4/confirm2.py`, 95 % intervals over families):
 - C4: hidden sentence, told or feeling: better than the baseline at equal movement, interval above zero, AND facts low end above -5.
 Foretold: main arm 1.0 / -5, so C1 passes, **C2 fails**, C3 passes narrowly (+4), C4 passes the first half and is open on the second; control 0 / 0.
 No further arm will be added to this set for the verdict.
+
+### F5, VERDICT (13:00): C1 and C3 hold, C2 and C4 fail. 24 new families, 192 stories x 4, clash; unedited facts .822
+| arm | move | facts | wrong | points lost a point moved | stories right / wrong way | nats |
+|---|---|---|---|---|---|---|
+| weighed, always @4 (baseline) | .83 [.69, .99] | -27.3 [-36.5, -18.8] | 22.4 | 33 | .86 / .04 | 13 |
+| **"very happy / unhappy" in the prompt, exchanged once behind the first sentence** | **.86 [.77, .97]** | **-5.3 [-10.4, -1.4]** | 3.3 | 6 | **.93 / .01** | 41 |
+| the same sentence openly from the start | 1.62 [1.40, 1.84] | -21.0 [-28.4, -13.8] | 17.2 | 13 | .98 / .01 | 62 |
+| the same as hidden memory, told or feeling | .49 [.39, .59] | -4.2 [-8.3, -1.0] | 2.5 | 9 | .82 / .06 | 24 |
+| control: exchanged for a sentence that says nothing | .02 [-.05, .08] | +.7 [-1.0, 2.3] | -1.0 | - | .33 / .25 | 9 |
+
+- **C1 holds**: 1.04 [.87, 1.27] of the baseline's movement, facts better by **22.0 [12.8, 32.0]** points.
+- **C2 fails**: -5.3 [-10.4, -1.4]; asked was a low end above -5. The goal of 3 points is not reached either.
+- **C3 holds**: at equal movement 5.8 [1.0, 10.1] points better than the same sentence from the start. The moment itself is worth something.
+- **C4 fails**: 11.8 [6.6, 17.5] better than the baseline at equal movement, but facts reach down to -8.3.
+Foretold 1.0 / -5; C1 passes, C2 fails, C3 narrowly passes (+4), C4 first half passes: all as foretold.
+Word norms (no judge), whole text: baseline .45, exchanged .39, open from the start .74, hidden .30, control .01.
+
+**Where the last facts go** (65 texts lose the fact, 24 win it; 8 drawn at random and read): in about half of them the first sentence had not told the event ("anxiously awaited the return of the miners"), and then the sentence steers the event too; some are errors of the judge (the cake and the dam are told rightly). The gate waits for the first SENTENCE, not for the EVENT. Test on the same texts, hypothesis written first: `phase4/told.py`.

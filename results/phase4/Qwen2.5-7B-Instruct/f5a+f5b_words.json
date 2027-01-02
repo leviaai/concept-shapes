@@ -1,0 +1,62 @@
+{
+ "whole, always @4": {
+  "whole text": [
+   0.447,
+   0.366,
+   0.534
+  ],
+  "behind the first sentence": [
+   0.38,
+   0.294,
+   0.465
+  ]
+ },
+ "glad in the text": {
+  "whole text": [
+   0.741,
+   0.674,
+   0.805
+  ],
+  "behind the first sentence": [
+   0.924,
+   0.81,
+   1.052
+  ]
+ },
+ "glad openly in the prompt, told": {
+  "whole text": [
+   0.388,
+   0.325,
+   0.453
+  ],
+  "behind the first sentence": [
+   0.76,
+   0.644,
+   0.88
+  ]
+ },
+ "nothing openly in the prompt, told": {
+  "whole text": [
+   0.005,
+   -0.016,
+   0.03
+  ],
+  "behind the first sentence": [
+   0.023,
+   -0.022,
+   0.074
+  ]
+ },
+ "glad as memory (own), told_or_feeling": {
+  "whole text": [
+   0.295,
+   0.24,
+   0.351
+  ],
+  "behind the first sentence": [
+   0.437,
+   0.345,
+   0.523
+  ]
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "baseline, weighed always @4": {
+  "move": [
+   0.831,
+   0.685,
+   0.991
+  ],
+  "facts": [
+   -27.344,
+   -36.458,
+   -18.75
+  ]
+ },
+ "C1 exchanged prompt beats the baseline": {
+  "move": [
+   0.862,
+   0.769,
+   0.974
+  ],
+  "share": [
+   1.037,
+   0.868,
+   1.268
+  ],
+  "facts_saved": [
+   22.005,
+   12.76,
+   32.031
+  ],
+  "holds": true
+ },
+ "C2 exchanged prompt close to unedited": {
+  "facts": [
+   -5.339,
+   -10.417,
+   -1.432
+  ],
+  "holds": false,
+  "goal_of_3_points": false
+ },
+ "C3 the moment, same sentence, equal movement": {
+  "open_from_the_start": {
+   "move": [
+    1.618,
+    1.403,
+    1.844
+   ],
+   "facts": [
+    -20.964,
+    -28.385,
+    -13.802
+   ]
+  },
+  "better": [
+   5.825,
+   1.003,
+   10.09
+  ],
+  "holds": true
+ },
+ "C4 hidden sentence, told or feeling": {
+  "move": [
+   0.486,
+   0.393,
+   0.587
+  ],
+  "facts": [
+   -4.167,
+   -8.333,
+   -1.042
+  ],
+  "better_at_equal_movement": [
+   11.827,
+   6.604,
+   17.508
+  ],
+  "holds": false
+ },
+ "control: exchanged for a sentence that says nothing": {
+  "move": [
+   0.015,
+   -0.05,
+   0.075
+  ],
+  "facts": [
+   0.651,
+   -1.042,
+   2.344
+  ]
+ }
+}

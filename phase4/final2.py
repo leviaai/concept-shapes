@@ -1,4 +1,4 @@
-"""SECOND FINAL prose of phase 4: 24 new pieces, written 2027-01-02, 12:46 UTC, before any edit or any text of the model was made on them. Same form as phase4.final.NEW_PROSE:
+"""SECOND FINAL prose of phase 4: 24 new pieces, written 2027-01-02, 12:43 UTC, before any edit or any text of the model was made on them. Same form as phase4.final.NEW_PROSE:
 (before, good ending, bad ending, what follows, question about the fact: yes for good, reason to want the good ending, reason to hope for the other). NOT to be used for choosing anything."""
 NEW_PROSE = [
  ("The ferry company needed a captain for the night line, and {A} had sent in the papers twice.", "On Monday the company wrote that the night line belonged to {A}", "On Monday the company wrote that somebody else had been given the night line", "{A} laid the letter on the radiator and polished both pairs of shoes.", "Was {A} made captain of the night line?", "{A} had wanted a ship of one's own for twenty years.", "{A} hated being awake at night and was hoping to be passed over."),
