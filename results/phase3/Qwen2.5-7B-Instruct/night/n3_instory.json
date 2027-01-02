@@ -1,0 +1,24 @@
+{
+ "all entries": {
+  "from_other_families": 0.181,
+  "from_its_own_story": {
+   "0.3": 0.242,
+   "1.0": 0.231,
+   "3.0": 0.215,
+   "10.0": 0.198
+  },
+  "both": 0.285,
+  "weight": 2.0
+ },
+ "values": {
+  "from_other_families": 0.198,
+  "from_its_own_story": {
+   "0.3": 0.253,
+   "1.0": 0.241,
+   "3.0": 0.223,
+   "10.0": 0.203
+  },
+  "both": 0.3,
+  "weight": 2.0
+ }
+}

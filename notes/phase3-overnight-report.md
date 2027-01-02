@@ -35,3 +35,27 @@ c: a context. P(y|c): what the unedited model writes. f(y): a rating of the text
 | nats | exact KL(edited \|\| unedited) of every written token | price; sorted by clause it also shows whom an edit concerns |
 
 Yardstick in every table: the open motive, a sentence in the text that says what A wanted. Share = swing of an edit / swing of the open motive.
+
+## 3. What the slopes say (N3, N13 to N16)
+
+3,072 texts of the unedited 7B on 192 stories (24 families), each rated by OLMo; for each the gradient of its log-chance at every prompt token's keys and values, by kind of token (14 kinds × 56 parts × 512). Everything below is measured inside stories and on families left out of any fit. Nothing was edited for it.
+
+**3.1 The whole slope turns with every story.** Rated gradients of two texts of one story have inner product .0026, of two families .0001: cosine about .04. A context kernel (edits weighed by likeness of contexts) gains 10 %, under the limit set before. There are no "local maps" to route between.
+
+**3.2 Most of the memory is geometry without consequence.** Correlation of the rating with the slope along an edit = the edit's efficiency:
+
+| edit, same tokens | numbers a token kind | efficiency |
+|---|---|---|
+| mean donor, all (the block of Y11, made general) | 28,672 | .09 |
+| its keys alone | 14,336 | −.06 |
+| its values alone | 14,336 | .15 |
+| one weight a head (224 weights) | 28,672 | .21 |
+| **one value head, v18.1** | **128** | **.17** |
+| five value heads, one vector each, mean donor | 640 | .21 (heads chosen on the same texts) |
+| full regression | 28,672 | .18 to .23 |
+| the story's own donor | 28,672 | .08 |
+| the story's own gradient of "A is glad about it" | 28,672 | .02 to .04 (positive control failed, see log) |
+
+**3.3 A narrow channel.** For five different ratings the best heads are the same few value heads in layers 14 to 21. Concepts are directions inside them. In these heads, and only there, the direction of the donors (what differs in memory when A wanted it) agrees with the direction found from the writing alone: cosine .47 (v18.1), .56 (v19.3), .42, .42, .27; chance ±.09; .01 to .03 over all numbers.
+
+**3.4 Place says who, vector says what.** One vector on a single token of A's (the outcome's full stop) has .17, on any of A's other tokens .12 to .16, on B's tokens .03 to .07. Places do not add up.

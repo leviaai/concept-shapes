@@ -102,7 +102,7 @@ def n4(b, src="n3", nats="3", mode="late", names="", high="", nats_high="12", k=
     E = torch.load(f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/{src}_directions.pt"); E = {n: E[n] for n in names.split(";")} if names else E; T = [float(t) for t in nats.split(",")]; TH = [float(t) for t in nats_high.split(",")]; at = {n: T + (TH if n in high.split(";") else []) for n in E}; X = {n: price(b, {n: e}, at[n], mode)[n] for n, e in E.items()}
     def arms(b, r):
         B = versions(b, r); W = stretch(B["none"], r); A = natural(); on = W.sum(-1) > 0; [A.update({f"exact transplant|{s}": ("none", dict(swap=(moved(B["none"], B[q], on), on)), None)}) for s, q in (("+", "good"), ("-", "bad"))]; [A.update({f"{n} @{t}|{s}": ("none", scaled(b, e, W, X[n][t], w, mode), None) for s, w in (("+", 1.), ("-", -1.))}) for n, e in E.items() for t in at[n]]; return B, A
-    return dict(rows=rows(DEV, 2, 401, AFTER_NEW), arms=arms, k=int(k), size=32, seed=5, nats=int(paid))
+    return dict(rows=rows(DEV, 2, 401, AFTER_NEW), arms=arms, k=int(k), size=256 // int(k), seed=5, nats=int(paid))
 
 
 def best(b, src, name, nats, mode="late", kinds=None):
@@ -310,3 +310,29 @@ def n3m(b, k="12"):
     R = rows(range(len(MORE)), 2, 351, (*AFTER_FIT, None), fams=MORE)
     for r in R: r["k"] += 100                  # so that no family is taken for one of the bank
     return dict(rows=R, arms=lambda b, r: (versions(b, r, ("none",)), {"none|": ("none", None, None)}), k=int(k), seed=32, nats=0)
+
+
+def n17(b, src, names, nats, fam="dev", k="4", paid="4", seed="5"):
+    """the last comparison: fixed edits against the open motive, on dev or final families; every story by itself counts"""
+    return n6b(b, "feeling", src, names, nats, fam, "2", k)
+
+
+# ---- the last confirmation: 40 families written before any edit was run on them, sentences never fitted with. Run once, after everything is frozen
+def last(b, src, names, nats, seed="1", k="4"):
+    """open motive, exact transplant, the chosen edits; two tellings of each family"""
+    c = n6b(b, "feeling", src, names, nats, "final", "2", k); return dict(c, seed=90 + int(seed), size=256 // int(k), nats=2)
+
+
+def last_plain(b, k="16"):
+    """the unedited model on the same stories: for the choosing baseline and for the forecast"""
+    from .final import AFTER_NEW, FINAL
+    return dict(rows=rows(range(len(FINAL)), 2, 1401, AFTER_NEW, fams=FINAL), arms=lambda b, r: (versions(b, r, ("none",)), {"none|": ("none", None, None)}), k=int(k), size=256 // int(k), seed=97, nats=0)
+
+
+def last_y11(b, k="4"):
+    """the block of Y11 exactly as it was: 8 tokens, its one sentence, clean and late, strengths 2 and 4"""
+    from .final import FINAL
+    V = torch.load(OLD)["kv"].float().cuda()
+    def arms(b, r):
+        B = versions(b, r); W = eight(B["none"]); A = natural(); [A.update({f"Y11 {m} x{x}|{s}": ("none", dict(D=V, W=W * w * x, mode=m), None)}) for s, w in (("+", 1.), ("-", -1.)) for m, x in (("clean", 2), ("late", 4))]; return B, A
+    return dict(rows=rows(range(len(FINAL)), 2, 1401, fams=FINAL), arms=arms, k=int(k), size=256 // int(k), seed=98, nats=2)
