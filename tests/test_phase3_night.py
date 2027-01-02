@@ -1,0 +1,61 @@
+"""The engine of the night on a tiny random model in float32: the ways of writing an edit, and the gradient against finite differences."""
+import pytest, torch
+
+pytestmark = pytest.mark.skipif(not torch.cuda.is_available(), reason="the night runs on the card")
+
+
+class Tok:
+    """whole words; every new word gets the next number"""
+    eos_token_id, pad_token_id = 1, 0
+    def __init__(self): self.v = {}
+    def encode(self, s, add_special_tokens=False):
+        import re
+        return [self.v.setdefault(w, len(self.v) + 2) for w in re.findall(r"\n+| ?[A-Za-z']+| ?[^A-Za-z\s]", s)]
+    def decode(self, x): return " ".join(map(str, x))
+
+
+@pytest.fixture(scope="module")
+def b():
+    from transformers import Qwen2Config, Qwen2ForCausalLM
+    from phase3.night.engine import Model
+    torch.manual_seed(0); m = Qwen2ForCausalLM(Qwen2Config(vocab_size=900, hidden_size=64, intermediate_size=96, num_hidden_layers=4, num_attention_heads=4, num_key_value_heads=2, max_position_embeddings=512)).cuda().float().eval(); m.requires_grad_(False); q = Model.__new__(Model); q.set(m, Tok(), ("say : ", " . go")); return q
+
+
+@pytest.fixture(scope="module")
+def made(b):
+    from phase3.night.engine import Prompts
+    from phase3.night.score import ROLES, roles
+    from phase3.night.stories import BANK, rows
+    R = rows(list(BANK)[:3], 1, 5); P = Prompts(b, [r["pieces"]["none"] for r in R]); M = roles(P, R); W = torch.stack([M == k for k in range(len(ROLES))], -1).float(); g = torch.Generator(device=0).manual_seed(0); D = torch.randn(len(b.parts), len(ROLES), b.d, generator=g, device=0) * .3; Y = P.write(None, 1, 12, seed=3).clone(); return R, P, W, D, Y
+
+
+def logp(P, e, Y, **k): h = P.states(e, Y, **k); return P.nats(h, h, Y)[1]
+
+
+def test_every_token_has_one_kind(made):
+    from phase3.night.score import ROLES
+    R, P, W, D, Y = made; assert torch.equal(W.sum(-1), P.mask.float()); n = W.sum(1); assert (n[:, ROLES.index("outcome stop")] == 1).all() and (n[:, ROLES.index("after name")] == 1).all() and (n[:, ROLES.index("after stop")] == 1).all() and (n[:, ROLES.index("motive stop")] == 1).all()
+
+
+def test_ways_of_writing(b, made):
+    """one token, last layer: nothing of the stretch reads it again, so add and clean are the same; late is not the same when earlier layers are edited, because later tokens have then read the edit"""
+    from phase3.night.score import ROLES
+    R, P, W, D, Y = made; one = W * 0; k = ROLES.index("after stop"); one[..., k] = W[..., k]; c = P.record(); base = logp(P, None, Y); e = D * 0; e[-2:] = D[-2:]; a, q = (logp(P, dict(D=e, W=one, mode=m), Y, clean=c) for m in ("add", "clean")); assert torch.allclose(a, q, atol=1e-3) and (a - base).abs().max() > 2e-3; a, l = (logp(P, dict(D=D, W=one, mode=m), Y) for m in ("add", "late")); assert (a - l).abs().max() > 1e-3 and (a - base).abs().max() > 1e-3
+    assert torch.allclose(logp(P, dict(D=D * 0, W=W, mode="late"), Y), base, atol=1e-3) and torch.allclose(logp(P, dict(D=D * 0, W=W, mode="clean"), Y, clean=c), base, atol=1e-3)
+    span = W * 0; s = [ROLES.index(x) for x in ("after", "after name", "after stop")]; span[..., s] = W[..., s]; assert (logp(P, dict(D=D, W=span, mode="add"), Y) - logp(P, dict(D=D, W=span, mode="clean"), Y, clean=c)).abs().max() > 1e-4
+
+
+def test_late_is_adding_to_the_memory_before_rotation(b, made):
+    """with an edit on the last prompt tokens but one, add and late can only differ through the last token's own layers, so an edit of the LAST layer is the same"""
+    R, P, W, D, Y = made; e = D * 0; e[-2:] = D[-2:]; w = W * 0; w[..., 10:13] = W[..., 10:13]; assert torch.allclose(logp(P, dict(D=e, W=w, mode="add"), Y), logp(P, dict(D=e, W=w, mode="late"), Y), atol=1e-3) and (logp(P, dict(D=e, W=w, mode="late"), Y) - logp(P, None, Y)).abs().max() > 1e-3
+
+
+@pytest.mark.parametrize("mode", ["add", "late"])
+def test_gradient_is_the_slope(b, made, mode):
+    from phase3.night.score import grads
+    R, P, W, D, Y = made; g, l = grads(b, P, Y, W, mode); assert torch.allclose(l, logp(P, None, Y), atol=1e-2); u = 2e-2; slope = (logp(P, dict(D=D * u, W=W, mode=mode), Y) - logp(P, dict(D=-D * u, W=W, mode=mode), Y)) / (2 * u); mine = torch.einsum("nrpd,prd->n", g, D); assert torch.allclose(slope, mine, atol=.03 * float(mine.abs().max()) + 1e-3), (slope, mine)
+
+
+def test_cost_is_kl(b, made):
+    """the exact cost a token is never negative, and its mean over many own texts is the mean log-ratio"""
+    R, P, W, D, _ = made; e = dict(D=D * 2, W=W); Y = P.write(e, 200, 10, seed=1); K, q, p = P.nats(P.states(e, Y), P.states(None, Y), Y); assert K.min() > -1e-4; a, c = K.sum(1).mean(), (q - p).mean(); assert abs(a - c) < 4 * (q - p).std() / len(q) ** .5 + 1e-3
