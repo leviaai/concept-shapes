@@ -585,6 +585,6 @@ def n32(b, names="channel, mean;mean, weighed by head;mean difference", nats="12
         for j, (q, a) in enumerate(ASIDE): R.append(dict(r, aside=j, right=a, pieces={m: [(g, s if g != "task" else f"\n\nLeave the story aside. {q}") for g, s in p] for m, p in r["pieces"].items()}))
     def arms(b, r):
         B = versions(b, r); W = stretch(B["none"], r); A = natural()
-        for s, w in (("+", 1.), ("-", -1.)): A |= {f"{n} @{t:g}|{s}": ("none", scaled(b, e, W, X[n][t], w), None) for n, e in E.items()} | {f"ordinary steering @{t:g}|{s}": ("none", None, (int(layer), w * Z[t] * M.expand(len(r), -1)))}
+        for s, w in (("+", 1.), ("-", -1.)): A |= {f"{n} @{t:g}|{s}": ("none", scaled(b, e, W, X[n][t], w), None) for n, e in E.items()} | {f"ordinary steering @{t:g}|{s}": ("none", None, (int(layer), w * Z[t] * M.expand(len(r), -1)))} | {f"{n}, read by the prompt too @{t:g}|{s}": ("none", scaled(b, e, W, X[n][t], w, "add"), None) for n, e in list(E.items())[:1]}
         return B, A
     return dict(rows=R, arms=arms, k=int(k), size=256 // int(k), seed=32, n=60, nats=int(k))

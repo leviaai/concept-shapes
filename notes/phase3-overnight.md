@@ -618,3 +618,25 @@ So for this question "was content about the matter beforehand" and "had wanted i
 | open motive | 67 / 73 | .93 [.63, 1.25] | .31 | 1.24 / -.62 | .908 |
 
 Predictions: @35 .50 (found .46), @70 .70 (found .31): half right. By the rule (70 no better than 12) the linear law does not hold for this edit beyond about 35 nats. What is added on top is mood and lost facts. So an edit of this kind carries at most half of the sentence; 12 nats is the place to work at. No further strengths.
+
+### N28. Wish and feeling in one edit: **both rulers of the written motive reached, facts are the price** (04:03 UTC; 64 dev stories x 6)
+
+"better" = A had wanted what happens / had not wanted what does not, and is glad. Two fixed vector fields, averaged from other stories, no ratings.
+
+| | swing in the retelling | share | "Did A want it?" (turning part) | share | facts right | other person | nats |
+|---|---|---|---|---|---|---|---|
+| open motive | .91 [.61, 1.23] | 1 | .70 [.52, .88] | 1 | .936 | .00 | 67 |
+| wish before @12 | .29 [.11, .48] | .32 | .54 [.34, .75] | .77 | .889 | .00 | 13 |
+| feeling behind @4 | **1.03 [.79, 1.28]** | 1.13 | .09 | .13 | .913 | -.05 | 5 |
+| **both, fitting @4** | **1.14 [.98, 1.31]** | 1.25 [.93, 1.84] | **.65 [.44, .86]** | **.92 [.65, 1.26]** | .868 | -.01 | 19 |
+| feeling behind @8 | 1.39 | 1.52 | .16 | .22 | .888 | .01 | 10 |
+| both, fitting @8 | 1.39 [1.23, 1.55] | 1.52 | .69 [.48, .89] | .98 [.71, 1.31] | .842 | -.02 | 23 |
+| both, at odds @4 | .74 [.51, .98] | .81 | -.42 [-.61, -.24] | -.60 | .884 | .10 | 16 |
+
+Paired: fitting - at odds .40 [.16, .64]; fitting - feeling alone .11 [-.06, .27].
+Against the rule set beforehand: retelling at .8 or more: yes; remembered wish at .3 or more: yes, .92; facts not more than 3 points under the open motive: **no, 6.8 under**. So a step in reach, not without loss.
+**The hypothesis behind it is refuted.** An edit that hangs together was to spare the facts. In the clashing cell (worse, happens) facts are .86 with the feeling alone, .74 with the fitting wish, .85 with the clashing one. The losses of the two edits add up; the model does not bend the event to solve a contradiction. Most of the loss is the wish edit's own (.80 in that cell by itself).
+Goes into the last confirmation (fitting, at odds, each alone).
+
+**N28a, "Is this what you wanted?"** (04:03 UTC; 64 x 6): open motive .41 [.25, .59]; wish before .20 [.01, .38]; feeling behind @4 **1.00 [.81, 1.21]**; both, fitting @4 .95 [.80, 1.12]; at odds .67. All far above the open motive except the wish alone.
+**Reading mode matters, seen by accident.** In N6b the same channel at the same strength moved this answer by .29; there it was "late" (only the writer reads the edit), here "add" (the later words of the prompt, the question among them, read it too). In the retelling the same change gives 1.03 at 5 nats (add) against .62 at 3 nats (late, N4). So for questions put behind the text the edit must be in place when the question is read. The price is measured on retellings only. N32 therefore gets an arm "read by the prompt too": does the stronger form also touch unrelated answers?
