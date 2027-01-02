@@ -98,3 +98,29 @@ Natural entries of the story that says the motive, put into these five heads onl
 **7.7 A fit that failed, and its cause.** Fitted to ratings with the sign of the event, families left out, an edit read by the writer was foretold an efficiency of .19 to .21. In writing it turned by .10 to .32, none clear of zero. In the fitting stories the events that happen are pleasant in 23 of 24 families; the fit had found an amplifier (swing against the story's own level: r = .7, slope .8 to 1.0), and leaving out families cannot show a confound that all families share. With level taken out, the forecast for a wish read by the writer is .05 to .06.
 
 **7.8 It saturates.** At 35 nats the wish edit turns by .46 [.17, .76], half of the open motive, and facts fall from .906 to .865; at 70 nats, the price of the written motive, it turns less (.31), moves the mood more (.59), and facts are at .80. The linear law holds for feeling edits up to 12 nats and for this edit up to about 35.
+
+## 8. Both at once (N28)
+
+The wish edit before the outcome and the feeling edit behind it, in step with the event, 64 dev stories x 6 texts:
+
+| | retelling: swing | "Did A want it?" turns | "Is this what you wanted?" | facts right | nats |
+|---|---|---|---|---|---|
+| open motive | .91 | .70 | .41 | .936 | 67 |
+| wish alone | .29 | .54 | .20 | .889 | 13 |
+| feeling alone | 1.03 | .09 | 1.00 | .913 | 5 |
+| **both, fitting** | **1.14** | **.65** | .95 | .868 | 19 |
+| both, at odds | .74 | -.42 | .67 | .884 | 16 |
+
+Two fixed vector fields, averaged from other stories without any rating, reach what the written motive does on all three rulers, for 19 nats instead of 67. The price is 7 points of facts. A wish that fits the feeling gives .40 [.16, .64] more than one that contradicts it. That it would also save the facts was the idea behind it, and is refuted: the losses add up, and most of them are the wish edit's.
+
+## 9. Against ordinary steering (N22)
+
+At equal nats, 64 dev stories x 4 texts. Ordinary steering: the mean difference of states, added at every written token, best of layers 12, 16, 20.
+
+| at 12 nats | A | other person | facts right |
+|---|---|---|---|
+| five heads' memory | 1.22 [.99, 1.45] | .05 [-.04, .12] | .885 |
+| push, layer 20 | .86 [.71, 1.02] | .39 [.22, .57] | .936 |
+| (no edit) | | | .934 |
+
+The edit knows whom it is about; the push does not. The push leaves the facts alone; the edit does not quite.

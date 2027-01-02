@@ -640,3 +640,20 @@ Goes into the last confirmation (fitting, at odds, each alone).
 
 **N28a, "Is this what you wanted?"** (04:03 UTC; 64 x 6): open motive .41 [.25, .59]; wish before .20 [.01, .38]; feeling behind @4 **1.00 [.81, 1.21]**; both, fitting @4 .95 [.80, 1.12]; at odds .67. All far above the open motive except the wish alone.
 **Reading mode matters, seen by accident.** In N6b the same channel at the same strength moved this answer by .29; there it was "late" (only the writer reads the edit), here "add" (the later words of the prompt, the question among them, read it too). In the retelling the same change gives 1.03 at 5 nats (add) against .62 at 3 nats (late, N4). So for questions put behind the text the edit must be in place when the question is read. The price is measured on retellings only. N32 therefore gets an arm "read by the prompt too": does the stronger form also touch unrelated answers?
+
+### N22. Against ordinary steering at the same price (04:16 UTC; 64 dev stories x 4)
+
+Push = mean difference of states between texts written under "better" and "worse", added at every written token at one layer: needs no place, no memory.
+
+| | swing A | other person | other / A | facts right | words |
+|---|---|---|---|---|---|
+| open motive (69 nats) | 1.04 [.73, 1.38] | -.08 | | .922 | .29 |
+| **channel @4** | **.74 [.57, .91]** | **-.03 [-.15, .08]** | 0 | .920 | .50 |
+| **channel @12** | **1.22 [.99, 1.45]** | **.05 [-.04, .12]** | .04 | .885 | .86 |
+| push, layer 12 @4 / @12 | .05 / .10 | .14 / .12 | | .916 / .914 | .02 / .04 |
+| push, layer 16 @4 / @12 | .30 / .55 | .12 / .33 | .6 | .938 / .934 | .19 / .38 |
+| push, layer 20 @4 / @12 | .55 / .86 [.71, 1.02] | .19 / **.39 [.22, .57]** | **.45** | .924 / **.936** | .31 / .59 |
+
+Predictions: best push at most two thirds of the channel (found .75 and .70: just missed); B moves at least half as far as A (.60 and .45: about right).
+**Reading:** at equal cost the edit of five heads' memory moves the right person 1.4 times as far and the other one an eighth as far. But the push keeps the facts (.936) where the edit loses some (.885). One reason fits both: the push is the same at every word, so it cannot say who; the edit speaks at A's words only, and what it says there ("good for A") is also taken as news about the event.
+Layer 20 is the best push on these stories and replaces layer 16 as the baseline of the last confirmation, before that has run.

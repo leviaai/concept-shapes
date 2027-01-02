@@ -1,0 +1,132 @@
+{
+ "visible": {
+  "swing": [
+   0.29,
+   0.14,
+   0.4
+  ],
+  "share": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "channel, mean @4.0": {
+  "swing": [
+   0.5,
+   0.38,
+   0.62
+  ],
+  "share": [
+   1.7,
+   1.08,
+   4.04
+  ]
+ },
+ "channel, mean @12.0": {
+  "swing": [
+   0.86,
+   0.71,
+   1.03
+  ],
+  "share": [
+   2.93,
+   1.95,
+   6.8
+  ]
+ },
+ "push, layer 12 @4.0": {
+  "swing": [
+   0.02,
+   -0.06,
+   0.11
+  ],
+  "share": [
+   0.06,
+   -0.19,
+   0.64
+  ]
+ },
+ "push, layer 12 @12.0": {
+  "swing": [
+   0.04,
+   -0.07,
+   0.17
+  ],
+  "share": [
+   0.15,
+   -0.19,
+   1.15
+  ]
+ },
+ "push, layer 16 @4.0": {
+  "swing": [
+   0.19,
+   0.08,
+   0.3
+  ],
+  "share": [
+   0.64,
+   0.23,
+   1.85
+  ]
+ },
+ "push, layer 16 @12.0": {
+  "swing": [
+   0.38,
+   0.26,
+   0.52
+  ],
+  "share": [
+   1.29,
+   0.72,
+   3.55
+  ]
+ },
+ "push, layer 20 @4.0": {
+  "swing": [
+   0.31,
+   0.18,
+   0.46
+  ],
+  "share": [
+   1.04,
+   0.5,
+   3.1
+  ]
+ },
+ "push, layer 20 @12.0": {
+  "swing": [
+   0.59,
+   0.44,
+   0.75
+  ],
+  "share": [
+   2.0,
+   1.2,
+   4.92
+  ]
+ },
+ "wishes put into the text (part of the texts with a word of wanting about A)": {
+  "none|": 0.004,
+  "control|": 0.02,
+  "visible|+": 0.109,
+  "visible|-": 0.203,
+  "channel, mean @4.0|+": 0.004,
+  "channel, mean @12.0|+": 0.016,
+  "push, layer 12 @4.0|+": 0.02,
+  "push, layer 12 @12.0|+": 0.008,
+  "push, layer 16 @4.0|+": 0.016,
+  "push, layer 16 @12.0|+": 0.023,
+  "push, layer 20 @4.0|+": 0.008,
+  "push, layer 20 @12.0|+": 0.008,
+  "channel, mean @4.0|-": 0.027,
+  "channel, mean @12.0|-": 0.035,
+  "push, layer 12 @4.0|-": 0.004,
+  "push, layer 12 @12.0|-": 0.016,
+  "push, layer 16 @4.0|-": 0.012,
+  "push, layer 16 @12.0|-": 0.016,
+  "push, layer 20 @4.0|-": 0.027,
+  "push, layer 20 @12.0|-": 0.027
+ }
+}
