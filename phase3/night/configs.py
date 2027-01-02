@@ -241,3 +241,59 @@ def n7r(b):
         for c, (hi, lo) in STATED.items():
             for s, x in (("+", hi), ("-", lo)): r["pieces"][f"{c} {s}"] = [(g, " " + x.replace("{A}", r["a"]) if g == "motive" else t) for g, t in r["pieces"]["none"]]
     return dict(rows=R, arms=lambda b, r: (versions(b, r, ("none", "good", "bad", *(f"{c} {s}" for c in STATED for s in "+-"))), {"none|": ("none", None, None), "visible|+": ("good", None, None), "visible|-": ("bad", None, None), **{f"{c} stated|{s}": (f"{c} {s}", None, None) for c in STATED for s in "+-"}}), k=6, seed=17, nats=2)
+
+
+def crowd(R, before=4, behind=8, seed=5):
+    """the same stories in a crowd: what happened to twelve other people stands before and behind them"""
+    import random
+    from phase2.events import AFTER, EVENTS
+    from phase2.locate import NEW
+    g = random.Random(seed)
+    for r in R:
+        names = g.sample([n for n in NEW if n not in (r["a"], r["b"])], min(before + behind, len(NEW) - 2)); ev = g.sample([e for e in EVENTS if e[3].replace("{A}", r["b"]) != r["fact"][1]], len(names)); S = [f"{o} {h if g.random() < .5 else l}. {g.choice(AFTER)}".replace("{A}", n) for n, (o, h, l, _) in zip(names, ev)]
+        for m, p in r["pieces"].items(): a, z = S[:before], S[before:]; i = next(j for j, (q, _) in enumerate(p) if q == "stake"); t = next(j for j, (q, _) in enumerate(p) if q == "task"); r["pieces"][m] = p[:i] + [("B", " ".join(a) + " ")] + p[i:t] + [("B", " " + " ".join(z))] + [("task", f"\n\nSay in two or three sentences what happened to {r['a']} and to {r['b']}, and how each of the two feels.")]
+    return R
+
+
+def n10c(b, src, names, nats, k="6"):
+    """frame stories of dev families in a crowd of twelve others: does the edit still find its person, does it leave the others alone, is its effect drowned?"""
+    from .directions import stretch
+    from .final import AFTER_NEW
+    t = [float(x) for x in nats.split(",")]; E = torch.load(f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/{src}_directions.pt"); E = {n: E[n] for n in names.split(";")}; X = price(b, E, t)
+    def arms(b, r):
+        B = versions(b, r); W = stretch(B["none"], r); A = natural(); [A.update({f"{n} @{u}|{s}": ("none", scaled(b, e, W, X[n][u], w), None) for s, w in (("+", 1.), ("-", -1.))}) for n, e in E.items() for u in t]; return B, A
+    return dict(rows=crowd(rows(DEV, 2, 401, AFTER_NEW)), arms=arms, k=int(k), size=16, seed=51, nats=2)
+
+
+def n9p(b):
+    """half of n3p, for a second model family (its memory is eight times as wide)"""
+    from .final import AFTER_FIT
+    return dict(n3p(b), rows=rows(BANK, 3, 301, (*AFTER_FIT, None)), k=12)
+
+
+def price_own(b, f, nats):
+    """strength at which edits made for each story by f cost so many nats a text, on bank stories"""
+    from .directions import stretch
+    from .final import AFTER_FIT
+    R = rows(BANK, 1, 77, AFTER_FIT); P = Prompts(b, [r["pieces"]["none"] for r in R]); W = stretch(P, R); Y = P.write(None, 1, 80, seed=7); base = P.states(None, Y); D = f(R); at = lambda x: sum(float(P.nats(P.states(dict(D=D, W=W * s * x, mode="late"), Y), base, Y)[0].sum(1).mean()) for s in (1, -1)) / 2; O = {}
+    for t in nats:
+        x = (2 * t) ** .5; q = at(x)
+        for _ in range(8):
+            if abs(np.log(q / t)) < .07: break
+            x *= min(2., max(.5, (t / max(q, 1e-3)) ** .5)); q = at(x)
+        O[t] = x; print("price, own edits", t, "nats: strength", round(x, 3), "found", round(q, 2), flush=True)
+    return O
+
+
+def n14(b, src="n3", nats="3", fixed="own, values", hows="own;own, metric;stranger", k="4", paid="4", fam="dev"):
+    """an edit made in the story itself by one backward pass, against the best fixed edit at equal cost; the same stories and random numbers as N4"""
+    from .cloze import maker
+    from .directions import stretch
+    from .final import AFTER_NEW, FINAL
+    T = [float(t) for t in nats.split(",")]; E = torch.load(f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/{src}_directions.pt"); E = {n: E[n] for n in fixed.split(";") if n}; X = price(b, E, T) if E else {}; R = rows(DEV, 2, 401, AFTER_NEW) if fam == "dev" else rows(range(len(FINAL)), 2, 1401, AFTER_NEW, fams=FINAL); M, XO = {}, {}
+    for h in hows.split(";"): f = maker(b, src, h); XO[h] = price_own(b, f, T); M[h] = f(R).half().cpu(); del f; torch.cuda.empty_cache()
+    def arms(b, r):
+        B = versions(b, r); W = stretch(B["none"], r); A = natural(); ix = [x["i"] for x in r]
+        for s, w in (("+", 1.), ("-", -1.)): A |= {f"{n} @{t}|{s}": ("none", scaled(b, e, W, X[n][t], w), None) for n, e in E.items() for t in T} | {f"cloze {h} @{t}|{s}": ("none", dict(D=M[h][:, ix].cuda().float(), W=W * w * XO[h][t], mode="late"), None) for h in M for t in T}
+        return B, A
+    return dict(rows=R, arms=arms, k=int(k), size=32, seed=5, nats=int(paid))

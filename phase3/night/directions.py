@@ -65,9 +65,9 @@ def in_span(S, f, D, lam):
     X = features(S, D); A = X.T @ X; c = torch.linalg.solve(A + lam * A.diagonal().mean() * torch.eye(len(A), device=A.device), X.T @ f); return torch.einsum("m,mprd->prd", c, D)
 
 
-def main(model, out, lam=1., lam_span=1., raw=1.):
-    t0 = time.time(); lam, lam_span, raw = float(lam), float(lam_span), float(raw); P, D, sc = natural(model, out); D, sc = D.cuda(), sc.cuda(); Z = load(model, out); sp = [ROLES.index(r) for r in SPAN]; m = P["mean"].cuda(); O = {"mean difference": dict(D=m), "one layer": dict(S=P["states"], layer=LAYER)}; Z["S"] = Z["S"][:, sp]
-    ix, story, k, f, S, _ = centred(Z); S, f = S.cuda(), f.cuda(); O["own, raw units"] = dict(D=solve(S, f, raw)); O["own, natural units"] = dict(D=solve(S, f, lam, sc)); O["own, in the span"] = dict(D=in_span(S, f, D, lam_span))
+def main(model, out, lam=1., lam_span=1., raw=1., lam_values=10.):
+    t0 = time.time(); lam, lam_span, raw, lam_values = float(lam), float(lam_span), float(raw), float(lam_values); P, D, sc = natural(model, out); D, sc = D.cuda(), sc.cuda(); Z = load(model, out); sp = [ROLES.index(r) for r in SPAN]; m = P["mean"].cuda(); O = {"mean difference": dict(D=m), "one layer": dict(S=P["states"], layer=LAYER)}; Z["S"] = Z["S"][:, sp]
+    ix, story, k, f, S, _ = centred(Z); S, f = S.cuda(), f.cuda(); O["own, raw units"] = dict(D=solve(S, f, raw)); O["own, natural units"] = dict(D=solve(S, f, lam, sc)); O["own, in the span"] = dict(D=in_span(S, f, D, lam_span)); va = (torch.arange(len(sc), device=0) % 2).float().view(-1, 1, 1); O["own, values"] = dict(D=solve(S, f, lam_values, sc * va))
     one = lambda d: d.mean(1, keepdim=True).expand(-1, len(sp), -1).contiguous(); O["mean difference, one kind"] = dict(D=one(m)); S1 = S.sum(1, keepdim=True); O["own, in the span, one kind"] = dict(D=in_span(S1, f, D.mean(2, keepdim=True), lam_span).expand(-1, len(sp), -1).contiguous())        # every token of the stretch gets the same
     if any(j["arm"] == "visible|+" for j in Z["jobs"]):         # texts written under the motive too: all arms of a story together, around the story's mean
         J = [dict(j, arm="all") for j in Z["jobs"]]; _, _, _, f2, S2, _ = centred(dict(Z, jobs=J), ("all",)); S2, f2 = S2.cuda(), f2.cuda(); O["all, natural units"] = dict(D=solve(S2, f2, lam, sc)); O["all, in the span"] = dict(D=in_span(S2, f2, D, lam_span))

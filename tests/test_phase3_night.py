@@ -58,6 +58,10 @@ def test_gradient_is_the_slope(b, made, mode):
 
 
 
+
+def test_an_edit_for_every_row(b, made):
+    R, P, W, D, Y = made; x = torch.arange(1, P.n + 1, device=0).float(); own = torch.stack([D * v for v in x], 1); one = logp(P, dict(D=own, W=W, mode="late"), Y); each = torch.stack([logp(P, dict(D=D * v, W=W, mode="late"), Y)[i] for i, v in enumerate(x)]); assert torch.allclose(one, each, atol=2e-3) and not torch.allclose(one, logp(P, dict(D=D, W=W, mode="late"), Y), atol=1e-3)
+
 def test_gradient_at_an_edit_already_there(b, made):
     from phase3.night.score import grads
     R, P, W, D, Y = made; olmo = "Olmo" in type(b.m).__name__; x, u = (2e-4, 1e-4) if olmo else (.3, 1e-2); base = [D[q][None].expand(P.n, -1, -1) * x for q in range(len(b.parts))]; g, l = grads(b, P, Y, W, "late", base); assert torch.allclose(l, logp(P, dict(D=D * x, W=W, mode="late"), Y), atol=1e-2); slope = (logp(P, dict(D=D * (x + u), W=W, mode="late"), Y) - logp(P, dict(D=D * (x - u), W=W, mode="late"), Y)) / (2 * u); mine = torch.einsum("nrpd,prd->n", g, D); assert torch.allclose(slope, mine, atol=.05 * float(mine.abs().max()) + 1e-3), (slope, mine)

@@ -45,16 +45,24 @@ def main(model, out):
         s, t = shared(g * un); tot = s.clamp(min=0).sum(); cnt = Z["count"].mean(0); O[name] = dict(by_kind={r: dict(shared=round(float(s[i].sum() / tot), 3), per_token=round(float(s[i].sum() / tot / max(cnt[i], .5)), 4), clean=round(float(s[i].sum() / t[i].sum()), 3)) for i, r in enumerate(ROLES)}, keys=round(float(s[:, 0::2].sum() / s.sum()), 3), values=round(float(s[:, 1::2].sum() / s.sum()), 3), by_layer_keys=[round(float(x), 3) for x in (s[:, 0::2].sum(0) / s.sum())], by_layer_values=[round(float(x), 3) for x in (s[:, 1::2].sum(0) / s.sum())]); print("##", name); [print("  ", q, v) for q, v in O[name].items()]
     if H is not None: c = lambda a, b: round(float((a * b).sum() / (a.norm() * b.norm())), 3); O["cosine of the two mean gradients"] = {r: c(G.mean(0)[i], H.mean(0)[i]) for i, r in enumerate(ROLES)}; print(O["cosine of the two mean gradients"])
     # can f be foretold from s in families never seen? (the same number that says whether F^-1 g carries over)
-    sp = [ROLES.index(r) for r in SPAN]; U = torch.unique(k); fold = {v: v % 6 for v in range(99)}; fo = torch.tensor([fold[int(v)] for v in k], device=0); sets = {"stretch, one for all": S[:, sp].sum(1, keepdim=True), "stretch, five kinds": S[:, sp], "stops only": S[:, [ROLES.index("outcome stop"), ROLES.index("after stop")]], "keys": (S * un)[:, sp][:, :, 0::2], "values": (S * un)[:, sp][:, :, 1::2], "values, one for all": (S * un)[:, sp].sum(1)[:, 1::2], "task": S[:, [ROLES.index("task")]], "B": S[:, [ROLES.index("B"), ROLES.index("B stop")]], **{f"layers {a} to {a + 6}": (S * un)[:, sp][:, :, 2 * a:2 * a + 14] for a in range(0, L, 7)}}
-    sets = {"raw units, five kinds": S[:, sp], **{n: x * (un if x.shape[2] == un.shape[2] else 1.) for n, x in sets.items()}}; O["foretold"] = {}
+    sp = [ROLES.index(r) for r in SPAN]; fold = {v: v % 6 for v in range(99)}; fo = torch.tensor([fold[int(v)] for v in k], device=0); T = lambda a: S[:, a] * un                    # one set at a time: the card holds the gradients only once
+    sets = {"raw units, five kinds": lambda: S[:, sp], "stretch, one for all": lambda: T(sp).sum(1, keepdim=True), "stretch, five kinds": lambda: T(sp), "stops only": lambda: T([ROLES.index("outcome stop"), ROLES.index("after stop")]), "keys": lambda: T(sp)[:, :, 0::2], "values": lambda: T(sp)[:, :, 1::2], "values, one for all": lambda: T(sp).sum(1)[:, 1::2], "task": lambda: T([ROLES.index("task")]), "head": lambda: T([ROLES.index("head")]), "head and task": lambda: T([ROLES.index("head"), ROLES.index("task")]), "motive and bridge": lambda: T([ROLES.index(q) for q in ("motive", "motive stop", "bridge")]), "B": lambda: T([ROLES.index("B"), ROLES.index("B stop")]), **{f"layers {a} to {a + 6}": lambda a=a: T(sp)[:, :, 2 * a:2 * a + 14] for a in range(0, L, 7)}}; O["foretold"] = {}
     for n, x in sets.items():
-        x = x.flatten(1); K = x @ x.T; r = {}
+        x = x().flatten(1); K = x @ x.T; del x; r = {}
         for lam in (.01, .1, 1., 10., 1e4):
             p = torch.zeros_like(f)
             for i in range(6): te = fo == i; p[te] = ridge(K, f, ~te, te, lam)
             r[lam] = round(float(torch.corrcoef(torch.stack([p, f]))[0, 1]), 3)
         O["foretold"][n] = r; print("foretold", f"{n:24s}", r, flush=True)
-    x = sets["stretch, five kinds"].flatten(1); K = x @ x.T; O["learning curve"] = {}; gen = torch.Generator(device=0).manual_seed(0)           # would more texts help?
+    K = 0
+    for a in range(len(ROLES)): x = T([a]).flatten(1); K = K + x @ x.T; del x
+    r = {}
+    for lam in (.01, .1, 1., 10., 1e4):
+        p = torch.zeros_like(f)
+        for i in range(6): te = fo == i; p[te] = ridge(K, f, ~te, te, lam)
+        r[lam] = round(float(torch.corrcoef(torch.stack([p, f]))[0, 1]), 3)
+    O["foretold"]["the whole prompt"] = r; print("foretold the whole prompt", r, flush=True)
+    x = sets["stretch, five kinds"]().flatten(1); K = x @ x.T; del x; O["learning curve"] = {}; gen = torch.Generator(device=0).manual_seed(0)           # would more texts help?
     for part in (.125, .25, .5, 1.):
         v = []
         for lam in (.1, 1., 10.):
@@ -71,7 +79,7 @@ def main(model, out):
     O["foretold"]["in the span of natural differences"] = r; print("foretold in the span", r); q = torch.zeros_like(f)
     for i in range(6): te = fo == i; no = torch.tensor([fold[int(v)] != i for v in dk], device=0); q[te] = X[te][:, no].mean(1)
     O["foretold"]["mean difference, as it is"] = round(float(torch.corrcoef(torch.stack([q, f]))[0, 1]), 3); print("foretold by the mean difference", O["foretold"]["mean difference, as it is"])
-    for n in ("stretch, one for all", "stretch, five kinds"): x = sets[n].flatten(1); e = torch.linalg.eigvalsh(x @ x.T / len(x)).clamp(min=0); O[f"effective rank of F, {n}"] = [round(float(e.sum() ** 2 / (e ** 2).sum()), 1), len(x)]; print("effective rank of F,", n, O[f"effective rank of F, {n}"])
+    for n in ("stretch, one for all", "stretch, five kinds"): x = sets[n]().flatten(1); e = torch.linalg.eigvalsh(x @ x.T / len(x)).clamp(min=0); O[f"effective rank of F, {n}"] = [round(float(e.sum() ** 2 / (e ** 2).sum()), 1), len(x)]; print("effective rank of F,", n, O[f"effective rank of F, {n}"])
     torch.save(dict(G=G.half().cpu(), H=None if H is None else H.half().cpu()), f"{HERE}/data/phase3/{short(model)}/night/{out}_grad.pt"); json.dump(O, open(f"{HERE}/results/phase3/{short(model)}/night/{out}_geometry.json", "w"), indent=1)
 
 

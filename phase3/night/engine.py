@@ -84,9 +84,10 @@ class Prompts:
         return C
 
     def late(self, C, e):
+        """D [parts, kinds, width], or [parts, rows, kinds, width]: an edit of its own for every row"""
         D, W = e["D"], e["W"][:, :-1]; cs = self.b.m.model.rotary_emb(self.x[:, :1].float(), self.pos[:, :-1]); n, c = W.shape[:2]
         for i, (l, a) in enumerate(self.b.parts):
-            v = torch.einsum("ncr,rd->ncd", W, D[i].to(W.dtype)); L = C.layers[l]; h = L.keys.shape[1]; v = v.view(n, c, h, -1).transpose(1, 2)
+            v = torch.einsum("ncr,rd->ncd" if D[i].dim() == 2 else "ncr,nrd->ncd", W, D[i].to(W.dtype)); L = C.layers[l]; h = L.keys.shape[1]; v = v.view(n, c, h, -1).transpose(1, 2)
             if a == "k_proj": L.keys = L.keys + apply_rotary_pos_emb(v, v, *cs)[0].to(L.keys.dtype)
             else: L.values = L.values + v.to(L.values.dtype)
 

@@ -22,3 +22,16 @@ c: a context. P(y|c): what the unedited model writes. f(y): a rating of the text
 **1.4 Units.** g is a covector: "the direction of the gradient" means nothing without a metric. In raw units nearly all of it lies in layer 0, where entries are small. Two metrics have a meaning: F (what a change does to the writing) and the natural variation of entries between contexts (what a change looks like to the model). The estimate uses F with a ridge in the units of the second.
 
 **1.5 Averaging donors.** d_i = shared + own_i, own_i unrelated to g and to each other. Then exact, random and mean donor move the writing alike; the cost of the single donor carries |own|^2_F, the mean does not.
+
+**1.6 Three ways to approach Q\*.** (a) Choose: write n texts, keep one with chance ~ exp(lam f). Exact in the limit, touches nothing, costs n texts and a rating at run time. (b) Edit: one pass, no rating, but only the part of the tilt that lies along <s, d> is reached (efficiency e), the rest is collateral. (c) Edit and mend: write under the edit, weigh by (P/Q) exp(lam f). Exact in the limit like (a), and needs fewer texts as far as the edit leans the right way.
+
+## 2. Rulers
+
+| ruler | what it is | role |
+|---|---|---|
+| OLMo-2-7B | rates the written text only: feeling of A, of B (0 to 9), facts of A and B | main judge, as in phase 3 |
+| human word ratings | mean valence (Warriner 2013) of the words in the clauses about A | no model at all; weak for one text (r = .20 with the judge inside a story), good for stories (r = .74) |
+| Qwen2.5-7B as reader | sees only the text | second judge |
+| nats | exact KL(edited \|\| unedited) of every written token | price; sorted by clause it also shows whom an edit concerns |
+
+Yardstick in every table: the open motive, a sentence in the text that says what A wanted. Share = swing of an edit / swing of the open motive.
