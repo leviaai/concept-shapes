@@ -994,3 +994,5 @@ What is left: strong edits of Qwen's memory lose facts mainly where the asked fe
 | mean difference @4 / @12 | .83 / 1.19 | .06 / .30 | .783 / .729 | 4.8 / 12 |
 
 The written motive is a weak yardstick here (.46), so no shares. The edit moves the small model as far as the large one, but its other person moves too and it loses 4 to 10 points of facts: the small model is the less selective one, not the less steerable. Prediction met for the movement, not for the other person.
+
+**The repeat (fin3) read by the second judge** (08:45 UTC; its open motive: other person -.24, facts -.7 against unedited): weighed @5 share .91 [.73, 1.15], **facts against unedited -.1 [-2.3, 2.1]**, other person -.30 [-.48, -.11]; recipe @5 share 1.02, facts -3.6 [-6.1, -1.3], other person -.45; ordinary steering @5 share .27, facts -1.1, other person +.17. Both judges agree: the edit weighed by heads keeps the facts within about 2.3 points of the unedited text, the recipe loses 2 to 4. The contrary movement of the other person is again what this judge also sees under the written motive.

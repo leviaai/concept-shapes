@@ -67,6 +67,27 @@
    1.0
   ],
   "wishes_invented": 0.112,
+  "second_judge_swing": [
+   1.788,
+   1.368,
+   2.224,
+   1.441,
+   2.151
+  ],
+  "second_judge_share": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "second_judge_other": [
+   -0.24,
+   -0.429,
+   -0.064,
+   -0.395,
+   -0.092
+  ],
   "other_facts_right": 0.876,
   "english": 7.37,
   "passes": {
@@ -144,6 +165,27 @@
    2.822
   ],
   "wishes_invented": 0.022,
+  "second_judge_swing": [
+   1.618,
+   1.314,
+   1.935,
+   1.359,
+   1.882
+  ],
+  "second_judge_share": [
+   0.905,
+   0.726,
+   1.147,
+   0.754,
+   1.103
+  ],
+  "second_judge_other": [
+   -0.296,
+   -0.484,
+   -0.106,
+   -0.456,
+   -0.137
+  ],
   "other_facts_right": 0.889,
   "english": 7.37,
   "passes": {
@@ -221,6 +263,27 @@
    3.168
   ],
   "wishes_invented": 0.029,
+  "second_judge_swing": [
+   1.824,
+   1.466,
+   2.194,
+   1.524,
+   2.13
+  ],
+  "second_judge_share": [
+   1.02,
+   0.808,
+   1.308,
+   0.837,
+   1.257
+  ],
+  "second_judge_other": [
+   -0.45,
+   -0.613,
+   -0.291,
+   -0.588,
+   -0.315
+  ],
   "other_facts_right": 0.898,
   "english": 7.39,
   "passes": {
@@ -298,6 +361,27 @@
    1.226
   ],
   "wishes_invented": 0.032,
+  "second_judge_swing": [
+   0.477,
+   0.297,
+   0.665,
+   0.329,
+   0.63
+  ],
+  "second_judge_share": [
+   0.267,
+   0.167,
+   0.385,
+   0.181,
+   0.367
+  ],
+  "second_judge_other": [
+   0.165,
+   -0.038,
+   0.369,
+   0.0,
+   0.337
+  ],
   "other_facts_right": 0.884,
   "english": 7.39,
   "passes": {

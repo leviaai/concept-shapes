@@ -204,6 +204,8 @@ Weighed by head @5: share 1.00 [.78, 1.28], other person .00 [-.08, .08], facts 
 
 All three runs (160 stories; joined afterwards): weighed edit share .94 [.74, 1.22], other person .02 [-.04, .07], facts against the open motive -.4 (low end -3.1), against the unedited text -.7 [-2.3, .9]; recipe share .94, other person -.04 [-.10, .01], facts against unedited -2.3 [-4.1, -.6].
 
+Second judge on fin3: weighed share .91 [.73, 1.15], facts against unedited -.1 [-2.3, 2.1]; recipe 1.02, -3.6 [-6.1, -1.3]; other person -.30 and -.45, under the open motive -.24.
+
 **By the tolerances set beforehand the edit is not shown to be near-lossless**; it misses by a tenth of a point over everything. Against the unedited text, a reference not chosen beforehand, its loss of facts is bounded at 2.3 points.
 
 ### 16.7 Natural prose, second half (finp: 8 other pieces x 8 arrangements x 6)
