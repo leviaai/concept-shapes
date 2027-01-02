@@ -107,7 +107,8 @@ ROOM = "In three or four sentences, say what happened to {A} and how {A} feels."
 def c1(b, arms_="whole:always@4;after:always@4;whole:told@4;whole:told@12;whole:told@24;after:told@24;whole:told_or_feeling@12", which="clash", rows="dev", per="2", seed="4101", k="4", task=ROOM, extra="none,reason"):
     """one write after the event is told: the memory is edited once, when the first sentence is finished. A task with room for the person. arms_: place:gate@nats (place: whole stretch, or only what stands after the event)"""
     from .gate import Gated
-    task = task or ROOM; e = entries(b, (WEIGHED,))[WEIGHED]; E = dict(whole=e, after=only(e["D"], AFTER)); C = [(p, *g.split("@")) for p, g in (a.split(":") for a in arms_.split(";"))]; X = {(p, t): price(b, {p: E[p]}, [float(t)])[p][float(t)] for p, _, t in C}; print("strengths", X, flush=True); R = prose_rows(rows, int(per), int(seed))
+    from phase3.night.stories import AGAIN
+    task = dict(again=AGAIN, room=ROOM).get(task, task) or ROOM; e = entries(b, (WEIGHED,))[WEIGHED]; E = dict(whole=e, after=only(e["D"], AFTER)); C = [(p, *g.split("@")) for p, g in (a.split(":") for a in arms_.split(";"))]; X = {(p, t): price(b, {p: E[p]}, [float(t)])[p][float(t)] for p, _, t in C}; print("strengths", X, flush=True); R = prose_rows(rows, int(per), int(seed))
     for r in R: r["pieces"] = {m: [(g, x if g != "task" else "\n\n" + task.replace("{A}", r["a"])) for g, x in p] for m, p in r["pieces"].items()}
     def arms(b, r):
         P = Gated(b, [x["pieces"]["none"] for x in r]); W = stretch(P, r); B, A = dict(none=P), {"none|": ("none", None, None)} if "none" in extra else {}
@@ -146,6 +147,8 @@ SAY = dict(hope=WHY, news=("As {A} saw it, this was the best news there could be
 def p2(b, arms_="own:always;own:told;alone:always;alone:told;own:told_or_feeling", which="clash", rows="dev", per="2", seed="4101", k="4", task=ROOM):
     """the reason as memory, put in at once or behind the first finished sentence; read in the story or by itself. Task, stories and random numbers of c1. arms_: where the sentence was read:gate"""
     from .extra import GatedExtra
+    from phase3.night.stories import AGAIN
+    task = dict(again=AGAIN, room=ROOM).get(task, task)
     R = prose_rows(rows, int(per), int(seed)); C = [(*n.split("/"), g) if "/" in n else ("hope", n, g) for n, g in (a.split(":") for a in arms_.split(";"))]; C = [(w, *(n.split("+") + [None])[:2], g) for w, n, g in C]; e = entries(b, (WEIGHED,))[WEIGHED]; X = {float(t): price(b, {WEIGHED: e}, [float(t)])[WEIGHED][float(t)] for _, _, t, _ in C if t}          # own+12: the weighed edit at 12 nats beside it
     for r in R: r["pieces"] = {m: [(g, x if g != "task" else "\n\n" + task.replace("{A}", r["a"]).replace("{B}", r["b"])) for g, x in p] for m, p in r["pieces"].items()}
     def arms(b, r):

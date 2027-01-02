@@ -135,3 +135,20 @@ To be counted as confirmed:
 - H2 (one write): "very happy" told: .8 or more of the baseline's movement AND facts against the unedited texts with the 95 % low end above -3.
 - H3 (when, same content): "very happy" told against from the start: facts better with the 95 % interval above zero.
 Foretold: H1 passes with +5; H2 movement as the baseline, facts 0 [-2.5, 2.5]; H3 +5.
+
+Read at random (11:36): six pairs of P3. The write behind the first sentence cannot take back what the first sentence has said: "devastated by the news that his daughter had died ... The happy sound of a passing tram offered a faint solace". Where the first sentence holds no feeling it works as wanted. Limits to be measured: coherence (judge's English and a question on contradiction), and the small scale of the movement (half a point of nine).
+P5 (prediction 11:37, before any text): "very happy" also seen at feeling moments inside the first sentence: move .6, facts -1; with the weighed edit @12: .8, -3; from the start .7, -6; openly in the text 1.0, -7.
+
+### P4, result (11:37), stories of C1, clash cells: reason and weighed edit through one gate
+| arm | move | facts | wrong | stories right / wrong way | nats |
+|---|---|---|---|---|---|
+| reason + weighed @4, told or feeling | .58 [.45, .73] | +1.2 [-2.0, 4.3] | 0.0 | .89 / .05 | 25 |
+| reason + weighed @12, told or feeling | .71 [.54, .89] | -4.7 [-7.8, -1.2] | 5.1 | .86 / .08 | 29 |
+| reason + weighed @12, one write | .42 [.32, .54] | -1.2 [-4.7, 2.0] | 2.0 | .71 / .06 | 24 |
+| reason + weighed @24, one write | .49 [.37, .61] | -3.9 [-8.2, 0.0] | 2.3 | .82 / .08 | 28 |
+
+Foretold .55 / -1, .7 / -3, .45 / 0, .55 / -2: all four within the intervals.
+**Added to F1 at 11:37, while its first half (f1a: unedited, weighed always, weighed gated; begun 11:37:16, not yet rated) was being written, before its second half (f1b) had begun and before any text of this arm on the untouched pieces. H4 (reason + light edit):** reason + weighed @4, told or feeling: at least the baseline's movement (point value) AND facts against the unedited texts with the 95 % low end above -3.
+F2 (queued 11:40): the same rows, feelings that FIT the event; foretold: all arms +.3 to +.4, facts +3 to +6. F3: untouched pieces, other tellings (seed 9002), the task of B1 that speaks of BOTH persons: does the hidden sentence leak to the other one? Foretold: other person within .15 for the weighed edit; .1 to .2 for "very happy" written behind the first sentence, since the second sentence is often about the other person.
+
+**Does the judge take a feeling for a fact?** No sign of it (11:41): in P3 the first sentence is word for word the unedited one and only what follows is steered; the feeling moves by .46 and the judged facts by +1.2 [-1.2, 4.3]. If the clash itself made the judge doubt the event, they would have fallen here too. The losses of the other arms are in the texts.
