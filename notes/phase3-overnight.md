@@ -563,3 +563,33 @@ So there is an edit of the wish as good as the one of the feeling, **at the same
 The novel prediction was that the vector of happiness, put on words before the outcome, makes A unhappier where the event does not happen. It makes A happier there too (1.11). By the rule set beforehand (the part that does not turn is the larger): refuted. A vector does not change its meaning with the place; it stays a feeling. What is new and useful: **before the outcome it works as well as behind it** (1.41 at 12 nats against 1.28), and the other person moves less (.04).
 **Control for N24 from finished runs:** do all edits turn a little, because stories in which something happens give way more easily? No: behind the outcome nine feeling edits (N4) turn by -.11 to +.09 while moving 1.0 to 1.5, ratio about .05. The wish block before the outcome has .30 against .12, ratio 2.5. Turning is a property of the edit. But the feeling vector before the outcome does turn by a fifth of its movement, so a part of a wish is in it, or comes of it.
 **Added:** "Did A want it?" under the feeling vector before the outcome (N25w). If it moves as far as under the wish block (.54), then "content about the matter beforehand" and "had wanted it" are one thing for the model.
+
+### N24l. The learnt wish **failed its forecast**, and why (03:23 UTC; 64 dev stories x 4; late)
+
+| @12 nats, read by the writer only | turns (foretold .9) | does not turn | swing against the story's own level: r, slope |
+|---|---|---|---|
+| wish learnt, before | .32 [-.06, .68] | .02 | **+.70, +.81** |
+| wish learnt, behind | .25 [-.25, .73] | .29 | +.69, +1.02 |
+| wish learnt, both | .10 [-.35, .56] | .26 | +.73, +1.00 |
+| donors' wish before, **late** | **.05 [-.10, .22]** (foretold .01; in N24, added while reading, .30) | .23 | +.13, +.09 |
+| donors' wish behind, eight heads (0.4 nats only, strength capped) | .10 [.01, .18] | .03 | |
+
+Falsified by the rule set beforehand (under .4). **Cause found: a confound in my fitting stories.** In the bank the events that happen are pleasant in 23 of 24 families (level 4.66 where it happens, 3.15 where not, r = .71 over stories); in the dev stories they are not (3.95 / 3.99). "Sign turned with the event" was therefore nearly "sign turned with how the story feels anyway", and the ridge found an **amplifier**: happy stories get happier and sad ones sadder, by 0.8 to 1.0 points a point of level, in unseen families. Leaving out families could not show it, since all families share the confound. That is a limit of every forecast of tonight: it holds for stories like those it was read from.
+Two things stand:
+- **The model draws the conclusion itself.** The same donors' wish at the same tokens turns by .30 if the later words of the prompt can read it and by .05 if only the writer can, as foretold. The turning is the model's inference in the forward pass. (Difference not tested in pairs; intervals overlap.)
+- **A third axis, found by accident:** an amplifier, "how much it matters to A", at right angles to feeling.
+**Repair:** fit to the part of the event's sign that the story's own level does not explain, and the amplifier to the part of the level that the event does not explain.
+
+### N30b. Fits with the confound taken out (03:26 UTC, families left out, gradients only)
+
+Movement for a root of two nats, split over the stories into: for all / for the sign of the event / for one spread of the story's own level.
+
+| fitted to | place | all | event (wish) | level (amplifier) | ceiling |
+|---|---|---|---|---|---|
+| wish, level taken out | before / behind / both | .02 / .00 / .01 | **.046 / .060 / .064** | -.02 / -.04 / -.04 | .21 / .33 / .33 |
+| amplifier, event taken out | before / behind / both | -.01 / -.02 / -.02 | -.01 / -.02 / -.02 | **.10 / .13 / .13** | .30 / .30 / .32 |
+| (feeling, for scale) | behind | .24 | | | .39 |
+
+So for an edit that only the writer reads: feeling .24, amplifier .13, wish .06. Three axes, the wish the faintest. Not tested in writing: the forecast (about .35 turning at 12 nats) is no better than what the donors' wish does when the prompt reads it.
+**Where the wish works** is the forward pass. N24 in the units of the law: .30 at 12.5 nats is an efficiency of .044; the open motive's .93 at 70 nats is .058. Nat for nat the fixed edit does three quarters of what the sentence does; it was only given a fifth of the sentence's nats. Hence one dose test (N24h): the wish block at 35 and 70 nats. Prediction by the law: turning .50 and .70 of .93, facts not under .88. Falsified if 70 nats turn no more than 12 did.
+- N27 dropped (03:26 UTC): its wish lies behind the outcome and is read by the writer only, where N30b foretells next to nothing. N28 tests the same idea (fitting against clashing) with the wish that works. The last confirmation now stands in the queue, to begin near 06:00.

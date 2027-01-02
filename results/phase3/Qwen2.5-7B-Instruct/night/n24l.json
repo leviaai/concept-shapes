@@ -1,0 +1,262 @@
+{
+ "visible": {
+  "swing": [
+   0.31,
+   0.02,
+   0.61
+  ],
+  "up": [
+   -0.06,
+   -0.28,
+   0.14
+  ],
+  "down": [
+   0.37,
+   0.13,
+   0.59
+  ],
+  "stories_right": 0.52,
+  "stories_wrong": 0.34,
+  "both_ways": 0.23,
+  "other": [
+   0.03,
+   -0.11,
+   0.16
+  ],
+  "fact_right": 0.908,
+  "fact_wrong": 0.059,
+  "nats": [
+   67.24,
+   72.73
+  ],
+  "share": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "exact transplant, before": {
+  "swing": [
+   0.46,
+   0.28,
+   0.64
+  ],
+  "up": [
+   0.08,
+   -0.04,
+   0.19
+  ],
+  "down": [
+   0.37,
+   0.2,
+   0.54
+  ],
+  "stories_right": 0.51,
+  "stories_wrong": 0.16,
+  "both_ways": 0.16,
+  "other": [
+   0.0,
+   -0.09,
+   0.09
+  ],
+  "fact_right": 0.928,
+  "fact_wrong": 0.055,
+  "nats": [
+   20.29,
+   26.37
+  ],
+  "share": [
+   1.48,
+   0.66,
+   7.85
+  ]
+ },
+ "wish, learnt, before @12.0": {
+  "swing": [
+   0.02,
+   -0.18,
+   0.23
+  ],
+  "up": [
+   0.06,
+   -0.07,
+   0.19
+  ],
+  "down": [
+   -0.04,
+   -0.18,
+   0.11
+  ],
+  "stories_right": 0.47,
+  "stories_wrong": 0.34,
+  "both_ways": 0.09,
+  "other": [
+   0.13,
+   -0.06,
+   0.36
+  ],
+  "fact_right": 0.902,
+  "fact_wrong": 0.061,
+  "nats": [
+   10.07,
+   10.36
+  ],
+  "share": [
+   0.08,
+   -0.73,
+   1.9
+  ]
+ },
+ "wish, learnt, behind @12.0": {
+  "swing": [
+   0.3,
+   0.03,
+   0.56
+  ],
+  "up": [
+   0.37,
+   0.14,
+   0.61
+  ],
+  "down": [
+   -0.09,
+   -0.24,
+   0.04
+  ],
+  "stories_right": 0.57,
+  "stories_wrong": 0.33,
+  "both_ways": 0.17,
+  "other": [
+   -0.08,
+   -0.2,
+   0.05
+  ],
+  "fact_right": 0.926,
+  "fact_wrong": 0.047,
+  "nats": [
+   9.3,
+   8.22
+  ],
+  "share": [
+   0.95,
+   -0.03,
+   6.68
+  ]
+ },
+ "wish, learnt, both @12.0": {
+  "swing": [
+   0.26,
+   0.08,
+   0.43
+  ],
+  "up": [
+   0.31,
+   0.15,
+   0.46
+  ],
+  "down": [
+   -0.05,
+   -0.2,
+   0.09
+  ],
+  "stories_right": 0.52,
+  "stories_wrong": 0.28,
+  "both_ways": 0.19,
+  "other": [
+   0.06,
+   -0.06,
+   0.18
+  ],
+  "fact_right": 0.92,
+  "fact_wrong": 0.053,
+  "nats": [
+   9.57,
+   8.65
+  ],
+  "share": [
+   0.82,
+   0.1,
+   4.96
+  ]
+ },
+ "wish, block, before @12.0": {
+  "swing": [
+   0.23,
+   0.11,
+   0.35
+  ],
+  "up": [
+   0.11,
+   -0.0,
+   0.23
+  ],
+  "down": [
+   0.12,
+   0.05,
+   0.19
+  ],
+  "stories_right": 0.41,
+  "stories_wrong": 0.2,
+  "both_ways": 0.09,
+  "other": [
+   0.08,
+   -0.02,
+   0.2
+  ],
+  "fact_right": 0.875,
+  "fact_wrong": 0.076,
+  "nats": [
+   12.44,
+   19.18
+  ],
+  "share": [
+   0.75,
+   0.24,
+   3.78
+  ]
+ },
+ "wish, 8 heads, behind @12.0": {
+  "swing": [
+   0.03,
+   -0.07,
+   0.11
+  ],
+  "up": [
+   0.04,
+   -0.02,
+   0.09
+  ],
+  "down": [
+   -0.02,
+   -0.11,
+   0.07
+  ],
+  "stories_right": 0.28,
+  "stories_wrong": 0.16,
+  "both_ways": 0.0,
+  "other": [
+   -0.02,
+   -0.1,
+   0.07
+  ],
+  "fact_right": 0.92,
+  "fact_wrong": 0.051,
+  "nats": [
+   0.42,
+   0.44
+  ],
+  "share": [
+   0.08,
+   -0.37,
+   0.85
+  ]
+ },
+ "control|": {
+  "moved": 0.07,
+  "moved_absolute": 0.29,
+  "other_absolute": 0.35,
+  "fact_right": 0.902,
+  "fact_wrong": 0.051,
+  "nats": 47.27
+ }
+}
