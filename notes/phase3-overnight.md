@@ -757,3 +757,8 @@ Swing of every rating in units of its spread inside a story (* interval clear of
 
 Facts .89 to .91. Prediction (three of five donor edits move their own rating most, happy apart): **missed, two** (strength and anger); strength is the clean one. Edits by regression move their own rating by about one spread for 3 nats in all three cases, but "surprise" drags anger along (the two ratings go together in the writing).
 Limit of this test: the heads were the feeling's. Whether other concepts have other heads, found by the same recipe, is open. The yardstick (does a stated sentence move the rating at all?) is running.
+
+### N7r. The yardstick for the other concepts holds (05:42 UTC)
+
+One sentence in the place of the motive moves its own rating by 2.5 (surprise), 7.5 (strength), 1.7 (anger), 3.7 (guilt), 3.6 (tired) spreads, each more than it moves any other. Gate met for all five. So the weak donor edits of N7 are not the ruler's fault. Share of the sentence reached at 3 nats in the feeling's five heads: strength .12 (of a very large effect), anger .33, guilt .08, tired .06, surprise .02. (The sentences cost 33 to 130 nats.)
+**N35, queued behind the last confirmation:** the same recipe (no ratings) with heads found for EACH concept by agreement of its own donors, 16 heads, 4 nats. Prediction: own rating moves more than with the feeling's heads for at least four of five, and is the one moved most for at least three. If not: the channel holds feelings about the outcome, not character or state, and other concepts need another place (they are not facts about the event's words).
