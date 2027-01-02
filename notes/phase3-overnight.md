@@ -901,3 +901,14 @@ Unedited: A 4.26, facts of A right .889, of the other person .836, English 7.43 
 Facts of the other person .82 to .85 and English 7.3 to 7.4 in every arm: no change.
 **By the tolerances of 01:32 UTC one edit passes all three: value heads weighed by ratings, 5 nats.** Against this: it is one of ten edited arms, its facts pass by a tenth of a point, the share passes by its value and not by its interval, and "near-lossless" is measured against a written motive that itself is not free (.8 of a point of facts). So it is a candidate, not a finding, until it passes again. **fin3 (queued): the same 40 families told anew** (other names, other neighbours, other sentences; no text the same), 8 texts each: this edit, the recipe, ordinary steering, all @5. Prediction: weighed again over .8 of the open motive with the other person inside .15; facts within 2 points of the open motive's; whether the low end clears -3 is even odds.
 **Prediction for fin2 on fit and clash: met.** Channel @12 fitting +3.1, at odds -10.0 (difference -13.1 [-19.4, -6.9]); recipe @12 +2.2 and -16.3. The weighed edit @5 shows no such split (fitting -1.6, at odds -.6).
+
+**The original Y11 edits on the same new stories** (finy, 07:28 UTC, 8 texts each, open motive 1.13 in this run):
+
+| edit | swing | share | other person | facts right | against open motive (90 % low end) | nats |
+|---|---|---|---|---|---|---|
+| Y11, clean, x2 (the edit of the briefing) | .34 [.23, .44] | .30 | -.05 | .847 | -4.2 (-8.3) | 1.3 |
+| Y11, late, x4 (its strongest form) | .68 [.54, .82] | .60 | .01 | .841 | -4.8 (-9.1) | 4.3 |
+| weighed by head @5 (from fin) | .94 | .89 | .04 | .878 | -.3 (-2.9) | 5.8 |
+| recipe @5 (from fin) | .89 | .84 | -.03 | .873 | -.9 (-3.8) | 4.9 |
+
+Against the baseline of the brief: 1.4 times the strongest Y11 at about the same price (3 times the clean one), with 3 to 4 points more of the facts.

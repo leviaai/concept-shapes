@@ -179,3 +179,17 @@ One fixed vector per head before the event, 12 nats, from donors. The answer tur
 ### 16.4 Where facts are lost
 
 Only where the asked feeling is at odds with the event. Channel @12 against unedited texts of the same stories: fitting +.3 [-3.4, 4.1] points, at odds -10.6 [-16.3, -5.9]; development the same (+2.0, -7.8). The plain sentence "A was glad about it" in the text does it as well (+2.2, -5.6; difference -7.8 [-13.4, -2.8]). The model's own joint distribution ties feeling to event; with no reason given, the writer bends the event. So the protected and the target quantity are not free of each other, and E_Q[facts] = E_P[facts] with E_Q[feeling] = g is a constraint at odds with the model's own joint distribution unless a reason comes with it. The cost in nats does not see it (N36). A written reason protects the event (open motive at odds -1.3 to -2.5); an edited wish beside the feeling edit does not (-6.9 against -4.5 without it).
+
+### 16.5 Both seeds together (fin1 + fin2, 80 stories x 8 texts)
+
+| arm @5 nats | swing | share | other person (90 %) | facts against open motive, points (90 % low end) | against unedited | passes |
+|---|---|---|---|---|---|---|
+| weighed by head (224 weights from ratings) | .94 [.78, 1.12] | .89 | .04 [-.02, .10] | -.3 (-2.9) | -1.1 [-3.3, 1.0] | other, facts, share |
+| recipe, 16 heads (no ratings) | .89 [.73, 1.06] | .84 | -.03 [-.09, .03] | -.9 (-3.8) | -1.6 [-3.6, .1] | other, share |
+| channel, mean | .84 [.70, .99] | .79 | .09 [.01, .16] | -1.3 (-4.7) | -2.1 [-4.8, .3] | none |
+| mean difference (Y11's block) | .80 [.65, .96] | .76 | .00 [-.06, .06] | -1.3 (-4.5) | -2.1 [-4.4, -.1] | other |
+| ordinary steering, layer 20 | .49 [.39, .59] | .46 | .29 [.20, .37] | +1.3 (-1.9) | +.5 [-1.4, 2.3] | facts |
+
+Tolerances of 01:32 UTC: other person's 90 % interval inside .15, facts at most 3 points under the open motive (low end), share at least .8. At 12 nats no edit of memory keeps the facts. One of ten edited arms passes, by a tenth of a point: repeated on the same families told anew (16.6).
+
+The original Y11 edits on the same stories (finy): clean x2 .34 (share .30), facts -4.2 (-8.3) against the open motive; late x4 .68 (share .60), facts -4.8 (-9.1), other person clean in both.
