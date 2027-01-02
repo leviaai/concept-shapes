@@ -1,0 +1,135 @@
+{
+ "visible": {
+  "mean": 1.01,
+  "sd_between_stories": 0.96,
+  "reliability": 0.86,
+  "sd_without_the_draw": 0.9,
+  "one_text": {
+   "right": 0.67,
+   "wrong": 0.17
+  },
+  "all_texts": {
+   "right": 0.75,
+   "wrong": 0.05,
+   "both_ways": 0.31
+  },
+  "spearman_with_spread": 0.23,
+  "spearman_with_room": 0.03,
+  "up_with_level": -0.19,
+  "down_with_level": 0.2
+ },
+ "clean x2": {
+  "mean": 0.44,
+  "sd_between_stories": 0.56,
+  "reliability": 0.77,
+  "sd_without_the_draw": 0.49,
+  "one_text": {
+   "right": 0.58,
+   "wrong": 0.11
+  },
+  "all_texts": {
+   "right": 0.56,
+   "wrong": 0.0,
+   "both_ways": 0.11
+  },
+  "spearman_with_spread": 0.27,
+  "spearman_with_room": -0.11,
+  "up_with_level": -0.44,
+  "down_with_level": 0.3
+ },
+ "add x2": {
+  "mean": 0.38,
+  "sd_between_stories": 0.55,
+  "reliability": 0.77,
+  "sd_without_the_draw": 0.48,
+  "one_text": {
+   "right": 0.42,
+   "wrong": 0.14
+  },
+  "all_texts": {
+   "right": 0.5,
+   "wrong": 0.05,
+   "both_ways": 0.14
+  },
+  "spearman_with_spread": 0.26,
+  "spearman_with_room": -0.09,
+  "up_with_level": -0.45,
+  "down_with_level": 0.16
+ },
+ "late x2": {
+  "mean": 0.3,
+  "sd_between_stories": 0.54,
+  "reliability": 0.75,
+  "sd_without_the_draw": 0.47,
+  "one_text": {
+   "right": 0.45,
+   "wrong": 0.23
+  },
+  "all_texts": {
+   "right": 0.45,
+   "wrong": 0.06,
+   "both_ways": 0.06
+  },
+  "spearman_with_spread": 0.19,
+  "spearman_with_room": 0.01,
+  "up_with_level": -0.4,
+  "down_with_level": 0.33
+ },
+ "late x4": {
+  "mean": 0.76,
+  "sd_between_stories": 0.71,
+  "reliability": 0.86,
+  "sd_without_the_draw": 0.66,
+  "one_text": {
+   "right": 0.7,
+   "wrong": 0.08
+  },
+  "all_texts": {
+   "right": 0.73,
+   "wrong": 0.0,
+   "both_ways": 0.16
+  },
+  "spearman_with_spread": 0.35,
+  "spearman_with_room": -0.06,
+  "up_with_level": -0.56,
+  "down_with_level": 0.41
+ },
+ "one layer x4": {
+  "mean": 0.35,
+  "sd_between_stories": 0.59,
+  "reliability": 0.81,
+  "sd_without_the_draw": 0.53,
+  "one_text": {
+   "right": 0.41,
+   "wrong": 0.19
+  },
+  "all_texts": {
+   "right": 0.44,
+   "wrong": 0.03,
+   "both_ways": 0.08
+  },
+  "spearman_with_spread": 0.16,
+  "spearman_with_room": 0.02,
+  "up_with_level": -0.28,
+  "down_with_level": 0.07
+ },
+ "one layer x8": {
+  "mean": 0.52,
+  "sd_between_stories": 0.62,
+  "reliability": 0.83,
+  "sd_without_the_draw": 0.57,
+  "one_text": {
+   "right": 0.5,
+   "wrong": 0.17
+  },
+  "all_texts": {
+   "right": 0.62,
+   "wrong": 0.02,
+   "both_ways": 0.12
+  },
+  "spearman_with_spread": 0.26,
+  "spearman_with_room": -0.13,
+  "up_with_level": -0.57,
+  "down_with_level": 0.28
+ }
+}

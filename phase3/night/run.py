@@ -13,10 +13,10 @@ def main(model, name, config, *more):
     from .engine import Model
     t0 = time.time(); b = Model(model); c = getattr(configs, config)(b, *more); R, k, n = c["rows"], c.get("k", 8), c.get("n", 80); small = int(os.environ.get("SMALL", 0)); R, k, n = (R[::max(1, len(R) // small)][:small], 2, 20) if small else (R, k, n); size = c.get("size", 256 // k); kk = min(k, c.get("nats", 4)); X, N = {}, {}; print("ready", len(R), "stories", round(time.time() - t0), "s", flush=True)
     for at in range(0, len(R), size):
-        r = R[at:at + size]; B, A = c["arms"](b, r)          # B: version -> Prompts; A: arm -> (version, edit, push)
-        clean = B["none"].record() if any(e and e.get("mode") == "clean" for _, e, _ in A.values()) else None
-        for a, (q, e, push) in A.items():
-            p = B[q]; Y = p.write(e, k, n, seed=1000 * c.get("seed", 0) + at, clean=clean, push=push); X.setdefault(a, []).extend(np.array(p.text(Y), dtype=object).reshape(len(r), k).tolist()); y = Y.view(len(r), k, -1)[:, :max(kk, 1)].reshape(len(r) * max(kk, 1), -1); base = B["none"].states(None, y) if kk and a != "none|" else None
+        r = R[at:at + size]; B, A = c["arms"](b, r)          # B: version -> Prompts; A: arm -> (version, edit, push[, cut])
+        clean = B["none"].record() if any(e and e.get("mode") == "clean" for _, e, *_ in A.values()) else None
+        for a, (q, e, push, *cut) in A.items():
+            p = B[q]; Y = p.write(e, k, n, seed=1000 * c.get("seed", 0) + at, clean=clean, push=push, cut=cut[0] if cut else None); X.setdefault(a, []).extend(np.array(p.text(Y[:, c.get("tail", 0):]), dtype=object).reshape(len(r), k).tolist()); y = Y.view(len(r), k, -1)[:, :max(kk, 1)].reshape(len(r) * max(kk, 1), -1); base = B["none"].states(None, y) if kk and a != "none|" else None
             if base is not None: K, lq, lp = p.nats(p.states(e, y, clean=clean, push=push), base, y); N.setdefault(a, []).append(K.view(len(r), kk, -1).half().cpu().numpy())
             if at == 0: print(f"{a:28s}", round(time.time() - t0), "s", "nats", round(float(K.sum(1).mean()), 2) if base is not None else 0, "|", X[a][0][0][:110].replace("\n", " "), flush=True)
         keep = [{q: v for q, v in x.items() if q not in ("pieces",)} for x in R[:at + len(r)]]; json.dump(dict(rows=keep, texts=X), open(f"{HERE}/data/phase3/{short(model)}/night/{name}.json", "w"), ensure_ascii=False); np.savez_compressed(f"{HERE}/results/phase3/{short(model)}/night/{name}_nats.npz", **{a: np.concatenate(v) for a, v in N.items()}); print("written", at + len(r), "of", len(R), round(time.time() - t0), "s", round(torch.cuda.max_memory_allocated() / 1e9, 1), "GB", flush=True)

@@ -95,16 +95,27 @@ class Prompts:
         return N
 
     @torch.inference_mode()
-    def write(self, e=None, k=8, n=80, seed=0, clean=None, push=None, temp=TEMP):
-        """k texts for every prompt, [rows * k, n] tokens; the same random numbers whatever the edit. push = (layer, [rows, width]): added to the state of every written token (and of the last prompt token)"""
+    def write(self, e=None, k=8, n=80, seed=0, clean=None, push=None, temp=TEMP, cut=None):
+        """k texts for every prompt, [rows * k, n] tokens; the same random numbers whatever the edit. push = (layer, [rows, width]): added to the state of every written token (and of the last prompt token).
+        cut = (T, "memory" or "words"): after T written tokens the prompt's memory is the unedited one again; the memory of the written tokens stays, or is read anew from the words"""
         C = self.spread(self.fill(e, clean), k); N = self.n * k; m = self.mask.repeat_interleave(k, 0); pos = self.len.repeat_interleave(k)[:, None] - 1; ids = self.x[:, -1:].repeat_interleave(k, 0); g = torch.Generator(device=0).manual_seed(seed); out = []; done = torch.zeros(N, dtype=torch.bool, device=0); H = []
         if push: v = push[1].repeat_interleave(k, 0)[:, None]; H = [self.b.L[push[0]].register_forward_hook(lambda _, __, o: (o[0] + v.to(o[0].dtype), *o[1:]) if isinstance(o, tuple) else o + v.to(o.dtype))]
         try:
             for t in range(n):
+                if cut and t == cut[0]: C = self.withdrawn(C, torch.cat(out, 1), k, cut[1])
                 lo = self.b.m(ids, attention_mask=m, position_ids=pos, past_key_values=C, use_cache=True, logits_to_keep=1).logits[:, -1].float() / temp; u = torch.rand(lo.shape, generator=g, device=0).clamp(1e-20, 1 - 1e-7); ids = (lo - torch.log(-torch.log(u))).argmax(-1)[:, None]; ids[done] = self.b.eos; out.append(ids); done = done | (ids[:, 0] == self.b.eos); pos = pos + 1; m = torch.cat([m, m.new_ones(N, 1)], 1)
                 if done.all(): break
         finally: [h.remove() for h in H]
         Y = torch.cat(out, 1); return torch.nn.functional.pad(Y, (0, n - Y.shape[1]), value=self.b.eos)
+
+    @torch.inference_mode()
+    def withdrawn(self, C, Y, k, how):
+        """C: memory of the prompt and of Y but its last token. -> the same with the prompt's part read without an edit (how = memory), and the written part read behind it (words)"""
+        N = self.spread(self.fill(None), k); T = Y.shape[1]; m = torch.cat([self.mask.repeat_interleave(k, 0), torch.ones_like(Y[:, 1:])], 1); x = torch.cat([self.x[:, -1:].repeat_interleave(k, 0), Y[:, :-1]], 1); pos = self.len.repeat_interleave(k)[:, None] - 1 + torch.arange(T, device=0)[None]
+        self.b.m.model(x if how == "words" else x[:, :1], attention_mask=m if how == "words" else m[:, :self.w], position_ids=pos if how == "words" else pos[:, :1], past_key_values=N, use_cache=True)
+        if how == "words": return N
+        for A, B in zip(C.layers, N.layers): A.keys[:, :, :self.w] = B.keys; A.values[:, :, :self.w] = B.values
+        return C
 
     def alive(self, Y):
         """1 up to and with the end of the text"""

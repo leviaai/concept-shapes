@@ -37,3 +37,27 @@ Predictions: (1) Spearman between a story's spread and its response to the Y11 b
 **N1** (read 00:36 UTC). 96 bank stories, one text each, open motive only; I on the scale -1 to 1: "is this what you wanted?" **.56 [.41, .72]** (passes), two forms .34 [.11, .55], evening .35 [.15, .56], one line .29 [.14, .43], message to a friend .24 [.14, .34], a year later -.11 [-.28, .05] (void). Control at most .13. Right: one of six passes the gate strictly, two come close. The wish moves the answers almost only when the thing HAPPENS (.44 to 1.08) and hardly when it does not (-.04 to -.21): a 7B writer takes every refusal as bad, whatever A wanted. In the texts "it" often refers to the other person's event. So: clearer wording (what was decided about {A}), a vote as a fourth task, six texts a story (N6a).
 
 Technical: the first fast judge ran out of memory (13 GB of memory entries); replaced by one sequence a text, in which the questions cannot see each other (exact on a small model). A dry run of the whole chain on Qwen 0.5B with made-up ratings found four mistakes before they cost card time. One of them matters for the mathematics: in raw units the gradient lies almost wholly in layer 0, whose entries are small. A Euclidean gradient depends on the units, so everything is now counted in units of natural variation between contexts.
+
+### N4. A prediction from a toy model (simulated on the processor; written 00:44 UTC, before its test)
+
+Donor differences d_i = shared part + own part, the own parts unrelated to each other and to what moves the writing. With a cosine of .16 between donors (Y9 found .16) the toy model gives: exact, random and mean donor move the writing equally far (Y9: .25, .18, .24), but the mean needs (.56/.15)^2 = 14 times fewer nats for the same movement, because the own parts cost and do nothing. So averaging is not a loss to be repaired by local geometry; it is what makes an edit clean. Test: exact transplant and mean difference at the same tokens, movement and nats of both. Prediction: nats of the exact transplant at least 4 times those of the mean at equal movement. Found otherwise: the toy model is wrong, and the own parts do something.
+
+**N2** (read 00:45 UTC). 64 dev stories x 8 texts an arm. Share = part of the open motive's swing (1.01 [.68, 1.34] points, 69 / 66 nats). No edit: facts of A right 90 %.
+
+| arm | swing, points | share | up / down | stories right / wrong / both ways (> .25) | other person | facts right / wrong | nats + / - |
+|---|---|---|---|---|---|---|---|
+| open motive | 1.01 [.68, 1.34] | 1 | .40 / .61 | 75 / 5 / 31 % | -.04 | 91 / 6 % | 69 / 66 |
+| block x2 on clean entries (Y11) | .44 [.25, .69] | .44 [.28, .60] | .19 / .25 | 56 / 0 / 11 % | -.04 | 90 / 7 % | 1.1 / 1.8 |
+| block x2 added in the pass | .38 [.21, .60] | .37 | .17 / .21 | 50 / 5 / 14 % | .03 | 91 / 6 % | .9 / 1.5 |
+| block x2 late | .30 [.14, .51] | .30 | .15 / .15 | 45 / 6 / 6 % | -.08 | 90 / 6 % | .8 / 1.5 |
+| **block x4 late** | **.76 [.49, 1.08]** | **.75 [.52, 1.03]** | .29 / .47 | **73 / 0 / 16 %** | -.11 | 89 / 8 % | 2.7 / 6.4 |
+| one layer x4 | .35 [.16, .61] | .35 | .12 / .24 | 44 / 3 / 8 % | -.03 | 89 / 8 % | .8 / 1.5 |
+| one layer x8 | .52 [.31, .83] | .52 | .20 / .32 | 62 / 2 / 12 % | .03 | 91 / 7 % | 2.2 / 5.2 |
+| another neutral sentence | -.05, absolute .29 | | | | absolute .20 | 91 / 7 % | 42 |
+
+- **Wrong way was mostly the draw.** With one text the block x2 goes wrong in 11 % of the stories, with eight in 0 % (right as predicted: 5 % or less). Differences between stories that are not noise remain large (sd .49 to .66 points, reliability .77 to .86): some stories respond four times as much as others.
+- **Both ways stays rare** (11 to 16 %; 45 % predicted: wrong). But the open motive itself manages it in only 31 %. The texts of one story hardly vary: sd .45 points inside a story against .94 between stories; in 30 % of the stories less than .3.
+- **Late works**: a finished memory can be changed without reading the prompt again. Less at x2 (.30 against .44), but x4 gives .76 at the same or less cost for its movement. I had predicted x4 late = x2 clean (it is more).
+- **KV against one layer at equal cost**: .76 at 2.7 / 6.4 nats against .52 at 2.2 / 5.2. About 1.3 times better for its price, not a different kind of thing. My prediction for the vector (.8 points at twice the nats, worse facts) was wrong.
+- Cost: the edits change what is written by 1 to 6 nats a text, another irrelevant sentence by 42, because its content is retold. By this measure every edit here is far below the natural wobble.
+- The draw of Y11 (shares .57, .59) was lucky or its stories differed: .44 here with eight texts a story.

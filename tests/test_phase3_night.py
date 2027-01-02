@@ -59,3 +59,9 @@ def test_gradient_is_the_slope(b, made, mode):
 def test_cost_is_kl(b, made):
     """the exact cost a token is never negative, and its mean over many own texts is the mean log-ratio"""
     R, P, W, D, _ = made; e = dict(D=D * 2, W=W); Y = P.write(e, 200, 10, seed=1); K, q, p = P.nats(P.states(e, Y), P.states(None, Y), Y); assert K.min() > -1e-4; a, c = K.sum(1).mean(), (q - p).mean(); assert abs(a - c) < 4 * (q - p).std() / len(q) ** .5 + 1e-3
+
+
+def test_withdrawal(b, made):
+    """without an edit, taking it out changes nothing; with one, the words alone are what an unedited model makes of them"""
+    R, P, W, D, _ = made; a = P.write(None, 3, 12, seed=4); assert all(torch.equal(a, P.write(None, 3, 12, seed=4, cut=(5, h))) for h in ("memory", "words"))
+    e = dict(D=D * 4, W=W, mode="late"); q = P.write(e, 3, 12, seed=4); m, w = (P.write(e, 3, 12, seed=4, cut=(5, h)) for h in ("memory", "words")); assert torch.equal(q[:, :5], m[:, :5]) and torch.equal(q[:, :5], w[:, :5]) and not torch.equal(q, w) and not torch.equal(m, w)

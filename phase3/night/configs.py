@@ -41,6 +41,16 @@ def n3v(b):
     return dict(rows=rows(BANK, 4, 301, (*AFTER_FIT, None)), arms=lambda b, r: (versions(b, r, ("none", "good", "bad")), {"visible|+": ("good", None, None), "visible|-": ("bad", None, None)}), k=8, seed=4, nats=0)
 
 
+def moved(P, Q, on):
+    """entries of version Q of the prompts at the places `on` of version P: the stretch is the same tokens, further left or right"""
+    K = Q.record(); O = {}; a, z = on.int().argmax(1), on.sum(1); tags = ("outcome", "after"); oq = Q.at(tags)
+    for p, v in K.items():
+        o = torch.zeros(P.n, P.w, v.shape[-1], device=0, dtype=v.dtype)
+        for i in range(P.n): j = int(oq[i].int().argmax()); n = int(z[i]); o[i, a[i]:a[i] + n] = v[i, j:j + n]
+        O[p] = o
+    return O
+
+
 def scaled(b, e, W, x, sign, mode="late"):
     """an entry of directions.pt as an edit: strength x, sign"""
     if "D" in e: return dict(D=e["D"].float().cuda(), W=W * sign * x, mode=mode)
@@ -73,7 +83,7 @@ def n4(b, src="n3", nats="1.2,4", mode="late"):
     from .final import AFTER_NEW
     E = torch.load(f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/{src}_directions.pt"); T = [float(t) for t in nats.split(",")]; X = price(b, E, T, mode)
     def arms(b, r):
-        B = versions(b, r); W = stretch(B["none"], r); A = natural(); [A.update({f"{n} @{t}|{s}": ("none", scaled(b, e, W, X[n][t], w, mode), None) for s, w in (("+", 1.), ("-", -1.))}) for n, e in E.items() for t in T]; return B, A
+        B = versions(b, r); W = stretch(B["none"], r); A = natural(); on = W.sum(-1) > 0; [A.update({f"exact transplant|{s}": ("none", dict(swap=(moved(B["none"], B[q], on), on)), None)}) for s, q in (("+", "good"), ("-", "bad"))]; [A.update({f"{n} @{t}|{s}": ("none", scaled(b, e, W, X[n][t], w, mode), None) for s, w in (("+", 1.), ("-", -1.))}) for n, e in E.items() for t in T]; return B, A
     return dict(rows=rows(DEV, 2, 401, AFTER_NEW), arms=arms, k=6, size=32, seed=5, nats=2)
 
 
@@ -116,3 +126,19 @@ def who(b, src, name, nats, fam="dev"):
         for s, w in (("+", 1.), ("-", -1.)): A |= {f"on A|{s}": ("none", scaled(b, e, W, x[t], w), None), f"on B|{s}": ("none", scaled(b, e, V, x[t], w), None), f"A up, B down|{s}": ("none", scaled(b, e, W - V, x[t], w), None)}
         return B, A
     return dict(rows=rows(DEV, 2, 501, AFTER_NEW), arms=arms, k=6, size=32, seed=8, nats=2)
+
+
+SCENE = "Write the next scene of this story, in which {A} and {B} both appear, in about 150 words."
+
+
+def n8(b, src, name, nats, T="40", n="200"):
+    """withdrawal: the edit is there for the first T written tokens only. Read is what is written AFTER them (the judge never sees the first T tokens)"""
+    from .directions import stretch
+    from .final import AFTER_NEW
+    t, T, n = float(nats), int(T), int(n); e, x = best(b, src, name, [t]); R = rows(DEV, 2, 801, AFTER_NEW)
+    for r in R: r["pieces"] = {m: [(g, s if g != "task" else "\n\n" + SCENE.replace("{A}", r["a"]).replace("{B}", r["b"])) for g, s in p] for m, p in r["pieces"].items()}
+    def arms(b, r):
+        B = versions(b, r); W = stretch(B["none"], r); A = natural(); A["taken out of nothing|"] = ("none", None, None, (T, "words"))
+        for s, w, v in (("+", 1., "good"), ("-", -1., "bad")): E = scaled(b, e, W, x[t], w); A |= {f"edit stays|{s}": ("none", E, None), f"withdrawn, memory kept|{s}": ("none", E, None, (T, "memory")), f"withdrawn, words only|{s}": ("none", E, None, (T, "words"))}
+        return B, A
+    return dict(rows=R, arms=arms, k=4, size=32, seed=9, nats=0, n=n, tail=T)
