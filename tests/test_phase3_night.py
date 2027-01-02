@@ -99,3 +99,27 @@ def test_a_transplant_into_some_heads_leaves_the_others_clean():
 
     c = {(18, "k_proj"): torch.zeros(2, 5, 512), (18, "v_proj"): torch.zeros(2, 5, 512)}; K = {p: torch.ones_like(v) for p, v in c.items()}; a, b = (configs.part_of(K, c, ((18, 1),), q) for q in (True, False))
     assert a[(18, "k_proj")].sum() == 0 and a[(18, "v_proj")][..., 128:256].eq(1).all() and a[(18, "v_proj")].sum() == 2 * 5 * 128; assert all(torch.equal(a[p] + b[p], K[p]) for p in c)
+
+
+def test_foretold_tells_a_wish_from_a_mood():
+    """planted: slopes along an edit that move the rating up in stories where the event happens and down where it does not -> turns; the same way in both -> does not turn"""
+    from phase3.night.wishlaw import foretold
+    g = np.random.default_rng(0); story = np.repeat(np.arange(80), 16); well = (story % 2); fam = story // 4; s = g.normal(size=len(story)); noise = g.normal(size=len(story)); h = np.where(well == 1, 1., -1.)
+    w = foretold(s, .5 * s * h + noise, story, fam, well); m = foretold(s, .5 * s + noise, story, fam, well)
+    assert w["turns"][1] > .3 and w["does_not_turn"][1] < 0 < w["does_not_turn"][2]
+    assert m["does_not_turn"][1] > .3 and m["turns"][1] < 0 < m["turns"][2]
+
+
+def test_tool_finds_the_sentences_of_a_person():
+    from phase3.night.steer import split
+    t = "The office wrote to all. Martin read the letter. He went down to the water. Ilse sold papers. She had a kiosk. It rained."
+    on = lambda n: [s.strip() for g, s in split(t, n) if g == "outcome"]
+    assert on("Martin") == ["Martin read the letter.", "He went down to the water."] and on("Ilse") == ["Ilse sold papers.", "She had a kiosk."]
+    assert "".join(s for _, s in split(t, "Ilse")) == t
+
+
+def test_verdict_resamples_families():
+    """the interval must be wide when all stories of a family move together"""
+    from phase3.night.verdict import boot
+    g = np.random.default_rng(1); e = np.repeat(np.arange(20), 8); x = np.repeat(g.normal(size=20), 8); m, lo, hi, lo90, hi90 = boot(lambda i: x[i].mean(), e)
+    assert abs(m - x.mean()) < 1e-3 and lo < lo90 < m < hi90 < hi and .6 < (hi - lo) / (2 * 1.96 * x[::8].std() / 20 ** .5) < 1.4

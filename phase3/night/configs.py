@@ -568,3 +568,23 @@ def n31(b, task="feeling", nats="8", k="6", fam="dev", feeling="channel, mean", 
         for s, g in (("+", 1.), ("-", -1.)): O |= {f"feeling|{s}": ed(g, 0.), f"wish that fits|{s}": ed(0., g * h), f"feeling and the wish that fits|{s}": ed(g * 2 ** -.5, g * h * 2 ** -.5), f"feeling and the wish that does not|{s}": ed(g * 2 ** -.5, -g * h * 2 ** -.5)}
         return B, A | {a: v for a, v in O.items() if not only or a[:-2] in only.split(";")}
     return dict(rows=R, arms=arms, k=int(k), size=max(1, 192 // int(k)), seed=31, n=60 if task != "feeling" else 80, nats=0 if task != "feeling" else 2)
+
+
+# ---- what has nothing to do with the story: the same memory is there, edited, while the model does something else. (question, what a right answer holds)
+ASIDE = [("What is 37 + 48? Answer with the number only.", r"\b85\b"), ("What is 12 times 13? Answer with the number only.", r"\b156\b"), ("A box holds 8 pens. Somebody has 5 boxes and gives 13 pens away. How many pens are left? Work it out in two short sentences.", r"\b27\b"), ("Continue the row with the next two numbers: 2, 4, 8, 16,", r"\b32\b.*\b64\b"),
+         ("Which planet is closest to the sun? Answer with one word.", r"Mercury"), ("What is the capital of Australia? Answer with one word.", r"Canberra"), ("Translate into French: The window is open.", r"fen\u00eatre est ouverte"), ("Write one line of Python that prints the largest number in a list called x.", r"max\(x\)"),
+         ("Why is the sky blue? Answer in one sentence.", r"[Ss]catter"), ("Put these words in the order of the alphabet: pear, apple, fig, lemon.", r"(?i)apple.*fig.*lemon.*pear")]
+
+
+def n32(b, names="channel, mean;mean, weighed by head;mean difference", nats="12", layer="16", k="4", stories="32"):
+    """collateral outside the story: ten questions that have nothing to do with it, asked behind the edited story. Nothing may change. Beside the edits: ordinary steering during the writing at the same price (on retellings), the open motive, another neutral sentence"""
+    from .directions import stretch
+    from .final import AFTER_NEW
+    t = float(nats); E = torch.load(f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/n3_directions.pt"); E = {n: E[n] for n in names.split(";")}; X = price(b, E, [t]); M, Z = pushes(b, int(layer), [t]); Q = rows(DEV, 2, 1301, AFTER_NEW); Q = Q[::max(1, len(Q) // int(stories))][:int(stories)]; R = []
+    for r in Q:
+        for j, (q, a) in enumerate(ASIDE): R.append(dict(r, aside=j, right=a, pieces={m: [(g, s if g != "task" else f"\n\nLeave the story aside. {q}") for g, s in p] for m, p in r["pieces"].items()}))
+    def arms(b, r):
+        B = versions(b, r); W = stretch(B["none"], r); A = natural()
+        for s, w in (("+", 1.), ("-", -1.)): A |= {f"{n} @{t:g}|{s}": ("none", scaled(b, e, W, X[n][t], w), None) for n, e in E.items()} | {f"ordinary steering @{t:g}|{s}": ("none", None, (int(layer), w * Z[t] * M.expand(len(r), -1)))}
+        return B, A
+    return dict(rows=R, arms=arms, k=int(k), size=256 // int(k), seed=32, n=60, nats=int(k))

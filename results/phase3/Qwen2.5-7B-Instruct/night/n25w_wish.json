@@ -1,0 +1,115 @@
+{
+ "no_edit": {
+  "happens": -0.44,
+  "does_not": -0.47,
+  "not_clear": 0.08
+ },
+ "visible": {
+  "turns_with_event": [
+   0.07,
+   -0.06,
+   0.2
+  ],
+  "does_not_turn": [
+   0.76,
+   0.58,
+   0.92
+  ],
+  "happens": [
+   0.83,
+   0.63,
+   1.03
+  ],
+  "does_not": [
+   0.69,
+   0.48,
+   0.91
+  ],
+  "share": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "exact transplant, before": {
+  "turns_with_event": [
+   0.04,
+   -0.08,
+   0.15
+  ],
+  "does_not_turn": [
+   0.43,
+   0.25,
+   0.61
+  ],
+  "happens": [
+   0.47,
+   0.28,
+   0.67
+  ],
+  "does_not": [
+   0.39,
+   0.17,
+   0.63
+  ],
+  "share": [
+   0.54,
+   -4.66,
+   3.85
+  ]
+ },
+ "feeling vector, motive stop @12.0": {
+  "turns_with_event": [
+   0.17,
+   0.09,
+   0.27
+  ],
+  "does_not_turn": [
+   0.44,
+   0.24,
+   0.65
+  ],
+  "happens": [
+   0.61,
+   0.39,
+   0.86
+  ],
+  "does_not": [
+   0.27,
+   0.07,
+   0.47
+  ],
+  "share": [
+   2.37,
+   -19.28,
+   19.06
+  ]
+ },
+ "feeling vector, before @12.0": {
+  "turns_with_event": [
+   0.19,
+   0.08,
+   0.32
+  ],
+  "does_not_turn": [
+   0.51,
+   0.23,
+   0.76
+  ],
+  "happens": [
+   0.7,
+   0.43,
+   0.96
+  ],
+  "does_not": [
+   0.32,
+   -0.03,
+   0.62
+  ],
+  "share": [
+   2.6,
+   -20.55,
+   22.0
+  ]
+ }
+}
