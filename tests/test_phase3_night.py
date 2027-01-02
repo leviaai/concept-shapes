@@ -14,11 +14,11 @@ class Tok:
     def decode(self, x): return " ".join(map(str, x))
 
 
-@pytest.fixture(scope="module")
-def b():
-    from transformers import Qwen2Config, Qwen2ForCausalLM
+@pytest.fixture(scope="module", params=["Qwen2", "Olmo2"])
+def b(request):
+    import transformers
     from phase3.night.engine import Model
-    torch.manual_seed(0); m = Qwen2ForCausalLM(Qwen2Config(vocab_size=900, hidden_size=64, intermediate_size=96, num_hidden_layers=4, num_attention_heads=4, num_key_value_heads=2, max_position_embeddings=512)).cuda().float().eval(); m.requires_grad_(False); q = Model.__new__(Model); q.set(m, Tok(), ("say : ", " . go")); return q
+    torch.manual_seed(0); m = getattr(transformers, request.param + "ForCausalLM")(getattr(transformers, request.param + "Config")(vocab_size=900, hidden_size=64, intermediate_size=96, num_hidden_layers=4, num_attention_heads=4, num_key_value_heads=2, max_position_embeddings=512)).cuda().float().eval(); m.requires_grad_(False); q = Model.__new__(Model); q.set(m, Tok(), ("say : ", " . go")); return q
 
 
 @pytest.fixture(scope="module")
@@ -52,8 +52,9 @@ def test_late_is_adding_to_the_memory_before_rotation(b, made):
 
 @pytest.mark.parametrize("mode", ["add", "late"])
 def test_gradient_is_the_slope(b, made, mode):
+    """a tiny random OLMo divides its minute values by their own size behind the attention, so its slope holds only for very small steps"""
     from phase3.night.score import grads
-    R, P, W, D, Y = made; g, l = grads(b, P, Y, W, mode); assert torch.allclose(l, logp(P, None, Y), atol=1e-2); u = 2e-2; slope = (logp(P, dict(D=D * u, W=W, mode=mode), Y) - logp(P, dict(D=-D * u, W=W, mode=mode), Y)) / (2 * u); mine = torch.einsum("nrpd,prd->n", g, D); assert torch.allclose(slope, mine, atol=.03 * float(mine.abs().max()) + 1e-3), (slope, mine)
+    R, P, W, D, Y = made; g, l = grads(b, P, Y, W, mode); assert torch.allclose(l, logp(P, None, Y), atol=1e-2); u = 2e-4 if "Olmo" in type(b.m).__name__ else 2e-2; slope = (logp(P, dict(D=D * u, W=W, mode=mode), Y) - logp(P, dict(D=-D * u, W=W, mode=mode), Y)) / (2 * u); mine = torch.einsum("nrpd,prd->n", g, D); assert torch.allclose(slope, mine, atol=.03 * float(mine.abs().max()) + 1e-3), (slope, mine)
 
 
 def test_cost_is_kl(b, made):

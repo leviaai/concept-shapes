@@ -11,7 +11,8 @@ from ..oracle import over_events
 def main(model, name, config, *more):
     from . import configs
     from .engine import Model
-    t0 = time.time(); b = Model(model); c = getattr(configs, config)(b, *more); R, k, n = c["rows"], c.get("k", 8), c.get("n", 80); small = int(os.environ.get("SMALL", 0)); R, k, n = (R[::max(1, len(R) // small)][:small], 2, 20) if small else (R, k, n); size = c.get("size", 256 // k); kk = min(k, c.get("nats", 4)); X, N = {}, {}; print("ready", len(R), "stories", round(time.time() - t0), "s", flush=True)
+    t0 = time.time(); b = Model(model); c = getattr(configs, config)(b, *more); R, k, n = c["rows"], c.get("k", 8), c.get("n", 80); small = int(os.environ.get("SMALL", 0)); R, k, n = (R[::max(1, len(R) // small)][:small], 2, 20) if small else (R, k, n); size = c.get("size", 256 // k); size = max(1, size // 8) if "OLMo" in model else size;            # its memory entries are 8 times as wide
+    kk = min(k, c.get("nats", 4)); X, N = {}, {}; print("ready", len(R), "stories", round(time.time() - t0), "s", flush=True)
     for at in range(0, len(R), size):
         r = R[at:at + size]; B, A = c["arms"](b, r)          # B: version -> Prompts; A: arm -> (version, edit, push[, cut])
         clean = B["none"].record() if any(e and e.get("mode") == "clean" for _, e, *_ in A.values()) else None

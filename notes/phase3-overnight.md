@@ -61,3 +61,23 @@ Donor differences d_i = shared part + own part, the own parts unrelated to each 
 - **KV against one layer at equal cost**: .76 at 2.7 / 6.4 nats against .52 at 2.2 / 5.2. About 1.3 times better for its price, not a different kind of thing. My prediction for the vector (.8 points at twice the nats, worse facts) was wrong.
 - Cost: the edits change what is written by 1 to 6 nats a text, another irrelevant sentence by 42, because its content is retold. By this measure every edit here is far below the natural wobble.
 - The draw of Y11 (shares .57, .59) was lucky or its stories differed: .44 here with eight texts a story.
+
+**N2, second reading: a speed limit** (00:49 UTC; explored after the fact on N2, to be tested on N4). For a small edit Cauchy and Schwarz give |movement of E f| <= sd(f) sqrt(2 KL), with equality only when the edit reweights the model's own texts by f and does nothing else. Efficiency = movement / (sd(f) sqrt(2 nats)); it equals the correlation between f and the slope of the log-chance along the edit.
+
+| arm | up: points, nats, efficiency | down: points, nats, efficiency |
+|---|---|---|
+| block x2, clean entries | .19, 1.1, .24 [.16, .31] | .25, 1.8, .24 [.12, .37] |
+| block x2, late | .15, .8, .22 [.14, .29] | .15, 1.5, .16 [.04, .27] |
+| block x4, late | .29, 2.7, **.23** [.15, .29] | .47, 6.4, **.24** [.15, .34] |
+| one layer x4 | .12, .8, .16 [.06, .27] | .24, 1.5, .25 [.12, .38] |
+| one layer x8 | .20, 2.2, .18 [.10, .25] | .32, 5.2, .18 [.09, .30] |
+| open motive | .40, 69, .06 [.04, .09] | .61, 66, .10 [.06, .14] |
+
+- The block has one efficiency, .23, at both strengths and in both directions. **"Weak up, strong down" is no property of feelings: the same strength costs more nats downwards.** At equal nats the asymmetry is gone.
+- The edit therefore spends (1/.23)^2 = 19 times the least nats for its movement. There is room: an edit of efficiency .5 would move twice as far at the same cost.
+- The sd includes the judge's own noise, so the true efficiencies are somewhat higher.
+- Falsifiable: efficiency measured on UNEDITED texts alone (correlation of f with the slope along an edit) must foretell which of several edits moves the writing further at equal nats (N4).
+
+**N2, where the nats go** (00:50 UTC, `phase3.night.spent`). Every written token sorted by the clause it stands in. All edits alike: 86 to 93 % of the cost falls on clauses about A (14 to 24 % on the feeling words themselves, which are 5 to 10 times as dear a token as the rest), 4 to 7 % on clauses about B (.002 to .006 nats a token, 10 to 20 times less than A's). Two thirds are spent in the first quarter of the text, where A is told of. So the entity is kept apart at the level of the written distribution, not only within the judge's error. This is the finest ruler for "leaves B alone" so far, and it costs no judge.
+
+**N2, a ruler without a model** (00:51 UTC, `phase3.night.lexicon`): mean valence, as rated by people (Warriner 2013), of the words in the clauses about A. Swing of the open motive .36 [.22, .50]. Shares: block x2 clean .54 [.25, .94], added .49, late .54, **late x4 1.15 [.68, 2.09]**, one layer x4 .34, x8 .86 [.56, 1.42]. Same order as OLMo's reading. The finding does not hang on one judge.

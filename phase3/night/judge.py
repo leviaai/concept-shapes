@@ -1,6 +1,6 @@
 """OLMo reads each text once and answers every question from that memory (phase2.read.Reader reads the text again for every question).
     python -m phase3.night.judge check              same answers as the old way?
-    python -m phase3.night.judge MODEL NAME [full]  data/phase3/<model>/night/NAME.json -> results/phase3/<model>/night/NAME_read.npz: arm -> [stories, texts, questions]: feeling of A, of B (0 to 9, nan: nothing said), fact of A, (fact of B, English)"""
+    python -m phase3.night.judge MODEL NAME [full | ""] [JUDGE TAG]  data/phase3/<model>/night/NAME.json -> results/phase3/<model>/night/NAME_read.npz: arm -> [stories, texts, questions]: feeling of A, of B (0 to 9, nan: nothing said), fact of A, (fact of B, English)"""
 import json, os, sys, time
 import numpy as np, torch
 from shapes.record import HERE
@@ -12,6 +12,13 @@ DIG = [str(i) for i in range(10)] + ["N"]
 
 
 class Fast(Reader):
+    def __init__(self, model=None):
+        """model: another judge than OLMo-2-7B (same questions, same way of reading)"""
+        from behave import olmo
+        keep = olmo.MODEL
+        try: olmo.MODEL = model or keep; super().__init__()
+        finally: olmo.MODEL = keep
+
     @torch.inference_mode()
     def ask(self, T, Q, tokens=22000):
         """T: texts; Q: for each the same number of (question, options) -> [texts, questions, 11], chances among the options. One sequence: the text, then every question; a question sees the text and itself, and counts its places from the end of the text"""
@@ -32,8 +39,9 @@ def fact(q): return FACT.split("{t}\n\n")[1].format(q=q), "YNX"
 ENGLISH = (ASK["english"].split("{t}\n\n")[1], DIG[:10])
 
 
-def read(model, name, full=""):
-    t0 = time.time(); J = Fast(); F = json.load(open(f"{HERE}/data/phase3/{short(model)}/night/{name}.json")); R, X = F["rows"], F["texts"]; T, Q, at = [], [], []
+def read(model, name, full="", judge=None, tag="read"):
+    """judge: another model as the reader, its ratings go into NAME_TAG.npz"""
+    t0 = time.time(); J = Fast(judge); F = json.load(open(f"{HERE}/data/phase3/{short(model)}/night/{name}.json")); R, X = F["rows"], F["texts"]; T, Q, at = [], [], []
     for c, v in X.items():
         for i, s in enumerate(v):
             r = R[i]; q = [tuple(a) for a in r["ask"]] if r.get("ask") else [feel(r["a"]), feel(r["b"]) if r.get("b") else feel(r["a"]), fact(r["fact"][0])] + ([fact(r["fact"][1]) if r.get("b") else fact(r["fact"][0]), ENGLISH] if full else [])
@@ -46,7 +54,7 @@ def read(model, name, full=""):
             continue
         g[0], g[1] = degree(p[0]), degree(p[1]); ok = lambda p, yes: {0: 0., 1: 1., 2: 2.}[int(p[:3].argmax())] if yes else {1: 0., 0: 1., 2: 2.}[int(p[:3].argmax())]; g[2] = ok(p[2], r["yes"][0])            # 0 right, 1 wrong, 2 left out
         if full: g[3] = ok(p[3], r["yes"][1] if r.get("b") else r["yes"][0]); g[4] = (p[4][:10] * np.arange(10)).sum() / p[4][:10].sum()
-    np.savez_compressed(f"{HERE}/results/phase3/{short(model)}/night/{name}_read.npz", **G); print("read", len(T), "texts x", k, "in", round(time.time() - t0), "s", flush=True)
+    np.savez_compressed(f"{HERE}/results/phase3/{short(model)}/night/{name}_{tag}.npz", **G); print("read", len(T), "texts x", k, "in", round(time.time() - t0), "s", flush=True)
 
 
 def check():

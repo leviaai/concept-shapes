@@ -2,6 +2,7 @@
 import numpy as np, torch
 from shapes.record import HERE
 from .engine import Prompts
+from ..oracle import AGAIN
 from .stories import BANK, DEV, SAME, rows
 
 OLD = f"{HERE}/data/phase3/Qwen2.5-7B-Instruct/feeling_block.pt"
@@ -57,12 +58,25 @@ def scaled(b, e, W, x, sign, mode="late"):
     return dict(S=e["S"].float().cuda(), SW=W * sign * x, layer=e["layer"])
 
 
-def price(b, E, nats, mode="late", R=None, kinds=None):
+def places(P, R):
+    """sets of tokens for an edit that is the same for every token: name -> [rows, columns, 1]. Found by rule, without the tags where the rule allows it"""
+    name = P.has([[" " + r["a"], r["a"]] for r in R]); story = ~(P.at(("pad", "head", "task", "end"))); stop = story & P.has([["."]] * P.n); A = P.at(("outcome", "after")); O = {"A's stretch": A, "A's stretch, stops only": A & stop, "A's names, all": name & story, "task": P.at(("task",)), "whole story": story}
+    M = torch.zeros_like(story)                                            # whole sentences in which A is named
+    for i in range(P.n):
+        c = torch.nonzero(story[i])[:, 0]; z = [int(c[0]) - 1] + torch.nonzero(stop[i])[:, 0].tolist()
+        for u, v in zip(z, z[1:]): M[i, u + 1:v + 1] = bool(name[i, u + 1:v + 1].any())
+    O["sentences that name A"] = M; last = torch.zeros_like(M)
+    for i in range(P.n):                                                    # the last two of them
+        c = torch.nonzero(story[i])[:, 0]; z = [int(c[0]) - 1] + torch.nonzero(stop[i])[:, 0].tolist(); q = [(u, v) for u, v in zip(z, z[1:]) if M[i, u + 1:v + 1].any()][-2:]; [last[i].__setitem__(slice(u + 1, v + 1), True) for u, v in q]
+    O["last two sentences that name A"] = last; return {k: v.float()[..., None] for k, v in O.items()}
+
+
+def price(b, E, nats, mode="late", R=None, kinds=None, weight=None):
     """strength at which each edit costs so many nats a text (mean of both signs), measured on texts of the unedited model on bank stories with the sentences that were fitted. -> {name: {nats: x}}"""
     from .directions import stretch
     from .final import AFTER_FIT
     from .score import SPAN
-    R = R or rows(BANK, 1, 77, AFTER_FIT); P = Prompts(b, [r["pieces"]["none"] for r in R]); W = stretch(P, R, kinds or SPAN); Y = P.write(None, 1, 80, seed=7); base = P.states(None, Y); O = {}; c = {}
+    R = R or rows(BANK, 1, 77, AFTER_FIT); P = Prompts(b, [r["pieces"]["none"] for r in R]); W = weight(P, R) if weight else stretch(P, R, kinds or SPAN); Y = P.write(None, 1, 80, seed=7); base = P.states(None, Y); O = {}; c = {}
     for n, e in E.items():
         at = lambda x: sum(float(P.nats(P.states(scaled(b, e, W, x, s, mode), Y), base, Y)[0].sum(1).mean()) for s in (1, -1)) / 2; u = (e["D"] if "D" in e else e["S"]).float().norm().item(); x = 1.; k = at(x); tries = 0
         while not .2 < k < 20 and tries < 30: x *= 2. if k <= .2 else .5; k = at(x); tries += 1
@@ -142,3 +156,60 @@ def n8(b, src, name, nats, T="40", n="200"):
         for s, w, v in (("+", 1., "good"), ("-", -1., "bad")): E = scaled(b, e, W, x[t], w); A |= {f"edit stays|{s}": ("none", E, None), f"withdrawn, memory kept|{s}": ("none", E, None, (T, "memory")), f"withdrawn, words only|{s}": ("none", E, None, (T, "words"))}
         return B, A
     return dict(rows=R, arms=arms, k=4, size=32, seed=9, nats=0, n=n, tail=T)
+
+
+def n5(b, src, name, nats):
+    """where? one block, the same for every token (mean over the kinds), on different sets of tokens, each at the same cost; and on B's stretch"""
+    from .directions import stretch_b
+    from .final import AFTER_NEW
+    t = float(nats); e = torch.load(f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/{src}_directions.pt")[name]; e = dict(D=e["D"].float().mean(1, keepdim=True)); sets = ["A's stretch", "A's stretch, stops only", "A's names, all", "task", "whole story", "sentences that name A", "last two sentences that name A"]; X = {n: price(b, {n: e}, [t], weight=lambda P, R, n=n: places(P, R)[n])[n][t] for n in sets}
+    def arms(b, r):
+        B = versions(b, r); P = places(B["none"], r); P["B's stretch"] = stretch_b(B["none"], r).sum(-1, keepdim=True); A = natural()
+        for s, w in (("+", 1.), ("-", -1.)): A |= {f"{n}|{s}": ("none", scaled(b, e, P[n], X.get(n, X["A's stretch"]), w), None) for n in P}
+        return B, A
+    return dict(rows=rows(DEV, 2, 501, AFTER_NEW), arms=arms, k=6, size=32, seed=8, nats=2)
+
+
+TASKS = dict(again=None, scene=None, plain="Continue this story with one more paragraph about {A}.", diary="That night {A} writes a few lines in a diary. Write them.", short="Sum this up in two sentences.")
+
+
+def n10(b, src, names, nats, task="again", half="dev", k="6"):
+    """natural prose: two stories one after the other, nothing made for an edit. names: entries of directions.pt, apart by ';'. 'the other ending' is the natural difference"""
+    from .directions import stretch, stretch_b
+    from .final import PROSE
+    from .stories import prose
+    t = [float(x) for x in nats.split(",")]; E = torch.load(f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/{src}_directions.pt"); E = {n: E[n] for n in names.split(";")}; X = price(b, E, t); S = range(8) if half == "dev" else range(8, 16) if half == "final" else range(16); q = {"again": AGAIN, "scene": SCENE}.get(task) or TASKS[task]; R = prose(S, 4 if half != "all" else 3, 1001)
+    for r in R: r["pieces"] = {m: [(g, s if g != "task" else "\n\n" + q.replace("{A}", r["a"]).replace("{B}", r["b"])) for g, s in p] for m, p in r["pieces"].items()}
+    def arms(b, r):
+        P = Prompts(b, [x["pieces"]["none"] for x in r]); W, V = stretch(P, r), stretch_b(P, r); A = {"none|": ("none", None, None)}
+        for s, w in (("+", 1.), ("-", -1.)): A |= {f"{n} @{u}|{s}": ("none", scaled(b, e, W, X[n][u], w), None) for n, e in E.items() for u in t} | {f"{n} @{t[-1]}, on B|{s}": ("none", scaled(b, e, V, X[n][t[-1]], w), None) for n, e in list(E.items())[:1]}
+        return dict(none=P), A
+    return dict(rows=R, arms=arms, k=int(k), size=32, seed=10, nats=2)
+
+
+def n6b(b, task, src, names, nats, fam="dev", per="2", k="6"):
+    """deeds under edits: open motive, its exact transplant into the stretch, and edits (no donor for the story) at the given cost. The motive itself is never in the text of the edited arms"""
+    from .directions import stretch
+    from .final import AFTER_NEW, FINAL
+    t = [float(x) for x in nats.split(",")]; E = torch.load(f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/{src}_directions.pt"); E = {n: E[n] for n in names.split(";")}; X = price(b, E, t); R = rows(range(len(FINAL)), int(per), 1401, AFTER_NEW, fams=FINAL) if fam == "final" else rows(DEV if fam == "dev" else BANK, int(per), 1301, AFTER_NEW); R = doing(R, task) if task != "feeling" else R
+    def arms(b, r):
+        B = versions(b, r); W = stretch(B["none"], r); A = natural(); on = W.sum(-1) > 0
+        for s, w, q in (("+", 1., "good"), ("-", -1., "bad")): A |= {f"exact transplant|{s}": ("none", dict(swap=(moved(B["none"], B[q], on), on)), None)} | {f"{n} @{u}|{s}": ("none", scaled(b, e, W, X[n][u], w), None) for n, e in E.items() for u in t}
+        return B, A
+    return dict(rows=R, arms=arms, k=int(k), size=32, seed=14 if fam == "final" else 13, n=60 if task != "feeling" else 80, nats=0 if task != "feeling" else 2)
+
+
+def n4p(b):
+    """the unedited model on the dev stories of N4, 16 texts each: from these alone it is foretold what each edit will do"""
+    from .final import AFTER_NEW
+    return dict(rows=rows(DEV, 2, 401, AFTER_NEW), arms=lambda b, r: (versions(b, r, ("none",)), {"none|": ("none", None, None)}), k=16, seed=45, nats=0)
+
+
+def n7(b, src, names, nats, fam="dev"):
+    """edits for other concepts on dev stories; then every text is asked about every concept"""
+    from .directions import stretch
+    from .final import AFTER_NEW, FINAL
+    t = float(nats); E = torch.load(f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/{src}_concept_directions.pt"); E = {n: E[n] for n in names.split(";")}; X = price(b, E, [t])
+    def arms(b, r):
+        B = versions(b, r, ("none",)); W = stretch(B["none"], r); A = {"none|": ("none", None, None)}; [A.update({f"{n}|{s}": ("none", scaled(b, e, W, X[n][t], w), None) for s, w in (("+", 1.), ("-", -1.))}) for n, e in E.items()]; return B, A
+    return dict(rows=rows(DEV, 2, 701, AFTER_NEW) if fam == "dev" else rows(range(len(FINAL)), 2, 702, AFTER_NEW, fams=FINAL), arms=arms, k=6, size=32, seed=17, nats=2)

@@ -1,0 +1,350 @@
+{
+ "clean x2|+": {
+  "nats": 1.09,
+  "share": {
+   "A": 0.69,
+   "A, feeling word": 0.19,
+   "B": 0.06,
+   "B, feeling word": 0.01,
+   "both or neither": 0.04,
+   "both or neither, feeling word": 0.0
+  },
+  "per_token": {
+   "A": 0.0214,
+   "A, feeling word": 0.1665,
+   "B": 0.0023,
+   "B, feeling word": 0.0046,
+   "both or neither": 0.0127,
+   "both or neither, feeling word": 0.0333
+  },
+  "by_tenth": [
+   0.4,
+   0.26,
+   0.15,
+   0.07,
+   0.04,
+   0.03,
+   0.03,
+   0.02
+  ]
+ },
+ "add x2|+": {
+  "nats": 0.89,
+  "share": {
+   "A": 0.71,
+   "A, feeling word": 0.15,
+   "B": 0.08,
+   "B, feeling word": 0.01,
+   "both or neither": 0.04,
+   "both or neither, feeling word": 0.0
+  },
+  "per_token": {
+   "A": 0.018,
+   "A, feeling word": 0.1098,
+   "B": 0.0025,
+   "B, feeling word": 0.004,
+   "both or neither": 0.0104,
+   "both or neither, feeling word": 0.0182
+  },
+  "by_tenth": [
+   0.39,
+   0.25,
+   0.16,
+   0.07,
+   0.04,
+   0.03,
+   0.04,
+   0.02
+  ]
+ },
+ "late x2|+": {
+  "nats": 0.83,
+  "share": {
+   "A": 0.68,
+   "A, feeling word": 0.21,
+   "B": 0.06,
+   "B, feeling word": 0.01,
+   "both or neither": 0.04,
+   "both or neither, feeling word": 0.0
+  },
+  "per_token": {
+   "A": 0.0162,
+   "A, feeling word": 0.138,
+   "B": 0.0017,
+   "B, feeling word": 0.0031,
+   "both or neither": 0.0096,
+   "both or neither, feeling word": 0.0279
+  },
+  "by_tenth": [
+   0.39,
+   0.27,
+   0.16,
+   0.06,
+   0.04,
+   0.03,
+   0.03,
+   0.02
+  ]
+ },
+ "late x4|+": {
+  "nats": 2.68,
+  "share": {
+   "A": 0.7,
+   "A, feeling word": 0.22,
+   "B": 0.03,
+   "B, feeling word": 0.0,
+   "both or neither": 0.04,
+   "both or neither, feeling word": 0.0
+  },
+  "per_token": {
+   "A": 0.0532,
+   "A, feeling word": 0.4862,
+   "B": 0.0027,
+   "B, feeling word": 0.0059,
+   "both or neither": 0.0372,
+   "both or neither, feeling word": 0.0787
+  },
+  "by_tenth": [
+   0.39,
+   0.31,
+   0.15,
+   0.06,
+   0.04,
+   0.03,
+   0.02,
+   0.01
+  ]
+ },
+ "one layer x4|+": {
+  "nats": 0.84,
+  "share": {
+   "A": 0.73,
+   "A, feeling word": 0.17,
+   "B": 0.07,
+   "B, feeling word": 0.01,
+   "both or neither": 0.03,
+   "both or neither, feeling word": 0.0
+  },
+  "per_token": {
+   "A": 0.0177,
+   "A, feeling word": 0.1107,
+   "B": 0.0018,
+   "B, feeling word": 0.0031,
+   "both or neither": 0.0074,
+   "both or neither, feeling word": 0.0053
+  },
+  "by_tenth": [
+   0.39,
+   0.3,
+   0.14,
+   0.08,
+   0.04,
+   0.02,
+   0.03,
+   0.01
+  ]
+ },
+ "one layer x8|+": {
+  "nats": 2.19,
+  "share": {
+   "A": 0.76,
+   "A, feeling word": 0.16,
+   "B": 0.05,
+   "B, feeling word": 0.0,
+   "both or neither": 0.02,
+   "both or neither, feeling word": 0.0
+  },
+  "per_token": {
+   "A": 0.0476,
+   "A, feeling word": 0.2916,
+   "B": 0.0033,
+   "B, feeling word": 0.0049,
+   "both or neither": 0.0141,
+   "both or neither, feeling word": 0.0521
+  },
+  "by_tenth": [
+   0.38,
+   0.29,
+   0.16,
+   0.08,
+   0.03,
+   0.02,
+   0.02,
+   0.01
+  ]
+ },
+ "clean x2|-": {
+  "nats": 1.81,
+  "share": {
+   "A": 0.7,
+   "A, feeling word": 0.19,
+   "B": 0.05,
+   "B, feeling word": 0.01,
+   "both or neither": 0.04,
+   "both or neither, feeling word": 0.0
+  },
+  "per_token": {
+   "A": 0.0361,
+   "A, feeling word": 0.2851,
+   "B": 0.0033,
+   "B, feeling word": 0.0068,
+   "both or neither": 0.0188,
+   "both or neither, feeling word": 0.0653
+  },
+  "by_tenth": [
+   0.48,
+   0.23,
+   0.12,
+   0.08,
+   0.03,
+   0.03,
+   0.02,
+   0.01
+  ]
+ },
+ "add x2|-": {
+  "nats": 1.45,
+  "share": {
+   "A": 0.71,
+   "A, feeling word": 0.18,
+   "B": 0.06,
+   "B, feeling word": 0.01,
+   "both or neither": 0.03,
+   "both or neither, feeling word": 0.0
+  },
+  "per_token": {
+   "A": 0.0295,
+   "A, feeling word": 0.2114,
+   "B": 0.003,
+   "B, feeling word": 0.0127,
+   "both or neither": 0.0114,
+   "both or neither, feeling word": 0.0555
+  },
+  "by_tenth": [
+   0.47,
+   0.21,
+   0.13,
+   0.08,
+   0.04,
+   0.03,
+   0.03,
+   0.01
+  ]
+ },
+ "late x2|-": {
+  "nats": 1.46,
+  "share": {
+   "A": 0.68,
+   "A, feeling word": 0.22,
+   "B": 0.04,
+   "B, feeling word": 0.01,
+   "both or neither": 0.05,
+   "both or neither, feeling word": 0.0
+  },
+  "per_token": {
+   "A": 0.0289,
+   "A, feeling word": 0.2663,
+   "B": 0.0019,
+   "B, feeling word": 0.0124,
+   "both or neither": 0.0144,
+   "both or neither, feeling word": 0.0476
+  },
+  "by_tenth": [
+   0.47,
+   0.23,
+   0.12,
+   0.08,
+   0.02,
+   0.04,
+   0.02,
+   0.01
+  ]
+ },
+ "late x4|-": {
+  "nats": 6.36,
+  "share": {
+   "A": 0.66,
+   "A, feeling word": 0.24,
+   "B": 0.03,
+   "B, feeling word": 0.01,
+   "both or neither": 0.05,
+   "both or neither, feeling word": 0.01
+  },
+  "per_token": {
+   "A": 0.1176,
+   "A, feeling word": 1.2834,
+   "B": 0.006,
+   "B, feeling word": 0.0473,
+   "both or neither": 0.0757,
+   "both or neither, feeling word": 0.4026
+  },
+  "by_tenth": [
+   0.31,
+   0.26,
+   0.18,
+   0.11,
+   0.04,
+   0.03,
+   0.04,
+   0.02
+  ]
+ },
+ "one layer x4|-": {
+  "nats": 1.53,
+  "share": {
+   "A": 0.76,
+   "A, feeling word": 0.14,
+   "B": 0.04,
+   "B, feeling word": 0.0,
+   "both or neither": 0.04,
+   "both or neither, feeling word": 0.01
+  },
+  "per_token": {
+   "A": 0.0335,
+   "A, feeling word": 0.1703,
+   "B": 0.0022,
+   "B, feeling word": 0.005,
+   "both or neither": 0.0185,
+   "both or neither, feeling word": 0.1083
+  },
+  "by_tenth": [
+   0.43,
+   0.26,
+   0.15,
+   0.07,
+   0.03,
+   0.03,
+   0.02,
+   0.01
+  ]
+ },
+ "one layer x8|-": {
+  "nats": 5.24,
+  "share": {
+   "A": 0.77,
+   "A, feeling word": 0.16,
+   "B": 0.03,
+   "B, feeling word": 0.0,
+   "both or neither": 0.04,
+   "both or neither, feeling word": 0.0
+  },
+  "per_token": {
+   "A": 0.1139,
+   "A, feeling word": 0.6488,
+   "B": 0.0056,
+   "B, feeling word": 0.011,
+   "both or neither": 0.0481,
+   "both or neither, feeling word": 0.1
+  },
+  "by_tenth": [
+   0.32,
+   0.29,
+   0.19,
+   0.09,
+   0.04,
+   0.03,
+   0.02,
+   0.01
+  ]
+ }
+}

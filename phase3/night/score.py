@@ -39,10 +39,10 @@ def through(b, P, Y, prep, G, mode="late", C=None):
     finally: [q.remove() for q in H]
 
 
-def grads(b, P, Y, prep, mode="add"):
-    """d log P(Y) / d entries, for each row by itself. prep: [rows, columns, kinds]; -> [rows, kinds, parts, width], log-chance. Hidden checkpoints need the hooks again in the backward pass, so "add" keeps them until the gradient is there"""
+def grads(b, P, Y, prep, mode="add", base=None):
+    """d log P(Y) / d entries, for each row by itself. prep: [rows, columns, kinds]; -> [rows, kinds, parts, width], log-chance. Hidden checkpoints need the hooks again in the backward pass, so "add" keeps them until the gradient is there. base (late only): [parts][rows, kinds, width], an edit that is already there"""
     G = [torch.zeros(P.n, prep.shape[-1], b.d, device=0, requires_grad=True) for _ in b.parts]; ok = P.alive(Y)
-    if mode == "late": L = likelihood(b, through(b, P, Y, prep, G), Y, ok); return torch.stack(torch.autograd.grad(L.sum(), G), 2), L.detach()
+    if mode == "late": L = likelihood(b, through(b, P, Y, prep, G if base is None else [g + v for g, v in zip(G, base)]), Y, ok); return torch.stack(torch.autograd.grad(L.sum(), G), 2), L.detach()
     w = P.w; H = [b.module(p).register_forward_hook(lambda _, __, o, g=g: o + torch.nn.functional.pad(torch.einsum("ncr,nrd->ncd", prep, g), (0, 0, 0, o.shape[1] - w)).to(o.dtype)) for p, g in zip(b.parts, G)]
     try: x = torch.cat([P.x, Y[:, :-1]], 1); m = torch.cat([P.mask, torch.ones_like(Y[:, :-1])], 1); L = likelihood(b, b.m.model(x, attention_mask=m, position_ids=(m.cumsum(-1) - 1).clamp(min=0), use_cache=False).last_hidden_state[:, w - 1:], Y, ok); g = torch.autograd.grad(L.sum(), G)
     finally: [q.remove() for q in H]

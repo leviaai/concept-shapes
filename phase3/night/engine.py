@@ -26,7 +26,9 @@ class Model:
         else: a, z = tok.apply_chat_template([dict(role="user", content="\u241f")], tokenize=False, add_generation_prompt=True).split("\u241f"); self.head, self.end = a, z
         self.parts = [(l, a) for l in range(len(self.L)) for a in ("k_proj", "v_proj")]; self.d = self.L[0].self_attn.k_proj.out_features
 
-    def module(self, p): return getattr(self.L[p[0]].self_attn, p[1])
+    def module(self, p):
+        """whose output is the entry before rotation: the projection, or the norm behind it where the family has one (OLMo-2: keys)"""
+        t = self.L[p[0]].self_attn; return t.k_norm if p[1] == "k_proj" and hasattr(t, "k_norm") else getattr(t, p[1])
 
 
 class Prompts:
