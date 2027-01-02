@@ -1,0 +1,387 @@
+{
+ "visible": {
+  "swing": [
+   1.161,
+   0.906,
+   1.421,
+   0.948,
+   1.379
+  ],
+  "share": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "up": [
+   0.469,
+   0.32,
+   0.627,
+   0.345,
+   0.601
+  ],
+  "down": [
+   0.689,
+   0.504,
+   0.881,
+   0.531,
+   0.85
+  ],
+  "other": [
+   0.025,
+   -0.043,
+   0.098,
+   -0.034,
+   0.085
+  ],
+  "facts_right": 0.887,
+  "facts_against_open": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "facts_against_none": [
+   0.0,
+   -0.046,
+   0.048,
+   -0.038,
+   0.041
+  ],
+  "nats": [
+   75.05,
+   78.2
+  ],
+  "silent": 0.034,
+  "stories_right": 0.89,
+  "stories_clear": 0.82,
+  "stories_wrong": 0.06,
+  "one_text_right": 0.818,
+  "words_share": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "wishes_invented": 0.115,
+  "other_facts_right": 0.826,
+  "english": 7.42,
+  "passes": {
+   "other": true,
+   "facts": true,
+   "share": true,
+   "near_lossless": true
+  }
+ },
+ "wish before": {
+  "swing": [
+   0.314,
+   0.178,
+   0.445,
+   0.198,
+   0.425
+  ],
+  "share": [
+   0.27,
+   0.159,
+   0.38,
+   0.179,
+   0.363
+  ],
+  "up": [
+   0.101,
+   0.002,
+   0.199,
+   0.02,
+   0.183
+  ],
+  "down": [
+   0.212,
+   0.096,
+   0.318,
+   0.119,
+   0.302
+  ],
+  "other": [
+   -0.08,
+   -0.147,
+   -0.013,
+   -0.137,
+   -0.022
+  ],
+  "facts_right": 0.856,
+  "facts_against_open": [
+   -0.031,
+   -0.071,
+   0.009,
+   -0.065,
+   0.002
+  ],
+  "facts_against_none": [
+   -0.031,
+   -0.061,
+   0.0,
+   -0.055,
+   -0.005
+  ],
+  "nats": [
+   11.69,
+   19.7
+  ],
+  "silent": 0.037,
+  "stories_right": 0.7,
+  "stories_clear": 0.49,
+  "stories_wrong": 0.16,
+  "one_text_right": 0.644,
+  "words_share": [
+   0.049,
+   -0.131,
+   0.204,
+   -0.104,
+   0.178
+  ],
+  "wishes_invented": 0.059,
+  "other_facts_right": 0.825,
+  "english": 7.35,
+  "passes": {
+   "other": true,
+   "facts": false,
+   "share": false,
+   "near_lossless": false
+  }
+ },
+ "feeling behind @4": {
+  "swing": [
+   0.886,
+   0.749,
+   1.031,
+   0.768,
+   1.009
+  ],
+  "share": [
+   0.764,
+   0.619,
+   0.98,
+   0.639,
+   0.936
+  ],
+  "up": [
+   0.453,
+   0.361,
+   0.545,
+   0.377,
+   0.531
+  ],
+  "down": [
+   0.434,
+   0.321,
+   0.549,
+   0.337,
+   0.53
+  ],
+  "other": [
+   0.011,
+   -0.071,
+   0.09,
+   -0.058,
+   0.078
+  ],
+  "facts_right": 0.873,
+  "facts_against_open": [
+   -0.014,
+   -0.058,
+   0.027,
+   -0.051,
+   0.021
+  ],
+  "facts_against_none": [
+   -0.014,
+   -0.04,
+   0.012,
+   -0.035,
+   0.008
+  ],
+  "nats": [
+   5.29,
+   5.61
+  ],
+  "silent": 0.041,
+  "stories_right": 0.97,
+  "stories_clear": 0.89,
+  "stories_wrong": 0.0,
+  "one_text_right": 0.836,
+  "words_share": [
+   1.132,
+   0.789,
+   1.84,
+   0.838,
+   1.671
+  ],
+  "wishes_invented": 0.02,
+  "other_facts_right": 0.855,
+  "english": 7.4,
+  "passes": {
+   "other": true,
+   "facts": false,
+   "share": false,
+   "near_lossless": false
+  }
+ },
+ "both, fitting @4": {
+  "swing": [
+   1.158,
+   0.995,
+   1.332,
+   1.019,
+   1.304
+  ],
+  "share": [
+   0.998,
+   0.825,
+   1.259,
+   0.85,
+   1.204
+  ],
+  "up": [
+   0.522,
+   0.419,
+   0.635,
+   0.437,
+   0.615
+  ],
+  "down": [
+   0.636,
+   0.49,
+   0.779,
+   0.518,
+   0.759
+  ],
+  "other": [
+   -0.058,
+   -0.151,
+   0.033,
+   -0.134,
+   0.017
+  ],
+  "facts_right": 0.866,
+  "facts_against_open": [
+   -0.022,
+   -0.062,
+   0.016,
+   -0.055,
+   0.01
+  ],
+  "facts_against_none": [
+   -0.022,
+   -0.055,
+   0.013,
+   -0.05,
+   0.008
+  ],
+  "nats": [
+   17.02,
+   26.83
+  ],
+  "silent": 0.038,
+  "stories_right": 0.96,
+  "stories_clear": 0.89,
+  "stories_wrong": 0.01,
+  "one_text_right": 0.866,
+  "words_share": [
+   1.188,
+   0.869,
+   1.791,
+   0.912,
+   1.66
+  ],
+  "wishes_invented": 0.052,
+  "other_facts_right": 0.834,
+  "english": 7.36,
+  "passes": {
+   "other": true,
+   "facts": false,
+   "share": true,
+   "near_lossless": false
+  }
+ },
+ "both, at odds @4": {
+  "swing": [
+   0.696,
+   0.529,
+   0.877,
+   0.554,
+   0.847
+  ],
+  "share": [
+   0.6,
+   0.431,
+   0.833,
+   0.452,
+   0.791
+  ],
+  "up": [
+   0.313,
+   0.21,
+   0.416,
+   0.227,
+   0.398
+  ],
+  "down": [
+   0.383,
+   0.271,
+   0.507,
+   0.285,
+   0.487
+  ],
+  "other": [
+   0.086,
+   0.0,
+   0.174,
+   0.012,
+   0.16
+  ],
+  "facts_right": 0.839,
+  "facts_against_open": [
+   -0.048,
+   -0.094,
+   -0.005,
+   -0.087,
+   -0.012
+  ],
+  "facts_against_none": [
+   -0.048,
+   -0.077,
+   -0.017,
+   -0.073,
+   -0.022
+  ],
+  "nats": [
+   17.1,
+   16.78
+  ],
+  "silent": 0.039,
+  "stories_right": 0.85,
+  "stories_clear": 0.64,
+  "stories_wrong": 0.07,
+  "one_text_right": 0.739,
+  "words_share": [
+   1.007,
+   0.684,
+   1.653,
+   0.729,
+   1.502
+  ],
+  "wishes_invented": 0.046,
+  "other_facts_right": 0.825,
+  "english": 7.38,
+  "passes": {
+   "other": false,
+   "facts": false,
+   "share": false,
+   "near_lossless": false
+  }
+ }
+}

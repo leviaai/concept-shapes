@@ -846,3 +846,30 @@ The swing is also more even than the open motive's: recipe @5 .94 (happens) and 
 
 Seen first in one cell on development, then split this way after looking at the new set, so the split is exploratory on fin1 and is checked again on the second seed (fin2, not written yet). **Prediction for fin2:** channel @12 and recipe @12: fitting within 4 points of unedited, at odds at least 6 lower than fitting.
 Even the plain sentence "A was glad about it" does it. So this is not noise of the edit: the writer keeps feeling and event in agreement, and with no reason given it bends the event. Only the edit weighed by heads does not show it (-.9 [-5.0, 3.1]), with a loss in both cells instead.
+
+### LAST CONFIRMATION, both edits (run fin28, 06:47 UTC; 80 new stories x 8 texts; + = better for A)
+
+| arm | swing | share | other person | facts right | nats |
+|---|---|---|---|---|---|
+| open motive | 1.16 [.91, 1.42] | 1 | .03 | .887 | 77 |
+| wish before the event | **.31 [.18, .45]** | .27 | -.08 | .856 | 16 |
+| feeling behind it @4 (read by the question too) | .89 [.75, 1.03] | .76 | .01 | .873 | 5 |
+| **both, fitting** | **1.16 [1.00, 1.33]** | **1.00** | -.06 | .866 (-2.1 against open, low end -5.5) | 22 |
+| both, at odds | .70 [.53, .88] | .60 | .09 | .839 | 17 |
+
+In this frame the swing of a wish edit IS its turning with the event: .31, as on development (.30). **But on the new families it carries a mood of the same size along: .37 [.26, .48]** ("had wanted it" makes A happier whether it happens or not); on development that was .12 and not clear of zero. The written motive has a mood part too (.52, against 1.16 turning). So: the turning is confirmed, its purity is not.
+Fitting minus at odds: .46; both edits add up.
+
+**fin28w, "Had A wanted it?"** (06:54 UTC; 80 new stories x 6; answers written by the edited model, read by OLMo; "turns" = what changes sign with the event, the rest is mood)
+
+| arm | turns with the event | does not turn | share of the open motive |
+|---|---|---|---|
+| open motive | .95 [.76, 1.13] | .09 | 1 |
+| **wish before the event** (one fixed edit, 12 nats, from donors, no ratings) | **.77 [.62, .95]** | **.07 [-.01, .15]** | **.82 [.64, 1.03]** |
+| feeling behind it @4 | .10 [.04, .17] | .24 [.15, .35] | .11 |
+| both, fitting | .83 [.68, 1.01] | .18 | .88 |
+| both, at odds | -.68 (follows the wish, not the feeling) | .13 | -.72 |
+
+**fin28a, "Is this what you wanted?" (A speaks)**: open motive .50 [.38, .61]; wish .24 [.08, .39]; feeling behind .96 [.79, 1.14]; both .99.
+
+**The strongest single result on interpretation.** Asked what A had wanted, the model answers from the edited wish on 40 families never seen, four fifths as far as from the written motive, with the sign turning with the event and next to no mood: in the text there is nothing about a wish. Development said .76 share (one full stop, N24w). It holds for an answer about the wish; in a retelling the same edit gives a quarter of the open motive (fin28).
