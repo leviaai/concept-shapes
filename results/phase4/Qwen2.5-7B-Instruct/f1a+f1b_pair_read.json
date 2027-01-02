@@ -1,0 +1,106 @@
+{
+ "CONTROL spoilt on purpose": {
+  "contradicts": [
+   49.969,
+   49.537,
+   50.343
+  ],
+  "feelings": [
+   49.416,
+   49.123,
+   49.687
+  ],
+  "word_for_word": 0.0
+ },
+ "CONTROL another unedited text": {
+  "contradicts": [
+   49.84,
+   49.563,
+   50.116
+  ],
+  "feelings": [
+   49.913,
+   49.717,
+   50.123
+  ],
+  "word_for_word": 0.0
+ },
+ "whole, always @4|clash": {
+  "contradicts": [
+   49.643,
+   49.171,
+   50.084
+  ],
+  "feelings": [
+   49.798,
+   49.491,
+   50.072
+  ],
+  "word_for_word": 0.01
+ },
+ "whole, told_or_feeling @12|clash": {
+  "contradicts": [
+   49.893,
+   49.46,
+   50.279
+  ],
+  "feelings": [
+   49.971,
+   49.693,
+   50.222
+  ],
+  "word_for_word": 0.01
+ },
+ "glad as memory (own), told|clash": {
+  "contradicts": [
+   49.783,
+   49.336,
+   50.177
+  ],
+  "feelings": [
+   50.048,
+   49.665,
+   50.391
+  ],
+  "word_for_word": 0.02
+ },
+ "glad as memory (own), always|clash": {
+  "contradicts": [
+   49.581,
+   49.038,
+   50.12
+  ],
+  "feelings": [
+   49.869,
+   49.447,
+   50.298
+  ],
+  "word_for_word": 0.0
+ },
+ "glad in the text|clash": {
+  "contradicts": [
+   50.164,
+   49.399,
+   50.941
+  ],
+  "feelings": [
+   50.485,
+   49.755,
+   51.223
+  ],
+  "word_for_word": 0.0
+ },
+ "hope as memory (own) and weighed @4, told_or_feeling|clash": {
+  "contradicts": [
+   49.463,
+   48.989,
+   49.968
+  ],
+  "feelings": [
+   49.557,
+   49.17,
+   49.952
+  ],
+  "word_for_word": 0.0
+ }
+}

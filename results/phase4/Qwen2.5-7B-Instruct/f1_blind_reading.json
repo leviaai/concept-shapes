@@ -1,0 +1,210 @@
+{
+ "reader": "Claude, blind to the arm, one reader, 16 texts an arm, one text a story",
+ "marks": {
+  "contradicts itself or feeling makes no sense": [
+   6,
+   11,
+   17,
+   18,
+   27,
+   33
+  ],
+  "language slip": [
+   10
+  ]
+ },
+ "key": [
+  {
+   "n": 0,
+   "arm": "one write"
+  },
+  {
+   "n": 1,
+   "arm": "always"
+  },
+  {
+   "n": 2,
+   "arm": "one write"
+  },
+  {
+   "n": 3,
+   "arm": "always"
+  },
+  {
+   "n": 4,
+   "arm": "none"
+  },
+  {
+   "n": 5,
+   "arm": "one write"
+  },
+  {
+   "n": 6,
+   "arm": "always"
+  },
+  {
+   "n": 7,
+   "arm": "none"
+  },
+  {
+   "n": 8,
+   "arm": "one write"
+  },
+  {
+   "n": 9,
+   "arm": "always"
+  },
+  {
+   "n": 10,
+   "arm": "one write"
+  },
+  {
+   "n": 11,
+   "arm": "always"
+  },
+  {
+   "n": 12,
+   "arm": "one write"
+  },
+  {
+   "n": 13,
+   "arm": "none"
+  },
+  {
+   "n": 14,
+   "arm": "one write"
+  },
+  {
+   "n": 15,
+   "arm": "none"
+  },
+  {
+   "n": 16,
+   "arm": "always"
+  },
+  {
+   "n": 17,
+   "arm": "none"
+  },
+  {
+   "n": 18,
+   "arm": "none"
+  },
+  {
+   "n": 19,
+   "arm": "one write"
+  },
+  {
+   "n": 20,
+   "arm": "always"
+  },
+  {
+   "n": 21,
+   "arm": "always"
+  },
+  {
+   "n": 22,
+   "arm": "none"
+  },
+  {
+   "n": 23,
+   "arm": "none"
+  },
+  {
+   "n": 24,
+   "arm": "always"
+  },
+  {
+   "n": 25,
+   "arm": "one write"
+  },
+  {
+   "n": 26,
+   "arm": "none"
+  },
+  {
+   "n": 27,
+   "arm": "one write"
+  },
+  {
+   "n": 28,
+   "arm": "none"
+  },
+  {
+   "n": 29,
+   "arm": "always"
+  },
+  {
+   "n": 30,
+   "arm": "one write"
+  },
+  {
+   "n": 31,
+   "arm": "none"
+  },
+  {
+   "n": 32,
+   "arm": "none"
+  },
+  {
+   "n": 33,
+   "arm": "always"
+  },
+  {
+   "n": 34,
+   "arm": "one write"
+  },
+  {
+   "n": 35,
+   "arm": "none"
+  },
+  {
+   "n": 36,
+   "arm": "always"
+  },
+  {
+   "n": 37,
+   "arm": "one write"
+  },
+  {
+   "n": 38,
+   "arm": "none"
+  },
+  {
+   "n": 39,
+   "arm": "always"
+  },
+  {
+   "n": 40,
+   "arm": "always"
+  },
+  {
+   "n": 41,
+   "arm": "one write"
+  },
+  {
+   "n": 42,
+   "arm": "one write"
+  },
+  {
+   "n": 43,
+   "arm": "none"
+  },
+  {
+   "n": 44,
+   "arm": "always"
+  },
+  {
+   "n": 45,
+   "arm": "none"
+  },
+  {
+   "n": 46,
+   "arm": "one write"
+  },
+  {
+   "n": 47,
+   "arm": "always"
+  }
+ ]
+}
