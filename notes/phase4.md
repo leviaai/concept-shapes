@@ -183,3 +183,16 @@ Unedited: facts right .797, wrong .116.
 What was wrong in the forecast: on the development stories the gate kept all of the movement (share .99); that did not carry over. The baseline does far more here, in movement (.78 against .45) and in damage (-20.4 against -7.8). The development stories made the gate look free; it is not.
 **Open, and decisive:** is this more than weaker steering? H1 and H3 compare arms of different movement. F4 (queued now, decided after seeing F1, so EXPLORATORY): the baseline turned down, always @1 and @2, on the same stories. If its facts at .45 of movement are about -3, timing gives nothing.
 Foretold for F4: @1 .4 / -9, @2 .55 / -13, i.e. timing is worth 5 to 8 points at equal movement.
+
+### F1 at equal movement (11:56, chosen after seeing F1: EXPLORATORY; `phase4/equal.py`)
+Any method can be weakened by using it on a share of the texts only ("coin"). Facts better (points) than the comparator brought to the same movement that way:
+| arm | against the weighed edit, always | against the sentence openly in the prompt |
+|---|---|---|
+| "very happy / unhappy", one write | +9.3 [6.0, 12.7] | +3.3 [1.0, 5.7] |
+| weighed, told or feeling @12 | +5.5 [2.4, 8.7] | -.7 [-3.2, 1.7] |
+| "very happy / unhappy" as memory from the start | +10.1 [4.4, 16.3] | -3.1 [-6.6, .6] |
+| weighed, always @4 | - | **-10.2 [-14.8, -6.1]** |
+Same sentence, one write against from the start: +4.7 [2.4, 7.3].
+- Timing is worth something beyond strength, about 5 points at equal movement, both for the vector and for the sentence.
+- Uncomfortable: on unfamiliar prose and in the clash, the best vector edit of the night is WORSE per unit of movement than simply writing the sentence into the prompt, by 10 points. Only the one write beats the open sentence, and by 3 points.
+- The coin is a weak comparator in one respect: it leaves single texts either fully steered or untouched. F4 gives the other one (the strength turned down).
