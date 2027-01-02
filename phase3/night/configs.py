@@ -452,7 +452,7 @@ def n24(b, names="", nats="4,12", mode="add", task="feeling", k="4", fam="dev"):
     from .directions import stretch
     from .final import AFTER_NEW, FINAL
     from .preference import KINDS
-    E = torch.load(f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/wish_directions.pt"); E = {n: E[n] for n in (names.split(";") if names else E)}; T = [float(t) for t in nats.split(",")]; X = {n: {u: min(x, 8.) for u, x in v.items()} for n, v in price(b, E, T, mode, kinds=KINDS).items()}; print("strengths (at most 8 mean differences; a single donor is about 3 times as long as the mean)", {n: {u: round(x, 2) for u, x in v.items()} for n, v in X.items()}, flush=True); R = rows(DEV, 2, 1301, AFTER_NEW) if fam == "dev" else rows(range(len(FINAL)), 2, 1401, AFTER_NEW, fams=FINAL); R = doing(R, task) if task != "feeling" else R
+    E = torch.load(f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/wish_directions.pt"); E = {n: E[n] for n in (names.split(";") if names else E)}; T = [float(t) for t in nats.split(",")]; X = {n: {u: x if "learnt" in n else min(x, 8.) for u, x in v.items()} for n, v in price(b, E, T, mode, kinds=KINDS).items()}; print("strengths (at most 8 mean differences; a single donor is about 3 times as long as the mean)", {n: {u: round(x, 2) for u, x in v.items()} for n, v in X.items()}, flush=True); R = rows(DEV, 2, 1301, AFTER_NEW) if fam == "dev" else rows(range(len(FINAL)), 2, 1401, AFTER_NEW, fams=FINAL); R = doing(R, task) if task != "feeling" else R
     for r in R: r["pieces"]["want"], r["pieces"]["dread"] = (r["pieces"]["good"], r["pieces"]["bad"]) if r["well"] else (r["pieces"]["bad"], r["pieces"]["good"])
     def arms(b, r):
         B = versions(b, r, ("none", "other", "want", "dread")); W = stretch(B["none"], r, KINDS); A = {"none|": ("none", None, None), "control|": ("other", None, None), "visible|+": ("want", None, None), "visible|-": ("dread", None, None)}; pl = lambda P: (stretch(P, r, ("motive stop", "bridge")).sum(-1) > 0); on = pl(B["none"]); oq = {q: pl(B[q]) for q in ("want", "dread")}
@@ -554,3 +554,17 @@ def n28(b, task="feeling", wish="wish, block, before", feeling="channel, mean", 
             O[f"both, at odds @{T[0]:g}|{s}"] = ed(-g, g * xf[T[0]])
         return B, A | {a: v for a, v in O.items() if not only or a[:-2] in only.split(";")}
     return dict(rows=R, arms=arms, k=int(k), size=max(1, 192 // int(k)), seed=28, n=60 if task != "feeling" else 80, nats=0 if task != "feeling" else 2)
+
+
+def n31(b, task="feeling", nats="8", k="6", fam="dev", feeling="channel, mean", wish="wish, learnt, both", only="", mode="late"):
+    """two dials: feeling (+, 0, -) x wish (+, 0, -), each at the same price, set independently of each other. Arms are written as 'f<sign> w<sign>'; "better" (A glad, and wanted what came) and the other pairs are read off afterwards"""
+    from .directions import stretch
+    from .final import AFTER_NEW, FINAL
+    from .preference import KINDS
+    F = f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/"; t = float(nats); w0 = torch.load(F + "wish_directions.pt")[wish]; f0 = torch.load(F + "n3_directions.pt")[feeling]; D = torch.zeros(len(b.parts), len(KINDS), b.d); D[:, 2:] = f0["D"].float(); f0 = dict(D=D); X = price(b, {"feeling": f0, "wish": w0}, [t], mode, kinds=KINDS); print("strengths", X, flush=True)
+    DD = torch.cat([f0["D"], w0["D"].float()], 1).cuda(); R = rows(DEV, 2, 1301, AFTER_NEW) if fam == "dev" else rows(range(len(FINAL)), 2, 1401, AFTER_NEW, fams=FINAL); R = doing(R, task) if task != "feeling" else R
+    def arms(b, r):
+        B = versions(b, r); W = stretch(B["none"], r, KINDS); h = torch.tensor([1. if x["well"] else -1. for x in r], device=0)[:, None, None]; A = natural(); ed = lambda p, q: ("none", dict(D=DD, W=torch.cat([W * p * X["feeling"][t], W * q * X["wish"][t]], -1), mode=mode), None); O = {}
+        for s, g in (("+", 1.), ("-", -1.)): O |= {f"feeling|{s}": ed(g, 0.), f"wish that fits|{s}": ed(0., g * h), f"feeling and the wish that fits|{s}": ed(g * 2 ** -.5, g * h * 2 ** -.5), f"feeling and the wish that does not|{s}": ed(g * 2 ** -.5, -g * h * 2 ** -.5)}
+        return B, A | {a: v for a, v in O.items() if not only or a[:-2] in only.split(";")}
+    return dict(rows=R, arms=arms, k=int(k), size=max(1, 192 // int(k)), seed=31, n=60 if task != "feeling" else 80, nats=0 if task != "feeling" else 2)

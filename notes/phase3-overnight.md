@@ -532,3 +532,34 @@ So the same wish vector at the full stop, if only the writer can read it, is for
 
 Could this be a mere leaning to yes? The feeling edits raised the same answer by .18 to .26 (N6c), a plain mood in the text by .36; and the gate set before this run was that the feeling in the retelling must turn with the event as well. It does (N24: .25 [.10, .45] for the one token, .30 [.10, .53] with the bridge). **Both conditions are met.**
 So one fixed vector field on the entries of ONE full stop, averaged from other stories, without ratings, makes the model (a) say that A had wanted it and (b) write A happier if it then happens and not if it does not. (a) is strong, (b) a third of the written motive.
+
+### N30. A wish LEARNT from the model's own unedited texts (03:01 UTC; own idea; forecast, nothing edited yet)
+
+If the donors' average wish does so little when only the writer reads it (.006), is there no such edit, or is the average a poor way to find it? Ask the gradients directly: the same 3,072 unedited texts, the same ridge as for the feeling, but the target is the rating **with its sign turned where the event does not happen**: what a wish moves and a mood cannot. Values only, families left out.
+
+| target | place | left out (= foretold efficiency) | happens / does not | on the other target | ceiling of one edit for all |
+|---|---|---|---|---|---|
+| **wish** | full stop + bridge | **.193 [.14, .25]** | .21 / .17 | .03 | **.46** |
+| wish | behind the outcome | .200 [.14, .25] | .16 / .24 | -.05 | .37 |
+| wish | both | .213 [.16, .27] | .20 / .23 | -.02 | .43 |
+| feeling | full stop + bridge | .202 [.15, .25] | .21 / .19 | .00 | .41 |
+| feeling | behind | .237 [.19, .28] | .22 / .26 | -.04 | .39 |
+
+So there is an edit of the wish as good as the one of the feeling, **at the same tokens and mostly in the same heads (v18.2, v19.3, v16.0, v18.1)**, at right angles to it, and it is NOT the donors' average (cosine .01 to .03, as before with all values of the feeling). One channel, two axes: how A feels, and how A stands to the event.
+**Test, next on the card:** learnt edits before, behind, both; 12 nats; late; 64 unseen dev stories; retelling (N24l) and "Did A want it?" (N24lw); with the donors' wish late as control.
+**Predictions:** turning part in the retelling 0.9 (the law of N4: foretold .2 gave 1.28 points for the channel at 12 nats; here fits without head choice did 1.24), mood under .25, facts at least .88; donors' wish before, late: turns under .08. "Did A want it?": .35 or more, as it does not need to be the same thing. Falsified if the turning part is under .4, or if the answer about the wish moves no more than under the feeling edit (.26): then it is a second feeling and not a wish.
+- Anatomy, before the test: in single heads the learnt wish behind the outcome agrees with the donors' wish at .20 (v18.2), .29 (v21.3), .29 (v14.2), .11 (v19.3, v16.0), near chance (.09) elsewhere; the learnt wish before and behind is largely one vector (bridge against behind .51, .47, .65, .29, .72 in the five heads). So a third reading stays open: an axis "what happened is good / is bad", which is neither a mood nor a remembered wish. N24lw decides between them.
+
+### N25. One dial, two places: **refuted** (03:12 UTC; 64 dev stories x 4)
+
+| | turns | does not turn | happens / does not | facts | other person |
+|---|---|---|---|---|---|
+| feeling vector on the motive's full stop @4 | .25 [.10, .46] | .56 | .82 / .31 | .934 | .09 |
+| same @12 | .20 [-.04, .45] | .86 | 1.06 / .66 | .941 | .05 |
+| feeling vector, full stop + bridge @4 | .23 [.05, .44] | .75 | .98 / .53 | .932 | .05 |
+| same @12 | .29 [.10, .49] | **1.41 [1.14, 1.66]** | 1.70 / 1.11 | .883 | .04 |
+| donors' wish, five heads only, full stop + bridge @12 | .26 [.11, .44] | .32 | .58 / .05 | .918 | .07 |
+
+The novel prediction was that the vector of happiness, put on words before the outcome, makes A unhappier where the event does not happen. It makes A happier there too (1.11). By the rule set beforehand (the part that does not turn is the larger): refuted. A vector does not change its meaning with the place; it stays a feeling. What is new and useful: **before the outcome it works as well as behind it** (1.41 at 12 nats against 1.28), and the other person moves less (.04).
+**Control for N24 from finished runs:** do all edits turn a little, because stories in which something happens give way more easily? No: behind the outcome nine feeling edits (N4) turn by -.11 to +.09 while moving 1.0 to 1.5, ratio about .05. The wish block before the outcome has .30 against .12, ratio 2.5. Turning is a property of the edit. But the feeling vector before the outcome does turn by a fifth of its movement, so a part of a wish is in it, or comes of it.
+**Added:** "Did A want it?" under the feeling vector before the outcome (N25w). If it moves as far as under the wish block (.54), then "content about the matter beforehand" and "had wanted it" are one thing for the model.

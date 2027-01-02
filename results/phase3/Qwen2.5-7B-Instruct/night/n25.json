@@ -1,0 +1,370 @@
+{
+ "visible": {
+  "swing": [
+   0.31,
+   0.02,
+   0.61
+  ],
+  "up": [
+   -0.06,
+   -0.28,
+   0.14
+  ],
+  "down": [
+   0.37,
+   0.13,
+   0.59
+  ],
+  "stories_right": 0.52,
+  "stories_wrong": 0.34,
+  "both_ways": 0.23,
+  "other": [
+   0.03,
+   -0.11,
+   0.16
+  ],
+  "fact_right": 0.908,
+  "fact_wrong": 0.059,
+  "nats": [
+   67.24,
+   72.73
+  ],
+  "share": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "exact transplant, before": {
+  "swing": [
+   0.46,
+   0.28,
+   0.64
+  ],
+  "up": [
+   0.08,
+   -0.04,
+   0.19
+  ],
+  "down": [
+   0.37,
+   0.2,
+   0.54
+  ],
+  "stories_right": 0.51,
+  "stories_wrong": 0.16,
+  "both_ways": 0.16,
+  "other": [
+   0.0,
+   -0.09,
+   0.09
+  ],
+  "fact_right": 0.928,
+  "fact_wrong": 0.055,
+  "nats": [
+   20.29,
+   26.37
+  ],
+  "share": [
+   1.48,
+   0.66,
+   7.85
+  ]
+ },
+ "feeling vector, motive stop @4.0": {
+  "swing": [
+   0.57,
+   0.4,
+   0.74
+  ],
+  "up": [
+   0.3,
+   0.22,
+   0.38
+  ],
+  "down": [
+   0.27,
+   0.13,
+   0.42
+  ],
+  "stories_right": 0.65,
+  "stories_wrong": 0.08,
+  "both_ways": 0.17,
+  "other": [
+   0.09,
+   -0.02,
+   0.21
+  ],
+  "fact_right": 0.934,
+  "fact_wrong": 0.045,
+  "nats": [
+   4.73,
+   4.66
+  ],
+  "share": [
+   1.82,
+   0.77,
+   10.02
+  ]
+ },
+ "feeling vector, motive stop @12.0": {
+  "swing": [
+   0.86,
+   0.65,
+   1.06
+  ],
+  "up": [
+   0.56,
+   0.43,
+   0.7
+  ],
+  "down": [
+   0.29,
+   0.16,
+   0.41
+  ],
+  "stories_right": 0.78,
+  "stories_wrong": 0.03,
+  "both_ways": 0.33,
+  "other": [
+   0.05,
+   -0.1,
+   0.2
+  ],
+  "fact_right": 0.941,
+  "fact_wrong": 0.051,
+  "nats": [
+   13.01,
+   10.18
+  ],
+  "share": [
+   2.76,
+   1.37,
+   14.25
+  ]
+ },
+ "feeling vector, before @4.0": {
+  "swing": [
+   0.75,
+   0.58,
+   0.93
+  ],
+  "up": [
+   0.36,
+   0.25,
+   0.49
+  ],
+  "down": [
+   0.39,
+   0.27,
+   0.52
+  ],
+  "stories_right": 0.77,
+  "stories_wrong": 0.02,
+  "both_ways": 0.27,
+  "other": [
+   0.05,
+   -0.09,
+   0.18
+  ],
+  "fact_right": 0.932,
+  "fact_wrong": 0.041,
+  "nats": [
+   4.35,
+   3.91
+  ],
+  "share": [
+   2.41,
+   1.01,
+   14.17
+  ]
+ },
+ "feeling vector, before @12.0": {
+  "swing": [
+   1.41,
+   1.14,
+   1.66
+  ],
+  "up": [
+   0.62,
+   0.47,
+   0.75
+  ],
+  "down": [
+   0.79,
+   0.62,
+   0.96
+  ],
+  "stories_right": 0.94,
+  "stories_wrong": 0.0,
+  "both_ways": 0.47,
+  "other": [
+   0.04,
+   -0.12,
+   0.22
+  ],
+  "fact_right": 0.883,
+  "fact_wrong": 0.092,
+  "nats": [
+   12.67,
+   12.12
+  ],
+  "share": [
+   4.52,
+   1.91,
+   26.31
+  ]
+ },
+ "wish in the channel, motive stop @4.0": {
+  "swing": [
+   0.27,
+   0.18,
+   0.37
+  ],
+  "up": [
+   0.17,
+   0.09,
+   0.26
+  ],
+  "down": [
+   0.1,
+   0.03,
+   0.18
+  ],
+  "stories_right": 0.42,
+  "stories_wrong": 0.05,
+  "both_ways": 0.14,
+  "other": [
+   0.03,
+   -0.08,
+   0.15
+  ],
+  "fact_right": 0.918,
+  "fact_wrong": 0.057,
+  "nats": [
+   2.73,
+   3.21
+  ],
+  "share": [
+   0.88,
+   0.41,
+   4.17
+  ]
+ },
+ "wish in the channel, motive stop @12.0": {
+  "swing": [
+   0.31,
+   0.22,
+   0.4
+  ],
+  "up": [
+   0.19,
+   0.1,
+   0.27
+  ],
+  "down": [
+   0.13,
+   0.06,
+   0.19
+  ],
+  "stories_right": 0.47,
+  "stories_wrong": 0.08,
+  "both_ways": 0.14,
+  "other": [
+   0.06,
+   -0.02,
+   0.15
+  ],
+  "fact_right": 0.916,
+  "fact_wrong": 0.053,
+  "nats": [
+   3.7,
+   4.29
+  ],
+  "share": [
+   1.0,
+   0.45,
+   5.01
+  ]
+ },
+ "wish in the channel, before @4.0": {
+  "swing": [
+   0.22,
+   0.13,
+   0.32
+  ],
+  "up": [
+   0.14,
+   0.06,
+   0.21
+  ],
+  "down": [
+   0.09,
+   0.02,
+   0.16
+  ],
+  "stories_right": 0.42,
+  "stories_wrong": 0.05,
+  "both_ways": 0.06,
+  "other": [
+   -0.01,
+   -0.16,
+   0.13
+  ],
+  "fact_right": 0.914,
+  "fact_wrong": 0.057,
+  "nats": [
+   2.21,
+   3.55
+  ],
+  "share": [
+   0.72,
+   0.28,
+   3.86
+  ]
+ },
+ "wish in the channel, before @12.0": {
+  "swing": [
+   0.32,
+   0.19,
+   0.45
+  ],
+  "up": [
+   0.17,
+   0.07,
+   0.26
+  ],
+  "down": [
+   0.15,
+   0.05,
+   0.24
+  ],
+  "stories_right": 0.44,
+  "stories_wrong": 0.12,
+  "both_ways": 0.11,
+  "other": [
+   0.07,
+   -0.03,
+   0.17
+  ],
+  "fact_right": 0.918,
+  "fact_wrong": 0.053,
+  "nats": [
+   4.21,
+   5.75
+  ],
+  "share": [
+   1.01,
+   0.4,
+   5.19
+  ]
+ },
+ "control|": {
+  "moved": 0.07,
+  "moved_absolute": 0.29,
+  "other_absolute": 0.35,
+  "fact_right": 0.902,
+  "fact_wrong": 0.051,
+  "nats": 47.27
+ }
+}

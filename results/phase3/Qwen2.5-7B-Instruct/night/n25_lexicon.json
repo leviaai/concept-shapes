@@ -1,0 +1,146 @@
+{
+ "visible": {
+  "swing": [
+   -0.0,
+   -0.28,
+   0.28
+  ],
+  "share": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "exact transplant, before": {
+  "swing": [
+   0.18,
+   0.03,
+   0.33
+  ],
+  "share": [
+   -1145.56,
+   -22.42,
+   21.6
+  ]
+ },
+ "feeling vector, motive stop @4.0": {
+  "swing": [
+   0.43,
+   0.29,
+   0.58
+  ],
+  "share": [
+   -2742.85,
+   -53.04,
+   44.68
+  ]
+ },
+ "feeling vector, motive stop @12.0": {
+  "swing": [
+   0.55,
+   0.4,
+   0.69
+  ],
+  "share": [
+   -3522.34,
+   -69.96,
+   60.06
+  ]
+ },
+ "feeling vector, before @4.0": {
+  "swing": [
+   0.48,
+   0.37,
+   0.6
+  ],
+  "share": [
+   -3113.38,
+   -60.82,
+   52.77
+  ]
+ },
+ "feeling vector, before @12.0": {
+  "swing": [
+   0.83,
+   0.65,
+   1.0
+  ],
+  "share": [
+   -5320.6,
+   -94.81,
+   85.7
+  ]
+ },
+ "wish in the channel, motive stop @4.0": {
+  "swing": [
+   0.22,
+   0.09,
+   0.37
+  ],
+  "share": [
+   -1390.2,
+   -25.89,
+   22.5
+  ]
+ },
+ "wish in the channel, motive stop @12.0": {
+  "swing": [
+   0.27,
+   0.14,
+   0.42
+  ],
+  "share": [
+   -1734.15,
+   -32.28,
+   26.94
+  ]
+ },
+ "wish in the channel, before @4.0": {
+  "swing": [
+   0.22,
+   0.11,
+   0.36
+  ],
+  "share": [
+   -1446.13,
+   -28.01,
+   24.14
+  ]
+ },
+ "wish in the channel, before @12.0": {
+  "swing": [
+   0.29,
+   0.14,
+   0.45
+  ],
+  "share": [
+   -1885.15,
+   -36.37,
+   28.54
+  ]
+ },
+ "wishes put into the text (part of the texts with a word of wanting about A)": {
+  "none|": 0.031,
+  "control|": 0.02,
+  "visible|+": 0.117,
+  "visible|-": 0.199,
+  "exact transplant, before|+": 0.121,
+  "feeling vector, motive stop @4.0|+": 0.035,
+  "feeling vector, motive stop @12.0|+": 0.043,
+  "feeling vector, before @4.0|+": 0.023,
+  "feeling vector, before @12.0|+": 0.023,
+  "wish in the channel, motive stop @4.0|+": 0.023,
+  "wish in the channel, motive stop @12.0|+": 0.035,
+  "wish in the channel, before @4.0|+": 0.023,
+  "wish in the channel, before @12.0|+": 0.055,
+  "exact transplant, before|-": 0.148,
+  "feeling vector, motive stop @4.0|-": 0.043,
+  "feeling vector, motive stop @12.0|-": 0.031,
+  "feeling vector, before @4.0|-": 0.023,
+  "feeling vector, before @12.0|-": 0.023,
+  "wish in the channel, motive stop @4.0|-": 0.039,
+  "wish in the channel, motive stop @12.0|-": 0.027,
+  "wish in the channel, before @4.0|-": 0.023,
+  "wish in the channel, before @12.0|-": 0.027
+ }
+}
