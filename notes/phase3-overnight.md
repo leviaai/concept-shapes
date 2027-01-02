@@ -817,3 +817,32 @@ Unedited: A 4.25, facts right .897.
 | sentence after it, priced @24 | 1.33 [1.14, 1.54] | 1.20 | .11 [.04, .19] | .870 | -1.4 (-4.9) | 16 |
 
 Confirmed: with the event's own words untouched the facts stay where the open motive has them, at the same swing as the edit on all words at 5 nats. By the letter of the tolerances neither passes: the other person's interval ends at .18 (limit .15), and the facts' low end sits on the limit.
+
+**Where the facts go in the confirmation** (06:34 UTC, fin1, CPU). Facts right by cell (unedited: event happens .844, does not .950):
+
+| edit | happens, happier | happens, unhappier | does not, happier | does not, unhappier |
+|---|---|---|---|---|
+| recipe @5 | .869 | .844 | .869 | .925 |
+| recipe @12 | .881 | **.762** | **.688** | .931 |
+| channel @12 | .869 | **.787** | **.794** | .931 |
+| open motive | .894 | .856 | .887 | .900 |
+
+Where the asked feeling fits the event, a strong edit costs nothing (1 point against unedited, either way); **all of the loss is where feeling and event are at odds**: the writer then changes the event to fit the feeling (up to 26 points). The open motive does not lose them, because it gives a reason. So the target and the protected thing are tied in the model's own distribution (an unhappy person whose wish came true is rare unless a reason is known), and the loss at high strength is the writer keeping its text likely, not noise from the edit. That answers the brief's question about interacting attributes: with no reason in the text, "change the feeling, keep the facts" is asked against the model's own joint distribution, and strength buys it only by letting the facts give way.
+The swing is also more even than the open motive's: recipe @5 .94 (happens) and .80 (does not); open motive 1.60 and .52.
+
+**With intervals, and on two sets** (06:39 UTC, `phase3.night.odds`; points of facts against the unedited texts of the same stories):
+
+| arm | feeling fits the event | feeling at odds with it | difference |
+|---|---|---|---|
+| channel @12, new families | +.3 [-3.4, 4.1] | -10.6 [-16.3, -5.9] | **-10.9 [-16.3, -5.9]** |
+| channel @12, development (n4) | +2.0 [-2.0, 5.9] | -7.8 [-12.1, -3.5] | **-9.8 [-15.6, -3.9]** |
+| channel @12, development (n33, other texts) | +.3 | -10.7 | -10.9 [-17.7, -3.9] |
+| recipe @12, new | +.9 [-2.8, 4.7] | -17.2 [-24.1, -10.6] | -18.1 [-25.0, -11.3] |
+| recipe @5, new | .0 [-4.1, 3.7] | -4.1 [-7.5, -.9] | -4.1 [-8.1, .3] |
+| sentence behind the event @12, new | +2.0 [-.2, 4.2] | -3.1 [-7.0, .6] | -5.2 [-8.9, -1.3] |
+| ordinary steering @12, new | +.9 | -3.7 | -4.7 [-9.1, -.3] |
+| **the feeling itself written into the text**, new | +2.2 [-2.2, 6.6] | -5.6 [-11.9, .0] | **-7.8 [-13.4, -2.8]** |
+| open motive, new | .0 | -2.5 | -2.5 [-7.5, 2.5] |
+
+Seen first in one cell on development, then split this way after looking at the new set, so the split is exploratory on fin1 and is checked again on the second seed (fin2, not written yet). **Prediction for fin2:** channel @12 and recipe @12: fitting within 4 points of unedited, at odds at least 6 lower than fitting.
+Even the plain sentence "A was glad about it" does it. So this is not noise of the edit: the writer keeps feeling and event in agreement, and with no reason given it bends the event. Only the edit weighed by heads does not show it (-.9 [-5.0, 3.1]), with a loss in both cells instead.
