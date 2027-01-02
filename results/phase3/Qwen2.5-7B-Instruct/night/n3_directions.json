@@ -1,0 +1,108 @@
+{
+ "cosines": {
+  "mean difference": {
+   "mean difference": 1.0,
+   "own, raw units": 0.0,
+   "own, natural units": 0.01,
+   "own, in the span": 0.225,
+   "own, values": 0.033,
+   "mean difference, one kind": 0.626,
+   "own, in the span, one kind": 0.296,
+   "all, natural units": 0.031,
+   "all, in the span": 0.589
+  },
+  "own, raw units": {
+   "mean difference": 0.0,
+   "own, raw units": 1.0,
+   "own, natural units": 0.009,
+   "own, in the span": 0.0,
+   "own, values": 0.007,
+   "mean difference, one kind": 0.0,
+   "own, in the span, one kind": 0.0,
+   "all, natural units": 0.004,
+   "all, in the span": 0.0
+  },
+  "own, natural units": {
+   "mean difference": 0.01,
+   "own, raw units": 0.009,
+   "own, natural units": 1.0,
+   "own, in the span": 0.026,
+   "own, values": 0.751,
+   "mean difference, one kind": 0.027,
+   "own, in the span, one kind": 0.031,
+   "all, natural units": 0.451,
+   "all, in the span": 0.019
+  },
+  "own, in the span": {
+   "mean difference": 0.225,
+   "own, raw units": 0.0,
+   "own, natural units": 0.026,
+   "own, in the span": 1.0,
+   "own, values": 0.038,
+   "mean difference, one kind": 0.19,
+   "own, in the span, one kind": 0.45,
+   "all, natural units": 0.027,
+   "all, in the span": 0.608
+  },
+  "own, values": {
+   "mean difference": 0.033,
+   "own, raw units": 0.007,
+   "own, natural units": 0.751,
+   "own, in the span": 0.038,
+   "own, values": 1.0,
+   "mean difference, one kind": 0.064,
+   "own, in the span, one kind": 0.058,
+   "all, natural units": 0.382,
+   "all, in the span": 0.04
+  },
+  "mean difference, one kind": {
+   "mean difference": 0.626,
+   "own, raw units": 0.0,
+   "own, natural units": 0.027,
+   "own, in the span": 0.19,
+   "own, values": 0.064,
+   "mean difference, one kind": 1.0,
+   "own, in the span, one kind": 0.473,
+   "all, natural units": 0.047,
+   "all, in the span": 0.429
+  },
+  "own, in the span, one kind": {
+   "mean difference": 0.296,
+   "own, raw units": 0.0,
+   "own, natural units": 0.031,
+   "own, in the span": 0.45,
+   "own, values": 0.058,
+   "mean difference, one kind": 0.473,
+   "own, in the span, one kind": 1.0,
+   "all, natural units": 0.035,
+   "all, in the span": 0.321
+  },
+  "all, natural units": {
+   "mean difference": 0.031,
+   "own, raw units": 0.004,
+   "own, natural units": 0.451,
+   "own, in the span": 0.027,
+   "own, values": 0.382,
+   "mean difference, one kind": 0.047,
+   "own, in the span, one kind": 0.035,
+   "all, natural units": 1.0,
+   "all, in the span": 0.038
+  },
+  "all, in the span": {
+   "mean difference": 0.589,
+   "own, raw units": 0.0,
+   "own, natural units": 0.019,
+   "own, in the span": 0.608,
+   "own, values": 0.04,
+   "mean difference, one kind": 0.429,
+   "own, in the span, one kind": 0.321,
+   "all, natural units": 0.038,
+   "all, in the span": 1.0
+  }
+ },
+ "lam": [
+  1.0,
+  1.0,
+  1.0
+ ]
+}

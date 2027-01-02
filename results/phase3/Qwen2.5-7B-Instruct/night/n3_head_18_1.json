@@ -1,0 +1,47 @@
+{
+ "block": 0.181,
+ "one_for_all_tokens": 0.174,
+ "by kind, its own difference": {
+  "outcome": 0.16,
+  "outcome stop": 0.145,
+  "after": 0.119,
+  "after name": 0.144,
+  "after stop": 0.146
+ },
+ "by kind, the common difference": {
+  "head": 0.089,
+  "stake": 0.15,
+  "motive": 0.13,
+  "motive stop": 0.155,
+  "bridge": 0.16,
+  "outcome": 0.156,
+  "outcome stop": 0.169,
+  "after": 0.124,
+  "after name": 0.148,
+  "after stop": 0.165,
+  "B": 0.032,
+  "B stop": 0.07,
+  "task": 0.121,
+  "end": 0.106
+ },
+ "common difference on every token of the prompt": 0.136,
+ "common difference on the whole story": 0.142,
+ "regression in the head, five kinds": {
+  "0.1": 0.135,
+  "1.0": 0.177,
+  "10.0": 0.21,
+  "100.0": 0.196
+ },
+ "regression in the head, one for all": {
+  "0.1": 0.184,
+  "1.0": 0.212,
+  "10.0": 0.207,
+  "100.0": 0.189
+ },
+ "regression in the head, all 14 kinds": {
+  "0.1": 0.152,
+  "1.0": 0.172,
+  "10.0": 0.172,
+  "100.0": 0.153
+ }
+}

@@ -70,16 +70,22 @@ class Prompts:
     def record(self, e=None):
         """keys and values of the prompt, before rotation: {part: [rows, columns, width]}"""
         K = {}; H = self.hooks(e) + [self.b.module(p).register_forward_hook(lambda _, __, o, p=p: K.__setitem__(p, o.detach().clone())) for p in self.b.parts]
-        try: self.fill(None)
+        try: self.fill(None, fresh=True)
         finally: [h.remove() for h in H]
         return K
 
     @torch.inference_mode()
-    def fill(self, e=None, clean=None):
-        """memory of all prompt tokens but the last"""
+    def fill(self, e=None, clean=None, fresh=False):
+        """memory of all prompt tokens but the last. The unedited memory is read once and kept: a late edit starts from it (fresh: read it anew, for hooks that come from outside)"""
+        plain = not e or (e.get("mode") == "late" and not e.get("swap") and e.get("S") is None)
+        if plain and not fresh and getattr(self, "kept", None) is not None:
+            C = DynamicCache(); [C.update(k, v, l) for l, (k, v) in enumerate(self.kept)]
+            if e: self.late(C, e)
+            return C
         H = self.hooks(e, clean); C = DynamicCache()
         try: self.b.m.model(self.x[:, :-1], attention_mask=self.mask[:, :-1], position_ids=self.pos[:, :-1], past_key_values=C, use_cache=True)
         finally: [h.remove() for h in H]
+        if plain and not fresh: self.kept = [(L.keys, L.values) for L in C.layers]
         if e and e.get("mode") == "late": self.late(C, e)
         return C
 

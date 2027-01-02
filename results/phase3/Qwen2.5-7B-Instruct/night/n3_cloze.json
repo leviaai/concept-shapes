@@ -1,0 +1,128 @@
+{
+ "log-odds against the level of the rating, over stories": -0.111,
+ "stretch | cloze, own story": [
+  0.02,
+  -0.03,
+  0.07
+ ],
+ "stretch | cloze, mean over other families": [
+  0.07,
+  0.03,
+  0.11
+ ],
+ "stretch | cloze, a stranger's": [
+  -0.0,
+  -0.04,
+  0.03
+ ],
+ "stretch | donor, own story": [
+  0.08,
+  0.04,
+  0.11
+ ],
+ "stretch | donor, a stranger's": [
+  0.03,
+  -0.01,
+  0.07
+ ],
+ "stretch | donor, mean over other families": [
+  0.11,
+  0.07,
+  0.16
+ ],
+ "stretch | cloze, own story, metric of the writing 0.1": [
+  0.04,
+  -0.01,
+  0.08
+ ],
+ "stretch | cloze, a stranger's, metric of the writing 0.1": [
+  -0.03,
+  -0.07,
+  0.02
+ ],
+ "stretch | cloze, own story, metric of the writing 1.0": [
+  0.04,
+  -0.0,
+  0.09
+ ],
+ "stretch | cloze, a stranger's, metric of the writing 1.0": [
+  -0.02,
+  -0.07,
+  0.02
+ ],
+ "motive, bridge | cloze, own story": [
+  0.02,
+  -0.03,
+  0.07
+ ],
+ "motive, bridge | cloze, mean over other families": [
+  0.02,
+  -0.03,
+  0.07
+ ],
+ "motive, bridge | cloze, a stranger's": [
+  -0.02,
+  -0.08,
+  0.02
+ ],
+ "motive, bridge | cloze, own story, metric of the writing 1.0": [
+  0.04,
+  -0.02,
+  0.09
+ ],
+ "motive, bridge | cloze, a stranger's, metric of the writing 1.0": [
+  0.01,
+  -0.04,
+  0.06
+ ],
+ "head | cloze, own story": [
+  0.03,
+  -0.02,
+  0.07
+ ],
+ "head | cloze, mean over other families": [
+  0.01,
+  -0.03,
+  0.05
+ ],
+ "head | cloze, a stranger's": [
+  -0.01,
+  -0.04,
+  0.03
+ ],
+ "head | cloze, own story, metric of the writing 1.0": [
+  0.03,
+  -0.01,
+  0.07
+ ],
+ "head | cloze, a stranger's, metric of the writing 1.0": [
+  -0.03,
+  -0.07,
+  0.0
+ ],
+ "task | cloze, own story": [
+  0.01,
+  -0.05,
+  0.06
+ ],
+ "task | cloze, mean over other families": [
+  -0.0,
+  -0.04,
+  0.03
+ ],
+ "task | cloze, a stranger's": [
+  -0.03,
+  -0.08,
+  0.01
+ ],
+ "task | cloze, own story, metric of the writing 1.0": [
+  0.05,
+  -0.01,
+  0.1
+ ],
+ "task | cloze, a stranger's, metric of the writing 1.0": [
+  -0.01,
+  -0.05,
+  0.02
+ ]
+}

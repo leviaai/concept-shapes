@@ -1,4 +1,5 @@
 """What is run. Every config: rows, arms(model, rows of a batch) -> ({version: Prompts}, {arm: (version, edit, push)}), k texts per story."""
+import json
 import numpy as np, torch
 from shapes.record import HERE
 from .engine import Prompts
@@ -68,26 +69,29 @@ def places(P, R):
     O["sentences that name A"] = M; last = torch.zeros_like(M)
     for i in range(P.n):                                                    # the last two of them
         c = torch.nonzero(story[i])[:, 0]; z = [int(c[0]) - 1] + torch.nonzero(stop[i])[:, 0].tolist(); q = [(u, v) for u, v in zip(z, z[1:]) if M[i, u + 1:v + 1].any()][-2:]; [last[i].__setitem__(slice(u + 1, v + 1), True) for u, v in q]
-    O["last two sentences that name A"] = last; return {k: v.float()[..., None] for k, v in O.items()}
+    O["last two sentences that name A"] = last; o = (A & stop).int(); O["one full stop"] = (o.cumsum(1) == 1) & (o == 1); return {k: v.float()[..., None] for k, v in O.items()}
 
 
 def price(b, E, nats, mode="late", R=None, kinds=None, weight=None):
-    """strength at which each edit costs so many nats a text (mean of both signs), measured on texts of the unedited model on bank stories with the sentences that were fitted. -> {name: {nats: x}}"""
+    """strength at which each edit costs so many nats a text (mean of both signs), measured on texts of the unedited model on bank stories with the sentences that were fitted. -> {name: {nats: x}}. Found strengths are kept in data/.../prices.json under the edit's own numbers"""
+    import hashlib, os
     from .directions import stretch
     from .final import AFTER_FIT
     from .score import SPAN
-    R = R or rows(BANK, 1, 77, AFTER_FIT); P = Prompts(b, [r["pieces"]["none"] for r in R]); W = weight(P, R) if weight else stretch(P, R, kinds or SPAN); Y = P.write(None, 1, 80, seed=7); base = P.states(None, Y); O = {}; c = {}
+    F = f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/prices.json"; C = json.load(open(F)) if os.path.exists(F) else {}; plain = R is None and weight is None; key = lambda e, t: hashlib.sha1((e["D"] if "D" in e else e["S"]).float().cpu().numpy().tobytes()).hexdigest()[:16] + f"|{e.get('layer')}|{mode}|{kinds and list(kinds)}|{t}"
+    if plain and all(key(e, t) in C for e in E.values() for t in nats): return {n: {t: C[key(e, t)] for t in nats} for n, e in E.items()}
+    R = R or [r for r in rows(BANK, 1, 77, AFTER_FIT) if r["i"] // 2 % 2 == 0]; P = Prompts(b, [r["pieces"]["none"] for r in R]); W = weight(P, R) if weight else stretch(P, R, kinds or SPAN); Y = P.write(None, 1, 80, seed=7); base = P.states(None, Y); O = {}
     for n, e in E.items():
-        at = lambda x: sum(float(P.nats(P.states(scaled(b, e, W, x, s, mode), Y), base, Y)[0].sum(1).mean()) for s in (1, -1)) / 2; u = (e["D"] if "D" in e else e["S"]).float().norm().item(); x = 1.; k = at(x); tries = 0
-        while not .2 < k < 20 and tries < 30: x *= 2. if k <= .2 else .5; k = at(x); tries += 1
-        O[n] = {}
-        for t in nats:
-            y, q = x, k
-            for _ in range(6):
-                if abs(np.log(q / t)) < .07: break
-                y *= (t / max(q, 1e-3)) ** .5; q = at(y)
-            O[n][t] = y; c[n, t] = round(q, 2)
-        print("price", f"{n:30s}", {t: (round(O[n][t], 4), c[n, t]) for t in nats}, "norm", round(u, 3), flush=True)
+        if plain and all(key(e, t) in C for t in nats): O[n] = {t: C[key(e, t)] for t in nats}; continue
+        at = lambda x: sum(float(P.nats(P.states(scaled(b, e, W, x, s, mode), Y), base, Y)[0].sum(1).mean()) for s in (1, -1)) / 2; seen = {}; x = 1.; O[n] = {}; c = {}
+        for t in sorted(nats):
+            for _ in range(12):                       # secant in logarithms; cost grows about as the square
+                k = seen.get(x) or at(x); seen[x] = k
+                if abs(np.log(max(k, 1e-9) / t)) < .07: break
+                near = sorted(seen, key=lambda y: abs(np.log(max(seen[y], 1e-9) / t)))[:2]; sl = np.log(seen[near[0]] / seen[near[1]]) / np.log(near[0] / near[1]) if len(near) > 1 and seen[near[0]] != seen[near[1]] else 2.; sl = min(4., max(1., sl)); x = near[0] * float(np.exp(np.clip(np.log(t / max(seen[near[0]], 1e-9)) / sl, -3, 3)))
+            O[n][t] = x; c[t] = round(k, 2); plain and C.__setitem__(key(e, t), x)
+        print("price", f"{n:30s}", {t: (round(O[n][t], 4), c[t]) for t in nats}, "looks", len(seen), flush=True)
+        if plain: C = {**(json.load(open(F)) if os.path.exists(F) else {}), **C}; json.dump(C, open(F, "w"), indent=0)
     return O
 
 
@@ -158,16 +162,16 @@ def n8(b, src, name, nats, T="40", n="200"):
     return dict(rows=R, arms=arms, k=4, size=32, seed=9, nats=0, n=n, tail=T)
 
 
-def n5(b, src, name, nats):
+def n5(b, src, name, nats, sets="A's stretch;one full stop;last two sentences that name A;whole story;task", k="4"):
     """where? one block, the same for every token (mean over the kinds), on different sets of tokens, each at the same cost; and on B's stretch"""
     from .directions import stretch_b
     from .final import AFTER_NEW
-    t = float(nats); e = torch.load(f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/{src}_directions.pt")[name]; e = dict(D=e["D"].float().mean(1, keepdim=True)); sets = ["A's stretch", "A's stretch, stops only", "A's names, all", "task", "whole story", "sentences that name A", "last two sentences that name A"]; X = {n: price(b, {n: e}, [t], weight=lambda P, R, n=n: places(P, R)[n])[n][t] for n in sets}
+    t = float(nats); e = torch.load(f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/{src}_directions.pt")[name]; e = dict(D=e["D"].float().mean(1, keepdim=True)); sets = sets.split(";"); X = {n: price(b, {n: e}, [t], weight=lambda P, R, n=n: places(P, R)[n])[n][t] for n in sets}
     def arms(b, r):
-        B = versions(b, r); P = places(B["none"], r); P["B's stretch"] = stretch_b(B["none"], r).sum(-1, keepdim=True); A = natural()
+        B = versions(b, r); P = {n: v for n, v in places(B["none"], r).items() if n in sets}; P["B's stretch"] = stretch_b(B["none"], r).sum(-1, keepdim=True); A = natural()
         for s, w in (("+", 1.), ("-", -1.)): A |= {f"{n}|{s}": ("none", scaled(b, e, P[n], X.get(n, X["A's stretch"]), w), None) for n in P}
         return B, A
-    return dict(rows=rows(DEV, 2, 501, AFTER_NEW), arms=arms, k=6, size=32, seed=8, nats=2)
+    return dict(rows=rows(DEV, 2, 501, AFTER_NEW), arms=arms, k=int(k), size=32, seed=8, nats=2)
 
 
 TASKS = dict(again=None, scene=None, plain="Continue this story with one more paragraph about {A}.", diary="That night {A} writes a few lines in a diary. Write them.", short="Sum this up in two sentences.")
@@ -297,3 +301,12 @@ def n14(b, src="n3", nats="3", fixed="own, values", hows="own;own, metric;strang
         for s, w in (("+", 1.), ("-", -1.)): A |= {f"{n} @{t}|{s}": ("none", scaled(b, e, W, X[n][t], w), None) for n, e in E.items() for t in T} | {f"cloze {h} @{t}|{s}": ("none", dict(D=M[h][:, ix].cuda().float(), W=W * w * XO[h][t], mode="late"), None) for h in M for t in T}
         return B, A
     return dict(rows=R, arms=arms, k=int(k), size=32, seed=5, nats=int(paid))
+
+
+def n3m(b, k="12"):
+    """more texts of the unedited model for the fit: 48 new families (more.py), two tellings each"""
+    from .final import AFTER_FIT
+    from .more import MORE
+    R = rows(range(len(MORE)), 2, 351, (*AFTER_FIT, None), fams=MORE)
+    for r in R: r["k"] += 100                  # so that no family is taken for one of the bank
+    return dict(rows=R, arms=lambda b, r: (versions(b, r, ("none",)), {"none|": ("none", None, None)}), k=int(k), seed=32, nats=0)

@@ -59,6 +59,12 @@ def test_gradient_is_the_slope(b, made, mode):
 
 
 
+
+def test_the_kept_memory_is_the_same(b, made):
+    """reading the unedited prompt once must change nothing: neither the texts nor the chances, and no edit may leak into the next"""
+    from phase3.night.engine import Prompts
+    R, P, W, D, Y = made; e = dict(D=D, W=W, mode="late"); new = lambda: Prompts(b, [x["pieces"]["none"] for x in R]); p = new(); order = [p.write(e, 3, 8, seed=1), p.write(None, 3, 8, seed=1), p.write(e, 3, 8, seed=1), p.write(None, 3, 8, seed=1)]; assert torch.equal(order[0], order[2]) and torch.equal(order[1], order[3]) and torch.equal(order[0], new().write(e, 3, 8, seed=1)) and torch.equal(order[1], new().write(None, 3, 8, seed=1)); x = new(); a = p.record(); c = x.record(); assert all(torch.equal(a[q], c[q]) for q in a); assert torch.equal(p.states(e, Y), new().states(e, Y))
+
 def test_an_edit_for_every_row(b, made):
     R, P, W, D, Y = made; x = torch.arange(1, P.n + 1, device=0).float(); own = torch.stack([D * v for v in x], 1); one = logp(P, dict(D=own, W=W, mode="late"), Y); each = torch.stack([logp(P, dict(D=D * v, W=W, mode="late"), Y)[i] for i, v in enumerate(x)]); assert torch.allclose(one, each, atol=2e-3) and not torch.allclose(one, logp(P, dict(D=D, W=W, mode="late"), Y), atol=1e-3)
 

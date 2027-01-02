@@ -159,3 +159,56 @@ Predictions: efficiency inside a story: own cloze gradient .30 or more against .
 **Where N14 leads if it holds** (written 01:16 UTC, before its test). It would be the first brief's constrained problem solved in each story by itself: minimise δ'Fδ with ⟨g_target, δ⟩ = τ and ⟨g_protected, δ⟩ = 0, where every g is one backward pass through a *sentence* ("A is glad about it", "B is glad about it", "A did win the vote"), and F comes once from a bank of the model's own texts. No donor, no labels, any concept that can be said, any person who can be named, and the gradient itself says where to edit. Known danger: making a sentence likely is not the same as making the writing follow it (phase 3: probes overstate). So the writing stays the only test.
 
 Technical: `auto.py` looked for `n3_geom.json`, the file is `n3_geometry.json`; fits put back into the queue (no card time lost, N14 ran in between).
+
+**N14, result: dropped by its own rule** (01:18 UTC; 192 bank stories, 2,974 unedited texts, nothing written). Efficiency inside a story, mean over stories:
+
+| direction at A's outcome and aftermath | efficiency |
+|---|---|
+| own cloze gradient | .02 [−.03, .07] |
+| own cloze gradient, metric of the writing | .04 [.00, .09] |
+| a stranger's cloze gradient | .00 |
+| donor of the story itself | .08 [.04, .11] |
+| a stranger's donor | .03 [−.01, .07] |
+| **mean donor of the other families** | **.11 [.07, .16]** |
+
+The same at the motive, the system message and the task (.01 to .04). Limit was .20. My prediction (.30 or more) was badly wrong.
+- **What makes "A is glad about it" likely is not what makes the retelling a happier one.** The two slopes are close to orthogonal in the same story at the same entries. This explains an old riddle of this project in one sentence: edits tuned on the model's own answer (P8, P12, phase 2's strength by own rating, the cloze probe of Y5 and Y6) look strong on the probe and weak in the writing, because they climb a different hill. It is a statement about *control*, not about reading.
+- The donor of the story itself is *less* efficient than the mean donor of other families (.08 against .11): what is particular to a donor costs nats and does nothing. This is the averaging law of the CPU model, now measured on slopes.
+
+**The mean difference taken apart** (01:18 UTC, `phase3.night.weigh`, `directions`; slopes of unedited texts, unseen families).
+- Efficiency of the whole block .093; **keys alone −.064, values alone .151**. The keys of Y11's block push the rating the wrong way and take a third of the movement back. Nobody asked for that before; Y11 changed both.
+- One weight for every layer (56 numbers): .176; for every layer and kind (280): .197; **for every head (224): .214**, as good as the full regression with 143,000 numbers (.18 to .23). So the learned gain is mostly a matter of *which heads*, not of new directions inside them.
+- Movement comes from layers 16 to 21 (values), layer 19 alone half of it.
+- Cosines in natural units between the mean difference and the fitted edits: .01 to .04 (full regression), .23 (in the span). An edit foretold to be twice as good is almost orthogonal to the one that works.
+Predictions for N4 and N4b (added now, before any of it was read): at 3 nats, values only 1.5 times the swing of the whole block; keys only about zero or the wrong way; weighed by head or by layer and kind about 2 times.
+
+**N14 reopened.** Its positive control failed: over stories the log-odds of "A is glad about it" do not follow the level of the writing (r = −.11). A readout that reads nothing proves nothing about control. `readout.py` tests five frames; if one follows the writing (r ≥ .5), its gradient is tested in the same way; if none does, N14 stays inconclusive in this form and is closed.
+
+Technical (01:22 UTC): the search for equal cost took 50 s an edit. Now a secant search in logarithms on 24 stories, with found strengths kept (`prices.json`); N4 was stopped after three of nine edits had been priced (nothing written yet) and started again together with its follow-up. 48 new families for fitting only written (`more.py`; largest word overlap with a final family .38, as between the old sets).
+
+### N15. One head is enough? (01:23 UTC, `phase3.night.few`, slopes only so far)
+
+Forward choice of key-value heads of the mean difference, one weight a head, chosen and weighed on training families only. Held-out correlation with 1, 2, 4, 8, 24 heads: **.174**, .174, .172, .167, .169; whole block of 224 heads as it is .093. All six folds choose the same first head: **values of layer 18, head 1** (v18.1), five of six v19.3 second. Alone: v18.1 .181, v19.3 .158, v16.0 .114, the neighbour v18.2 .083.
+So 128 numbers a kind of token (0.45 % of the block) carry what the block has to give, and the other 223 heads add nats and next to no movement.
+Predictions for the writing (added to N4 before it ran): v18.1 alone at 3 and 12 nats moves at least 1.5 times as far as the whole block at equal nats; its neighbour v18.2 (control) less than the whole block. If v18.1 is not better than the block, the slope at zero does not carry over to edits of useful size.
+- What v18.1 writes, read through the unembedding (`lens18.py`): nothing readable, neither for single query heads nor together. It does not push feeling words out directly; whatever it does goes through the layers above. (The plain logit lens at layer 18 of 28 is weak evidence either way.)
+
+**Inside head v18.1** (01:24 UTC, `onehead.py`, slopes, unseen families; nothing written yet).
+- One common vector of 128 numbers for all tokens: .174; the same vector on **one token**, A's outcome full stop: **.169**; on A's other tokens .12 to .17, also on the sentences before the outcome (.13 to .16). Places do not add up (all together .174): the head reads the same thing from whichever of A's tokens it looks at.
+- On B's tokens .03, on B's full stop .07: the same vector there has nearly no slope for A. So the *place* says whom it is about and the *vector* what is said.
+- On every token of the prompt .136, on the whole story .142: without any placement three quarters are kept.
+- Regression inside the 128 dimensions .21 (one for all tokens), all 224 heads and five kinds .18 to .23: the mean difference in this one head is 80 % of the best that any fit has reached.
+Prediction for N5 (writing): equal nats, one token against the whole stretch: at least .8 of the swing at 3 nats, less at 12; on B's stretch it moves B and not A.
+
+### N16. Which head carries which concept? (01:26 UTC, `headmap.py`, slopes, unseen families; regression inside the 128 dimensions of each of 224 heads, one vector for all of A's tokens)
+
+| rating | best heads (held-out correlation) |
+|---|---|
+| happy | v18.1 .21, v14.3 .21, v18.2 .20, v16.0 .19, v19.3 .19 |
+| surprise | v18.2 .22, v21.3 .21, v18.0 .19, v16.0 .19 |
+| strength | v19.3 .21, v18.2 .19, v18.1 .18, v19.0 .17 |
+| hope | v19.3 .23, v18.2 .17, v19.0 .17 |
+| accept | v19.3 .19, v18.2 .18, v16.0 .17 |
+
+The same handful of **value** heads in layers 14 to 21 carries every rating; no key head is among the first six of any. What differs is the direction inside the head (cosines in v18.1: happy to accept .81, hope .73, surprise .32, strength .20). Picture: a small channel through which the writing reads "what there is to say about this person", and concepts are directions in it. With the other ratings taken out, surprise keeps .21 and strength .17 (distinct concepts), accept .09 and hope .11 (mostly happy by another name).
+Forecast to be tested in writing (N7): one vector in one head for surprise (v18.2) and for strength (v19.3), 4 nats: each moves its own rating most, in units of its spread; the "rest held" versions move happy by less than half as much as the plain ones.

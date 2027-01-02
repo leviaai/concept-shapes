@@ -59,13 +59,22 @@ def test(model, out, name=""):
     lv = np.array([np.nanmean([f0[j] for j, t in enumerate(Z["jobs"]) if t["i"] == i and t["arm"] == "none|"]) for i in range(len(R))]); O["log-odds against the level of the rating, over stories"] = round(float(np.corrcoef(lv, C["L"].numpy())[0, 1]), 3); print("log-odds against level", O["log-odds against the level of the rating, over stories"]); json.dump(O, open(f"{HERE}/results/phase3/{short(model)}/night/{name or out}_cloze.json", "w"), indent=1)
 
 
-def maker(b, out, how, lam=1., mix=0.):
-    """-> f(R): an edit for every story of R, [parts, stories, kinds, width], each with first-order cost 1/2 nat under the metric of the bank's texts. how: "own" | "own, metric" | "stranger" """
-    model = b.name; Z = load(model, out); _, _, sc = natural(model, out); sp = [ROLES.index(r) for r in SPAN]; _, _, _, _, S, _ = centred(dict(Z, S=Z["S"][:, sp])); del Z; S = S.cuda(); sc = sc.cuda()[:, 0][None, None]; m = metric(S, sc, lam)
+STATEMENTS = dict(feeling=(WORDS, FRAME), surprise=((("surprised", "not surprised"), ("astonished", "unmoved")), "{A} is {w} by it."), strength=((("strong", "weak"), ("calm", "shaken")), "{A} is {w}."), wanted=((("what", "not what"), ("exactly what", "the opposite of what")), "This is {w} {A} wanted."))
+
+
+def held(m, g, H):
+    """least cost under the metric with slope on g, and none on any of H [list of the same shape]: m(g) less what it would do to H"""
+    d = m(g); dot = lambda a, b: (a * b).flatten(1).sum(1); M = [m(h) for h in H]; A = torch.stack([torch.stack([dot(h, x) for x in M], -1) for h in H], 1); c = torch.linalg.solve(A + 1e-6 * A.diagonal(dim1=1, dim2=2).mean() * torch.eye(len(H), device=A.device), torch.stack([dot(h, d) for h in H], -1)[..., None])[..., 0]; return d - sum(c[:, j].view(-1, 1, 1, 1) * M[j] for j in range(len(H)))
+
+
+def maker(b, out, how, lam=1., kinds=SPAN):
+    """-> f(R): an edit for every story of R, [parts, stories, kinds, width], each with first-order cost 1/2 nat under the metric of the bank's texts.
+    how: words apart by ", ": "own" or "stranger"; "metric"; "B held" (the same statement about the other person gets no slope); a key of STATEMENTS (default: feeling); "about B" """
+    model = b.name; Z = load(model, out); _, _, sc = natural(model, out); sp = [ROLES.index(r) for r in kinds]; _, _, _, _, S, _ = centred(dict(Z, S=Z["S"][:, sp])); del Z; S = S.cuda(); sc = sc.cuda()[:, 0][None, None]; m = metric(S, sc, lam); how = how.split(", "); what = next((w for w in how if w in STATEMENTS), "feeling"); words, frame = STATEMENTS[what]
     def f(R):
-        G, _ = own(b, R); g = G[:, sp].float().cuda(); e = [r["k"] for r in R]; n = len(R)
-        if how == "stranger": g = g[torch.tensor([next((j % n for j in range(i + 1, i + n) if e[j % n] != e[i]), (i + 1) % n) for i in range(n)], device=0)]
-        d = m(g) if "metric" in how else g * sc ** 2; q = torch.einsum("nrpd,mrpd->nm", S, d); return (d / q.pow(2).mean(0).sqrt().view(-1, 1, 1, 1)).permute(2, 0, 1, 3)
+        g = own(b, R, words=words, frame=frame, who="b" if "about B" in how else "a")[0][:, sp].float().cuda(); e = [r["k"] for r in R]; n = len(R)
+        if "stranger" in how: g = g[torch.tensor([next((j % n for j in range(i + 1, i + n) if e[j % n] != e[i]), (i + 1) % n) for i in range(n)], device=0)]
+        H = [own(b, R, words=words, frame=frame, who="b")[0][:, sp].float().cuda()] if "B held" in how else []; d = held(m, g, H) if H else m(g) if "metric" in how else g * sc ** 2; q = torch.einsum("nrpd,mrpd->nm", S, d); return (d / q.pow(2).mean(0).sqrt().view(-1, 1, 1, 1)).permute(2, 0, 1, 3)
     return f
 
 
