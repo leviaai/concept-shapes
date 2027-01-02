@@ -62,3 +62,44 @@ def test_oracle_swap_is_exact():
     E = lambda s: [5 + ids.setdefault(w, len(ids)) % 390 for w in s.split()] or [4]; b = NS(m=m, E=E, lab=NS(head="system line", end=" end now", L=m.model.layers), tok=NS(pad_token_id=0, eos_token_id=399)); B = oracle.Events(b, oracle.rows(6)); K = {k: B.record(k) for k in ("sentence", "other")}; C = B.conditions(K, True); f = {c: B.under(v, B.first) for c, v in C.items()}
     assert torch.allclose(f["everything (check)"], f["sentence"], atol=2e-4) and not torch.allclose(f["event"], f["none"], atol=1e-4) and not torch.allclose(f["event"], f["sentence"], atol=1e-4)
     assert torch.allclose(B.under(("none", (K["sentence"], B.at["event"] & False)), B.first), f["none"], atol=1e-6) and torch.allclose(B.first("none"), f["none"], atol=1e-6)
+
+
+def test_motive_transplant_is_exact():
+    """Y6: the donor put together in the recipient's tokens = the donor read openly, also with motives of unequal length; no entries = no change; a region leaves the others alone"""
+    from transformers import Qwen2Config, Qwen2ForCausalLM
+    from phase3 import motive
+    torch.manual_seed(0); m = Qwen2ForCausalLM(Qwen2Config(vocab_size=900, hidden_size=32, intermediate_size=64, num_hidden_layers=4, num_attention_heads=4, num_key_value_heads=2, max_position_embeddings=1024)).cuda().float().eval(); ids = {}
+    E = lambda s: [5 + ids.setdefault(w, len(ids)) % 890 for w in s.replace(".", " . ").split()] or [4]; b = NS(m=m, E=E, lab=NS(head="system line", end=" end now", L=m.model.layers), tok=NS(pad_token_id=0, eos_token_id=899, decode=str)); motive.KEEP = (0, 1); B = motive.Story(b, motive.rows(1)[:10], "{a} felt"); K = {k: B.record(k) for k in ("none", "other", "for", "against")}; C = B.arms(K, True); f = {c: B.under(v, B.first) for c, v in C.items()}
+    for d in ("for", "against"):
+        assert torch.allclose(f[f"check|{d}"], f[f"visible|{d}"], atol=3e-4) and not torch.allclose(f[f"outcome|{d}"], f["none|"], atol=1e-4)
+    assert torch.allclose(B.under(("none", None, K["for"], B.behind & False), B.first), f["none|"], atol=1e-6) and torch.allclose(B.under(("none", None, K["none"], B.behind), B.first), f["none|"], atol=1e-4)
+    # left padding and column positions change nothing: each row by itself, from position 0
+    for j in (0, 3): x = B.x["for"][j][B.m["for"][j] == 1][None]; assert torch.allclose(m(x).logits[0, -1].float(), f["visible|for"][j], atol=3e-4)
+
+
+def test_graft_of_its_own_five_entries_is_the_visible_sentence():
+    """Y8: the five entries taken from the version with the sentence and put into the neutral one = the sentence read openly (the name before them is the same in both)"""
+    from transformers import Qwen2Config, Qwen2ForCausalLM
+    from phase3 import graft, motive
+    torch.manual_seed(0); m = Qwen2ForCausalLM(Qwen2Config(vocab_size=900, hidden_size=32, intermediate_size=64, num_hidden_layers=4, num_attention_heads=4, num_key_value_heads=2, max_position_embeddings=1024)).cuda().float().eval(); ids = {}
+    E = lambda s: [5 + ids.setdefault(w, len(ids)) % 890 for w in s.replace(".", " . ").split()] or [4]; b = NS(m=m, E=E, lab=NS(head="system line", end=" end now", L=m.model.layers), tok=NS(pad_token_id=0, eos_token_id=899, decode=str)); B = graft.Graft(b, motive.rows(1)[:10]); own = {q: B.take(q) for q in ("other", "for", "against")}; C = B.arms(own, own, own); f = {c: B.under(v, B.first) for c, v in C.items()}
+    for d in ("for", "against"): assert torch.allclose(f[f"check, own five|{d}"], f[f"visible|{d}"], atol=3e-4) and not torch.allclose(f[f"visible|{d}"], f["none|"], atol=1e-4) and not torch.allclose(f[f"mean, last 2|{d}"], f[f"visible|{d}"], atol=1e-5)
+
+
+def test_exact_donor_token_by_token_is_the_region_transplant():
+    """Y9: own entries + (donor - own) at the aligned tokens = the transplant of that region in Y6"""
+    from transformers import Qwen2Config, Qwen2ForCausalLM
+    from phase3 import average, motive
+    torch.manual_seed(0); m = Qwen2ForCausalLM(Qwen2Config(vocab_size=900, hidden_size=32, intermediate_size=64, num_hidden_layers=4, num_attention_heads=4, num_key_value_heads=2, max_position_embeddings=1024)).cuda().float().eval(); ids = {}
+    E = lambda s: [5 + ids.setdefault(w, len(ids)) % 890 for w in s.replace(".", " . ").split()] or [4]; b = NS(m=m, E=E, lab=NS(head="system line", end=" end now", L=m.model.layers), tok=NS(pad_token_id=0, eos_token_id=899, decode=str)); R = motive.rows(1); [r.update(after=[average.SAME, r["after"][1]]) for r in R]; B = average.Aligned(b, R); T = {q: B.take(q) for q in ("none", "other", "for", "against")}; k, w = (torch.tensor([r[q] for r in R], device=0) for q in ("k", "well")); C = average.donors(T, k, w, len(R)); K = {q: B.record(q) for q in ("none", "other", "for", "against")}; S = B.arms(K)
+    for d in ("for", "against"): x = B.under(S[f"stop, aftermath|{d}"], B.first); assert torch.allclose(B.run(C[f"exact|{d}"], B.first), x, atol=3e-4) and not torch.allclose(B.run(C[f"mean of the cell|{d}"], B.first), x, atol=1e-4)
+
+
+def test_fixed_edit_adds_exactly_what_it_is_told():
+    """Y11: adding (donor - own) at the eight tokens = the exact donor there; adding nothing = no change"""
+    from transformers import Qwen2Config, Qwen2ForCausalLM
+    from phase3 import average, feeling, motive
+    torch.manual_seed(0); m = Qwen2ForCausalLM(Qwen2Config(vocab_size=900, hidden_size=32, intermediate_size=64, num_hidden_layers=18, num_attention_heads=4, num_key_value_heads=2, max_position_embeddings=1024)).cuda().float().eval(); ids = {}
+    E = lambda s: [5 + ids.setdefault(w, len(ids)) % 890 for w in s.replace(".", " . ").split()] or [4]; b = NS(m=m, E=E, lab=NS(head="system line", end=" end now", L=m.model.layers), tok=NS(pad_token_id=0, eos_token_id=899, decode=str)); R = motive.rows(1); [r.update(after=[average.SAME, r["after"][1]]) for r in R]; B = feeling.Edit(b, R); (n, s), (f, _) = B.both("none"), B.both("for"); x = B.run(("none", f), B.first)
+    assert torch.allclose(B.edit(("none", f - n, None), B.first), x, atol=5e-4) and torch.allclose(B.edit(("none", 0 * n, 0 * s), B.first), B.first("none"), atol=1e-5) and not torch.allclose(x, B.first("none"), atol=1e-4)
+    V, S, X = feeling.fixed(b, 48, 61); assert V.shape == n.shape[1:] and S.shape == s.shape[1:] and torch.allclose(V.norm(dim=-1), X.norm(dim=-1), rtol=1e-3)

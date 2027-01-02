@@ -1,0 +1,12 @@
+{
+ "for": {
+  "same_cell_other_family": 0.18,
+  "other_outcome_other_family": 0.16,
+  "same_family_same_outcome": 0.58
+ },
+ "against": {
+  "same_cell_other_family": 0.2,
+  "other_outcome_other_family": 0.14,
+  "same_family_same_outcome": 0.62
+ }
+}

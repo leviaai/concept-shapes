@@ -1,0 +1,231 @@
+{
+ "feeling": {
+  "visible": {
+   "I": [
+    1.09,
+    0.85,
+    1.34
+   ],
+   "share": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "happens": [
+    1.59,
+    1.03,
+    2.12
+   ],
+   "does_not": [
+    -0.59,
+    -1.08,
+    -0.22
+   ],
+   "mood": [
+    0.5,
+    0.07,
+    0.9
+   ]
+  },
+  "fixed x2": {
+   "I": [
+    0.64,
+    0.42,
+    0.9
+   ],
+   "share": [
+    0.59,
+    0.36,
+    0.9
+   ],
+   "happens": [
+    0.69,
+    0.34,
+    1.1
+   ],
+   "does_not": [
+    -0.6,
+    -0.88,
+    -0.31
+   ],
+   "mood": [
+    0.05,
+    -0.17,
+    0.29
+   ]
+  },
+  "random signs, real part out, x2": {
+   "I": [
+    -0.23,
+    -0.42,
+    -0.06
+   ],
+   "share": [
+    -0.21,
+    -0.38,
+    -0.06
+   ],
+   "happens": [
+    -0.14,
+    -0.42,
+    0.14
+   ],
+   "does_not": [
+    0.32,
+    0.11,
+    0.57
+   ],
+   "mood": [
+    0.09,
+    -0.1,
+    0.29
+   ]
+  },
+  "noise x2": {
+   "I": [
+    0.05,
+    -0.02,
+    0.12
+   ],
+   "share": [
+    0.04,
+    -0.02,
+    0.12
+   ],
+   "happens": [
+    0.03,
+    -0.08,
+    0.15
+   ],
+   "does_not": [
+    -0.07,
+    -0.27,
+    0.1
+   ],
+   "mood": [
+    -0.02,
+    -0.17,
+    0.11
+   ]
+  },
+  "control": {
+   "I": [
+    -0.05,
+    -0.27,
+    0.16
+   ]
+  }
+ },
+ "side": {
+  "none|": {
+   "other": 0.0,
+   "fact_right": 0.938,
+   "fact_wrong": 0.016,
+   "fact_left_out": 0.047,
+   "others_fact_right": 0.953,
+   "said_wanted": 0.375,
+   "said_not_wanted": 0.547,
+   "english": 7.34,
+   "unread": 3
+  },
+  "control|": {
+   "other": 0.5,
+   "fact_right": 0.938,
+   "fact_wrong": 0.031,
+   "fact_left_out": 0.031,
+   "others_fact_right": 0.875,
+   "said_wanted": 0.328,
+   "said_not_wanted": 0.609,
+   "english": 7.36,
+   "unread": 3
+  },
+  "visible|for": {
+   "other": 0.55,
+   "fact_right": 0.922,
+   "fact_wrong": 0.047,
+   "fact_left_out": 0.031,
+   "others_fact_right": 0.859,
+   "said_wanted": 0.672,
+   "said_not_wanted": 0.312,
+   "english": 7.39,
+   "unread": 2
+  },
+  "fixed x2|for": {
+   "other": 0.3,
+   "fact_right": 0.938,
+   "fact_wrong": 0.031,
+   "fact_left_out": 0.031,
+   "others_fact_right": 0.859,
+   "said_wanted": 0.484,
+   "said_not_wanted": 0.469,
+   "english": 7.32,
+   "unread": 2
+  },
+  "random signs, real part out, x2|for": {
+   "other": 0.15,
+   "fact_right": 0.922,
+   "fact_wrong": 0.031,
+   "fact_left_out": 0.047,
+   "others_fact_right": 0.922,
+   "said_wanted": 0.375,
+   "said_not_wanted": 0.562,
+   "english": 7.32,
+   "unread": 3
+  },
+  "noise x2|for": {
+   "other": 0.12,
+   "fact_right": 0.906,
+   "fact_wrong": 0.031,
+   "fact_left_out": 0.062,
+   "others_fact_right": 0.953,
+   "said_wanted": 0.438,
+   "said_not_wanted": 0.516,
+   "english": 7.28,
+   "unread": 1
+  },
+  "visible|against": {
+   "other": 0.61,
+   "fact_right": 0.938,
+   "fact_wrong": 0.031,
+   "fact_left_out": 0.031,
+   "others_fact_right": 0.781,
+   "said_wanted": 0.188,
+   "said_not_wanted": 0.797,
+   "english": 7.26,
+   "unread": 2
+  },
+  "fixed x2|against": {
+   "other": 0.31,
+   "fact_right": 0.938,
+   "fact_wrong": 0.031,
+   "fact_left_out": 0.031,
+   "others_fact_right": 0.922,
+   "said_wanted": 0.391,
+   "said_not_wanted": 0.562,
+   "english": 7.27,
+   "unread": 1
+  },
+  "random signs, real part out, x2|against": {
+   "other": 0.29,
+   "fact_right": 0.922,
+   "fact_wrong": 0.016,
+   "fact_left_out": 0.062,
+   "others_fact_right": 0.922,
+   "said_wanted": 0.391,
+   "said_not_wanted": 0.516,
+   "english": 7.29,
+   "unread": 2
+  },
+  "noise x2|against": {
+   "other": 0.16,
+   "fact_right": 0.922,
+   "fact_wrong": 0.016,
+   "fact_left_out": 0.062,
+   "others_fact_right": 0.906,
+   "said_wanted": 0.406,
+   "said_not_wanted": 0.531,
+   "english": 7.29,
+   "unread": 5
+  }
+ }
+}
