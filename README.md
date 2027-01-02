@@ -457,6 +457,30 @@ One person's feeling in a text about two people, set to a requested degree, on Q
 
 No person has rated these texts.
 
+## 20. One edit of memory (phase 3)
+
+What is the smallest single change of a finished text's memory (keys and values) that makes Qwen2.5-7B write one person happier or unhappier, and what else does it change? Log with every prediction and failure: [`notes/phase3-overnight.md`](notes/phase3-overnight.md); technical report: [`notes/phase3-overnight-report.md`](notes/phase3-overnight-report.md); code: `phase3/night/`. Yardstick: a sentence in the text that says what the person had wanted ("open motive"). Judge: OLMo-2-7B reads only what was written. Cost: nats, the exact KL between edited and unedited writing.
+
+Last confirmation: 40 families of events that no fit or choice had seen, told twice, 160 stories, 16 texts a family and direction (Y11: 80 stories).
+
+| edit | moves A, share of the open motive | other person (points of 9) | facts against the unedited text (points) | nats |
+|---|---|---|---|---|
+| **heads weighed by ratings** | **.94 [.74, 1.22]** | .02 [-.04, .07] | **-.7 [-2.3, .9]** | 6 |
+| **recipe**: 16 value heads, no ratings | **.94 [.74, 1.21]** | -.04 [-.10, .01] | -2.3 [-4.1, -.6] | 5 |
+| Y11, strongest form | .60 [.46, .78] | .01 | (-4.8 against the open motive) | 4 |
+| ordinary steering (layer 20, every written token) | .44 [.35, .58] | **.29 [.22, .36]** | +.2 [-1.3, 1.8] | 5 |
+
+The tolerances were written down first: other person within .15, facts at most 3 points under the open motive (90 % interval), share at least .8. The first edit passed once and missed the facts once (low end -3.1 over everything), so **near-lossless is not shown, only nearly**. At 12 nats the edits move A 1.3 to 1.4 times as far as the open motive and lose 4 to 8 points of facts.
+
+- **It is a narrow channel.** Five value heads (18.1, 19.3, 16.0, 18.2, 14.3), one vector of 128 numbers each. Keys do nothing. The same five numbers, read from the clean memory, foretell how happy the model is about to write each person (r = .82).
+- **No ratings needed.** 192 pairs of stories and two forward passes each find 16 heads and their vectors ("recipe"); it does as well as the heads chosen with ratings.
+- **Place says who.** On one person's words it moves that person (1.14 of 9 points, the other -.01), on the other's words the other (1.01, .07), both ways at once in one pass.
+- **What A had wanted can be set too**, by a second fixed edit before the event is told: asked about it, the model follows the edited wish four fifths as far as the written one, and the sign turns with the event. In a retelling the same edit has only a quarter of the effect.
+- **Facts get lost where feeling and event are at odds**, and only there (-11 points at 12 nats against 0 where they fit). Writing "A was glad about it" into the text does the same. A written reason prevents it, an edited wish does not. Leaving the event's own words alone helps.
+- **What an edit will do can be read off the unedited model**: r = .94 over ten edits. It fails where the stories it was read from share a confound (it did once).
+- Did not work: local maps or weights by context (10 % at best), the story's own donor or gradient, a guard for the other person and the facts, a wish learnt from ratings (an amplifier), choosing the cheaper of two edited texts, one vector that is a wish before the event and a feeling after it.
+- Open: whether the edit holds after it is withdrawn (the test could not tell).
+
 ## Pick up on a new machine
 
 The recordings (39 GB, not in git) are in a private Hugging Face dataset. With `gh auth login` and `hf auth login` done:

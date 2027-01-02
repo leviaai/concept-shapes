@@ -926,3 +926,16 @@ Against the baseline of the brief: 1.4 times the strongest Y11 at about the same
 
 **The other person: the rulers disagree a little.** OLMo sees nothing (within .09). The second judge, whose scale is 1.7 times as wide, sees the other person move the OPPOSITE way: recipe -.29 [-.47, -.11], channel -.30, weighed -.08 [-.25, .06], but also open motive -.23 and the plain sentence about A -.81. Words about the other person do not move (both seeds: weighed .04 [-.04, .13], recipe .05 [-.01, .11], open motive .02, sentence .06), and there the sentence about A, which touches nothing of the other, is a clean control. Most likely this judge reads one person against the other. Ordinary steering moves the other person by all three (words .31 and .49, as much as A).
 So: "the other person stays" rests on OLMo and the words; by the strict second judge the recipe does it no worse than a sentence in the text.
+
+### The repeat (fin3, 07:55 UTC; the 40 families told anew, 80 stories x 8 texts): **effect and selectivity hold, the facts miss the tolerance**
+
+| arm @5 | swing | share | other person (90 %) | facts right (unedited .887) | against open motive (90 % low end) | passes |
+|---|---|---|---|---|---|---|
+| open motive | 1.04 [.81, 1.28] | 1 | -.07 | .888 | | |
+| weighed by head | **1.04 [.87, 1.21]** | 1.00 [.78, 1.28] | .00 [-.08, .08] | .884 | -.4 (**-3.9**) | other, share |
+| recipe, 16 heads | **1.08 [.91, 1.25]** | 1.04 [.81, 1.36] | -.06 [-.13, .01] | .859 | -3.0 (-7.3) | other, share |
+| ordinary steering | .44 [.35, .54] | .43 | .29 [.17, .41] | .887 | -.2 (-3.6) | none |
+
+All three runs together (160 stories, 40 families; putting them together was decided afterwards): weighed: share .94 [.74, 1.22], other person .02 [-.04, .07], facts against the open motive -.4 (low end **-3.1**, limit -3.0), **against the unedited text -.7 [-2.3, .9]**, facts of the other person +.8 [-.9, 2.4]. Recipe: share .94 [.74, 1.21], other person -.04, facts against unedited **-2.3 [-4.1, -.6]**: a real loss. Ordinary steering: share .44, other person .29 [.22, .36], facts +.2.
+
+**Verdict by the rule written at 01:32 UTC: not near-lossless.** The weighed edit passed once and missed once; over everything it misses by a tenth of a point. Part of that is the yardstick: the open motive's own facts scatter more over families than the edit's (its interval against unedited is [-3.9, 3.2]), so the unedited text would have been the better reference, and there the edit is inside 3 points with room (low end -2.3). That reference was not the one chosen beforehand, so it is said as an observation. Fit and clash: the weighed edit shows no split again (+2.2 [-2.3, 6.9]), the recipe's is not clear at 5 nats here (-2.3 [-7.7, 3.1]).

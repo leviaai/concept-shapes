@@ -195,3 +195,11 @@ Tolerances of 01:32 UTC: other person's 90 % interval inside .15, facts at most 
 The original Y11 edits on the same stories (finy): clean x2 .34 (share .30), facts -4.2 (-8.3) against the open motive; late x4 .68 (share .60), facts -4.8 (-9.1), other person clean in both.
 
 Second judge (Qwen2.5-7B as reader, fin1): shares .94 (weighed), .84 (recipe), .76 (channel), .68 (mean difference), .32 (ordinary steering) at 5 nats: the order holds. It sees the other person move a little the opposite way (recipe -.29, weighed -.08) but also under the open motive (-.23) and under a plain sentence about A (-.81); words about the other person do not move under any edit of memory (.04 to .08, both seeds), and do under ordinary steering (.31, .49). Read as a contrast made by that judge.
+
+### 16.6 The repeat (fin3: same families, new names, neighbours and sentences; 80 stories x 8)
+
+Weighed by head @5: share 1.00 [.78, 1.28], other person .00 [-.08, .08], facts -.4 points against the open motive, low end -3.9: **misses**. Recipe @5: share 1.04, other person -.06, facts -3.0 (-7.3). Ordinary steering @5: share .43, other person .29.
+
+All three runs (160 stories; joined afterwards): weighed edit share .94 [.74, 1.22], other person .02 [-.04, .07], facts against the open motive -.4 (low end -3.1), against the unedited text -.7 [-2.3, .9]; recipe share .94, other person -.04 [-.10, .01], facts against unedited -2.3 [-4.1, -.6].
+
+**By the tolerances set beforehand the edit is not shown to be near-lossless**; it misses by a tenth of a point over everything. Against the unedited text, a reference not chosen beforehand, its loss of facts is bounded at 2.3 points.

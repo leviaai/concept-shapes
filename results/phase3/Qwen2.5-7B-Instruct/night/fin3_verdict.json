@@ -1,0 +1,310 @@
+{
+ "visible": {
+  "swing": [
+   1.036,
+   0.811,
+   1.284,
+   0.842,
+   1.247
+  ],
+  "share": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "up": [
+   0.365,
+   0.239,
+   0.495,
+   0.261,
+   0.478
+  ],
+  "down": [
+   0.671,
+   0.477,
+   0.888,
+   0.507,
+   0.851
+  ],
+  "other": [
+   -0.074,
+   -0.166,
+   0.011,
+   -0.149,
+   -0.002
+  ],
+  "facts_right": 0.888,
+  "facts_against_open": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "facts_against_none": [
+   0.001,
+   -0.047,
+   0.052,
+   -0.041,
+   0.044
+  ],
+  "nats": [
+   75.05,
+   73.25
+  ],
+  "silent": 0.015,
+  "stories_right": 0.86,
+  "stories_clear": 0.78,
+  "stories_wrong": 0.05,
+  "one_text_right": 0.796,
+  "words_share": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "wishes_invented": 0.112,
+  "other_facts_right": 0.876,
+  "english": 7.37,
+  "passes": {
+   "other": true,
+   "facts": true,
+   "share": true,
+   "near_lossless": true
+  }
+ },
+ "mean, weighed by head @5.0": {
+  "swing": [
+   1.035,
+   0.87,
+   1.21,
+   0.894,
+   1.183
+  ],
+  "share": [
+   0.999,
+   0.784,
+   1.279,
+   0.811,
+   1.228
+  ],
+  "up": [
+   0.319,
+   0.236,
+   0.416,
+   0.247,
+   0.4
+  ],
+  "down": [
+   0.716,
+   0.593,
+   0.845,
+   0.611,
+   0.823
+  ],
+  "other": [
+   -0.004,
+   -0.094,
+   0.092,
+   -0.08,
+   0.075
+  ],
+  "facts_right": 0.884,
+  "facts_against_open": [
+   -0.004,
+   -0.047,
+   0.041,
+   -0.039,
+   0.032
+  ],
+  "facts_against_none": [
+   -0.003,
+   -0.03,
+   0.024,
+   -0.027,
+   0.02
+  ],
+  "nats": [
+   5.14,
+   8.23
+  ],
+  "silent": 0.024,
+  "stories_right": 0.97,
+  "stories_clear": 0.88,
+  "stories_wrong": 0.0,
+  "one_text_right": 0.875,
+  "words_share": [
+   1.86,
+   1.309,
+   3.162,
+   1.376,
+   2.822
+  ],
+  "wishes_invented": 0.022,
+  "other_facts_right": 0.889,
+  "english": 7.37,
+  "passes": {
+   "other": true,
+   "facts": false,
+   "share": true,
+   "near_lossless": false
+  }
+ },
+ "recipe, 16 heads @5.0": {
+  "swing": [
+   1.081,
+   0.914,
+   1.254,
+   0.94,
+   1.224
+  ],
+  "share": [
+   1.044,
+   0.812,
+   1.359,
+   0.846,
+   1.297
+  ],
+  "up": [
+   0.551,
+   0.442,
+   0.671,
+   0.459,
+   0.651
+  ],
+  "down": [
+   0.53,
+   0.417,
+   0.649,
+   0.434,
+   0.63
+  ],
+  "other": [
+   -0.061,
+   -0.136,
+   0.022,
+   -0.126,
+   0.007
+  ],
+  "facts_right": 0.859,
+  "facts_against_open": [
+   -0.03,
+   -0.081,
+   0.02,
+   -0.073,
+   0.012
+  ],
+  "facts_against_none": [
+   -0.029,
+   -0.054,
+   -0.004,
+   -0.05,
+   -0.009
+  ],
+  "nats": [
+   6.09,
+   5.74
+  ],
+  "silent": 0.018,
+  "stories_right": 1.0,
+  "stories_clear": 0.94,
+  "stories_wrong": 0.0,
+  "one_text_right": 0.891,
+  "words_share": [
+   2.046,
+   1.419,
+   3.558,
+   1.492,
+   3.168
+  ],
+  "wishes_invented": 0.029,
+  "other_facts_right": 0.898,
+  "english": 7.39,
+  "passes": {
+   "other": true,
+   "facts": false,
+   "share": true,
+   "near_lossless": false
+  }
+ },
+ "ordinary steering @5.0": {
+  "swing": [
+   0.442,
+   0.351,
+   0.535,
+   0.366,
+   0.519
+  ],
+  "share": [
+   0.427,
+   0.317,
+   0.571,
+   0.333,
+   0.545
+  ],
+  "up": [
+   0.194,
+   0.129,
+   0.268,
+   0.139,
+   0.254
+  ],
+  "down": [
+   0.248,
+   0.191,
+   0.304,
+   0.201,
+   0.295
+  ],
+  "other": [
+   0.291,
+   0.152,
+   0.438,
+   0.173,
+   0.413
+  ],
+  "facts_right": 0.887,
+  "facts_against_open": [
+   -0.002,
+   -0.044,
+   0.041,
+   -0.036,
+   0.034
+  ],
+  "facts_against_none": [
+   -0.001,
+   -0.022,
+   0.022,
+   -0.019,
+   0.018
+  ],
+  "nats": [
+   4.82,
+   4.38
+  ],
+  "silent": 0.023,
+  "stories_right": 0.84,
+  "stories_clear": 0.65,
+  "stories_wrong": 0.05,
+  "one_text_right": 0.719,
+  "words_share": [
+   0.778,
+   0.484,
+   1.392,
+   0.524,
+   1.226
+  ],
+  "wishes_invented": 0.032,
+  "other_facts_right": 0.884,
+  "english": 7.39,
+  "passes": {
+   "other": false,
+   "facts": false,
+   "share": false,
+   "near_lossless": false
+  }
+ }
+}
