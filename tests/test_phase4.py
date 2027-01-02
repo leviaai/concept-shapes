@@ -64,3 +64,19 @@ def test_a_sentence_beside_the_clean_memory(b):
     R = prose(range(3), 1, 5); V = lambda s: [[*r["pieces"]["none"][:4], *([("why", s)] if s else []), *r["pieces"]["none"][4:]] for r in R]; P, Q = Extra(b, V("")), Extra(b, V(" It was exactly what everybody had been dreading.")); y = P.write(None, 2, 24, seed=3); e = dict(extra=(Q, "why"))
     assert .01 < far(P, e, None, y) < 1 and P.mask.shape[1] == P.w and torch.equal(P.write(None, 2, 24, seed=3), y)
     n = P.nats(P.states(e, y), P.states(None, y), y)[0]; assert torch.isfinite(n).all() and float(n.sum()) > 0
+
+
+def test_turned_keys_stand_where_they_should(b):
+    """the sentence read behind k more tokens of padding text and turned back is the sentence read in place (first layer: keys depend on the token and its place only)"""
+    from phase4.extra import Extra
+    S = ("why", " It was exactly what everybody had been dreading."); T = ("task", "\n\nGo on."); P = Extra(b, [[("outcome", "The rain had stopped."), T]]); near, off = Extra(b, [[("outcome", "The rain had stopped."), S, T]]), Extra(b, [[("outcome", "In the garden behind the house the rain had stopped at last, and it was late."), S, T]]); to = P.at(("outcome",)); a = P.longer(dict(extra=(near, "why"))); c = P.longer(dict(extra=(off, "why", to))); n = int(P.wide.shape[1])
+    x, y = a.layers[0].keys[:, :, -n:].float(), c.layers[0].keys[:, :, -n:].float(); assert float((x - y).norm() / x.norm()) < .03
+    z = P.longer(dict(extra=(off, "why"))).layers[0].keys[:, :, -n:].float(); assert float((x - z).norm() / x.norm()) > .1          # not turned: elsewhere
+
+
+def test_gated_sentence(b):
+    """always open: as if it had stood beside the memory from the start; never: nothing (the same words foretold from the same states; a sampled text may turn on a rounding)"""
+    from phase4.extra import GatedExtra
+    S = ("why", " It was exactly what everybody had been dreading."); A, T = ("outcome", "The rain had stopped. The guests came out."), ("task", "\n\nWhat happened, and how did they feel?"); P, Q = GatedExtra(b, [[A, T]] * 2), GatedExtra(b, [[A, S, T]] * 2); w = lambda e: P.write(e, 3, 24, seed=3); e = dict(extra=(Q, "why")); assert agree(w(dict(e, gate="always")), w(e)) > .9 and P.mask.shape[1] == P.w
+    def off(h, q, y): s = P.states(q, y).float(); ok = P.alive(y)[..., None]; return float(((h.float() - s) * ok).norm() / (s * ok).norm())
+    y = w(dict(e, gate="never")); h = P.hq.clone(); assert off(h, None, y) < .05 < .1 < off(h, e, y); print("never against no sentence", off(h, None, y), "against the sentence", off(h, e, y))
