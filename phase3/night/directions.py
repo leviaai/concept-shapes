@@ -41,7 +41,7 @@ def pairs(model, out, conf="n3p"):
     """half differences between good and bad motive, story by story: the natural variation that sets the scale of every layer"""
     from . import configs
     from .engine import Model
-    b = Model(model); R = getattr(configs, conf)(b)["rows"]; m, s, each = means(b, R); torch.save(dict(k=[r["k"] for r in R], mean=m.cpu(), states=s.cpu(), each=each), f"{HERE}/data/phase3/{short(model)}/night/{out}_pairs.pt"); print("pairs", tuple(each.shape))
+    b = Model(model); R = getattr(configs, conf)(b)["rows"]; m, s, each = means(b, R, 48 if b.d <= 1024 else 8); torch.save(dict(k=[r["k"] for r in R], mean=m.cpu(), states=s.cpu(), each=each), f"{HERE}/data/phase3/{short(model)}/night/{out}_pairs.pt"); print("pairs", tuple(each.shape))
 
 
 def natural(model, out):

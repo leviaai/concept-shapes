@@ -207,3 +207,25 @@ All three runs (160 stories; joined afterwards): weighed edit share .94 [.74, 1.
 ### 16.7 Natural prose, second half (finp: 8 other pieces x 8 arrangements x 6)
 
 Recipe @4: 1.22 [1.00, 1.48], other person .05, **facts -8.7 points [-12.2, -5.3]** against unedited (.779), 7.5 nats. Channel @4: 1.18, -6.9. Recipe @12 with the places found by rule (two sentences): 1.56 [1.23, 1.95], other person -.02, facts -8.9. On the other person's sentences: that person 1.02, the first .02, facts -1.3. The movement and the choice of person carry over to prose, the small loss of facts does not.
+
+## 17. The recipe, and when it fails (N34, N35)
+
+Donors: 192 bank stories with the open motive in its better and its worse form, two forward passes each. In each value head the mean donor; the 16 heads in which donors of different families agree most (mean inner product between families over mean square); each head's vector in units of the donors' own size there. No rating, no gradient, no written text. On Qwen it picks 16 heads in layers 16 to 26 (four of the five of the channel are among them) and does as well as the channel (16.1, 16.5).
+
+It fails where the donors are one sentence in the same words everywhere: for surprise, strength, anger, guilt and tiredness (one sentence pair each) agreement is highest in layers 1 to 5 (.76 to .90), the trace of the words, and no sensible price exists. The feeling's donors say the same in 24 wordings; there agreement is lower (.38 to .53) and sits in the middle layers. Different wordings are what makes agreement mean meaning.
+
+Whether a donor edit will work can be read beforehand from unedited texts and their ratings: strength of feeling r = .15 (moved .92 spreads), surprise r = .03 (moved .04).
+
+## 18. What the evidence does not show
+
+- **Near-lossless**: not shown. By the tolerances set beforehand one edit passed once and missed once by a hair; on natural prose facts fall by 7 to 9 points.
+- **Persistence after withdrawal**: unknown. The open motive itself hardly shows in the free scenes used (N8).
+- **Behaviour**: a vote moves by .23 even under the written motive, under the gate set (.40). Only what is SAID about a feeling or a wish is shown to change.
+- **The judge**: OLMo-2-7B, with Qwen2.5-7B as the second and word ratings as the third. No human read more than samples. The second judge sees the other person move slightly the opposite way, as it does under a plain sentence about A.
+- **Dependence**: the vectors, the prices and the ratings come from stories of one frame (24 bank families); 16 development, 40 last families and 16 pieces of prose were new. All in English, one temperature (.7), retellings of 80 tokens.
+- **Many looks**: on development stories about forty edits were compared; the confirmation has ten edited arms and no correction for that number.
+- **The split by fit and clash** was found after looking (first at one cell on development, then on the first seed) and foretold only for the second seed.
+
+## 19. Directions to leave
+
+Local maps and weights by context for this task (at best 10 % more); the story's own donor or own gradient; guards against the other person or the facts inside the edit; a wish learnt from ratings; keys; single strengths above 5 nats; choosing the cheaper of two edited texts; KL alone as the measure of damage; one vector for two places.
