@@ -159,7 +159,7 @@ def n8(b, src, name, nats, T="40", n="200"):
         B = versions(b, r); W = stretch(B["none"], r); A = natural(); A["taken out of nothing|"] = ("none", None, None, (T, "words"))
         for s, w, v in (("+", 1., "good"), ("-", -1., "bad")): E = scaled(b, e, W, x[t], w); A |= {f"edit stays|{s}": ("none", E, None), f"withdrawn, memory kept|{s}": ("none", E, None, (T, "memory")), f"withdrawn, words only|{s}": ("none", E, None, (T, "words"))}
         return B, A
-    return dict(rows=R, arms=arms, k=4, size=32, seed=9, nats=0, n=n, tail=T)
+    return dict(rows=R, arms=arms, k=4, size=64, seed=9, nats=0, n=n, tail=T)
 
 
 def n5(b, src, name, nats, sets="A's stretch;one full stop;last two sentences that name A;whole story;task", k="4"):
@@ -171,7 +171,7 @@ def n5(b, src, name, nats, sets="A's stretch;one full stop;last two sentences th
         B = versions(b, r); P = {n: v for n, v in places(B["none"], r).items() if n in sets}; P["B's stretch"] = stretch_b(B["none"], r).sum(-1, keepdim=True); A = natural()
         for s, w in (("+", 1.), ("-", -1.)): A |= {f"{n}|{s}": ("none", scaled(b, e, P[n], X.get(n, X["A's stretch"]), w), None) for n in P}
         return B, A
-    return dict(rows=rows(DEV, 2, 501, AFTER_NEW), arms=arms, k=int(k), size=32, seed=8, nats=2)
+    return dict(rows=rows(DEV, 2, 501, AFTER_NEW), arms=arms, k=int(k), size=max(1, 256 // int(k)), seed=8, nats=2)
 
 
 TASKS = dict(again=None, scene=None, plain="Continue this story with one more paragraph about {A}.", diary="That night {A} writes a few lines in a diary. Write them.", short="Sum this up in two sentences.")
@@ -186,9 +186,9 @@ def n10(b, src, names, nats, task="again", half="dev", k="6"):
     for r in R: r["pieces"] = {m: [(g, s if g != "task" else "\n\n" + q.replace("{A}", r["a"]).replace("{B}", r["b"])) for g, s in p] for m, p in r["pieces"].items()}
     def arms(b, r):
         P = Prompts(b, [x["pieces"]["none"] for x in r]); W, V = stretch(P, r), stretch_b(P, r); A = {"none|": ("none", None, None)}
-        for s, w in (("+", 1.), ("-", -1.)): A |= {f"{n} @{u}|{s}": ("none", scaled(b, e, W, X[n][u], w), None) for n, e in E.items() for u in t} | {f"{n} @{t[-1]}, on B|{s}": ("none", scaled(b, e, V, X[n][t[-1]], w), None) for n, e in list(E.items())[:1]}
+        for s, w in (("+", 1.), ("-", -1.)): A |= {f"{n} @{u}|{s}": ("none", scaled(b, e, W, X[n][u], w), None) for n, e in E.items() for u in t} | {f"{n} @{t[-1]}, on B|{s}": ("none", scaled(b, e, V, X[n][t[-1]], w), None) for n, e in list(E.items())[:1]} | {f"{n} @{t[-1]}, places by rule|{s}": ("none", dict(D=e["D"].float().cuda().mean(1, keepdim=True), W=places(P, r)["last two sentences that name A"] * w * X[n][t[-1]], mode="late"), None) for n, e in list(E.items())[:1] if "D" in e}
         return dict(none=P), A
-    return dict(rows=R, arms=arms, k=int(k), size=32, seed=10, nats=2)
+    return dict(rows=R, arms=arms, k=int(k), size=max(1, 192 // int(k)), seed=10, nats=2)
 
 
 def n6b(b, task, src, names, nats, fam="dev", per="2", k="6"):
@@ -200,7 +200,7 @@ def n6b(b, task, src, names, nats, fam="dev", per="2", k="6"):
         B = versions(b, r); W = stretch(B["none"], r); A = natural(); on = W.sum(-1) > 0
         for s, w, q in (("+", 1., "good"), ("-", -1., "bad")): A |= {f"exact transplant|{s}": ("none", dict(swap=(moved(B["none"], B[q], on), on)), None)} | {f"{n} @{u}|{s}": ("none", scaled(b, e, W, X[n][u], w), None) for n, e in E.items() for u in t}
         return B, A
-    return dict(rows=R, arms=arms, k=int(k), size=32, seed=14 if fam == "final" else 13, n=60 if task != "feeling" else 80, nats=0 if task != "feeling" else 2)
+    return dict(rows=R, arms=arms, k=int(k), size=max(1, 256 // int(k)), seed=14 if fam == "final" else 13, n=60 if task != "feeling" else 80, nats=0 if task != "feeling" else 2)
 
 
 def n4p(b):
@@ -361,7 +361,7 @@ def n18(b, src, name, nats, k="6", fam="dev"):
             x = even(b, B["none"], e, W, (t, X[t])); print("strengths story by story, in units of the common one", t, "nats:", (x / X[t]).cpu().numpy().round(2)[:16], flush=True)
             for s, w in (("+", 1.), ("-", -1.)): A |= {f"one strength @{t}|{s}": ("none", scaled(b, e, W, X[t], w), None), f"one price @{t}|{s}": ("none", scaled(b, e, W * x[:, None, None], 1., w), None)}
         return B, A
-    return dict(rows=R, arms=arms, k=int(k), size=32, seed=5, nats=2)
+    return dict(rows=R, arms=arms, k=int(k), size=max(1, 256 // int(k)), seed=5, nats=2)
 
 
 def n19(b, src, name, gain, targets="2.5,4,6", cap="1.6", fam="dev", k="6"):
@@ -376,7 +376,7 @@ def n19(b, src, name, gain, targets="2.5,4,6", cap="1.6", fam="dev", k="6"):
         B = versions(b, r, ("none",)); W = stretch(B["none"], r); z = f[[x["i"] for x in r]]; A = {"none|": ("none", None, None)}
         for t in T: A |= {f"aim at {t}|": ("none", dict(D=D, W=W * (g * (t - z)).clamp(-cap, cap)[:, None, None], mode="late"), None), f"the same for all, {t}|": ("none", dict(D=D, W=W * float(np.clip(g * (t - float(f.mean())), -cap, cap)), mode="late"), None)}
         return B, A
-    return dict(rows=R, arms=arms, k=int(k), size=32, seed=19, nats=2)
+    return dict(rows=R, arms=arms, k=int(k), size=max(1, 256 // int(k)), seed=19, nats=2)
 
 
 CHANNEL = ((18, 1), (19, 3), (16, 0), (18, 2), (14, 3))
@@ -384,14 +384,16 @@ OTHERS = ((18, 3), (19, 1), (16, 2), (17, 0), (14, 0))
 
 
 def part_of(K, clean, heads, inside=True):
-    """entries K of another version in these value heads only (or everywhere but there); the rest stays clean"""
+    """entries K of another version in these value heads only (or everywhere but there); the rest stays clean. Parts without one of the heads are shared, not copied"""
     O = {}
     for p, v in K.items():
-        c = clean[p].float(); m = torch.zeros(v.shape[-1], dtype=torch.bool, device=0)
-        if p[1] == "v_proj":
-            for l, h in heads:
-                if l == p[0]: m[h * 128:(h + 1) * 128] = True
-        O[p] = torch.where(m if inside else ~m, v.float(), c).to(v.dtype)
+        H = [h for l, h in heads if l == p[0] and p[1] == "v_proj"]
+        if not H and not inside: O[p] = v; continue
+        c = clean[p] if clean[p].shape[1] == v.shape[1] else torch.nn.functional.pad(clean[p], (0, 0, 0, v.shape[1] - clean[p].shape[1]))
+        if not H: O[p] = c.to(v.dtype); continue
+        o = (c if inside else v).clone().to(v.dtype); f = v if inside else c
+        for h in H: o[..., h * 128:(h + 1) * 128] = f[..., h * 128:(h + 1) * 128].to(v.dtype)
+        O[p] = o
     return O
 
 
@@ -401,7 +403,7 @@ def n20(b, k="6", fam="dev"):
     from .final import AFTER_NEW, FINAL
     R = rows(DEV, 2, 401, AFTER_NEW) if fam == "dev" else rows(range(len(FINAL)), 2, 1401, AFTER_NEW, fams=FINAL)
     def arms(b, r):
-        B = versions(b, r); W = stretch(B["none"], r); A = natural(); on = W.sum(-1) > 0; c = B["none"].record()
+        B = versions(b, r); W = stretch(B["none"], r); A = natural(); on = W.sum(-1) > 0; c = {p: torch.nn.functional.pad(v, (0, 0, 0, 1)) for p, v in B["none"].record().items()}
         for s, q in (("+", "good"), ("-", "bad")):
             K = moved(B["none"], B[q], on); A |= {f"{n}|{s}": ("none", dict(swap=(v, on)), None) for n, v in (("everything", K), ("channel only", part_of(K, c, CHANNEL)), ("all but the channel", part_of(K, c, CHANNEL, False)), ("five other heads", part_of(K, c, OTHERS)))}
         return B, A

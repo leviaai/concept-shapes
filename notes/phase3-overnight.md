@@ -249,3 +249,31 @@ Gate (N7r): the stated sentence moves its own rating by at least one spread insi
 
 **How near is "near-lossless"?** (01:38 UTC, `strict.py`, N2). Strictly, lossless = P(y | rating) unchanged; then a movement has a least price, reached by reweighting the model's own texts. Part of the nats that was needed for the movement reached: late block x4 **5 to 6 %**, x2 2 to 6 %, one layer 3 to 6 %, **open motive .4 to 1 %**. So by the strict measure about 95 % of what an edit changes in the writing is not needed (mostly other wordings of the same), and the natural counterfactual is ten times worse: it brings a whole new fact into the text. Two honest sentences for the briefing: the edit disturbs the writing 10 to 25 times less than saying it in the text would; and it still disturbs it about 20 times more than the least that would do.
 - **The readout knows whose feeling it is** (01:39 UTC). The same five projections, taken at A's tokens: against the human word ratings of the clauses about A .55 to .71 (no model in the ruler), against the judge's feeling of **B** −.08 to −.14, word ratings of B's clauses −.02 to −.08.
+- Trace (queued): the same vector at **B's** tokens should then read B's feeling and not A's, though it was found with A's stories only. Prediction: at B against B r ≥ .6, at B against A under .2.
+
+**N4, one more forecast, from the form of the computation** (01:39 UTC, before it was read). Values enter attention linearly, keys through a softmax. So an edit of values alone should keep its efficiency as it grows: swing at 12 nats about 2 times the swing at 3 nats (the root of the nats). The whole block, with its keys, should fall behind that (under 1.8 times).
+
+- Invented wishes (words of wanting in A's clauses, N2): no edit 1.8 %, block and one layer 1 to 4 %, open motive 12 / 16 % (there it is in the story). The edits do not make the model invent motives.
+- N4, seen while it was written (01:41 UTC, nats only): on the new stories the whole block costs 2.5 up and 6.7 down, the channel 3.0 and 2.8. The lopsided price belongs to the other heads, not to the concept.
+
+**Queued behind the fits** (01:42 UTC): N10 (natural prose, dev half: channel and block at 4 nats, the same vector with places found by rule, on B), N10c (crowd of twelve others), N8 (withdrawal after 40 tokens), N18 (one price a story), N9 (OLMo as the subject, read by Qwen 7B). The entry "channel, mean" stands in for the best edit and is exchanged if N4 speaks against it. N19 (aiming) waits for the gain, which comes from N4.
+
+### N4, first ruler: word ratings only (01:43 UTC; the judge is still reading, so provisional)
+
+64 dev stories x 4 texts an arm, swing in word ratings of A's clauses; "per root" = swing / (root nats up + root nats down).
+
+| edit | @3: swing, nats up/down, per root | @12 |
+|---|---|---|
+| mean difference (Y11's block) | .34 [.21, .50], 2.5/6.6, .082 | .59, 5.8/24.1, .081 |
+| its values | .55 [.41, .72], 4.5/4.6, .130 | .85, 16.9/13.5, .109 |
+| its keys | .02 [-.09, .13], 1.7/5.9, .004 | |
+| one layer | .21 [.11, .33], 2.2/6.0, .053 | |
+| ridge, values | .46 [.35, .60], 2.3/2.3, .151 | .84, 9.1/8.9, .140 |
+| mean, weighed by head | .55 [.39, .74], 3.6/4.9, .133 | .94, 11.8/17.1, .124 |
+| head v18.1 alone | .39 [.30, .50], 3.6/3.5, .105 | .66, 16.1/12.1, .088 |
+| head v18.2 alone | .32 [.20, .44], 4.6/4.8, .074 | |
+| **channel, mean** (5 heads, one vector each) | .48 [.34, .60], 3.0/2.8, .140 | .79, 10.9/9.8, .122 |
+| channel, fit | .52 [.40, .65], 2.4/2.7, **.162** | .84, 9.1/9.4, .138 |
+
+Open motive .18 [.08, .29] at 70 nats, exact transplant .17 [.07, .28] at 7.4/8.3. Caution: the open motive was .36 in N2, with other sentences in between; by this ruler it is a weak yardstick here, so no shares are formed from it.
+Against the predictions: keys nothing (right); values 1.6 x (said 1.5); weighed by head 1.6 x (said 2); best gradient edit 1.8 to 2.0 x (said at least 1.5); v18.1 alone 1.3 x (said 1.5, **missed**), v18.2 below the block (right); channel at 12 over v18.1 1.20 x in swing, 1.39 x per root.

@@ -82,5 +82,23 @@
    0.56,
    1.42
   ]
+ },
+ "wishes put into the text (part of the texts with a word of wanting about A)": {
+  "none|": 0.018,
+  "control|": 0.02,
+  "visible|+": 0.117,
+  "visible|-": 0.156,
+  "clean x2|+": 0.01,
+  "add x2|+": 0.01,
+  "late x2|+": 0.006,
+  "late x4|+": 0.008,
+  "one layer x4|+": 0.018,
+  "one layer x8|+": 0.012,
+  "clean x2|-": 0.023,
+  "add x2|-": 0.025,
+  "late x2|-": 0.021,
+  "late x4|-": 0.041,
+  "one layer x4|-": 0.025,
+  "one layer x8|-": 0.033
  }
 }

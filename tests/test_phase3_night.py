@@ -1,5 +1,5 @@
 """The engine of the night on a tiny random model in float32: the ways of writing an edit, and the gradient against finite differences."""
-import pytest, torch
+import numpy as np, pytest, torch
 
 pytestmark = pytest.mark.skipif(not torch.cuda.is_available(), reason="the night runs on the card")
 
@@ -81,3 +81,21 @@ def test_withdrawal(b, made):
     """without an edit, taking it out changes nothing; with one, the words alone are what an unedited model makes of them"""
     R, P, W, D, _ = made; a = P.write(None, 3, 12, seed=4); assert all(torch.equal(a, P.write(None, 3, 12, seed=4, cut=(5, h))) for h in ("memory", "words"))
     e = dict(D=D * 4, W=W, mode="late"); q = P.write(e, 3, 12, seed=4); m, w = (P.write(e, 3, 12, seed=4, cut=(5, h)) for h in ("memory", "words")); assert torch.equal(q[:, :5], m[:, :5]) and torch.equal(q[:, :5], w[:, :5]) and not torch.equal(q, w) and not torch.equal(m, w)
+
+
+def test_observer_projects_on_each_head_of_the_edit():
+    from phase3.night.aim import heads, project
+    D = torch.zeros(8, 3, 512); D[3, :, 128:256] = torch.randn(128); D[5, :, 384:512] = torch.randn(128); assert heads(D) == [(3, 1), (5, 3)]
+    C = torch.randn(4, 8, 3, 512); z = project(C, D); v = D[5, 0, 384:512]; assert z.shape == (4, 2) and torch.allclose(z[:, 1], (C[:, 5, :, 384:512] @ v / v.norm()).mean(1), atol=1e-5)
+
+
+def test_least_nats_is_small_for_small_movements_and_grows_as_the_square():
+    from phase3.night.strict import least
+    g = np.random.default_rng(0); f = g.normal(4, .5, (200, 200)); a, b = least(f, .05), least(f, .1); assert abs(a - .05 ** 2 / 2 / .25) < .001 and 3.5 < b / a < 4.5 and least(f, 50.) is None
+
+
+def test_a_transplant_into_some_heads_leaves_the_others_clean():
+    from phase3.night import configs
+
+    c = {(18, "k_proj"): torch.zeros(2, 5, 512), (18, "v_proj"): torch.zeros(2, 5, 512)}; K = {p: torch.ones_like(v) for p, v in c.items()}; a, b = (configs.part_of(K, c, ((18, 1),), q) for q in (True, False))
+    assert a[(18, "k_proj")].sum() == 0 and a[(18, "v_proj")][..., 128:256].eq(1).all() and a[(18, "v_proj")].sum() == 2 * 5 * 128; assert all(torch.equal(a[p] + b[p], K[p]) for p in c)

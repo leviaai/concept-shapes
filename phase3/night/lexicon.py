@@ -25,6 +25,8 @@ def main(model, name):
     F = json.load(open(f"{HERE}/data/phase3/{short(model)}/night/{name}.json")); R, X = F["rows"], F["texts"]; e = np.array([r["k"] for r in R]); m = {a: np.array([np.nanmean([tone(t, R[i]["a"], R[i].get("b")) for t in s] + [np.nan] * 0) if any(s) else np.nan for i, s in enumerate(v)]) for a, v in X.items()}; O = {}; arms = list(dict.fromkeys(c[:-2] for c in X if c.endswith("|+"))); ref = m["visible|+"] - m["visible|-"] if "visible" in arms else None
     for a in arms:
         d = m[f"{a}|+"] - m[f"{a}|-"]; O[a] = dict(swing=over_events(lambda i: np.nanmean(d[i]), e)); ref is not None and O[a].update(share=over_events(lambda i: np.nanmean(d[i]) / np.nanmean(ref[i]), e)); print(f"{a:36s}", O[a], flush=True)
+    from ..wordcount import WISH
+    w = {a: float(np.mean([bool(WISH.search(clauses(t, R[i]["a"], R[i].get("b")))) for i, v in enumerate(X[a]) for t in v])) for a in X}; O["wishes put into the text (part of the texts with a word of wanting about A)"] = {a: round(v, 3) for a, v in w.items()}; print("words of wanting: no edit", round(w["none|"], 3), {a: (round(w[a + "|+"], 2), round(w[a + "|-"], 2)) for a in arms}, flush=True)
     json.dump(O, open(f"{HERE}/results/phase3/{short(model)}/night/{name}_lexicon.json", "w"), indent=1)
 
 
