@@ -738,3 +738,22 @@ All three predictions met: the other within .15 both ways (the interval of the s
 The five heads of the channel were chosen with ratings. Chosen instead by agreement of donors between families alone, each head's mean donor in units of the donors' own size there. Foretold efficiency from unedited texts (donors of other families): 1 head .06, 4 heads .14, **8 heads .186, 16 heads .189**, 32 heads .18; channel .208; the whole mean difference .096. So everything needed is 192 pairs of stories with and without a sentence and two forward passes each: no judge, no gradient, no written text. (By gradients too the number of heads was seen; 16 is taken because it is in the middle of the flat part.)
 Goes, untested in writing, into the last confirmation beside the channel. For **OLMo-2-7B as the model that is steered** the long way (own texts, ratings, gradients: 30 minutes) is dropped; the recipe is the stricter test. OLMo has 32 value heads a layer instead of 4: 16 and 64 heads, 4 and 12 nats, judge Qwen2.5-7B.
 Predictions: Qwen final: recipe at least .8 of the channel's swing at equal nats. OLMo: 64 heads at 12 nats at least .8 of its open motive, more than the mean difference, other person within .15.
+- Technical (05:11 UTC): N7r (yardstick sentences for other concepts) ran out of memory at 04:58 to 05:05 (15 versions of every story at once); batches of 24 instead of 64, queued again behind N7. Lost: about 4 minutes of card time.
+
+### N7. Other concepts in the same five heads: **two of five by donors, all three tried by ratings** (05:27 UTC; 64 dev stories x 4; about 3 nats)
+
+Swing of every rating in units of its spread inside a story (* interval clear of zero):
+
+| edit | surprise | strength | anger | guilt | tired | happy | other person happy |
+|---|---|---|---|---|---|---|---|
+| happy, regression | .25 | -.05 | -.22 | .24 | -.11 | **1.46*** | .20 |
+| surprise, regression | **1.40*** | .15 | 1.30* | .94* | .76* | -.11 | .27* |
+| strength, regression | .47* | **.97*** | .16 | .39* | .36* | -.19 | .22 |
+| surprise, donors | **.04** | .25* | .03 | -.12 | -.07 | -.34* | .11 |
+| strength, donors | .04 | **.92*** | -.19 | -.17 | .14 | -.06 | -.05 |
+| anger, donors | .42* | .00 | **.56*** | .34* | .22 | -.06 | .02 |
+| guilt, donors | -.08 | .47* | .22* | **.31*** | .36* | -.66* | .18* |
+| tired, donors | .38* | .27* | .03 | .39* | **.22** | .55* | -.18* |
+
+Facts .89 to .91. Prediction (three of five donor edits move their own rating most, happy apart): **missed, two** (strength and anger); strength is the clean one. Edits by regression move their own rating by about one spread for 3 nats in all three cases, but "surprise" drags anger along (the two ratings go together in the writing).
+Limit of this test: the heads were the feeling's. Whether other concepts have other heads, found by the same recipe, is open. The yardstick (does a stated sentence move the rating at all?) is running.

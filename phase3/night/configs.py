@@ -252,7 +252,7 @@ def n7r(b):
     for r in R:
         for c, (hi, lo) in STATED.items():
             for s, x in (("+", hi), ("-", lo)): r["pieces"][f"{c} {s}"] = [(g, " " + x.replace("{A}", r["a"]) if g == "motive" else t) for g, t in r["pieces"]["none"]]
-    return dict(rows=R, arms=lambda b, r: (versions(b, r, ("none", "good", "bad", *(f"{c} {s}" for c in STATED for s in "+-"))), {"none|": ("none", None, None), "visible|+": ("good", None, None), "visible|-": ("bad", None, None), **{f"{c} stated|{s}": (f"{c} {s}", None, None) for c in STATED for s in "+-"}}), k=4, size=64, seed=17, nats=2)
+    return dict(rows=R, arms=lambda b, r: (versions(b, r, ("none", "good", "bad", *(f"{c} {s}" for c in STATED for s in "+-"))), {"none|": ("none", None, None), "visible|+": ("good", None, None), "visible|-": ("bad", None, None), **{f"{c} stated|{s}": (f"{c} {s}", None, None) for c in STATED for s in "+-"}}), k=4, size=24, seed=17, nats=2)
 
 
 def crowd(R, before=4, behind=8, seed=5):
