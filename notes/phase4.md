@@ -201,3 +201,6 @@ Same sentence, one write against from the start: +4.7 [2.4, 7.3].
 Weighed always @1: .29 [.21, .38], facts -7.7 [-12.0, -3.8]; @2: .50 [.38, .63], -12.1 [-18.8, -6.5]; @4: .78, -20.4. About 25 points lost a point moved at every strength: turning it down buys nothing.
 Facts better than the baseline turned down to the same movement: weighed told-or-feeling **+4.5 [1.1, 8.1]**; "very happy / unhappy" one write **+8.4 [4.5, 12.6]**; "best / worst news" one write +6.4 [1.7, 10.5]; reason + light edit, gated +5.1 [1.5, 8.6].
 Foretold 5 to 8: right. Timing is NOT just weaker steering, by both comparators. What remains open: judge (second judge queued), coherence, other person, and strength.
+
+### Does a feeling already told stop the write? (12:04, EXPLORATORY; `phase4/said.py`)
+Untouched stories split by the unedited first sentence (65 % already hold a feeling word). One write, "very happy / unhappy": .36 [.27, .46] where a feeling was told, .57 [.46, .68] where not; facts -2.2 and -3.4. "Best / worst news": .34 and .56. The baseline, seen from the start: .79 and .74, no difference. So the limit of the one write is partly what has been said already, as read in the examples; but also without it the movement is only .57. Next: P5 (the hidden sentence also seen at feeling moments inside the first sentence) and L1 (longer texts).
