@@ -237,3 +237,11 @@ Local maps and weights by context for this task (at best 10 % more); the story's
 ## 20. A second model family (N37)
 
 OLMo-2-7B as the writer, the recipe from scratch (64 of its 1024 value heads, layers 14 to 31), judge Qwen2.5-7B, 64 development stories x 4. At 12 nats 3.66 [3.11, 4.20] = 1.42 of its open motive (2.57), facts -.6 points [-4.7, 3.5] against unedited; at 4 nats 1.91 (.74), facts +1.6. The plain mean difference does as well (.87 at 4, 1.37 at 12), so choosing heads brings nothing there. Other person by this judge -.2 to -.5, as under the open motive (-.51); by words .03. Qwen2.5-3B, same recipe (16 heads, layers 21 to 35): 1.20 [.99, 1.43] at 12 nats against .46 under its open motive, with the other person at .17 and facts at .707 (unedited .812): as movable, less selective.
+
+## 21. How the time was used
+
+00:16:30 to about 08:50 UTC. 100 jobs one after the other on the card from 00:19 to 08:46, 506 minutes, no gap over 20 seconds between jobs; about 208,000 texts kept on disk. Beside them on the CPU: slopes and forecasts from unedited texts, choice of heads by agreement, the instory bound, resampling as a baseline, the split by fit and clash, cost against lost facts, all tables and tests (166 tests pass).
+
+Time lost: withdrawal run out of memory (2 min), yardstick of other concepts out of memory (4), OLMo-7B twice (5), concept recipe void (6), one job with a wrong time estimate stopped early (N32, two of five batches kept). Jobs that fail inside end with code 0 in the queue's log, so failures were found by reading outputs.
+
+Not finished: other concepts with donors in many wordings; withdrawal in a scene where the written motive shows; edit-and-mend (N12); a measure of behaviour.
