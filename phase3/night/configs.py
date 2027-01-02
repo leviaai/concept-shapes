@@ -588,3 +588,19 @@ def n32(b, names="channel, mean;mean, weighed by head;mean difference", nats="12
         for s, w in (("+", 1.), ("-", -1.)): A |= {f"{n} @{t:g}|{s}": ("none", scaled(b, e, W, X[n][t], w), None) for n, e in E.items()} | {f"ordinary steering @{t:g}|{s}": ("none", None, (int(layer), w * Z[t] * M.expand(len(r), -1)))} | {f"{n}, read by the prompt too @{t:g}|{s}": ("none", scaled(b, e, W, X[n][t], w, "add"), None) for n, e in list(E.items())[:1]}
         return B, A
     return dict(rows=R, arms=arms, k=int(k), size=256 // int(k), seed=32, n=60, nats=int(k))
+
+
+PLACES = {"on the event's words": ("outcome", "outcome stop"), "on the sentence after it": ("after", "after name", "after stop"), "on the two full stops": ("outcome stop", "after stop"), "on all of A's words": ("outcome", "outcome stop", "after", "after name", "after stop")}
+
+
+def n33(b, name="channel, mean", nats="12", k="6", fam="dev", only="", mode="late"):
+    """facts get lost when the edit lies on the words that state the event? The same vectors on the event's words, on the sentence behind it, on the two full stops, on all; each at the same price"""
+    from .directions import stretch
+    from .final import AFTER_NEW, FINAL
+    from .score import SPAN
+    T = [float(t) for t in nats.split(",")]; D = torch.load(f"{HERE}/data/phase3/{b.name.split('/')[-1]}/night/n3_directions.pt")[name]["D"].float(); E = {}
+    for p, ks in PLACES.items():
+        if not only or p in only.split(";"): d = torch.zeros_like(D); ix = [SPAN.index(q) for q in ks]; d[:, ix] = D[:, ix]; E[p] = dict(D=d)
+    X = price(b, E, T, mode); R = rows(DEV, 2, 1301, AFTER_NEW) if fam == "dev" else rows(range(len(FINAL)), 2, 1401, AFTER_NEW, fams=FINAL)
+    def arms(b, r): B = versions(b, r); W = stretch(B["none"], r); return B, natural() | {f"{p} @{t:g}|{s}": ("none", scaled(b, e, W, X[p][t], w, mode), None) for s, w in (("+", 1.), ("-", -1.)) for p, e in E.items() for t in T}
+    return dict(rows=R, arms=arms, k=int(k), size=256 // int(k), seed=33, nats=2)

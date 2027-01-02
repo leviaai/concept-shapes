@@ -124,3 +124,7 @@ At equal nats, 64 dev stories x 4 texts. Ordinary steering: the mean difference 
 | (no edit) | | | .934 |
 
 The edit knows whom it is about; the push does not. The push leaves the facts alone; the edit does not quite.
+
+## 10. Unrelated work (N32)
+
+Ten easy questions asked behind the edited story (sums, facts, a translation, a line of code), edits at the strength that costs 12 nats on a retelling. Right answers stay at 99.5 to 99.7 % (no edit 99.6). 95 % of the answers are the same to the letter under the edit, 74 % under ordinary steering, 90 % when one neutral sentence of the story is another one. Cost here: .007 nats, ordinary steering .73. An edit of memory is paid only where that memory is read.

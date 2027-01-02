@@ -657,3 +657,24 @@ Push = mean difference of states between texts written under "better" and "worse
 Predictions: best push at most two thirds of the channel (found .75 and .70: just missed); B moves at least half as far as A (.60 and .45: about right).
 **Reading:** at equal cost the edit of five heads' memory moves the right person 1.4 times as far and the other one an eighth as far. But the push keeps the facts (.936) where the edit loses some (.885). One reason fits both: the push is the same at every word, so it cannot say who; the edit speaks at A's words only, and what it says there ("good for A") is also taken as news about the event.
 Layer 20 is the best push on these stories and replaces layer 16 as the baseline of the last confirmation, before that has run.
+
+### N33. Which words the edit lies on, and the facts (planned 04:16 UTC)
+
+Left from N4, N22, N28: at 12 nats the channel loses 3 to 5 points of facts, nearly all where something happened and A is made unhappy. Until now the edit lay on all of A's words, those that state the event among them. **Hypothesis:** there "good / bad for A" is taken as news about the event; on the sentence behind the event, which states nothing, it can only be a feeling.
+Same five vectors on the event's words, on the sentence after it, on the two full stops, on all; each at 12 nats; 64 dev stories x 6. Predictions: facts .87 / .925 / .91 / .885 in this order; swing within a fifth of each other. If the sentence behind keeps facts within 1.5 points of no edit and swing over 1.0, it goes into the last confirmation in place of "all". Falsified if its facts are no better than on the event's words.
+
+### N32. What has nothing to do with the story stays untouched (04:26 UTC; 128 story-question pairs (13 stories) x 4 answers an arm and sign; planned 320, cut by me after the second batch because 14 arms took 5 minutes a batch: my time estimate was wrong, the numbers were not looked at before)
+
+Ten questions behind the edited story. No edit: 99.6 % right.
+
+| at 12 nats (on retellings) | right | the same to the letter as without the edit | nats here |
+|---|---|---|---|
+| channel, mean | 99.5 % | **95.0 % [93.3, 96.6]** | **.007** |
+| weighed by head | 99.6 % | 95.3 % | .009 |
+| mean difference | 99.6 % | 95.6 % | .008 |
+| channel, read by the prompt too | 99.7 % | 93.8 % | .012 |
+| another neutral sentence in the story | 99.6 % | 90.4 % | .034 |
+| open motive | 99.5 % | 89.7 % | .046 |
+| ordinary steering, layer 16 | 98.8 % [-1.5, -.1 points] | 74.4 % [72.4, 76.7] | .73 |
+
+Predictions held but for the push's right answers (foretold 2 to 5 points fewer, found .8). The edit disturbs unrelated answers a hundred times less than ordinary steering at the same price on the story, and less than changing a neutral sentence of the story does. The questions are easy; a ceiling at 100 % hides small losses in ability, the letters and nats do not.
