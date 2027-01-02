@@ -1,0 +1,442 @@
+{
+ "visible": {
+  "swing": [
+   0.31,
+   0.02,
+   0.61
+  ],
+  "up": [
+   -0.06,
+   -0.28,
+   0.14
+  ],
+  "down": [
+   0.37,
+   0.13,
+   0.59
+  ],
+  "stories_right": 0.52,
+  "stories_wrong": 0.34,
+  "both_ways": 0.23,
+  "other": [
+   0.03,
+   -0.11,
+   0.16
+  ],
+  "fact_right": 0.908,
+  "fact_wrong": 0.059,
+  "nats": [
+   67.24,
+   72.73
+  ],
+  "share": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "exact transplant, before": {
+  "swing": [
+   0.46,
+   0.28,
+   0.64
+  ],
+  "up": [
+   0.08,
+   -0.04,
+   0.19
+  ],
+  "down": [
+   0.37,
+   0.2,
+   0.54
+  ],
+  "stories_right": 0.51,
+  "stories_wrong": 0.16,
+  "both_ways": 0.16,
+  "other": [
+   0.0,
+   -0.09,
+   0.09
+  ],
+  "fact_right": 0.928,
+  "fact_wrong": 0.055,
+  "nats": [
+   20.29,
+   26.37
+  ],
+  "share": [
+   1.48,
+   0.66,
+   7.85
+  ]
+ },
+ "wish, block, motive stop @4.0": {
+  "swing": [
+   0.16,
+   0.05,
+   0.3
+  ],
+  "up": [
+   0.08,
+   0.0,
+   0.16
+  ],
+  "down": [
+   0.09,
+   -0.0,
+   0.18
+  ],
+  "stories_right": 0.3,
+  "stories_wrong": 0.19,
+  "both_ways": 0.09,
+  "other": [
+   -0.09,
+   -0.21,
+   0.04
+  ],
+  "fact_right": 0.902,
+  "fact_wrong": 0.066,
+  "nats": [
+   2.38,
+   6.09
+  ],
+  "share": [
+   0.53,
+   0.1,
+   2.91
+  ]
+ },
+ "wish, block, motive stop @12.0": {
+  "swing": [
+   0.31,
+   0.17,
+   0.47
+  ],
+  "up": [
+   0.08,
+   0.0,
+   0.17
+  ],
+  "down": [
+   0.22,
+   0.1,
+   0.35
+  ],
+  "stories_right": 0.52,
+  "stories_wrong": 0.16,
+  "both_ways": 0.14,
+  "other": [
+   0.01,
+   -0.09,
+   0.1
+  ],
+  "fact_right": 0.9,
+  "fact_wrong": 0.07,
+  "nats": [
+   7.18,
+   20.16
+  ],
+  "share": [
+   0.98,
+   0.34,
+   5.24
+  ]
+ },
+ "wish, block, before @4.0": {
+  "swing": [
+   0.14,
+   0.02,
+   0.3
+  ],
+  "up": [
+   0.08,
+   0.01,
+   0.15
+  ],
+  "down": [
+   0.07,
+   -0.04,
+   0.17
+  ],
+  "stories_right": 0.39,
+  "stories_wrong": 0.19,
+  "both_ways": 0.06,
+  "other": [
+   0.05,
+   -0.04,
+   0.16
+  ],
+  "fact_right": 0.898,
+  "fact_wrong": 0.061,
+  "nats": [
+   2.44,
+   5.83
+  ],
+  "share": [
+   0.46,
+   -0.01,
+   2.92
+  ]
+ },
+ "wish, block, before @12.0": {
+  "swing": [
+   0.12,
+   -0.04,
+   0.29
+  ],
+  "up": [
+   0.01,
+   -0.09,
+   0.12
+  ],
+  "down": [
+   0.1,
+   -0.04,
+   0.25
+  ],
+  "stories_right": 0.36,
+  "stories_wrong": 0.23,
+  "both_ways": 0.08,
+  "other": [
+   0.05,
+   -0.05,
+   0.16
+  ],
+  "fact_right": 0.904,
+  "fact_wrong": 0.062,
+  "nats": [
+   6.54,
+   18.5
+  ],
+  "share": [
+   0.37,
+   -0.28,
+   2.41
+  ]
+ },
+ "wish, 8 heads, before @4.0": {
+  "swing": [
+   0.2,
+   0.09,
+   0.31
+  ],
+  "up": [
+   0.13,
+   0.05,
+   0.22
+  ],
+  "down": [
+   0.07,
+   -0.01,
+   0.15
+  ],
+  "stories_right": 0.34,
+  "stories_wrong": 0.12,
+  "both_ways": 0.08,
+  "other": [
+   -0.0,
+   -0.13,
+   0.12
+  ],
+  "fact_right": 0.92,
+  "fact_wrong": 0.059,
+  "nats": [
+   3.14,
+   3.56
+  ],
+  "share": [
+   0.64,
+   0.21,
+   3.3
+  ]
+ },
+ "wish, 8 heads, before @12.0": {
+  "swing": [
+   0.37,
+   0.21,
+   0.54
+  ],
+  "up": [
+   0.19,
+   0.1,
+   0.27
+  ],
+  "down": [
+   0.18,
+   0.06,
+   0.31
+  ],
+  "stories_right": 0.48,
+  "stories_wrong": 0.11,
+  "both_ways": 0.12,
+  "other": [
+   0.06,
+   -0.05,
+   0.17
+  ],
+  "fact_right": 0.912,
+  "fact_wrong": 0.057,
+  "nats": [
+   7.65,
+   7.35
+  ],
+  "share": [
+   1.18,
+   0.4,
+   6.15
+  ]
+ },
+ "wish, block, before and behind @4.0": {
+  "swing": [
+   0.13,
+   -0.01,
+   0.28
+  ],
+  "up": [
+   0.02,
+   -0.08,
+   0.13
+  ],
+  "down": [
+   0.11,
+   0.03,
+   0.2
+  ],
+  "stories_right": 0.36,
+  "stories_wrong": 0.2,
+  "both_ways": 0.05,
+  "other": [
+   0.04,
+   -0.04,
+   0.14
+  ],
+  "fact_right": 0.912,
+  "fact_wrong": 0.049,
+  "nats": [
+   2.72,
+   5.67
+  ],
+  "share": [
+   0.43,
+   -0.22,
+   2.39
+  ]
+ },
+ "wish, block, before and behind @12.0": {
+  "swing": [
+   0.06,
+   -0.08,
+   0.19
+  ],
+  "up": [
+   -0.01,
+   -0.16,
+   0.11
+  ],
+  "down": [
+   0.07,
+   -0.03,
+   0.16
+  ],
+  "stories_right": 0.3,
+  "stories_wrong": 0.28,
+  "both_ways": 0.09,
+  "other": [
+   -0.05,
+   -0.19,
+   0.07
+  ],
+  "fact_right": 0.896,
+  "fact_wrong": 0.068,
+  "nats": [
+   7.37,
+   18.64
+  ],
+  "share": [
+   0.18,
+   -0.55,
+   1.12
+  ]
+ },
+ "wish, 8 heads, before and behind @4.0": {
+  "swing": [
+   0.3,
+   0.14,
+   0.45
+  ],
+  "up": [
+   0.17,
+   0.06,
+   0.29
+  ],
+  "down": [
+   0.12,
+   0.05,
+   0.2
+  ],
+  "stories_right": 0.47,
+  "stories_wrong": 0.12,
+  "both_ways": 0.09,
+  "other": [
+   0.09,
+   -0.02,
+   0.21
+  ],
+  "fact_right": 0.906,
+  "fact_wrong": 0.059,
+  "nats": [
+   3.37,
+   3.18
+  ],
+  "share": [
+   0.95,
+   0.22,
+   5.45
+  ]
+ },
+ "wish, 8 heads, before and behind @12.0": {
+  "swing": [
+   0.55,
+   0.38,
+   0.72
+  ],
+  "up": [
+   0.34,
+   0.22,
+   0.48
+  ],
+  "down": [
+   0.2,
+   0.12,
+   0.28
+  ],
+  "stories_right": 0.58,
+  "stories_wrong": 0.09,
+  "both_ways": 0.2,
+  "other": [
+   -0.01,
+   -0.13,
+   0.11
+  ],
+  "fact_right": 0.908,
+  "fact_wrong": 0.07,
+  "nats": [
+   8.32,
+   7.94
+  ],
+  "share": [
+   1.75,
+   0.8,
+   8.69
+  ]
+ },
+ "control|": {
+  "moved": 0.07,
+  "moved_absolute": 0.29,
+  "other_absolute": 0.35,
+  "fact_right": 0.902,
+  "fact_wrong": 0.051,
+  "nats": 47.27
+ }
+}

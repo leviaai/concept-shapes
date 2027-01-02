@@ -452,3 +452,46 @@ Seen in the donors: the value heads where families agree most on "wanted it / di
 **Novel prediction, against intuition:** the vector of *happiness*, put on a neutral sentence before the outcome while the prompt is read, must make A *unhappier* where the event does not happen. A mood vector would make A happier in both.
 Test: the five feeling vectors, unchanged, on the full stop of the neutral motive sentence, and on it and the bridge; beside them the wish donors in the same five heads; 4 and 12 nats (strength at most 8), 64 dev stories x 4. Counts as confirmed if the part that turns with the event has an interval above zero and is larger than the part that does not; as refuted if the part that does not turn is the larger one. My guess: 50 to 50 for the full stop, less for the bridge.
 - **What a donor consists of** (02:33 UTC, 192 donors, squared length shared by families, without bias): in the five heads, behind the outcome, .15 feeling (better - worse) + .08 wish (wanted - did not) + .77 of the story's own; feeling and wish are **at right angles** (cosine .07; all value heads of layers 12 to 25: .10, .08, .09). So behind the outcome the model keeps both, side by side in the same heads, and every edit so far used only the first. This explains N6c without a new assumption; whether the second one works is N24w ("behind").
+
+**Queue reordered by worth** (02:35 UTC; the sum did not fit before the last confirmation, which must start by about 06:45): wish edits, ordinary steering, natural prose, withdrawal, placement, two people, other concepts, then the large fit (read by one judge only: 8 minutes saved), mending, aiming, crowd, OLMo. To the end, likely to fall out: price per story (N18), forecast on dev texts (n4p), many texts of one story (N23 part 2).
+
+**Which stories give way?** (02:38 UTC, N4, channel mean @12, exploratory). The swing of a story goes with the spread of the model's own texts about it, r = .65 (speed limit: movement is at most in proportion to it), with its level at -.52, hardly with the nats paid in it (.14). Up moves follow the room that is left: stories the model writes sad already go up by 1.02 and down by .51, stories it writes happy up .28, down .75. So about half of what one edit does differently to different stories can be known from a few unedited texts; the rest is not noise of four texts alone (halves agree at .6).
+
+**The last table is written before its texts exist** (02:45 UTC): `phase3/night/final` (configs) and `verdict.py`. 40 untouched families x 2 tellings, two seeds x 4 texts. Passes are computed, not argued: other person's 90 % interval inside +-.15; lower end of the 90 % interval of facts against the open motive above -3 points; share at least .8. Tried on N4 (development): "near-lossless" is met there by one of 20 edits by luck of the draw (values of Y11 inside one stretch, 3 nats); the channel at 12 nats fails on the other person (.11, interval .02 to .20) and on facts (-3.3).
+
+### Where the fixed edit loses facts and where it leaks (02:47 UTC, N4, 64 dev stories, exploratory)
+
+Facts right, by event and sign. No edit .906 (the event happens), .930 (does not). Channel mean @12: better .922 / .906, worse .953 where nothing happens and **.773 where the event happens** (17 % wrong, 5 % left out). So the whole loss sits in one of four cells: made unhappy about something that did happen, the model writes that it did not. The values of Y11 fail in the mirrored cell (.688: made happy, and the event is now said to have happened). In both the model bends the event until it fits the feeling. Channel fit @12 keeps .898 there. Some of the "wrong" answers are the judge's (read nine: two or three).
+Leak: the other person moves by about a tenth of A's movement, same sign, in nearly every edit of the values.
+
+**N26, cross-talk taken back** (queued after the two-people run). Two people, two knobs: if the edit on A moves (A, B) by (g, leak) and the edit on B by (leak', g'), then -leak/g' of the edit on B's words leaves B alone. It costs c^2 of the nats, about one in a hundred. c = 0, .1, .2, at 8 nats, 64 dev stories x 6. Predictions: leak at c = 0 about .09, at .1 about 0, at .2 about -.08; A loses less than a tenth. Falsified if B does not fall with c. If it holds, the c nearest to zero leak goes into the last confirmation as its own arm.
+
+### N27. An edit that hangs together (own idea, 02:49 UTC)
+
+Puts three findings together. (1) The fixed edit changes the feeling and not the wish. (2) Its whole loss of facts sits where feeling and event clash: made unhappy about what happened, the model rewrites what happened. (3) Behind the outcome wish and feeling lie side by side at right angles in the same heads.
+**Hypothesis:** the edited state is a contradiction: A is unhappy, the thing happened, nothing says A had not wanted it. The model solves it by bending the one thing it can, the event. Add the wish that fits (unhappy + happened = had not wanted it) and nothing needs bending.
+**Edit:** a + b where the event happens, a - b where it does not, a = feeling part, b = wish part of the donors (means, no ratings). It must know whether the event happened, which is taken from the story's tag here; a detector would be needed in use. Controls: a alone; the wish turned round (a - b, a + b), same length. Five heads and all value heads, 8 nats, 64 dev stories x 6.
+Predictions: (i) facts in the clashing cell (worse, happens): a alone .80, fitting wish .88, wish turned round .72; (ii) "Did A want it?" turns by .15 with the fitting wish, 0 alone, -.10 turned round; (iii) swing of the feeling within 15 % of a alone. Falsified if (i) and (ii) both show less than a third of these differences.
+
+**Dropped to the end of the queue:** the large fit (N3m, N4b, 55 minutes). Its best case is known: one edit for all stories can gain at most .41 / .33 over the channel (N23), and it needs ratings. What is open now is the wish and the facts, not the strength.
+
+### N24. A fixed edit of the wish, placed before the outcome: **it works, at about a third of the open motive** (02:49 UTC; 64 dev stories x 4; judge; no donor of the story, no ratings)
+
+The same edit, "A had wanted it", in stories where it then happens and where it does not. "Turns" = the part of the movement that changes sign with the event: what a wish does and a mood cannot.
+
+| | turns with the event | does not turn (mood) | share of the open motive | facts right | nats +/- |
+|---|---|---|---|---|---|
+| open motive | .93 [.63, 1.25] | .31 [.02, .61] | 1 | .908 | 67 / 73 |
+| exact transplant, full stop + bridge | .40 [.14, .66] | .45 [.27, .64] | .43 [.17, .67] | .928 | 20 / 26 |
+| wish, motive's full stop only (1 token) @4 | .18 [.08, .29] | .16 | .20 | .902 | 2.4 / 6.1 |
+| same @12 | .25 [.10, .45] | .31 | .27 [.11, .50] | .900 | 7 / 20 |
+| wish, full stop + bridge @4 | .20 [.06, .34] | .14 | .21 | .898 | 2.4 / 5.8 |
+| **same @12** | **.30 [.10, .53]** | **.12 [-.04, .29]** | **.32 [.12, .58]** | .904 | 6.5 / 18.5 |
+| eight value heads, full stop + bridge @12 | .18 [.03, .37] | .37 | .19 | .912 | 7.7 / 7.4 |
+| wish, before and behind @12 | .18 [.03, .35] | .06 | .20 | .896 | 7 / 19 |
+| eight value heads, before and behind @12 | .28 [.04, .53] | .55 | .30 | .908 | 8 / 8 |
+
+No edit: 3.98, facts .906. B moves by .05 or less in all of them.
+Predictions: full stop .25 (found .27), full stop + bridge .35 (found .32): both right. "Before and behind" .40: missed, adding the stretch does not help. All twelve arms have a turning part above 0, eleven with the interval clear of it or touching it.
+**What it means.** One fixed vector field, averaged over other stories, makes A happier where the thing then happens and not where it does not: the model itself draws the conclusion from edited wish and unedited event. That is the change of interpretation the programme is after, and the first time a fixed edit here does it. It is weak: a third of the written motive, .3 points of 9, half of it at the single full stop.
+Against the feeling edit (N6c: wish .02): different place, different donors' average, different effect, as the right angle between the two parts said.

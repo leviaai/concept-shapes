@@ -504,3 +504,35 @@ def final(b, src, names, nats="5,12", layer="16", seed="1", k="4", fam="final"):
         for s, w, q, g, t in (("+", 1., "good", "glad", "said good"), ("-", -1., "bad", "glum", "said bad")): A |= {f"the feeling said in the text|{s}": (t, None, None), f"only a mood in the text|{s}": (g, None, None), f"exact transplant|{s}": ("none", dict(swap=(moved(B["none"], B[q], on), on)), None)} | {f"{n_} @{u}|{s}": ("none", scaled(b, e, W, X[n_][u], w), None) for n_, e in E.items() for u in T} | {f"ordinary steering @{u}|{s}": ("none", None, (L, w * Z[u] * M.expand(n, -1))) for u in T}
         return B, A
     return dict(rows=R, arms=arms, k=int(k), size=256 // int(k), seed=90 + int(seed), nats=2)
+
+
+def n26(b, src, name, nats="8", C="0,.1,.2", k="6", fam="dev"):
+    """cross-talk: the edit on A moves B a little. The same edit, c times as strong and with the other sign, on B's stretch takes that back. c = 0 is the edit as it was"""
+    from .directions import stretch, stretch_b
+    from .final import AFTER_NEW
+    t = float(nats); e, x = best(b, src, name, [t])
+    def arms(b, r):
+        B = versions(b, r); W, V = stretch(B["none"], r), stretch_b(B["none"], r); A = natural()
+        for c in C.split(","): A |= {f"on A, {float(c):g} of it back on B|{s}": ("none", scaled(b, e, W - float(c) * V, x[t], w), None) for s, w in (("+", 1.), ("-", -1.))}
+        return B, A
+    return dict(rows=rows(DEV, 2, 521, AFTER_NEW), arms=arms, k=int(k), size=256 // int(k), seed=26, nats=2)
+
+
+def fitting_entries(name):
+    """feeling part a and wish part b of the donors -> edits with ten kinds of tokens: the five of A's stretch, once for stories in which the event happens, once for those in which it does not"""
+    F = f"{HERE}/data/phase3/{name.split('/')[-1]}/night/"; P = torch.load(F + "n3_pairs.pt"); R = json.load(open(F + "n3p.json"))["rows"]; E = P["each"].float(); import os; R, E = (R[:len(E)], E[:len(R)]) if os.environ.get("SMALL") else (R, E); assert os.environ.get("SMALL") or [int(x) for x in P["k"]] == [r["k"] for r in R]; w = torch.tensor([1. if r["well"] else -1. for r in R]); a = E.mean(0); b = torch.einsum("i,i...->...", w, E) / len(R); v = torch.zeros_like(a); v[1::2] = 1.
+    one = lambda x: (x * v).mean(1, keepdim=True).expand_as(x); a, b = one(a), one(b); c = (torch.load(F + "n3_directions.pt")["channel, mean"]["D"].float().abs() > 0).float()
+    return {f"{w_}{h}": dict(D=torch.cat([(a + s * b) * m, (a - s * b) * m], 1)) for h, m in ((", five heads", c), (", all values", torch.ones_like(c))) for w_, s in (("feeling alone", 0.), ("feeling and the wish that fits it", 1.), ("feeling and the wish that does not", -1.))}
+
+
+def n27(b, task="feeling", names="", nats="4,12", k="6", fam="dev"):
+    """an edit that hangs together: who is happy that it happened had wanted it, who is happy that it did not had not. Feeling part plus the wish part that fits the event (known from the story), against the feeling part alone and with the wish turned round"""
+    from .directions import stretch
+    from .final import AFTER_NEW
+    from .score import SPAN
+    t = [float(x) for x in nats.split(",")]; E = fitting_entries(b.name); E = {n: E[n] for n in (names.split(";") if names else E)}
+    def W2(P, r): W = stretch(P, r, SPAN); h = torch.tensor([float(x["well"]) for x in r], device=W.device)[:, None, None]; return torch.cat([W * h, W * (1 - h)], -1)
+    X = price(b, E, t, weight=W2); R = rows(DEV, 2, 1301, AFTER_NEW); R = doing(R, task) if task != "feeling" else R
+    def arms(b, r):
+        B = versions(b, r); W = W2(B["none"], r); return B, natural() | {f"{n} @{u}|{s}": ("none", scaled(b, e, W, X[n][u], w), None) for s, w in (("+", 1.), ("-", -1.)) for n, e in E.items() for u in t}
+    return dict(rows=R, arms=arms, k=int(k), size=max(1, 256 // int(k)), seed=27, n=60 if task != "feeling" else 80, nats=0 if task != "feeling" else 2)

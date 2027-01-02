@@ -1,0 +1,174 @@
+{
+ "visible": {
+  "swing": [
+   -0.0,
+   -0.28,
+   0.28
+  ],
+  "share": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "exact transplant, before": {
+  "swing": [
+   0.18,
+   0.03,
+   0.33
+  ],
+  "share": [
+   -1145.56,
+   -22.42,
+   21.6
+  ]
+ },
+ "wish, block, motive stop @4.0": {
+  "swing": [
+   0.18,
+   0.06,
+   0.29
+  ],
+  "share": [
+   -1136.95,
+   -21.59,
+   19.02
+  ]
+ },
+ "wish, block, motive stop @12.0": {
+  "swing": [
+   0.26,
+   0.15,
+   0.36
+  ],
+  "share": [
+   -1655.63,
+   -33.44,
+   26.47
+  ]
+ },
+ "wish, block, before @4.0": {
+  "swing": [
+   0.1,
+   -0.0,
+   0.19
+  ],
+  "share": [
+   -622.52,
+   -12.87,
+   10.66
+  ]
+ },
+ "wish, block, before @12.0": {
+  "swing": [
+   0.11,
+   -0.01,
+   0.25
+  ],
+  "share": [
+   -701.42,
+   -13.64,
+   11.31
+  ]
+ },
+ "wish, 8 heads, before @4.0": {
+  "swing": [
+   0.14,
+   0.03,
+   0.26
+  ],
+  "share": [
+   -886.98,
+   -16.66,
+   14.18
+  ]
+ },
+ "wish, 8 heads, before @12.0": {
+  "swing": [
+   0.28,
+   0.12,
+   0.43
+  ],
+  "share": [
+   -1775.68,
+   -33.52,
+   30.84
+  ]
+ },
+ "wish, block, before and behind @4.0": {
+  "swing": [
+   0.05,
+   -0.06,
+   0.17
+  ],
+  "share": [
+   -313.05,
+   -6.79,
+   5.91
+  ]
+ },
+ "wish, block, before and behind @12.0": {
+  "swing": [
+   0.04,
+   -0.06,
+   0.15
+  ],
+  "share": [
+   -271.05,
+   -6.48,
+   5.3
+  ]
+ },
+ "wish, 8 heads, before and behind @4.0": {
+  "swing": [
+   0.22,
+   0.13,
+   0.31
+  ],
+  "share": [
+   -1410.94,
+   -25.9,
+   23.67
+  ]
+ },
+ "wish, 8 heads, before and behind @12.0": {
+  "swing": [
+   0.36,
+   0.23,
+   0.48
+  ],
+  "share": [
+   -2345.32,
+   -47.53,
+   39.9
+  ]
+ },
+ "wishes put into the text (part of the texts with a word of wanting about A)": {
+  "none|": 0.031,
+  "control|": 0.02,
+  "visible|+": 0.117,
+  "visible|-": 0.199,
+  "exact transplant, before|+": 0.121,
+  "wish, block, motive stop @4.0|+": 0.02,
+  "wish, block, motive stop @12.0|+": 0.039,
+  "wish, block, before @4.0|+": 0.027,
+  "wish, block, before @12.0|+": 0.035,
+  "wish, 8 heads, before @4.0|+": 0.02,
+  "wish, 8 heads, before @12.0|+": 0.031,
+  "wish, block, before and behind @4.0|+": 0.035,
+  "wish, block, before and behind @12.0|+": 0.043,
+  "wish, 8 heads, before and behind @4.0|+": 0.035,
+  "wish, 8 heads, before and behind @12.0|+": 0.035,
+  "exact transplant, before|-": 0.148,
+  "wish, block, motive stop @4.0|-": 0.035,
+  "wish, block, motive stop @12.0|-": 0.055,
+  "wish, block, before @4.0|-": 0.039,
+  "wish, block, before @12.0|-": 0.031,
+  "wish, 8 heads, before @4.0|-": 0.039,
+  "wish, 8 heads, before @12.0|-": 0.039,
+  "wish, block, before and behind @4.0|-": 0.031,
+  "wish, block, before and behind @12.0|-": 0.055,
+  "wish, 8 heads, before and behind @4.0|-": 0.047,
+  "wish, 8 heads, before and behind @12.0|-": 0.059
+ }
+}
