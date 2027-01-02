@@ -88,3 +88,11 @@ def test_sentence_and_edit_together_through_the_gate(b):
     from phase4.extra import GatedExtra
     R = prose(range(3), 1, 5); S = ("why", " It was exactly what everybody had been dreading."); P, Q = (GatedExtra(b, [[*r["pieces"]["none"][:4], *x, *r["pieces"]["none"][4:]] for r in R]) for x in ([], [S])); W = stretch(P, R); g = torch.Generator(device=0).manual_seed(0); D = torch.zeros(len(b.parts), W.shape[-1], b.d, device=0); D[1::2] = .6 * torch.randn(D[1::2].shape, generator=g, device=0); e = dict(D=D, W=W, mode="late", extra=(Q, "why")); y = P.write(dict(e, gate="always"), 2, 24, seed=3); h = P.hq.clone(); ok = P.alive(y)[..., None]; off = lambda q: float(((h.float() - P.states(q, y).float()) * ok).norm() / (h.float() * ok).norm())
     both, one, two = off(e), off(dict(extra=(Q, "why"))), off(dict(D=D, W=W, mode="late")); print("together", both, "sentence alone", one, "edit alone", two); assert both < .4 * min(one, two)          # both are there, as without a gate
+
+
+def test_reread_prompt_takes_over(b):
+    """always open: as if the other prompt had been there from the start"""
+    from phase4.extra import GatedExtra
+    from phase3.night.engine import Prompts
+    A, S, T = ("outcome", "The rain had stopped. The guests came out."), ("why", " It was exactly what everybody had been dreading."), ("task", "\n\nWhat happened, and how did they feel?"); P, Q = GatedExtra(b, [[A, T]] * 2), Prompts(b, [[A, S, T]] * 2); y = P.write(dict(reread=Q, gate="always"), 2, 24, seed=3); h = P.hq.clone().float(); ok = P.alive(y)[..., None]; off = lambda X: float(((h - X.states(None, y).float()) * ok).norm() / (h * ok).norm()); assert off(Q) < .06 and off(P) > 2 * off(Q)
+    assert agree(P.write(dict(reread=Q, gate="never"), 2, 24, seed=3)[:, :8], P.write(None, 2, 24, seed=3)[:, :8]) > .9

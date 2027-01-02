@@ -19,4 +19,6 @@ def main(model, name, config, *more):
 
 if __name__ == "__main__":
     if sys.argv[1] == "judge": from phase3.night.judge import read; read(sys.argv[2], where(*sys.argv[2:4]), *sys.argv[4:])
+    elif sys.argv[1] == "concepts":                                        # python -m phase4.run concepts MODEL NAME q1,q2: the questions of phase3.night.concepts
+        from phase3.night.concepts import main as more; more(sys.argv[2], where(*sys.argv[2:4]), sys.argv[4])
     else: main(*sys.argv[1:])

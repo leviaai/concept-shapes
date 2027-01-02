@@ -157,6 +157,20 @@ def p2(b, arms_="own:always;own:told;alone:always;alone:told;own:told_or_feeling
             v = [0 if x > 0 else 1 for x in s.flatten().tolist()]; say = lambda q, w, c: SAY[c][w].replace("{A}", q["a"])
             T = dict(own=lambda q, w, c: [(t, x if t != "why" else " " + say(q, w, c)) for t, x in q["pieces"][("why+", "why-")[w]]], alone=lambda q, w, c: [("stake", CONTEXT["alone"].replace("{A}", q["a"])), ("why", " " + say(q, w, c))], nothing=lambda q, w, c: [("why", say(q, w, c))])
             for what in [w for w, n, _, _ in C if n == "text"]: B[f"{what} {c}"] = Prompts(b, [T["own"](q, w, what) for q, w in zip(r, v)]); A[f"{what} in the text|{c}"] = (f"{what} {c}", None, None)
-            for what, n, t, g in [x for x in C if x[1] != "text"]: A[f"{what} as memory ({n}){f' and weighed @{t}' if t else ''}, {g}|{c}"] = ("none", dict(**(scaled(b, e, stretch(P, r) * s, X[float(t)], 1.) if t else {}), extra=(GatedExtra(b, [T[n](q, w, what) for q, w in zip(r, v)]), "why", to), **({} if g == "always" else dict(gate=g))), None)
+            for what, _, _, g in [x for x in C if x[1] == "reread"]: A[f"{what} openly in the prompt, {g}|{c}"] = ("none", dict(reread=Prompts(b, [T["own"](q, w, what) for q, w in zip(r, v)]), gate=g), None)
+            for what, n, t, g in [x for x in C if x[1] not in ("text", "reread")]: A[f"{what} as memory ({n}){f' and weighed @{t}' if t else ''}, {g}|{c}"] = ("none", dict(**(scaled(b, e, stretch(P, r) * s, X[float(t)], 1.) if t else {}), extra=(GatedExtra(b, [T[n](q, w, what) for q, w in zip(r, v)]), "why", to), **({} if g == "always" else dict(gate=g))), None)
         return B, A
+    return dict(rows=R, arms=arms, k=int(k), size=192 // int(k), seed=41, nats=2, n=110)
+
+
+OTHERS = dict(surprise=("It took {A} completely by surprise.", "{A} had expected it all along."), anger=("It made {A} furious.", "{A} was not in the least angry about it."), guilt=("{A} felt that it was all {A}'s own fault.", "{A} knew that nobody could blame {A} for it."), tired=("{A} was worn out by it all.", "{A} was wide awake and full of energy."), strength=("It shook {A} to the core.", "It left {A} quite unmoved."))
+
+
+def q1(b, which="surprise,anger,guilt,tired,strength", gate="told", rows="dev", per="2", seed="4101", k="4"):
+    """other concepts by the same way: one hidden sentence, one write behind the first finished sentence; + and - for every concept. Stories, task and random numbers of c1"""
+    from .extra import GatedExtra
+    R = prose_rows(rows, int(per), int(seed))
+    for r in R: r["pieces"] = {m: [(g, x if g != "task" else "\n\n" + ROOM.replace("{A}", r["a"])) for g, x in p] for m, p in r["pieces"].items()}
+    def arms(b, r):
+        P = GatedExtra(b, [q["pieces"]["none"] for q in r]); return dict(none=P), {f"{c}, one hidden sentence|{s}": ("none", dict(extra=(GatedExtra(b, [[(t, x if t != "why" else " " + OTHERS[c][j].replace("{A}", q["a"])) for t, x in q["pieces"]["why+"]] for q in r]), "why"), gate=gate), None) for c in which.split(",") for j, s in enumerate("+-")}
     return dict(rows=R, arms=arms, k=int(k), size=192 // int(k), seed=41, nats=2, n=110)

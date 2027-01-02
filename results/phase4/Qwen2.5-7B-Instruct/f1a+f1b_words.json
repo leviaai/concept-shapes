@@ -1,0 +1,86 @@
+{
+ "whole, always @4": {
+  "whole text": [
+   0.404,
+   0.325,
+   0.507
+  ],
+  "behind the first sentence": [
+   0.372,
+   0.277,
+   0.48
+  ]
+ },
+ "whole, told_or_feeling @12": {
+  "whole text": [
+   0.288,
+   0.22,
+   0.363
+  ],
+  "behind the first sentence": [
+   0.332,
+   0.252,
+   0.417
+  ]
+ },
+ "glad in the text": {
+  "whole text": [
+   0.775,
+   0.676,
+   0.877
+  ],
+  "behind the first sentence": [
+   0.912,
+   0.799,
+   1.028
+  ]
+ },
+ "glad as memory (own), told": {
+  "whole text": [
+   0.227,
+   0.189,
+   0.266
+  ],
+  "behind the first sentence": [
+   0.401,
+   0.332,
+   0.473
+  ]
+ },
+ "news as memory (own), told": {
+  "whole text": [
+   0.177,
+   0.144,
+   0.212
+  ],
+  "behind the first sentence": [
+   0.306,
+   0.25,
+   0.365
+  ]
+ },
+ "glad as memory (own), always": {
+  "whole text": [
+   0.448,
+   0.376,
+   0.522
+  ],
+  "behind the first sentence": [
+   0.532,
+   0.441,
+   0.616
+  ]
+ },
+ "hope as memory (own) and weighed @4, told_or_feeling": {
+  "whole text": [
+   0.34,
+   0.27,
+   0.416
+  ],
+  "behind the first sentence": [
+   0.432,
+   0.352,
+   0.519
+  ]
+ }
+}

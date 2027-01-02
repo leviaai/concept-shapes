@@ -16,7 +16,7 @@ class Extra(Keyed):
             a = (self.pos * to[0].to(self.pos.dtype)).max(1).values + 1; d = (a - Q.pos[:, :-1].gather(1, ix[:, :1])[:, 0])[:, None].expand(-1, m); cs = self.b.m.model.rotary_emb(self.x[:, :1].float(), d)
             turn = lambda k: apply_rotary_pos_emb(k.float(), k.float(), *cs)[0].to(k.dtype)
         else: turn = lambda k: k
-        N = DynamicCache(); g = lambda x: x.gather(2, ix[:, None, :, None].expand(-1, x.shape[1], -1, x.shape[3])); [N.update(torch.cat([A.keys, turn(g(B.keys))], 2), torch.cat([A.values, g(B.values)], 2), l) for l, (A, B) in enumerate(zip(C.layers, K.layers))]; self.wide = wide; return N
+        N = DynamicCache(); g = lambda x: x.gather(2, ix[:, None, :, None].expand(-1, x.shape[1], -1, x.shape[3])); [N.update(torch.cat([A.keys, turn(g(B.keys))], 2), torch.cat([A.values, g(B.values)], 2), l) for l, (A, B) in enumerate(zip(C.layers, K.layers))]; self.wide = wide; Q.kept = None; return N          # only the sentence is kept of the other prompt: many arms, one card
 
     def among(self, e, f):
         C = self.longer(e); keep = self.mask
@@ -33,6 +33,8 @@ class Extra(Keyed):
 class GatedExtra(Gated, Extra):
     """the sentence is put into the memory when the gate opens (gate "told": once, when the first written sentence is finished); an edit D beside it comes in at the same moment"""
     def parts(self, e):
+        if "reread" in e:                                                    # control: behind the gate the whole prompt is another one (the sentence openly in its text, everything behind it has read it)
+            Q = e["reread"]; C = Q.fill(None); self.jump = (Q.len - self.len)[:, None]; Q.kept = None; return [(x.keys, x.values) for x in self.fill(None).layers], [(x.keys, x.values) for x in C.layers], self.mask[:, :-1] > 0, Q.mask[:, :-1] > 0
         if "extra" not in e: return super().parts(e)
         w = self.w - 1; C = self.longer(dict(extra=e["extra"])); real = self.wide > 0; S = [(x.keys[:, :, w:], x.values[:, :, w:]) for x in C.layers]
         if e.get("D") is None: return [(x.keys, x.values) for x in self.fill(None).layers], S, torch.zeros_like(self.mask[:, :-1], dtype=torch.bool), real
