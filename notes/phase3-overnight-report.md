@@ -144,3 +144,7 @@ Eight pieces of free prose x 8 arrangements x 6 retellings, 4 nats. Five heads: 
 ## 14. Other concepts (N7, N7r)
 
 A stated sentence moves its own rating for surprise, strength of feeling, anger, guilt and tiredness (1.7 to 7.5 spreads). Edits in the feeling's five heads at 3 nats: fitted to ratings they move their own rating by about one spread (happy 1.46, surprise 1.40 with anger 1.30 dragged along, strength .97); averaged from donors only strength (.92) and anger (.56) move their own most; surprise (.04), guilt and tiredness do not. The five heads are the feeling's, not a general dial. Heads found for each concept by itself: N35 (see the log).
+
+## 15. Aiming (N19)
+
+Strength set per story from the reading of its clean memory (r = .81 with the level then written). Targets 3, 4, 5 reached at 3.14, 4.07, 4.70 on average; mean distance of a story from its target .64, .52, .42. One strength for all does as well at 3 and 5 (.68, .40) and worse only at 4 (.70). Cost 15 to 21 nats, facts 81 to 86 % against 93 %.

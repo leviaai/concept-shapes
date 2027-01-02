@@ -762,3 +762,19 @@ Limit of this test: the heads were the feeling's. Whether other concepts have ot
 
 One sentence in the place of the motive moves its own rating by 2.5 (surprise), 7.5 (strength), 1.7 (anger), 3.7 (guilt), 3.6 (tired) spreads, each more than it moves any other. Gate met for all five. So the weak donor edits of N7 are not the ruler's fault. Share of the sentence reached at 3 nats in the feeling's five heads: strength .12 (of a very large effect), anger .33, guilt .08, tired .06, surprise .02. (The sentences cost 33 to 130 nats.)
 **N35, queued behind the last confirmation:** the same recipe (no ratings) with heads found for EACH concept by agreement of its own donors, 16 heads, 4 nats. Prediction: own rating moves more than with the feeling's heads for at least four of five, and is the one moved most for at least three. If not: the channel holds feelings about the outcome, not character or state, and other concepts need another place (they are not facts about the event's words).
+
+### N19. Aiming each story at a level: **mostly missed** (05:46 UTC; 64 dev stories x 4; strength per story from the reading of its clean memory, against one strength for all set to the same mean)
+
+The reading before a word is written goes with the level written at r = .81 over stories (again).
+
+| target | level reached | spread between stories | mean distance to target | nats | facts right |
+|---|---|---|---|---|---|
+| (unedited) | 3.92 | .85 | | 0 | .926 |
+| 3, aimed | 3.14 | .78 | .64 | 18 | .848 |
+| 3, same for all | 2.98 | .81 | .68 | 20 | .852 |
+| 4, aimed | 4.07 | **.63** | **.52** (unedited .71) | 15 | .859 |
+| 4, same for all | 3.91 | .85 | .70 | 0 | .922 |
+| 5, aimed | 4.70 | .46 | .42 | 21 | .812 |
+| 5, same for all | 4.77 | .48 | .40 | 25 | .840 |
+
+Prediction was a quarter less distance than one strength for all: only at the middle target (26 % less, .18 [.05, .32] nearer), 6 % at 3, none at 5. At the ends one strength is as good, because stories stop moving at the ends of what they can carry (N23). So: **levels are hit on average within .3 of a point, single stories within about half a point, and reading first helps only in the middle.** It costs 15 to 25 nats and 7 to 11 points of facts: not near-lossless.

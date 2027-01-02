@@ -1,0 +1,183 @@
+{
+ "read_before_writing": 0.805,
+ "none|": {
+  "level": [
+   3.92,
+   3.74,
+   4.1
+  ],
+  "spread_between_stories": 0.85,
+  "nats": 0,
+  "fact_right": 0.926,
+  "other": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "aim at 3.0|": {
+  "level": [
+   3.14,
+   2.91,
+   3.39
+  ],
+  "spread_between_stories": 0.78,
+  "nats": 17.84,
+  "fact_right": 0.848,
+  "other": [
+   -0.02,
+   -0.14,
+   0.1
+  ],
+  "distance": [
+   0.64,
+   0.55,
+   0.73
+  ],
+  "unedited_distance": [
+   1.09,
+   0.95,
+   1.22
+  ],
+  "distance_less_than_same_for_all": [
+   0.04,
+   -0.05,
+   0.13
+  ]
+ },
+ "the same for all, 3.0|": {
+  "level": [
+   2.98,
+   2.71,
+   3.26
+  ],
+  "spread_between_stories": 0.81,
+  "nats": 19.54,
+  "fact_right": 0.852,
+  "other": [
+   -0.11,
+   -0.17,
+   -0.04
+  ],
+  "distance": [
+   0.68,
+   0.59,
+   0.78
+  ],
+  "unedited_distance": [
+   1.09,
+   0.95,
+   1.22
+  ]
+ },
+ "aim at 4.0|": {
+  "level": [
+   4.07,
+   3.95,
+   4.2
+  ],
+  "spread_between_stories": 0.63,
+  "nats": 14.53,
+  "fact_right": 0.859,
+  "other": [
+   0.05,
+   -0.07,
+   0.15
+  ],
+  "distance": [
+   0.52,
+   0.42,
+   0.62
+  ],
+  "unedited_distance": [
+   0.71,
+   0.58,
+   0.84
+  ],
+  "distance_less_than_same_for_all": [
+   0.18,
+   0.05,
+   0.32
+  ]
+ },
+ "the same for all, 4.0|": {
+  "level": [
+   3.91,
+   3.73,
+   4.1
+  ],
+  "spread_between_stories": 0.85,
+  "nats": 0.07,
+  "fact_right": 0.922,
+  "other": [
+   -0.0,
+   -0.05,
+   0.04
+  ],
+  "distance": [
+   0.7,
+   0.56,
+   0.85
+  ],
+  "unedited_distance": [
+   0.71,
+   0.58,
+   0.84
+  ]
+ },
+ "aim at 5.0|": {
+  "level": [
+   4.7,
+   4.61,
+   4.79
+  ],
+  "spread_between_stories": 0.46,
+  "nats": 20.74,
+  "fact_right": 0.812,
+  "other": [
+   0.04,
+   -0.1,
+   0.16
+  ],
+  "distance": [
+   0.42,
+   0.33,
+   0.51
+  ],
+  "unedited_distance": [
+   1.1,
+   0.92,
+   1.29
+  ],
+  "distance_less_than_same_for_all": [
+   -0.01,
+   -0.05,
+   0.02
+  ]
+ },
+ "the same for all, 5.0|": {
+  "level": [
+   4.77,
+   4.69,
+   4.85
+  ],
+  "spread_between_stories": 0.48,
+  "nats": 25.17,
+  "fact_right": 0.84,
+  "other": [
+   0.02,
+   -0.12,
+   0.16
+  ],
+  "distance": [
+   0.4,
+   0.32,
+   0.5
+  ],
+  "unedited_distance": [
+   1.1,
+   0.92,
+   1.29
+  ]
+ }
+}

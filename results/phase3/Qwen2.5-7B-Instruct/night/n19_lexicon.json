@@ -1,0 +1,11 @@
+{
+ "wishes put into the text (part of the texts with a word of wanting about A)": {
+  "none|": 0.02,
+  "aim at 3.0|": 0.031,
+  "the same for all, 3.0|": 0.039,
+  "aim at 4.0|": 0.023,
+  "the same for all, 4.0|": 0.023,
+  "aim at 5.0|": 0.016,
+  "the same for all, 5.0|": 0.02
+ }
+}
