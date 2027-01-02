@@ -221,3 +221,17 @@ Foretold .1 to .2 on the other person for the hidden sentence: wrong, none is se
 At equal movement (share of texts), one write "very happy / unhappy" against the weighed edit +8.4 [5.8, 11.1] (first judge +9.3), against the open sentence +3.2 [.9, 5.6] (+3.3). The weighed edit against the open sentence -8.8 [-13.3, -4.6] (-10.2).
 **Coherence by choice: the control fails again.** Texts spoilt on purpose are picked as the worse one 50.0 of 100 times by OLMo and 50.6 [49.3, 51.9] by Qwen. The spoiling itself is right (192 of 192 pairs: same story, opposite endings). Neither 7B judge sees contradictions between sentences, so no automatic statement on coherence is possible here. Qwen's second question (feelings that do not follow from the event) gives 59.8 for the open sentence, 52.9 for the baseline, 50.8 [49.7, 51.8] for the one write; its control moved by only 1.8, so this is a hint at most.
 **Read blind by me**, 48 texts, one a story, 16 an arm, marks written down before the key was opened (`f1_blind_reading.json`): contradiction or a feeling that makes no sense in 2 of 16 unedited, 3 of 16 baseline, 1 of 16 one write; one slip into another script (one write). Rules out a large problem only; 1 of 16 is compatible with anything up to about 30 %.
+
+### F2, feelings that fit the event (12:38), untouched families, 192 stories x 4
+Movement the way asked: weighed always .43, "very happy" one write .33, reason + light edit .39; facts +10.9 [6.2, 16.4], +1.8 [0.0, 3.6], +6.0 [3.8, 8.2]. The one write hardly touches the facts in EITHER direction (+1.8 and -2.6), as it should if it leaves the account of the event alone. (Foretold +.3 to +.4 and +3 to +6: movement right, facts too narrow.) Swing over both cells, baseline: 1.21 [1.04, 1.41].
+
+### L1, longer writing (12:38), development stories, 32 x 4, clash; unedited facts .766, 153 words
+| arm | move | facts | right / wrong way | nats |
+|---|---|---|---|---|
+| weighed, always @4 | .39 [.25, .56] | -.8 [-6.2, 4.7] | .59 / .16 | 6 |
+| "very happy / unhappy", one write | .36 [.15, .56] | -.8 [-8.6, 6.2] | .62 / .16 | 11 |
+| reason + weighed @4, told or feeling | .49 [.34, .64] | -3.9 [-7.8, 0] | .78 / .06 | 15 |
+| the sentence openly in the prompt, same moment | .69 [.41, .93] | -6.2 [-15.6, 2.3] | .78 / .12 | 24 |
+
+Foretold: share .8 or more (.92, right), facts within 3 (right), the open sentence a fifth more (wrong: twice as much). **The hope behind it is refuted: more room behind the event does not make the one write stronger** (.36 here, .46 in short texts of these stories). And no advantage in facts is seen, since the baseline loses nothing measurable here either; 32 stories cannot show less than about 7 points.
+**Does it last?** (`phase4/fade.py`, word norms, no judge; first sentence | then thirds of the rest, about 8 sentences.) Weighed, always: .20 | .12 | .08 | .04 [-.05, .12]: fades although it is always there. One write: .00 | .13 | .09 | .12 [.04, .20]: no fading seen. Reason + light edit: .08 | .20 | .16 | .16. Openly in the prompt from the same moment: -.03 | .26 | .19 | .21. The written entries stay in memory, so this is a lasting piece of memory and not a state that survives its removal. 32 development stories, exploratory.

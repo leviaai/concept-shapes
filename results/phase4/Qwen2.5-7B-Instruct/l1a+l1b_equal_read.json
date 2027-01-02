@@ -1,0 +1,58 @@
+{
+ "baselines": [
+  "whole, always @4"
+ ],
+ "arms": {
+  "glad as memory (own), told": {
+   "move": [
+    0.359,
+    0.16,
+    0.552
+   ],
+   "facts": [
+    -0.781,
+    -8.613,
+    6.25
+   ],
+   "coin": [
+    -0.058,
+    -6.501,
+    5.92
+   ]
+  },
+  "hope as memory (own) and weighed @4, told_or_feeling": {
+   "move": [
+    0.487,
+    0.342,
+    0.64
+   ],
+   "facts": [
+    -3.906,
+    -7.812,
+    0.0
+   ],
+   "coin": [
+    -2.926,
+    -11.632,
+    2.983
+   ]
+  },
+  "glad openly in the prompt, told": {
+   "move": [
+    0.694,
+    0.41,
+    0.942
+   ],
+   "facts": [
+    -6.25,
+    -15.625,
+    2.344
+   ],
+   "coin": [
+    -4.852,
+    -19.244,
+    5.434
+   ]
+  }
+ }
+}
