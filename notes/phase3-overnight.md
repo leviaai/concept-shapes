@@ -693,3 +693,16 @@ Facts, behind the event minus on it: +8.2 points [4.8, 11.8]; minus on all: +3.5
 **Two full stops are enough for the whole movement**: five heads at two tokens, 1,280 numbers, 1.5 points.
 
 **Queue** (04:37 UTC): cross-talk (N26) dropped behind OLMo with the crowd (N10c) and the wider places (N5): the other person moved by .00 to .05 in the last three runs, there is little left to take back. Last confirmation to begin near 05:40.
+
+### N10. Natural prose (04:46 UTC; first half: 8 texts x 8 arrangements = 64, 6 retellings each; nothing in them was made for an edit)
+
+| at 4 nats | swing A | other person | facts right (no edit .734) | right way |
+|---|---|---|---|---|
+| **channel, mean** | **.97 [.79, 1.14]** | .06 [-.02, .17] | .717 | 89 % |
+| **same, places found by rule** (last two sentences that name A) | **1.04 [.82, 1.27]** | .01 [-.09, .11] | .702 | 92 % |
+| mean difference (Y11's block) | .67 [.59, .75] | .13 | .721 | 86 % |
+| channel on the OTHER person's sentences | .12 [.07, .17] | **.55 [.39, .71]** | .746 | |
+
+Facts minus no edit: -1.7 points [-6.1, 1.8], by rule -3.3 [-10.6, 1.8]: too few texts (8) to call them kept. Predictions all met: at least half as far as on the made stories (there .74 at 4 nats: here further), other person within .15, facts within 5 points. So the vectors, averaged on stories made from one frame, work on free prose, and no tag in the text is needed.
+**The tool** (`steer.py`, channel.json of 6.6 kB) on two texts of my own, written tonight: retellings and continuations go the asked way for three of four people; "made unhappy" turns a contract renewed for two years into news that "was clearly unwelcome". Strength +1 and the goal =7 both hit the cap, so levels were not tested there. Examples in `data/` only.
+

@@ -132,3 +132,7 @@ Ten easy questions asked behind the edited story (sums, facts, a translation, a 
 ## 11. Where the facts get lost (N33)
 
 The same five vectors on different words of A's, 64 dev stories x 6. On the words that state the event the edit moves most (1.53) and costs .065 of the facts for a point of movement; on the sentence behind them .017 [.000, .035]. "Good for A" written onto the event is read as news about the event; written behind it, as a feeling. Nearly all of the loss is one case: the event happened and A is made unhappy. Two tokens (the full stops behind the event and behind the next sentence) are enough for 1.5 points.
+
+## 12. Natural prose (N10, first half)
+
+Eight pieces of free prose x 8 arrangements x 6 retellings, 4 nats. Five heads: 1.04 [.82, 1.27] with the places found by a rule (the last two sentences that name the person), .97 with tagged places; other person .01 and .06; facts 70 to 72 % (unedited 73 %). On the other person's sentences the same edit moves that person (.55) and hardly the first (.12).

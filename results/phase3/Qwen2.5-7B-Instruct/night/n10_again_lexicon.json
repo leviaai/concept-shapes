@@ -1,0 +1,41 @@
+{
+ "channel, mean @4.0": {
+  "swing": [
+   0.37,
+   0.19,
+   0.57
+  ]
+ },
+ "mean difference @4.0": {
+  "swing": [
+   0.17,
+   -0.07,
+   0.36
+  ]
+ },
+ "channel, mean @4.0, on B": {
+  "swing": [
+   0.05,
+   -0.01,
+   0.11
+  ]
+ },
+ "channel, mean @4.0, places by rule": {
+  "swing": [
+   0.35,
+   0.17,
+   0.54
+  ]
+ },
+ "wishes put into the text (part of the texts with a word of wanting about A)": {
+  "none|": 0.047,
+  "channel, mean @4.0|+": 0.031,
+  "mean difference @4.0|+": 0.034,
+  "channel, mean @4.0, on B|+": 0.047,
+  "channel, mean @4.0, places by rule|+": 0.039,
+  "channel, mean @4.0|-": 0.047,
+  "mean difference @4.0|-": 0.052,
+  "channel, mean @4.0, on B|-": 0.049,
+  "channel, mean @4.0, places by rule|-": 0.042
+ }
+}
