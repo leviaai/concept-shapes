@@ -1,5 +1,5 @@
 """Is the event told when the first sentence ends? The judge answers the question about the fact from the first sentence of the UNEDITED text alone (fixed before any edit). Then facts and movement of every arm, split by it.
-Hypothesis, written down 2027-01-02 13:03 before this was run: the exchanged prompt loses facts only where the first sentence has not told the event yet (about 0 where it has, -10 or worse where not); the baseline, seen from the start, loses them in both.
+Hypothesis, written down 2027-01-02 13:01 before this was run: the exchanged prompt loses facts only where the first sentence has not told the event yet (about 0 where it has, -10 or worse where not); the baseline, seen from the start, loses them in both.
     python -m phase4.told MODEL NAMES "ARM;ARM"      -> results/phase4/<model>/NAMES_told.json, NAMES_told_first.npz"""
 import json, os, re, sys
 import numpy as np

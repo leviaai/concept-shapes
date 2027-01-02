@@ -1,0 +1,93 @@
+{
+ "told": 0.792,
+ "says_nothing": 0.094,
+ "told_wrongly": 0.115,
+ "whole, always @4": {
+  "facts_told": [
+   -31.743,
+   -42.698,
+   -21.752
+  ],
+  "facts_not_yet": [
+   -10.625,
+   -20.69,
+   -1.063
+  ],
+  "move_told": [
+   0.882,
+   0.708,
+   1.095
+  ],
+  "move_not_yet": [
+   0.634,
+   0.37,
+   0.948
+  ]
+ },
+ "glad openly in the prompt, told": {
+  "facts_told": [
+   -4.77,
+   -8.982,
+   -1.579
+  ],
+  "facts_not_yet": [
+   -7.5,
+   -18.653,
+   2.996
+  ],
+  "move_told": [
+   0.913,
+   0.803,
+   1.038
+  ],
+  "move_not_yet": [
+   0.624,
+   0.447,
+   0.815
+  ]
+ },
+ "glad as memory (own), told_or_feeling": {
+  "facts_told": [
+   -3.947,
+   -7.797,
+   -1.075
+  ],
+  "facts_not_yet": [
+   -5.0,
+   -12.198,
+   2.015
+  ],
+  "move_told": [
+   0.531,
+   0.444,
+   0.619
+  ],
+  "move_not_yet": [
+   0.303,
+   0.192,
+   0.406
+  ]
+ },
+ "glad in the text": {
+  "facts_told": [
+   -26.645,
+   -35.455,
+   -18.568
+  ],
+  "facts_not_yet": [
+   0.625,
+   -6.832,
+   9.272
+  ],
+  "move_told": [
+   1.706,
+   1.476,
+   1.949
+  ],
+  "move_not_yet": [
+   1.334,
+   1.052,
+   1.619
+  ]
+ }
+}

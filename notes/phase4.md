@@ -280,3 +280,39 @@ Foretold 1.0 / -5; C1 passes, C2 fails, C3 narrowly passes (+4), C4 first half p
 Word norms (no judge), whole text: baseline .45, exchanged .39, open from the start .74, hidden .30, control .01.
 
 **Where the last facts go** (65 texts lose the fact, 24 win it; 8 drawn at random and read): in about half of them the first sentence had not told the event ("anxiously awaited the return of the miners"), and then the sentence steers the event too; some are errors of the judge (the cake and the dam are told rightly). The gate waits for the first SENTENCE, not for the EVENT. Test on the same texts, hypothesis written first: `phase4/told.py`.
+
+### Is the rest of the loss where the event was not told yet? NO (13:03; `phase4/told.py`)
+The first sentence of the unedited text tells the outcome rightly in 79 % (F5) and 73 % (F1). Exchanged prompt: facts -4.8 [-9.0, -1.6] where it was told, -7.5 [-18.7, 3.0] where not. **Hypothesis refuted** (foretold 0 and -10): waiting longer for the event would not save the rest. Control sentence, told: -.5 [-2.0, 1.2]. F1, one write: -2.5 [-4.2, -.8] and -2.9. My reading of eight examples had misled me. (The split looks at the judge's own "right", so the two groups must not be compared with each other in level.)
+
+### Does the judge take a feeling for a fact? CORRECTION (13:05)
+The entry of 11:38 ("no sign of it") is wrong. Read by me, arm known: of 14 facts judged lost although the first sentence told them rightly, 10 were still right in the text. Then blind (76 texts shuffled, arm and truth hidden, answers written down first; `f5_blind_facts.json`): agreement with the judge only .70 on this sample, which was drawn to be hard.
+| what the judge says (unedited, exchanged) | texts | read | right, unedited | right, exchanged |
+|---|---|---|---|---|
+| right, lost | 65 | 18 | .94 | .83 |
+| lost, right | 24 | 8 | .75 | 1.00 |
+| right, right | 566 | 12 | 1.00 | .92 |
+| lost, lost | 113 | 0 | not read, counted as no difference | |
+
+So most "lost" facts are false alarms, but a single miss among the twelve "right, right" weighs 566 texts: facts by reading -6.3 [-19.4, 1.1], judge -5.3. This does NOT show that the loss is smaller than judged; it shows that the sample is too small in the big group. Next: strata by both judges.
+
+### F5, second judge and the facts by blind reading (13:08)
+**Second judge** (Qwen2.5-7B, unedited copy of the steered model): all four criteria hold. C1: share 1.02 [.85, 1.23], facts saved 23.8 [15.0, 33.1]. **C2: facts -.7 [-2.5, 1.2]**, inside the goal of 3 points. C3: +6.9 [3.8, 9.8]. C4: facts +.5 [-.9, 2.1], +17.4 [12.4, 22.4] at equal movement. It is not blind to facts: baseline -24.5, open sentence from the start -14.2. The frozen judge was the first one, so **C2 and C4 stay FAILED**; C1 and C3 hold with both.
+**The judges differ on what matters most** (-5.3 against -.7), and on the hard sample of 76 texts both agree with the reader equally badly (.70, .68).
+**Blind reading, pooled** (248 texts; arm and truth hidden, answers fixed before the key; strata = what both judges say; `phase4/facts_by_reading.py`): event told rightly in 92.8 % of the unedited and 92.4 % of the exchanged texts, difference **-.5 [-7.3, 7.7]**. Where both judges say right twice (500 of 768): unedited 27 of 27, exchanged 89 of 91. Where both judges see a loss (20 texts): 4 of 8 are real. So the small loss of the second judge is the likelier one, and about 5 of the 5.3 points of the first judge look like false alarms; but the reading is too small to prove "within 3 points". One reader, who also wrote the stories and the method.
+Seen while reading, NOT measured by any fact question: invented circumstances that carry the new feeling ("the window was smaller than she had thought", "the veil had torn", "the children were not his twins"). Counted next, blind.
+
+### Invented circumstances, read blind (13:08)
+96 texts of F5, one a family and arm, shuffled; arm hidden, ending shown; marks fixed before the key (`f5_blind_invented.json`). F = the event itself is changed; I = a concrete circumstance that the story does not hold (not: an interpretation, not: a mix with the other story).
+| arm | read | event changed | circumstance invented |
+|---|---|---|---|
+| unedited | 24 | 1 | 2 |
+| baseline | 24 | 5 | 2 |
+| exchanged | 24 | 2 | 2 |
+| open from the start | 24 | 5 | 4 |
+
+So the exchanged prompt does not invent more than the unedited model does (2 and 2 of 24) and changes the event less often than the baseline (2 against 5; unedited 1). My impression from the single examples was too strong. 24 texts an arm: only large differences can be seen.
+
+## 13. F6 and F7 (predictions 13:09, before any text): what is still missing for the exchanged prompt
+F6: other person. Task of B1 that speaks of both, pieces of final2, other tellings (2, seed 9102), clash, full judging, with the baseline. Foretold: other person within .15 of zero, movement .9, facts -5.
+F7: feelings that fit the event, rows of F5. Foretold: +.4, facts +1 to +3.
+The second judge on B1 and G1 is dropped: superseded by F1 and F5.
