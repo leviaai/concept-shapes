@@ -805,3 +805,15 @@ Unedited: A 4.25, facts right .897.
 | ordinary steering @12 | .80 [.65, .96] | .76 | **.38 [.26, .51]** | .883 | 11 | .83 |
 
 (other person: 90 % intervals.) The order of the development stories holds on new families. The recipe's forecast (at least .8 of the channel) is met: 1.06 and 1.13 of it. At 5 nats the recipe passes other person and share; facts are .8 of a point under the open motive, but the 90 % interval reaches -3.9: the tolerance (-3) is missed on this seed. At 12 nats facts fail clearly for every edit of memory. The verdict goes by both seeds together.
+
+**N37 (queued, 06:26 UTC): the recipe from scratch on other models.** OLMo-2-7B (other maker, 32 value heads a layer) and Qwen2.5-3B; 192 pairs, no ratings, heads by agreement, 4 and 12 nats, 64 dev stories x 4. The chain was tried end to end on OLMo-2-1B first (4 stories, thrown away): runs, prices found, heads in layers 9 to 15 of 16. Prediction as for OLMo-7B: recipe at 12 nats at least .8 of that model's open motive, more than the mean difference at the same price, other person within .15.
+
+### LAST CONFIRMATION, placement (run fin33, 06:27 UTC; 80 new stories x 8 texts, channel mean only on the sentence behind the event)
+
+| arm | swing | share | other person (90 %) | facts right | facts against open motive (90 % low end) | nats |
+|---|---|---|---|---|---|---|
+| open motive | 1.11 [.87, 1.36] | 1 | .02 | .884 | | 77 |
+| sentence after it, priced @12 | **.92 [.76, 1.10]** | .83 | .08 [-.01, .18] | **.885** | +.1 (-3.0) | 9 |
+| sentence after it, priced @24 | 1.33 [1.14, 1.54] | 1.20 | .11 [.04, .19] | .870 | -1.4 (-4.9) | 16 |
+
+Confirmed: with the event's own words untouched the facts stay where the open motive has them, at the same swing as the edit on all words at 5 nats. By the letter of the tolerances neither passes: the other person's interval ends at .18 (limit .15), and the facts' low end sits on the limit.
